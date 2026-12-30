@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/share_intent_service.dart';
+import 'package:morphie/services/share_intent_service.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
 SharedMediaFile _text(String text) =>
@@ -55,7 +55,7 @@ void main() {
 
   test('app links, blank text and other files are not searched for', () async {
     service
-      ..handleSharedMedia([_text('mornye://search?q=blue')])
+      ..handleSharedMedia([_text('morphie://search?q=blue')])
       ..handleSharedMedia([_text(' \n ')])
       ..handleSharedMedia([
         SharedMediaFile(path: '/files/photo.jpg', type: SharedMediaType.image),

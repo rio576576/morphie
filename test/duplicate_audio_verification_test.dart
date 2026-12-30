@@ -3,22 +3,22 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/duplicate_audio_verification.dart';
-import 'package:mornye/services/library_duplicates.dart';
-import 'package:mornye/services/library_schema.dart';
-import 'package:mornye/utils/duplicate_cleanup_policy.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/duplicate_audio_verification.dart';
+import 'package:morphie/services/library_duplicates.dart';
+import 'package:morphie/services/library_schema.dart';
+import 'package:morphie/utils/duplicate_cleanup_policy.dart';
+import 'package:morphie/utils/file_access.dart';
 
 import 'support/sqlite_process_database.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   const tree =
       'content://com.android.externalstorage.documents/tree/primary%3AMusic';
   const original = '$tree/document/primary%3AMusic%2FTrack.flac';
-  const moved = '$tree%2FMornye/document/primary%3AMusic%2FMornye%2FTrack.flac';
+  const moved = '$tree%2Fmorphie/document/primary%3AMusic%2Fmorphie%2FTrack.flac';
   const isrc = 'XXABC2600001';
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

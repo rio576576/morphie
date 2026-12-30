@@ -130,7 +130,7 @@
       }
     }
   },
-  "mornyeGetInfo": "Ver información",
+  "morphieGetInfo": "Ver información",
   "autoHideLyricsControls": "Letras automáticas en pantalla completa",
   "@autoHideLyricsControls": {
     "description": "Playback switch that lets lyrics take more screen space after five idle seconds"
@@ -1820,7 +1820,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "Por favor, seleccione un archivo .mornye-ext",
+  "snackbarSelectExtFile": "Por favor, seleccione un archivo .morphie-ext",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -2810,7 +2810,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "Instalar archivos .mornye-ext para añadir nuevos proveedores",
+  "extensionsNoExtensionsSubtitle": "Instalar archivos .morphie-ext para añadir nuevos proveedores",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -8459,8 +8459,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "Buscar",
-  "mornyeContinuePlaying": "Seguir escuchando",
+  "morphieSearch": "Buscar",
+  "morphieContinuePlaying": "Seguir escuchando",
   "metadataCopyAll": "Copy all metadata",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8473,17 +8473,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "Favorito",
-  "mornyeGoToArtist": "Ir a Artista",
+  "morphieFavorite": "Favorito",
+  "morphieGoToArtist": "Ir a Artista",
   "artistInYourLibrary": "En tu biblioteca",
   "artistOnline": "En línea",
   "artistOnlineHint": "Buscar todos los álbumes y canciones",
   "artistOnlineSavedHint": "La página tal como la viste por última vez",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "Agregado a favoritos",
-  "@mornyeFavorited": {
+  "morphieFavorited": "Agregado a favoritos",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "Mezcla canciones con sincronización de ritmos y ajuste de tempo que conserva el tono. Utiliza fundido cruzado cuando no es posible sincronizar los ritmos.",

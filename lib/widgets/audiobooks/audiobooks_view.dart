@@ -3,37 +3,37 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/audiobooks/audiobook_folders_screen.dart';
-import 'package:mornye/screens/audiobooks/audiobook_screen.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_add_folder.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_view_data.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_wall.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_widgets.dart';
-import 'package:mornye/widgets/cover_caption.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/motion/fold_away.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/screens/audiobooks/audiobook_folders_screen.dart';
+import 'package:morphie/screens/audiobooks/audiobook_screen.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_add_folder.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_view_data.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_wall.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_widgets.dart';
+import 'package:morphie/widgets/cover_caption.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/network_desktop_list.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/motion/fold_away.dart';
+import 'package:morphie/widgets/radio/radio_common.dart'
     show
         MediaRowColumns,
         mediaRowCoverRadius,
@@ -42,13 +42,13 @@ import 'package:mornye/widgets/radio/radio_common.dart'
         mediaSearchRowWidth,
         radioHeadingInset,
         radioPageInset;
-import 'package:mornye/widgets/radio/radio_tab_toolbar.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/spoken/spoken_press.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:morphie/widgets/radio/radio_tab_toolbar.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/shelf_tile_ink.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/spoken/spoken_press.dart';
+import 'package:morphie/widgets/track_card.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
 
 /// Audiobooks: the books found in the listener's audiobook folders.
 ///
@@ -183,7 +183,7 @@ class _AudiobooksViewState extends ConsumerState<AudiobooksView> {
 
   Widget _moreButton({required bool withAdd}) => Builder(
     builder: (button) => HeaderCircleButton(
-      icon: context.isMornye ? CupertinoIcons.ellipsis : Icons.more_horiz,
+      icon: context.ismorphie ? CupertinoIcons.ellipsis : Icons.more_horiz,
       tooltip: MaterialLocalizations.of(context).showMenuTooltip,
       onPressed: () => showHeaderMenu(
         button,
@@ -205,8 +205,8 @@ class _AudiobooksViewState extends ConsumerState<AudiobooksView> {
     final count = ref.watch(audiobooksProvider.select((s) => s.books.length));
     final scanning = ref.watch(audiobooksProvider.select((s) => s.isScanning));
     final inset = radioPageInset(context);
-    final gutter = (context.isMornye ? 20.0 : context.tokens.gapLg) + inset;
-    final desktop = context.isMornye && isDesktopPlatform;
+    final gutter = (context.ismorphie ? 20.0 : context.tokens.gapLg) + inset;
+    final desktop = context.ismorphie && isDesktopPlatform;
     // The started books stand over the others, so both come in together.
     final started = count == 0
         ? null
@@ -243,7 +243,7 @@ class _AudiobooksViewState extends ConsumerState<AudiobooksView> {
                   ),
                 )
               : EmptyState(
-                  icon: audiobookIcon(mornye: context.isMornye),
+                  icon: audiobookIcon(morphie: context.ismorphie),
                   title: context.l10n.audiobookEmptyTitle,
                   message: context.l10n.audiobookEmptyMessage,
                   action: ExpressiveButton(
@@ -271,7 +271,7 @@ class _AudiobooksViewState extends ConsumerState<AudiobooksView> {
                     ),
                   )
                 : EmptyState(
-                    icon: audiobookIcon(mornye: context.isMornye),
+                    icon: audiobookIcon(morphie: context.ismorphie),
                     title: context.l10n.audiobookNoBooksTitle,
                     message: context.l10n.audiobookNoBooksMessage,
                     action: ExpressiveButton(
@@ -304,7 +304,7 @@ class _AudiobooksViewState extends ConsumerState<AudiobooksView> {
                 ),
               _moreButton(withAdd: true),
             ]
-          : context.isMornye
+          : context.ismorphie
           ? [
               IconButton(
                 tooltip: context.l10n.audiobookAddFolder,
@@ -430,7 +430,7 @@ class _AudiobooksViewState extends ConsumerState<AudiobooksView> {
     clearTooltip: context.l10n.dialogClear,
     samplesBackdrop: false,
     compact:
-        (context.isMornye && isDesktopPlatform) || inRadioTabToolbar(context),
+        (context.ismorphie && isDesktopPlatform) || inRadioTabToolbar(context),
     autofocus: _onPhone(context),
     onChanged: (value) => setState(() => _query = value),
     onClear: _clearSearch,
@@ -443,12 +443,12 @@ class _AudiobooksViewState extends ConsumerState<AudiobooksView> {
             horizontal: gutter,
             vertical: context.tokens.gapSm,
           ),
-          // A Mornye computer keeps the filter a short field at the start.
+          // A morphie computer keeps the filter a short field at the start.
           child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: ConstrainedBox(
               constraints: BoxConstraints(
-                maxWidth: context.isMornye && isDesktopPlatform
+                maxWidth: context.ismorphie && isDesktopPlatform
                     ? 320
                     : double.infinity,
               ),
@@ -834,7 +834,7 @@ class _BookTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(audiobookProgressProvider(book.id)).value;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final muted = theme.colorScheme.onSurfaceVariant;
@@ -856,7 +856,7 @@ class _BookTile extends ConsumerWidget {
           overflow: TextOverflow.ellipsis,
           style: coverCaptionStyle(
             context,
-            mornye
+            morphie
                 ? textTheme.bodyLarge?.copyWith(fontSize: 16)
                 : textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
@@ -868,7 +868,7 @@ class _BookTile extends ConsumerWidget {
             overflow: TextOverflow.ellipsis,
             style: coverCaptionStyle(
               context,
-              (mornye ? textTheme.bodyMedium : textTheme.bodySmall)?.copyWith(
+              (morphie ? textTheme.bodyMedium : textTheme.bodySmall)?.copyWith(
                 color: muted,
               ),
             ),

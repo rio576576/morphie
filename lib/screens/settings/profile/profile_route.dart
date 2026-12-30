@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/settings/places/settings_place_route.dart'
+import 'package:morphie/screens/settings/places/settings_place_route.dart'
     show settingsPlaceNavigator;
-import 'package:mornye/screens/settings/profile_settings_page.dart';
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/widgets/motion/grown_page_route.dart';
-import 'package:mornye/widgets/profile_avatar.dart' show settingsPhotoSize;
+import 'package:morphie/screens/settings/profile_settings_page.dart';
+import 'package:morphie/services/user_profile_store.dart';
+import 'package:morphie/widgets/motion/grown_page_route.dart';
+import 'package:morphie/widgets/profile_avatar.dart' show settingsPhotoSize;
 
 typedef ProfileReturn = ({double opening, double scroll});
 

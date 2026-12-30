@@ -5,20 +5,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/widgets/album_track_tile.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/widgets/album_track_tile.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/song_row_tap.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -41,7 +41,7 @@ class _CachedPalette extends PlayerArtworkPalette {
 
 Widget _app(
   Widget child, {
-  bool mornye = false,
+  bool morphie = false,
   String? currentId,
   String? artUri,
   bool playing = true,
@@ -66,7 +66,7 @@ Widget _app(
     playbackLoadingProvider.overrideWith((ref) => false),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+    theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     builder: (context, child) => MediaQuery(
@@ -177,11 +177,11 @@ void main() {
     });
 
     testWidgets('a low tier holds the Material bars only', (tester) async {
-      for (final mornye in [false, true]) {
+      for (final morphie in [false, true]) {
         await tester.pumpWidget(
           MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             home: const MaterialMotionScope(
               tier: MaterialMotionTier.low,
@@ -190,7 +190,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(DecorativePhase.debugClockRunning, mornye);
+        expect(DecorativePhase.debugClockRunning, morphie);
       }
     });
 
@@ -382,9 +382,9 @@ void main() {
       );
     });
 
-    testWidgets('Mornye keeps the plain row', (tester) async {
+    testWidgets('morphie keeps the plain row', (tester) async {
       await tester.pumpWidget(
-        _app(_table(), mornye: true, currentId: 'media-0'),
+        _app(_table(), morphie: true, currentId: 'media-0'),
       );
       await tester.pump();
 
@@ -770,10 +770,10 @@ void main() {
       expect(find.byType(NowPlayingIndicator), findsOneWidget);
     });
 
-    testWidgets('Mornye shows the current track in its title colour alone', (
+    testWidgets('morphie shows the current track in its title colour alone', (
       tester,
     ) async {
-      await tester.pumpWidget(_app(card(current: true), mornye: true));
+      await tester.pumpWidget(_app(card(current: true), morphie: true));
       await tester.pump();
 
       expect(find.byType(NowPlayingIndicator), findsNothing);
@@ -785,12 +785,12 @@ void main() {
       final accent = _scheme(tester, find.text('Song')).primary;
       expect(_textStyle(tester, 'Song')?.color, accent);
 
-      await tester.pumpWidget(_app(card(), mornye: true));
+      await tester.pumpWidget(_app(card(), morphie: true));
       await tester.pump();
       expect(_textStyle(tester, 'Song')?.color, isNot(accent));
     });
 
-    testWidgets('Mornye marks the current track with bars where its accent '
+    testWidgets('morphie marks the current track with bars where its accent '
         'is white', (tester) async {
       Widget tinted(Widget child) => Builder(
         builder: (context) {
@@ -803,7 +803,7 @@ void main() {
           );
         },
       );
-      await tester.pumpWidget(_app(tinted(card(current: true)), mornye: true));
+      await tester.pumpWidget(_app(tinted(card(current: true)), morphie: true));
       await tester.pump();
       expect(
         tester
@@ -823,7 +823,7 @@ void main() {
               subtitle: Text('Artist'),
             ),
           ),
-          mornye: true,
+          morphie: true,
         ),
       );
       await tester.pump();
@@ -832,12 +832,12 @@ void main() {
         tester.getTopRight(find.byType(Divider)).dx,
       );
 
-      await tester.pumpWidget(_app(tinted(card()), mornye: true));
+      await tester.pumpWidget(_app(tinted(card()), morphie: true));
       await tester.pump();
       expect(find.byType(NowPlayingIndicator), findsNothing);
     });
 
-    testWidgets('a Mornye separator starts under the title', (tester) async {
+    testWidgets('a morphie separator starts under the title', (tester) async {
       for (final (style, width, artwork) in const [
         (TrackCardStyle.flat, null, true),
         (TrackCardStyle.flat, 48.0, true),
@@ -859,7 +859,7 @@ void main() {
                 subtitle: const Text('Artist'),
               ),
             ),
-            mornye: true,
+            morphie: true,
           ),
         );
         await tester.pump();
@@ -871,8 +871,8 @@ void main() {
       }
     });
 
-    testWidgets('Mornye keeps its selection tint', (tester) async {
-      await tester.pumpWidget(_app(card(selected: true), mornye: true));
+    testWidgets('morphie keeps its selection tint', (tester) async {
+      await tester.pumpWidget(_app(card(selected: true), morphie: true));
       await tester.pump();
 
       final scheme = _scheme(tester, find.text('Song'));
@@ -882,7 +882,7 @@ void main() {
       expect(surface.color, scheme.primaryContainer.withValues(alpha: 0.3));
     });
 
-    testWidgets('a Mornye flat row takes its selection tint without dark', (
+    testWidgets('a morphie flat row takes its selection tint without dark', (
       tester,
     ) async {
       final selected = ValueNotifier(false);
@@ -899,7 +899,7 @@ void main() {
               isSelected: value,
             ),
           ),
-          mornye: true,
+          morphie: true,
         ),
       );
       await tester.pump();
@@ -930,7 +930,7 @@ void main() {
 
       selected.value = true;
       await tester.pump();
-      // The Mornye card does not animate its colour: the tint cuts in, as
+      // The morphie card does not animate its colour: the tint cuts in, as
       // an iOS selection does, so there is no frame between the two.
       expect(fill(), target);
       for (var frame = 0; frame < 20; frame++) {

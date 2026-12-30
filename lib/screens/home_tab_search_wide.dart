@@ -66,7 +66,7 @@ extension _HomeTabSearchWideUI on _HomeTabState {
     );
     // A compact preview of result types precedes the full shelves. The
     // provider does not supply a relevance ranking across different types.
-    final topResults = overview && context.isMornye;
+    final topResults = overview && context.ismorphie;
     final history = _historySnapshot.pagedHistoryFor(songs);
     // A Material first heading sits close under the filters.
     var firstHeading = true;
@@ -373,7 +373,7 @@ class _SearchTopResultCard extends StatelessWidget {
         ? kindLabel
         : '$kindLabel · $artistName';
     // A computer sets the reference app's filled tile.
-    if (searchMornyeDesktop(context)) {
+    if (searchmorphieDesktop(context)) {
       return _SearchDesktopTile(
         artwork: _SearchDesktopArtwork(
           url: coverUrl,
@@ -495,7 +495,7 @@ class _SearchSongResult extends ConsumerWidget {
           position: position,
           held: held,
           hasLocalPlaybackCandidate: isInHistory || isInLocalLibrary,
-          onSaveCover: !context.isMornye && track.coverUrl?.isNotEmpty == true
+          onSaveCover: !context.ismorphie && track.coverUrl?.isNotEmpty == true
               ? onSaveCover
               : null,
         );
@@ -624,16 +624,16 @@ Widget _searchCoverCell(
   final theme = Theme.of(context);
   final colorScheme = theme.colorScheme;
   final l10n = context.l10n;
-  final mornye = context.isMornye;
+  final morphie = context.ismorphie;
   final isArtist = item.isArtistItem;
   final song = !item.isCollection;
   final hasCover = item.coverUrl?.isNotEmpty == true;
-  final desktopMornye = searchMornyeDesktop(context);
+  final desktopmorphie = searchmorphieDesktop(context);
   // The Library grids' cover corners; Home's shelf corners on a computer.
   final radius = BorderRadius.circular(
-    desktopMornye
+    desktopmorphie
         ? _homeShelfRadiusOf(context)
-        : mornye
+        : morphie
         ? 8
         : 12,
   );
@@ -695,31 +695,31 @@ Widget _searchCoverCell(
   final textAlign = isArtist ? TextAlign.center : TextAlign.start;
   final subtitle = song
       ? item.artistName
-      : mornye && isArtist
+      : morphie && isArtist
       ? null
       : _CollectionItemWidget.subtitleOf(context, item);
-  final desktopMaterial = isDesktopPlatform && !mornye;
+  final desktopMaterial = isDesktopPlatform && !morphie;
   final cell = DesktopContextMenuRegion(
     onContextMenu: onContextMenu,
     child: Material(
       type: MaterialType.transparency,
       child: InkWell(
         onTap: onTap,
-        onLongPress: desktopMornye ? null : onLongPress,
+        onLongPress: desktopmorphie ? null : onLongPress,
         borderRadius: radius,
         // The M3 hover state layer; a pointer press shows as a state
-        // layer rather than a ripple. A Mornye computer keeps tiles still.
-        hoverColor: desktopMornye
+        // layer rather than a ripple. A morphie computer keeps tiles still.
+        hoverColor: desktopmorphie
             ? Colors.transparent
-            : mornye
+            : morphie
             ? null
             : colorScheme.onSurface.withValues(alpha: 0.08),
-        highlightColor: desktopMornye
+        highlightColor: desktopmorphie
             ? Colors.transparent
             : desktopMaterial
             ? colorScheme.onSurface.withValues(alpha: 0.1)
             : null,
-        splashFactory: desktopMaterial || desktopMornye
+        splashFactory: desktopMaterial || desktopmorphie
             ? NoSplash.splashFactory
             : null,
         child: Column(
@@ -751,7 +751,7 @@ Widget _searchCoverCell(
               )
             else
               cover,
-            if (desktopMornye)
+            if (desktopmorphie)
               _SearchCoverCaption(
                 title: item.name,
                 subtitle: subtitle,
@@ -787,5 +787,5 @@ Widget _searchCoverCell(
       ),
     ),
   );
-  return song ? cell : MornyeZoomSource(radius: radius.topLeft.x, child: cell);
+  return song ? cell : morphieZoomSource(radius: radius.topLeft.x, child: cell);
 }

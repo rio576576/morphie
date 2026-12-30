@@ -6,30 +6,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/library_artist_grouping.dart';
-import 'package:mornye/models/library_layout.dart';
-import 'package:mornye/models/home_shortcut.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/models/output_tuning.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/models/playback_output.dart';
-import 'package:mornye/models/selection_action_id.dart';
-import 'package:mornye/models/metadata_separators.dart';
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/services/download_file_recovery.dart';
-import 'package:mornye/services/secure_storage_options.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/utils/audio_quality_badge_policy.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/album_track_time.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/models/library_artist_grouping.dart';
+import 'package:morphie/models/library_layout.dart';
+import 'package:morphie/models/home_shortcut.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/models/output_tuning.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/models/playback_output.dart';
+import 'package:morphie/models/selection_action_id.dart';
+import 'package:morphie/models/metadata_separators.dart';
+import 'package:morphie/models/automix_options.dart';
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/folder_path_template.dart';
+import 'package:morphie/services/download_file_recovery.dart';
+import 'package:morphie/services/secure_storage_options.dart';
+import 'package:morphie/utils/artist_utils.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/audio_conversion_utils.dart';
+import 'package:morphie/utils/audio_quality_badge_policy.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
 
 const _settingsKey = 'app_settings';
 const _settingsCorruptBackupKey = 'app_settings_corrupt_backup';
@@ -41,7 +41,7 @@ const _currentMigrationVersion = 18;
 const searchMovedHintOwedKey = 'search_moved_hint_owed';
 
 /// Marked the removed rebrand tour as seen.
-const _retiredUpgradeIntroSeenKey = 'upgrade_intro_mornye_seen';
+const _retiredUpgradeIntroSeenKey = 'upgrade_intro_morphie_seen';
 const _legacyDefaultLyricsProviders = ['apple_music', 'lrclib'];
 const _spotifyClientSecretKey = 'spotify_client_secret';
 const _retiredSpotifyCleanupDoneKey = 'retired_spotify_secret_cleanup_v1';
@@ -399,12 +399,12 @@ class SettingsNotifier extends Notifier<AppSettings> {
             lyricsProviders: const AppSettings().lyricsProviders,
           );
         } else if (providers.contains('apple_music') &&
-            !providers.contains('mornye_lyrics')) {
+            !providers.contains('morphie_lyrics')) {
           state = state.copyWith(
             lyricsProviders: [
               for (final provider in providers) ...[
                 provider,
-                if (provider == 'apple_music') 'mornye_lyrics',
+                if (provider == 'apple_music') 'morphie_lyrics',
               ],
             ],
           );
@@ -1314,7 +1314,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
     ),
   );
 
-  /// The Mornye Library overview's row order and the rows unchecked.
+  /// The morphie Library overview's row order and the rows unchecked.
   void setLibraryLayout(LibraryLayout layout) =>
       _commit(state.copyWith(libraryLayout: layout));
 

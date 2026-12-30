@@ -2,26 +2,26 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/services/release_notes.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/services/update_download.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/services/release_notes.dart';
+import 'package:morphie/services/update_checker.dart';
+import 'package:morphie/services/update_download.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/desktop/desktop_alert_panel.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/eased_size.dart';
-import 'package:mornye/widgets/update_sheet.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/widgets/desktop/desktop_alert_panel.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/eased_size.dart';
+import 'package:morphie/widgets/update_sheet.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 
-/// A new version in the Mornye style and on a TV; the Material style has the
+/// A new version in the morphie style and on a TV; the Material style has the
 /// `UpdateSheet`.
 class UpdateDialog extends StatefulWidget {
   final UpdateInfo updateInfo;
@@ -210,7 +210,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
     ),
   );
 
-  /// A Mornye computer shows the update as an alert panel: the app mark, a
+  /// A morphie computer shows the update as an alert panel: the app mark, a
   /// small title and note, the notes in a thin-bordered box and push buttons.
   Widget _buildDesktopPanel(BuildContext context) {
     final theme = Theme.of(context);
@@ -374,7 +374,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
 
   Widget _buildDialog(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    if (isDesktopPlatform && context.isMornye) {
+    if (isDesktopPlatform && context.ismorphie) {
       return _buildDesktopPanel(context);
     }
     final notice = Text(
@@ -437,9 +437,9 @@ class _UpdateDialogState extends State<UpdateDialog> {
                 ),
                 // Material's version chips carry their own containers, so
                 // the row is not boxed a second time.
-                decoration: context.isMornye
+                decoration: context.ismorphie
                     ? BoxDecoration(
-                        color: MornyeTheme.controlFill(context),
+                        color: morphieTheme.controlFill(context),
                         borderRadius: BorderRadius.circular(16),
                       )
                     : null,
@@ -475,12 +475,12 @@ class _UpdateDialogState extends State<UpdateDialog> {
 
               if (_isDownloading) ...[
                 Container(
-                  padding: context.isMornye
+                  padding: context.ismorphie
                       ? const EdgeInsets.all(16)
                       : EdgeInsets.zero,
-                  decoration: context.isMornye
+                  decoration: context.ismorphie
                       ? BoxDecoration(
-                          color: MornyeTheme.controlFill(context),
+                          color: morphieTheme.controlFill(context),
                           borderRadius: BorderRadius.circular(16),
                         )
                       : null,
@@ -553,8 +553,8 @@ class _UpdateDialogState extends State<UpdateDialog> {
                   // The scroll well uses the next tonal step above the
                   // dialog surface.
                   decoration: BoxDecoration(
-                    color: context.isMornye
-                        ? MornyeTheme.controlFill(context)
+                    color: context.ismorphie
+                        ? morphieTheme.controlFill(context)
                         : colorScheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(16),
                   ),
@@ -732,7 +732,7 @@ class _VersionChip extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: context.isMornye
+            color: context.ismorphie
                 ? Colors.transparent
                 : isNew
                 ? colorScheme.primaryContainer
@@ -743,7 +743,7 @@ class _VersionChip extends StatelessWidget {
             'v$version',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: context.isMornye && isNew
+              color: context.ismorphie && isNew
                   ? colorScheme.primary
                   : isNew
                   ? colorScheme.onPrimaryContainer

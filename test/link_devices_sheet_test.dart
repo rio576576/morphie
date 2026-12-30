@@ -6,29 +6,29 @@ import 'package:flutter/rendering.dart' show RenderAnimatedOpacity;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/features/link_connect_devices.dart';
-import 'package:mornye/services/link/features/link_handoff.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/features/link_phone_player.dart';
-import 'package:mornye/services/link/features/link_remote_playback.dart';
-import 'package:mornye/services/link/features/link_track_resolver.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/together/link_together_controller.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/link/link_devices_sheet.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/features/link_connect_devices.dart';
+import 'package:morphie/services/link/features/link_handoff.dart';
+import 'package:morphie/services/link/features/link_phone_features.dart';
+import 'package:morphie/services/link/features/link_phone_player.dart';
+import 'package:morphie/services/link/features/link_remote_playback.dart';
+import 'package:morphie/services/link/features/link_track_resolver.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/link/together/link_together_controller.dart';
+import 'package:morphie/services/remote_playback.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/beta_badge.dart';
+import 'package:morphie/widgets/link/link_devices_sheet.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/link_fakes.dart';
 import 'support/painted_rect.dart';
@@ -353,9 +353,9 @@ void main() {
     tester.element(find.byType(Scaffold).first),
   ).read(linkPlaysOnDesktopProvider);
 
-  for (final style in ['material', 'mornye']) {
-    final theme = style == 'mornye'
-        ? MornyeTheme.build(Brightness.light)
+  for (final style in ['material', 'morphie']) {
+    final theme = style == 'morphie'
+        ? morphieTheme.build(Brightness.light)
         : AppTheme.light();
 
     group('$style Devices sheet', () {
@@ -399,7 +399,7 @@ void main() {
         await tester.pumpWidget(host(theme: theme, client: client));
         await open(tester);
 
-        expect(row(tester, 'link-device-desktop-server-1').title, 'Mornye');
+        expect(row(tester, 'link-device-desktop-server-1').title, 'morphie');
       });
 
       testWidgets(
@@ -488,7 +488,7 @@ void main() {
         await open(tester);
 
         expect(row(tester, 'link-device-desktop-server-2').onTap, isNull);
-        expect(row(tester, 'link-device-desktop-server-2').title, 'Mornye');
+        expect(row(tester, 'link-device-desktop-server-2').title, 'morphie');
       });
 
       testWidgets(
@@ -1478,7 +1478,7 @@ void main() {
           (
             LinkDeviceErrors.sourceRefused,
             "Studio PC doesn't let its music move. It can be allowed in "
-                'Mornye Link on Studio PC.',
+                'morphie Link on Studio PC.',
           ),
         ]) {
           answer = LinkException(code, 'No');
@@ -1769,7 +1769,7 @@ void main() {
       testWidgets('the Devices button shows the device that plays', (
         tester,
       ) async {
-        final mornye = style == 'mornye';
+        final morphie = style == 'morphie';
         Finder glyph(IconData icon) => find.descendant(
           of: find.byKey(const ValueKey('link-devices-button')),
           matching: find.byWidgetPredicate(
@@ -1785,7 +1785,7 @@ void main() {
         );
         expect(
           glyph(
-            mornye ? CupertinoIcons.device_phone_portrait : Icons.phone_android,
+            morphie ? CupertinoIcons.device_phone_portrait : Icons.phone_android,
           ),
           findsOneWidget,
         );
@@ -1800,7 +1800,7 @@ void main() {
           ),
         );
         expect(
-          glyph(mornye ? CupertinoIcons.desktopcomputer : Icons.computer),
+          glyph(morphie ? CupertinoIcons.desktopcomputer : Icons.computer),
           findsOneWidget,
         );
 
@@ -1827,7 +1827,7 @@ void main() {
             (widget) =>
                 widget is AppIcon &&
                 widget.icon ==
-                    (mornye
+                    (morphie
                         ? CupertinoIcons.device_phone_portrait
                         : Icons.phone_android),
           ),
@@ -1978,9 +1978,9 @@ void main() {
           of: find.byKey(const ValueKey('link-play-together')),
           matching: find.byType(type),
         );
-        final mornye = style == 'mornye';
-        expect(spinner(AppLoadingIndicator), findsNWidgets(mornye ? 0 : 1));
-        expect(spinner(AppProgressIndicator), findsNWidgets(mornye ? 1 : 0));
+        final morphie = style == 'morphie';
+        expect(spinner(AppLoadingIndicator), findsNWidgets(morphie ? 0 : 1));
+        expect(spinner(AppProgressIndicator), findsNWidgets(morphie ? 1 : 0));
       });
 
       testWidgets('the check leaving this phone eases out in Material', (
@@ -2007,8 +2007,8 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 16));
         expect(row(tester, 'link-device-phone').selected, isFalse);
-        // Material fades the shared check out; Mornye drops it at once.
-        if (style == 'mornye') {
+        // Material fades the shared check out; morphie drops it at once.
+        if (style == 'morphie') {
           expect(phoneCheck, findsNothing);
           return;
         }
@@ -2108,13 +2108,13 @@ void main() {
 
         expect(find.byType(LinkDevicesSheet), findsNothing);
         final message = find.text(
-          'Update Mornye on Studio PC to play together',
+          'Update morphie on Studio PC to play together',
         );
         expect(message, findsOneWidget);
         // The message wears the style's own chrome.
         expect(
-          find.ancestor(of: message, matching: find.byType(MornyeGlassPanel)),
-          style == 'mornye' ? findsOneWidget : findsNothing,
+          find.ancestor(of: message, matching: find.byType(morphieGlassPanel)),
+          style == 'morphie' ? findsOneWidget : findsNothing,
         );
       });
 
@@ -2186,13 +2186,13 @@ void main() {
           ),
         );
         expect(find.text('Playing on Studio PC'), findsOneWidget);
-        // Mornye names the device in Music's small footnote type.
+        // morphie names the device in Music's small footnote type.
         expect(
           tester
               .widget<Text>(find.text('Playing on Studio PC'))
               .style
               ?.fontSize,
-          style == 'mornye' ? 13 : 14,
+          style == 'morphie' ? 13 : 14,
         );
         // The label opens its space before it can be tapped.
         await pumpFrames(tester);
@@ -2202,7 +2202,7 @@ void main() {
         expect(find.byType(LinkDevicesSheet), findsOneWidget);
       });
 
-      final fades = style != 'mornye';
+      final fades = style != 'morphie';
       testWidgets('the player ${fades ? 'fades' : 'swaps'} the label as the '
           'desktop takes over and gives back', (tester) async {
         Widget at({required bool remote}) => host(

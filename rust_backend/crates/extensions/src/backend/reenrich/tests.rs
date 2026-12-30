@@ -2,7 +2,7 @@ use super::*;
 use crate::RuntimeLimits;
 use crate::backend::MetadataOptions;
 use crate::environment::ExtensionEnvironment;
-use mornye_network::{NetworkOptions, NetworkService};
+use morphie_network::{NetworkOptions, NetworkService};
 use std::io::{BufRead, BufReader};
 use std::net::TcpListener;
 use std::sync::Arc;
@@ -97,7 +97,7 @@ fn reviewed_fields_preserve_other_tags_and_audio_without_artwork() {
         .unwrap();
         assert_eq!(response["method"], "native", "{name}");
         let mut file = std::fs::File::open(&path).unwrap();
-        let tags = mornye_core::tags::read_audio_tags(&mut file, format, &|| Ok(())).unwrap();
+        let tags = morphie_core::tags::read_audio_tags(&mut file, format, &|| Ok(())).unwrap();
         assert_eq!(tags.genre, "Jazz", "{name}");
         assert_eq!(tags.title, "Original", "{name}");
         assert_eq!(tags.artist, "Artist", "{name}");
@@ -119,7 +119,7 @@ fn reviewed_fields_preserve_other_tags_and_audio_without_artwork() {
             .reenrich_file(&request.to_string(), &|| Ok(()))
             .unwrap();
         let mut file = std::fs::File::open(&path).unwrap();
-        let tags = mornye_core::tags::read_audio_tags(&mut file, format, &|| Ok(())).unwrap();
+        let tags = morphie_core::tags::read_audio_tags(&mut file, format, &|| Ok(())).unwrap();
         assert_eq!(tags.title, "Original", "{name}");
         assert_eq!((tags.track_number, tags.total_tracks), (3, 12), "{name}");
         assert!(std::fs::read(path).unwrap().ends_with(b"DATA"), "{name}");
@@ -176,7 +176,7 @@ fn wav_apply_writes_only_reviewed_tags_and_preserves_pcm() {
     assert_eq!(response["method"], "native");
     assert_eq!(response["success"], true);
     let mut file = std::fs::File::open(&path).unwrap();
-    let tags = mornye_core::tags::read_audio_tags(&mut file, "wav", &|| Ok(())).unwrap();
+    let tags = morphie_core::tags::read_audio_tags(&mut file, "wav", &|| Ok(())).unwrap();
     assert_eq!(tags.genre, "Jazz");
     assert_eq!(tags.title, "Original");
     assert_eq!(tags.album_artist, "First");

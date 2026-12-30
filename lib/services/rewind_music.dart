@@ -4,19 +4,19 @@ import 'dart:math' as math;
 
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/services/avplayer_formats.dart' show avPlayerFormat;
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/lyrics_sidecar.dart'
+import 'package:morphie/services/avplayer_formats.dart' show avPlayerFormat;
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/lyrics_sidecar.dart'
     show lrcExtension, sidecarPathFor;
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playback_clip.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/file_access.dart'
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/playback_clip.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/file_access.dart'
     show isContentUri, isCueVirtualPath;
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 
 final _log = AppLogger('RewindMusic');
 

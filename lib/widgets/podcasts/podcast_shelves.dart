@@ -1,19 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_list_screens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/podcasts/podcast_show_tiles.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/screens/podcasts/podcast_list_screens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/podcasts/podcast_common.dart';
+import 'package:morphie/widgets/podcasts/podcast_show_tiles.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/spoken/spoken_press.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/spoken/spoken_press.dart';
 
 /// The directory's top-level show categories, the most browsed first.
 enum PodcastCategory {
@@ -113,19 +113,19 @@ class PodcastTileShelf extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final builder = itemBuilder;
-    // A Mornye computer takes the reference app's 204pt tiles, 20 apart.
-    final desktopMornye = isDesktopPlatform && context.isMornye;
-    final size = desktopMornye
+    // A morphie computer takes the reference app's 204pt tiles, 20 apart.
+    final desktopmorphie = isDesktopPlatform && context.ismorphie;
+    final size = desktopmorphie
         ? 204.0
         : isDesktopPlatform
         ? 168.0
-        : context.isMornye
+        : context.ismorphie
         ? 160.0
         // Home's shelf covers on a Material phone or tablet.
         : materialRefreshedLayout(context)
         ? 148.0
         : 128.0;
-    final gap = desktopMornye ? 20.0 : (context.isMornye ? 16.0 : 12.0);
+    final gap = desktopmorphie ? 20.0 : (context.ismorphie ? 16.0 : 12.0);
     final height = size + MediaQuery.textScalerOf(context).scale(52);
     if (builder == null) {
       return SizedBox(
@@ -174,9 +174,9 @@ class PodcastShowGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mornye = context.isMornye;
-    final spacing = mornye ? 16.0 : 12.0;
-    final maxExtent = isDesktopPlatform ? 200.0 : (mornye ? 170.0 : 150.0);
+    final morphie = context.ismorphie;
+    final spacing = morphie ? 16.0 : 12.0;
+    final maxExtent = isDesktopPlatform ? 200.0 : (morphie ? 170.0 : 150.0);
     final textHeight = MediaQuery.textScalerOf(context).scale(52);
     final builder = itemBuilder;
     if (builder == null) {

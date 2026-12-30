@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/models/playback_output.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/playback_output.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('UsbOutput');
 
@@ -53,7 +53,7 @@ StreamSubscription<Object?>? _watch;
 /// Starts to follow [usbOutput], once for as long as the app runs.
 void watchUsbOutput() {
   if (_watch != null || !Platform.isAndroid) return;
-  _watch = const EventChannel('com.zarz.mornye/usb_output')
+  _watch = const EventChannel('com.zarz.morphie/usb_output')
       .receiveBroadcastStream()
       .listen(
         (event) {

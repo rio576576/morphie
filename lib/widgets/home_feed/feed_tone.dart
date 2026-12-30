@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:material_color_utilities/hct/hct.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart'
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart'
     show CoverPalette, CoverSourceColorBuilder;
 
 /// The colours a picture goes on in where it ends: its own, and words that

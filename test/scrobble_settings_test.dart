@@ -1,34 +1,34 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/lastfm/lastfm_service.dart';
-import 'package:mornye/services/listenbrainz/listenbrainz_api.dart';
-import 'package:mornye/services/listenbrainz/listenbrainz_service.dart';
-import 'package:mornye/services/scrobbling/scrobbler.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/account_logo.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/discord_presence_settings.dart';
-import 'package:mornye/widgets/lastfm_settings.dart';
-import 'package:mornye/widgets/scrobble_settings.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/lastfm/lastfm_service.dart';
+import 'package:morphie/services/listenbrainz/listenbrainz_api.dart';
+import 'package:morphie/services/listenbrainz/listenbrainz_service.dart';
+import 'package:morphie/services/scrobbling/scrobbler.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/account_logo.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/discord_presence_settings.dart';
+import 'package:morphie/widgets/lastfm_settings.dart';
+import 'package:morphie/widgets/scrobble_settings.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/lastfm_fakes.dart';
 import 'support/scrobble_fakes.dart';
 
-Future<void> _pump(WidgetTester tester, Widget child, {required bool mornye}) =>
+Future<void> _pump(WidgetTester tester, Widget child, {required bool morphie}) =>
     tester.pumpWidget(
-      // Mornye sheets read the appearance settings.
+      // morphie sheets read the appearance settings.
       ProviderScope(
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SingleChildScrollView(
-              child: MornyeSettingsTheme(child: child),
+              child: morphieSettingsTheme(child: child),
             ),
           ),
         ),
@@ -43,8 +43,8 @@ Future<void> _close(WidgetTester tester, Scrobbler service) async {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    testWidgets('accounts show their logos in Material only ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('accounts show their logos in Material only ($morphie)', (
       tester,
     ) async {
       final service = LastfmService(
@@ -53,13 +53,13 @@ void main() {
         openBrowser: (_) async => true,
       );
       try {
-        await _pump(tester, LastfmSettings(service: service), mornye: mornye);
+        await _pump(tester, LastfmSettings(service: service), morphie: morphie);
         await tester.pumpAndSettle();
         expect(
           find.byType(AccountLogoTile),
-          mornye ? findsNothing : findsOneWidget,
+          morphie ? findsNothing : findsOneWidget,
         );
-        if (mornye) return;
+        if (morphie) return;
         // The options under a connected account start where its name does.
         expect(
           tester.getTopLeft(find.text('Scrobbling')).dx,
@@ -91,7 +91,7 @@ void main() {
             LastfmSettings(service: service, run: (first: false, last: true)),
           ],
         ),
-        mornye: false,
+        morphie: false,
       );
       await tester.pumpAndSettle();
       expect(
@@ -121,7 +121,7 @@ void main() {
         await _pump(
           tester,
           ListenBrainzSettings(service: service),
-          mornye: false,
+          morphie: false,
         );
         await tester.pumpAndSettle();
         await tester.tap(find.text('Connect ListenBrainz'));
@@ -148,8 +148,8 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('ListenBrainz signs in with a pasted token ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('ListenBrainz signs in with a pasted token ($morphie)', (
       tester,
     ) async {
       final server = FakeListenBrainzServer();
@@ -166,7 +166,7 @@ void main() {
               return true;
             },
           ),
-          mornye: mornye,
+          morphie: morphie,
         );
         await tester.pumpAndSettle();
         expect(
@@ -236,7 +236,7 @@ void main() {
     });
 
     testWidgets('a settings link that cannot open says so in the sheet '
-        '($mornye)', (tester) async {
+        '($morphie)', (tester) async {
       final service = ListenBrainzService(
         api: FakeListenBrainzServer().api(),
         store: MemoryScrobbleStore<ListenBrainzAccount>(),
@@ -248,7 +248,7 @@ void main() {
             service: service,
             openBrowser: (_) async => false,
           ),
-          mornye: mornye,
+          morphie: morphie,
         );
         await tester.pumpAndSettle();
         await tester.tap(find.text('Connect ListenBrainz'));
@@ -270,7 +270,7 @@ void main() {
       }
     });
 
-    testWidgets('a refused token is reported ($mornye)', (tester) async {
+    testWidgets('a refused token is reported ($morphie)', (tester) async {
       final server = FakeListenBrainzServer()..tokenValid = false;
       final service = ListenBrainzService(
         api: server.api(),
@@ -280,7 +280,7 @@ void main() {
         await _pump(
           tester,
           ListenBrainzSettings(service: service),
-          mornye: mornye,
+          morphie: morphie,
         );
         await tester.pumpAndSettle();
         await tester.tap(find.text('Connect ListenBrainz'));
@@ -302,7 +302,7 @@ void main() {
     });
 
     testWidgets('a rejected server address loses its error when edited '
-        '($mornye)', (tester) async {
+        '($morphie)', (tester) async {
       final service = ListenBrainzService(
         api: FakeListenBrainzServer().api(),
         store: MemoryScrobbleStore<ListenBrainzAccount>(),
@@ -311,7 +311,7 @@ void main() {
         await _pump(
           tester,
           ListenBrainzSettings(service: service),
-          mornye: mornye,
+          morphie: morphie,
         );
         await tester.pumpAndSettle();
         await tester.tap(find.text('Connect ListenBrainz'));
@@ -340,7 +340,7 @@ void main() {
     });
 
     testWidgets('Libre.fm uses the browser approval with its own name '
-        '($mornye)', (tester) async {
+        '($morphie)', (tester) async {
       final opened = <Uri>[];
       final service = LastfmService(
         api: FakeLastfmApi(),
@@ -354,7 +354,7 @@ void main() {
         await _pump(
           tester,
           LastfmSettings(service: service, serviceName: 'Libre.fm'),
-          mornye: mornye,
+          morphie: morphie,
         );
         await tester.pumpAndSettle();
         expect(find.textContaining('Last.fm'), findsNothing);

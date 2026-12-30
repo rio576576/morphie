@@ -2,17 +2,17 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show MissingPluginException;
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/ffmpeg_support.dart' show FFmpegExecution;
-import 'package:mornye/services/pcm_analysis.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/song_feature_analyzer.dart';
-import 'package:mornye/services/song_tempo_estimate.dart';
-import 'package:mornye/services/song_value_store.dart';
-import 'package:mornye/utils/file_access.dart'
+import 'package:morphie/services/audio_analysis_jobs.dart';
+import 'package:morphie/services/ffmpeg_support.dart' show FFmpegExecution;
+import 'package:morphie/services/pcm_analysis.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/song_feature_analyzer.dart';
+import 'package:morphie/services/song_tempo_estimate.dart';
+import 'package:morphie/services/song_value_store.dart';
+import 'package:morphie/utils/file_access.dart'
     show isContentUri, isCueVirtualPath;
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/utils/int_utils.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// The slowest and fastest tempo a song can be said to have.

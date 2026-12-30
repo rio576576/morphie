@@ -1,10 +1,10 @@
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/link/features/link_track_resolver.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/link/features/link_track_resolver.dart';
 
 /// The Library song each of [tracks] (a playlist's) plays from, matched as
 /// playing them matches (`resolveTrackFiles`): a scanned Library row first

@@ -240,7 +240,7 @@ pub fn with_metadata(lyrics: &LyricsResponse, track: &str, artist: &str) -> Stri
     };
     // Whether the answer was cached says nothing about the saved lyrics.
     let source = source.strip_suffix(" (cached)").unwrap_or(source);
-    let mut output = format!("[ti:{track}]\n[ar:{artist}]\n[by:Mornye");
+    let mut output = format!("[ti:{track}]\n[ar:{artist}]\n[by:morphie");
     if !source.is_empty() {
         output.push_str(&format!(" (source: {source})"));
     }
@@ -301,15 +301,15 @@ mod tests {
             "LyricsPlus",
             "Zarz-LRC",
             "Zarz-LRC (cached)",
-            "Mornye Lyrics",
-            "Mornye Lyrics (cached)",
+            "morphie Lyrics",
+            "morphie Lyrics (cached)",
             "SpotiFLAC-Mobile Lyrics",
             "SpotiFLAC-Mobile Lyrics (cached)",
         ] {
             let lyrics = LyricsResponse::from_text("[00:01.00]Example", source, source);
             let saved = with_metadata(&lyrics, "Track", "Artist");
             let source = source.trim_end_matches(" (cached)");
-            assert!(saved.contains(&format!("[by:Mornye (source: {source})]")));
+            assert!(saved.contains(&format!("[by:morphie (source: {source})]")));
             assert_eq!(extract_source(&saved), source);
         }
     }

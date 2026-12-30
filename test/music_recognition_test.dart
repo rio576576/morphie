@@ -5,27 +5,27 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/models/song_shape.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/music_recognition_provider.dart';
-import 'package:mornye/screens/music_recognition_screen.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/models/song_shape.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/music_recognition_provider.dart';
+import 'package:morphie/screens/music_recognition_screen.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart'
     show placePath, softPath;
-import 'package:mornye/screens/recognition/recognition_route.dart';
-import 'package:mornye/screens/recognition/recognition_stage.dart';
-import 'package:mornye/screens/recognition/recognition_view.dart';
-import 'package:mornye/services/music_recognition.dart';
-import 'package:mornye/services/music_recognition_library.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/screens/recognition/recognition_route.dart';
+import 'package:morphie/screens/recognition/recognition_stage.dart';
+import 'package:morphie/screens/recognition/recognition_view.dart';
+import 'package:morphie/services/music_recognition.dart';
+import 'package:morphie/services/music_recognition_library.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/painted_objects.dart';
@@ -692,7 +692,7 @@ void main() {
   group('screen', () {
     for (final (style, reduceMotion) in [
       ('material', false),
-      ('mornye', false),
+      ('morphie', false),
       ('material', true),
     ]) {
       final name = '$style${reduceMotion ? ', reduced motion' : ''}';
@@ -724,8 +724,8 @@ void main() {
                 playerUiEnabledProvider.overrideWithValue(false),
             ],
             child: MaterialApp(
-              theme: style == 'mornye'
-                  ? MornyeTheme.build(Brightness.light)
+              theme: style == 'morphie'
+                  ? morphieTheme.build(Brightness.light)
                   : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -757,7 +757,7 @@ void main() {
         return (mic, recognizer, popped);
       }
 
-      if (style == 'mornye') {
+      if (style == 'morphie') {
         testWidgets('opens on Listening, with no word of the start', (
           tester,
         ) async {
@@ -827,7 +827,7 @@ void main() {
                     .first,
               )
               .opacity;
-          expect(shown('Search in Mornye'), 0);
+          expect(shown('Search in morphie'), 0);
           library.answer.complete(
             const RecognitionLibraryMatch(
               path: '/m.flac',
@@ -836,12 +836,12 @@ void main() {
             ),
           );
           await settle(tester);
-          expect(find.text('Search in Mornye'), findsNothing);
-          expect(shown('Play in Mornye'), 1);
+          expect(find.text('Search in morphie'), findsNothing);
+          expect(shown('Play in morphie'), 1);
         });
       }
 
-      if (style == 'mornye') {
+      if (style == 'morphie') {
         testWidgets('desktop levels leave the page alone ($name)', (
           tester,
         ) async {
@@ -911,7 +911,7 @@ void main() {
         expect(find.text('Open in Shazam'), findsOneWidget);
         expect(mic.stops, 1);
 
-        await tester.tap(find.text('Search in Mornye'));
+        await tester.tap(find.text('Search in morphie'));
         await settle(tester);
         expect(popped, ['Found Song Found Artist']);
         expect(tester.takeException(), isNull);
@@ -943,7 +943,7 @@ void main() {
           find.semantics.byLabel('Keep the music playing near your device.'),
           findsNothing,
         );
-        // A phone keeps the message's room; Mornye closes it as before.
+        // A phone keeps the message's room; morphie closes it as before.
         final now = tester.getRect(find.text('Cancel'));
         expect((now.center - cancel.center).distance < .1, style == 'material');
         semantics.dispose();
@@ -962,8 +962,8 @@ void main() {
         await settle(tester);
         recognizer.reply(RecognitionMatched(song(isrc: 'USX1')));
         await settle(tester);
-        expect(find.text('Play in Mornye'), findsOneWidget);
-        expect(find.text('Search in Mornye'), findsNothing);
+        expect(find.text('Play in morphie'), findsOneWidget);
+        expect(find.text('Search in morphie'), findsNothing);
       });
 
       testWidgets('with another player the button only says Play ($name)', (
@@ -981,7 +981,7 @@ void main() {
         recognizer.reply(RecognitionMatched(song(isrc: 'USX1')));
         await settle(tester);
         expect(find.text('Play'), findsOneWidget);
-        expect(find.text('Play in Mornye'), findsNothing);
+        expect(find.text('Play in morphie'), findsNothing);
       });
 
       testWidgets('shows no match, then cancel returns to idle ($name)', (
@@ -1049,7 +1049,7 @@ void main() {
       });
     }
 
-    testWidgets('a Mornye computer sets a calm centered state in small type', (
+    testWidgets('a morphie computer sets a calm centered state in small type', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({});
@@ -1060,7 +1060,7 @@ void main() {
       addTearDown(tester.view.reset);
       final mic = FakeMicrophone();
       final recognizer = FakeRecognizer();
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = morphieTheme.build(Brightness.dark);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -1109,7 +1109,7 @@ void main() {
         ),
       );
       await settle(tester);
-      expect(find.text('Search in Mornye'), findsOneWidget);
+      expect(find.text('Search in morphie'), findsOneWidget);
       // One line as an album page's actions: the capsule, then round
       // buttons named by their help tags.
       final shazam = findByTooltip('Open in Shazam');
@@ -1117,11 +1117,11 @@ void main() {
       expect(shazam, findsOneWidget);
       expect(again, findsOneWidget);
       expect(find.text('Open in Shazam'), findsNothing);
-      final line = tester.getCenter(find.text('Search in Mornye')).dy;
+      final line = tester.getCenter(find.text('Search in morphie')).dy;
       expect(tester.getCenter(shazam).dy, moreOrLessEquals(line, epsilon: 1));
       expect(tester.getCenter(again).dy, moreOrLessEquals(line, epsilon: 1));
       expect(
-        tester.getCenter(find.text('Search in Mornye')).dx,
+        tester.getCenter(find.text('Search in morphie')).dx,
         lessThan(tester.getCenter(shazam).dx),
       );
       expect(find.text('Found Album'), findsOneWidget);
@@ -1387,7 +1387,7 @@ void main() {
         expect(page.mic.stops, 1);
         await page.reply(RecognitionMatched(song()));
         expect(find.bySemanticsLabel('Song by Artist'), findsOneWidget);
-        expect(find.text('Search in Mornye'), findsOneWidget);
+        expect(find.text('Search in morphie'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }
@@ -1418,7 +1418,7 @@ void main() {
       await page.hear(4);
       await page.reply(RecognitionMatched(song()));
       expect(find.text('Saved in Recently Identified'), findsOneWidget);
-      expect(find.text('Search in Mornye'), findsNothing);
+      expect(find.text('Search in morphie'), findsNothing);
       expect(find.text('Get extensions'), findsOneWidget);
       expect(
         tester.getSize(find.text('Open in Shazam')).height,
@@ -1525,7 +1525,7 @@ void main() {
           ),
         );
         expect(tester.takeException(), isNull);
-        await page.tap(find.text('Search in Mornye'));
+        await page.tap(find.text('Search in morphie'));
         expect(page.popped.single, startsWith('A long title'));
         expect(tester.takeException(), isNull);
       });

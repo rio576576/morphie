@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/extension_collection_screens.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/screens/extension_collection_screens.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Put only the card's thumbnail in memory. The album has to show that
@@ -18,7 +18,7 @@ Future<void> checkOpeningCover(
 }) async {
   const cover = 'https://images.example.test/choice.jpg';
   SharedPreferences.setMockInitialValues({});
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.zarz.morphie/backend');
   final messenger = tester.binding.defaultBinaryMessenger;
   final response = Completer<String>();
   messenger.setMockMethodCallHandler(

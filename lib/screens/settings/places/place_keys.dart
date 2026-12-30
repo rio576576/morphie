@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
 
 const _digits = [
   LogicalKeyboardKey.digit1,

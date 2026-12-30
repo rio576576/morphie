@@ -8,36 +8,36 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show AdaptiveGlass, GlassBackdropGroup;
-import 'package:mornye/widgets/mornye_selection_pill.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
-import 'package:mornye/widgets/mornye_bottom_bar.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_glass_press.dart';
-import 'package:mornye/widgets/mornye_liquid_backdrop.dart';
-import 'package:mornye/widgets/overflow_marquee.dart';
-import 'package:mornye/widgets/player_track_swipe.dart';
+import 'package:morphie/widgets/morphie_selection_pill.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/screens/settings/settings_tab.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/morphie_artist_header.dart';
+import 'package:morphie/widgets/morphie_bottom_bar.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_glass_press.dart';
+import 'package:morphie/widgets/morphie_liquid_backdrop.dart';
+import 'package:morphie/widgets/overflow_marquee.dart';
+import 'package:morphie/widgets/player_track_swipe.dart';
 
 import 'support/tooltip_finder.dart';
 
 void main() {
-  late MornyeChromeController chrome;
+  late morphieChromeController chrome;
   late ScrollController scroll;
   late int searches;
   final capture = GlobalKey();
 
   setUp(() {
-    chrome = MornyeChromeController();
+    chrome = morphieChromeController();
     scroll = ScrollController();
     searches = 0;
   });
@@ -65,7 +65,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({
-      kMornyeFullLiquidGlassKey: fullLiquidGlass,
+      kmorphieFullLiquidGlassKey: fullLiquidGlass,
     });
     await tester.pumpWidget(
       ProviderScope(
@@ -89,7 +89,7 @@ void main() {
           deviceSupportsLiquidGlassProvider.overrideWithValue(liquidGlass),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(
+          theme: morphieTheme.build(
             brightness,
             chromeSurface: chromeSurface,
             glassClarity: glassClarity,
@@ -113,7 +113,7 @@ void main() {
             ),
             bottomNavigationBar: ListenableBuilder(
               listenable: Listenable.merge([chrome, ?activeTab]),
-              builder: (_, _) => MornyeBottomBar(
+              builder: (_, _) => morphieBottomBar(
                 collapsed: chrome.value,
                 destinations: const [
                   NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
@@ -169,7 +169,7 @@ void main() {
         List<BackdropKey?> filterKeys() => tester
             .renderObjectList<RenderBackdropFilter>(
               find.descendant(
-                of: find.byType(MornyeBottomBar),
+                of: find.byType(morphieBottomBar),
                 matching: find.byType(BackdropFilter),
               ),
             )
@@ -209,8 +209,8 @@ void main() {
         testWidgets(
           'glass groups backdrop reads through a fold ($profile, full: $full, player: $withPlayer)',
           (tester) async {
-            MornyeGlass.debugShaderFilterSupport = true;
-            addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+            morphieGlass.debugShaderFilterSupport = true;
+            addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
             await pumpShell(
               tester,
               blur: true,
@@ -223,7 +223,7 @@ void main() {
             // same key share one read.
             List<Element> lenses() => find
                 .descendant(
-                  of: find.byType(MornyeBottomBar),
+                  of: find.byType(morphieBottomBar),
                   matching: find.byType(AdaptiveGlass),
                 )
                 .evaluate()
@@ -239,7 +239,7 @@ void main() {
               return tester
                   .renderObjectList<RenderBackdropFilter>(
                     find.descendant(
-                      of: find.byType(MornyeBottomBar),
+                      of: find.byType(morphieBottomBar),
                       matching: find.byType(BackdropFilter),
                     ),
                   )
@@ -258,7 +258,7 @@ void main() {
             // own glass, not a tint of the app's.
             for (final lens in lenses()) {
               final settings = (lens.widget as AdaptiveGlass).settings;
-              final material = MornyeLiquidBackdrop.material(
+              final material = morphieLiquidBackdrop.material(
                 Theme.of(lens).brightness,
               );
               expect(settings.glassColor, material.glassColor);
@@ -315,29 +315,29 @@ void main() {
     testWidgets(
       'pressing a tab updates only the active glass effects (full: $full)',
       (tester) async {
-        MornyeGlass.debugShaderFilterSupport = true;
+        morphieGlass.debugShaderFilterSupport = true;
         debugSelectionLensSupported = true;
         addTearDown(() {
-          MornyeGlass.debugShaderFilterSupport = null;
+          morphieGlass.debugShaderFilterSupport = null;
           debugSelectionLensSupported = null;
         });
         await pumpShell(tester, blur: true, fullLiquidGlass: full);
         final glass = find.descendant(
-          of: find.byType(MornyeTabBar),
-          matching: find.byType(MornyeGlass),
+          of: find.byType(morphieTabBar),
+          matching: find.byType(morphieGlass),
         );
         final rest = tester.getTopLeft(glass);
         final gesture = await tester.startGesture(
           tester.getCenter(find.text('Home')),
         );
         await tester.pump();
-        final initial = tester.widget<MornyeGlass>(glass);
+        final initial = tester.widget<morphieGlass>(glass);
         final capsule = tester
             .element(glass)
             .findAncestorRenderObjectOfType<RenderRepaintBoundary>()!;
         final shadow = capsule.debugLayer!.firstChild;
         await tester.pump(const Duration(milliseconds: 80));
-        final pressed = tester.widget<MornyeGlass>(glass);
+        final pressed = tester.widget<morphieGlass>(glass);
         expect(tester.getTopLeft(glass).dy, lessThan(rest.dy));
         if (full) {
           expect(pressed.refractionDepth, greaterThan(initial.refractionDepth));
@@ -357,14 +357,14 @@ void main() {
   testWidgets(
     'a flat phone bar lifts the selection and honours full glass in place',
     (tester) async {
-      MornyeGlass.debugShaderFilterSupport = true;
+      morphieGlass.debugShaderFilterSupport = true;
       debugSelectionLensSupported = true;
       addTearDown(() {
-        MornyeGlass.debugShaderFilterSupport = null;
+        morphieGlass.debugShaderFilterSupport = null;
         debugSelectionLensSupported = null;
       });
       await pumpShell(tester, lowEnd: true, liquidGlass: false);
-      final bar = find.byType(MornyeBottomBar);
+      final bar = find.byType(morphieBottomBar);
       final player = tester.state(find.byType(MiniPlayer));
       final lenses = find.descendant(
         of: bar,
@@ -375,8 +375,8 @@ void main() {
         matching: find.byType(BackdropFilter),
       );
       final capsule = find.descendant(
-        of: find.byType(MornyeTabBar),
-        matching: find.byType(MornyeGlass),
+        of: find.byType(morphieTabBar),
+        matching: find.byType(morphieGlass),
       );
       final rest = tester.getRect(capsule);
       expect(lenses, findsNothing);
@@ -394,12 +394,12 @@ void main() {
       final theme = ProviderScope.containerOf(
         tester.element(bar),
       ).read(themeProvider.notifier);
-      await theme.setMornyeFullLiquidGlass(true);
+      await theme.setmorphieFullLiquidGlass(true);
       await tester.pumpAndSettle();
       expect(lenses, findsNWidgets(2));
       expect(tester.getRect(capsule), rest);
       expect(tester.state(find.byType(MiniPlayer)), same(player));
-      await theme.setMornyeFullLiquidGlass(false);
+      await theme.setmorphieFullLiquidGlass(false);
       await tester.pumpAndSettle();
       expect(lenses, findsNothing);
       expect(filters, findsNothing);
@@ -410,10 +410,10 @@ void main() {
   testWidgets(
     'full phone glass applies immediately without replacing the player',
     (tester) async {
-      MornyeGlass.debugShaderFilterSupport = true;
-      addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+      morphieGlass.debugShaderFilterSupport = true;
+      addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
       await pumpShell(tester, blur: true, lowEnd: true, liquidGlass: false);
-      final bar = find.byType(MornyeBottomBar);
+      final bar = find.byType(morphieBottomBar);
       final player = tester.state(find.byType(MiniPlayer));
       final lenses = find.descendant(
         of: bar,
@@ -423,11 +423,11 @@ void main() {
         tester.element(bar),
       ).read(themeProvider.notifier);
       expect(lenses, findsNothing);
-      await theme.setMornyeFullLiquidGlass(true);
+      await theme.setmorphieFullLiquidGlass(true);
       await tester.pumpAndSettle();
       expect(lenses, findsNWidgets(2));
       expect(tester.state(find.byType(MiniPlayer)), same(player));
-      await theme.setMornyeFullLiquidGlass(false);
+      await theme.setmorphieFullLiquidGlass(false);
       await tester.pumpAndSettle();
       expect(lenses, findsNothing);
       expect(tester.state(find.byType(MiniPlayer)), same(player));
@@ -493,7 +493,7 @@ void main() {
             // The bar has narrowed past the middle by now.
             await expectBlur(
               tester.getCenter(
-                    find.byKey(const ValueKey('mornye-compact-leading')),
+                    find.byKey(const ValueKey('morphie-compact-leading')),
                   ) +
                   const Offset(0, 18),
               'Bar halfway to collapsed=$collapsed',
@@ -503,8 +503,8 @@ void main() {
           // expose their backdrop; the page stripes must stay blurred while moving.
           await tester.pump(const Duration(milliseconds: 95));
           for (final key in [
-            'mornye-compact-leading',
-            'mornye-compact-search',
+            'morphie-compact-leading',
+            'morphie-compact-search',
           ]) {
             final center = tester.getCenter(find.byKey(ValueKey(key)));
             // Just under the icon: a fast circle is squashed along its travel.
@@ -539,7 +539,7 @@ void main() {
         activeTab: activeTab,
         brightness: Brightness.dark,
       );
-      final scheme = MornyeTheme.build(Brightness.dark).colorScheme;
+      final scheme = morphieTheme.build(Brightness.dark).colorScheme;
       final primary = scheme.primary;
       Color? iconColor(String key, IconData data) {
         final icon = find.descendant(
@@ -559,7 +559,7 @@ void main() {
           tester.getCenter(
             find
                 .descendant(
-                  of: find.byType(MornyeTabBar),
+                  of: find.byType(morphieTabBar),
                   matching: find.text(label),
                 )
                 .first,
@@ -569,13 +569,13 @@ void main() {
         // next scroll starts, even if the selection pill is still moving.
         await tester.pump();
         expect(
-          iconColor('mornye-compact-search', Icons.search),
+          iconColor('morphie-compact-search', Icons.search),
           index == 3 ? primary : scheme.onSurface,
         );
         await tester.pumpAndSettle();
         expect(activeTab.value, index);
         final tabIcons = find.descendant(
-          of: find.byType(MornyeTabBar),
+          of: find.byType(morphieTabBar),
           matching: find.byIcon(Icons.home),
         );
         // Edge icons stay in the glass bar's selected/unselected layers at
@@ -591,7 +591,7 @@ void main() {
           }
         }
         expect(
-          iconColor('mornye-compact-leading', switch (index) {
+          iconColor('morphie-compact-leading', switch (index) {
             1 => Icons.music_note,
             2 => Icons.grid_view,
             _ => Icons.home,
@@ -599,7 +599,7 @@ void main() {
           index == 3 ? scheme.onSurface : primary,
         );
         expect(
-          iconColor('mornye-compact-search', Icons.search),
+          iconColor('morphie-compact-search', Icons.search),
           index == 3 ? primary : scheme.onSurface,
         );
         final movingIcon = switch (index) {
@@ -607,13 +607,13 @@ void main() {
           2 => Icons.grid_view,
           _ => Icons.home,
         };
-        final leading = find.byKey(const ValueKey('mornye-compact-leading'));
+        final leading = find.byKey(const ValueKey('morphie-compact-leading'));
         final origin = tester.getCenter(
           find.descendant(of: leading, matching: find.byIcon(movingIcon)),
         );
         final originalTabIcon = find
             .descendant(
-              of: find.byType(MornyeTabBar),
+              of: find.byType(morphieTabBar),
               matching: find.byIcon(movingIcon),
             )
             .first;
@@ -626,17 +626,17 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
         expect(
           tester
-              .widget<MornyeTabBar>(find.byType(MornyeTabBar))
+              .widget<morphieTabBar>(find.byType(morphieTabBar))
               .hiddenIconIndices,
           {index == 3 ? 0 : index, 3},
         );
         await tester.pumpAndSettle();
         expect(
-          iconColor('mornye-compact-leading', movingIcon),
+          iconColor('morphie-compact-leading', movingIcon),
           index == 3 ? scheme.onSurface : primary,
         );
         expect(
-          iconColor('mornye-compact-search', Icons.search),
+          iconColor('morphie-compact-search', Icons.search),
           index == 3 ? primary : scheme.onSurface,
         );
         expect(
@@ -651,7 +651,7 @@ void main() {
         chrome.expand();
         await tester.pumpAndSettle();
         expect(
-          tester.widget<MornyeTabBar>(find.byType(MornyeTabBar)).selectedIndex,
+          tester.widget<morphieTabBar>(find.byType(morphieTabBar)).selectedIndex,
           index,
         );
       }
@@ -661,7 +661,7 @@ void main() {
       'edge icons travel continuously without fading (glass: $blur)',
       (tester) async {
         await pumpShell(tester, blur: blur);
-        final homeButton = find.byKey(const ValueKey('mornye-compact-leading'));
+        final homeButton = find.byKey(const ValueKey('morphie-compact-leading'));
         final icon = find.descendant(
           of: homeButton,
           matching: find.byIcon(Icons.home),
@@ -669,7 +669,7 @@ void main() {
         final element = tester.element(icon);
         final tabIcon = find
             .descendant(
-              of: find.byType(MornyeTabBar),
+              of: find.byType(morphieTabBar),
               matching: find.byIcon(Icons.home),
             )
             .first;
@@ -703,12 +703,12 @@ void main() {
       'Search joins full tabs and separates when compact (glass: $blur)',
       (tester) async {
         await pumpShell(tester, blur: blur);
-        final tabs = find.byType(MornyeTabBar);
-        final search = find.byKey(const ValueKey('mornye-compact-search'));
+        final tabs = find.byType(morphieTabBar);
+        final search = find.byKey(const ValueKey('morphie-compact-search'));
         final repo = find
             .descendant(of: tabs, matching: find.text('Repo'))
             .first;
-        expect(tester.widget<MornyeTabBar>(tabs).destinations, hasLength(4));
+        expect(tester.widget<morphieTabBar>(tabs).destinations, hasLength(4));
         final searchLabel = find
             .descendant(of: tabs, matching: find.text('Search'))
             .first;
@@ -726,7 +726,7 @@ void main() {
         );
         expect(
           tester.getSize(tabs).width,
-          tester.getSize(find.byType(MornyeBottomBar)).width,
+          tester.getSize(find.byType(morphieBottomBar)).width,
         );
         final searchIcon = find
             .descendant(of: tabs, matching: find.byIcon(Icons.search))
@@ -757,8 +757,8 @@ void main() {
     activeTab.value = 1;
     await tester.pumpAndSettle();
     expect(
-      tester.widget<MornyeBottomBar>(find.byType(MornyeBottomBar)),
-      isA<MornyeBottomBar>().having((bar) => bar.selectedIndex, 'tab', 1),
+      tester.widget<morphieBottomBar>(find.byType(morphieBottomBar)),
+      isA<morphieBottomBar>().having((bar) => bar.selectedIndex, 'tab', 1),
     );
     expect(tester.widget(find.byType(MiniPlayer)), same(player));
 
@@ -774,7 +774,7 @@ void main() {
       tester,
     ) async {
       await pumpShell(tester, withPlayer: withPlayer);
-      final bar = find.byType(MornyeBottomBar);
+      final bar = find.byType(morphieBottomBar);
       var previousHeight = tester.getSize(bar).height;
       final playerState = withPlayer
           ? tester.state(find.byType(MiniPlayer))
@@ -788,11 +788,11 @@ void main() {
         expect(height, lessThanOrEqualTo(previousHeight + 0.01));
         previousHeight = height;
         firstHomeCenter ??= tester.getCenter(
-          find.byKey(const ValueKey('mornye-compact-leading')),
+          find.byKey(const ValueKey('morphie-compact-leading')),
         );
       }
       final homeCenter = tester.getCenter(
-        find.byKey(const ValueKey('mornye-compact-leading')),
+        find.byKey(const ValueKey('morphie-compact-leading')),
       );
       expect((homeCenter.dy - firstHomeCenter!.dy).abs(), lessThan(20));
       expect(findByTooltip('Home').hitTestable(), findsOneWidget);
@@ -833,7 +833,7 @@ void main() {
             final artist = find.text('Artist');
             final libraryIcon = find
                 .descendant(
-                  of: find.byType(MornyeTabBar),
+                  of: find.byType(morphieTabBar),
                   matching: find.byIcon(Icons.music_note),
                 )
                 .first;
@@ -906,8 +906,8 @@ void main() {
     expect(chrome.value, isTrue);
     await tester.pump(const Duration(milliseconds: 16));
     final buttons = [
-      find.byKey(const ValueKey('mornye-compact-leading')),
-      find.byKey(const ValueKey('mornye-compact-search')),
+      find.byKey(const ValueKey('morphie-compact-leading')),
+      find.byKey(const ValueKey('morphie-compact-search')),
     ];
     final made = <Widget>{};
     final controls = <Widget>{};
@@ -917,7 +917,7 @@ void main() {
         made.add(tester.widget(button));
         controls.add(
           tester.widget(
-            find.ancestor(of: button, matching: find.byType(MornyeGlassPress)),
+            find.ancestor(of: button, matching: find.byType(morphieGlassPress)),
           ),
         );
       }
@@ -942,21 +942,21 @@ void main() {
   ) async {
     await pumpShell(tester);
     final playerState = tester.state(find.byType(MiniPlayer));
-    final expandedHeight = tester.getSize(find.byType(MornyeBottomBar)).height;
+    final expandedHeight = tester.getSize(find.byType(morphieBottomBar)).height;
     await tester.drag(find.byType(ListView), const Offset(0, -240));
     await tester.pumpAndSettle();
     expect(chrome.value, isTrue);
     expect(tester.state(find.byType(MiniPlayer)), same(playerState));
     expect(tester.widget<MiniPlayer>(find.byType(MiniPlayer)).compact, isTrue);
     expect(
-      tester.getSize(find.byType(MornyeBottomBar)).height,
+      tester.getSize(find.byType(morphieBottomBar)).height,
       lessThan(expandedHeight - 60),
     );
     expect(findByTooltip('Next track'), findsNothing);
     await tester.tap(findByTooltip('Home'));
     await tester.pumpAndSettle();
     expect(chrome.value, isFalse);
-    expect(tester.getSize(find.byType(MornyeBottomBar)).height, expandedHeight);
+    expect(tester.getSize(find.byType(morphieBottomBar)).height, expandedHeight);
     expect(tester.takeException(), isNull);
   });
 
@@ -968,23 +968,23 @@ void main() {
     await tester.pump();
     for (
       var i = 0;
-      i < 40 && find.byType(MornyeTabBar).evaluate().isNotEmpty;
+      i < 40 && find.byType(morphieTabBar).evaluate().isNotEmpty;
       i++
     ) {
       await tester.pump(const Duration(milliseconds: 16));
     }
-    expect(find.byType(MornyeTabBar), findsNothing);
+    expect(find.byType(morphieTabBar), findsNothing);
     final hidden = find.descendant(
-      of: find.byType(MornyeTabBar, skipOffstage: false),
-      matching: find.byType(MornyeGlass, skipOffstage: false),
+      of: find.byType(morphieTabBar, skipOffstage: false),
+      matching: find.byType(morphieGlass, skipOffstage: false),
       skipOffstage: false,
     );
     final search = find.descendant(
       of: find.ancestor(
-        of: find.byKey(const ValueKey('mornye-compact-search')),
-        matching: find.byType(MornyeGlassPress),
+        of: find.byKey(const ValueKey('morphie-compact-search')),
+        matching: find.byType(morphieGlassPress),
       ),
-      matching: find.byType(MornyeGlass),
+      matching: find.byType(morphieGlass),
     );
     final tabs = tester.widget(hidden);
     final corner = tester.getTopLeft(search);
@@ -998,7 +998,7 @@ void main() {
     expect(frames, lessThanOrEqualTo(40));
     chrome.expand();
     await tester.pumpAndSettle();
-    expect(find.byType(MornyeTabBar), findsOneWidget);
+    expect(find.byType(morphieTabBar), findsOneWidget);
   });
 
   testWidgets(
@@ -1011,7 +1011,7 @@ void main() {
       final previous = debugOnRebuildDirtyWidget;
       debugOnRebuildDirtyWidget = (element, builtOnce) {
         previous?.call(element, builtOnce);
-        if (element.widget is MornyeTabBar) tabBuilds++;
+        if (element.widget is morphieTabBar) tabBuilds++;
         if (element.widget is MiniPlayer) playerBuilds++;
         if (element.widget is OverflowMarquee) marqueeBuilds++;
       };
@@ -1089,7 +1089,7 @@ void main() {
               return CustomScrollView(
                 controller: scroll,
                 slivers: [
-                  ...const MornyeArtistHeader(
+                  ...const morphieArtistHeader(
                     name: 'Artist',
                     showTitle: false,
                     artwork: ColoredBox(color: Colors.blue),
@@ -1195,20 +1195,20 @@ void main() {
     'glass bar stays mounted and pauses its tickers while collapsed',
     (tester) async {
       await pumpShell(tester, blur: true);
-      final glass = tester.element(find.byType(MornyeSelectionPill));
+      final glass = tester.element(find.byType(morphieSelectionPill));
       final player = tester.state(find.byType(MiniPlayer));
       expect(TickerMode.valuesOf(glass).enabled, isTrue);
       chrome.value = true;
       await tester.pumpAndSettle();
-      expect(find.byType(MornyeSelectionPill), findsNothing);
+      expect(find.byType(morphieSelectionPill), findsNothing);
       expect(
-        tester.element(find.byType(MornyeSelectionPill, skipOffstage: false)),
+        tester.element(find.byType(morphieSelectionPill, skipOffstage: false)),
         same(glass),
       );
       expect(TickerMode.valuesOf(glass).enabled, isFalse);
       chrome.expand();
       await tester.pumpAndSettle();
-      expect(tester.element(find.byType(MornyeSelectionPill)), same(glass));
+      expect(tester.element(find.byType(morphieSelectionPill)), same(glass));
       expect(tester.state(find.byType(MiniPlayer)), same(player));
       expect(TickerMode.valuesOf(glass).enabled, isTrue);
       expect(tester.takeException(), isNull);

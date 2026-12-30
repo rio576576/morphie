@@ -4,13 +4,13 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/song_sound_check.dart' show SoundMap;
-import 'package:mornye/screens/onboarding/onboarding_motion.dart'
+import 'package:morphie/controllers/song_sound_check.dart' show SoundMap;
+import 'package:morphie/screens/onboarding/onboarding_motion.dart'
     show mix, segment, springAt;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/on_screen_listener.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/on_screen_listener.dart';
 
 /// A song's sound as dots: along a wave with one dot for every couple of kHz
 /// it holds, and once it was checked, one for every tone heard in it.

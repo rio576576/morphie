@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('LibraryScanIntake');
 

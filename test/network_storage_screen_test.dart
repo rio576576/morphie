@@ -9,37 +9,37 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/network_storage_screen.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/link/link_source_names.dart';
-import 'package:mornye/services/local_network_access.dart';
-import 'package:mornye/services/network_certificate.dart';
-import 'package:mornye/services/network_library_upload.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/music_player_service.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/network_upload_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/network_storage_screen.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/services/link/link_source_names.dart';
+import 'package:morphie/services/local_network_access.dart';
+import 'package:morphie/services/network_certificate.dart';
+import 'package:morphie/services/network_library_upload.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/music_player_service.dart'
     show MusicPlayerHandler;
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/control_surface.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/control_surface.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/network_desktop_list.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -57,7 +57,7 @@ Future<void> _reveal(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
-  group('Mornye on a computer', () {
+  group('morphie on a computer', () {
     setUp(() => debugDesktopPlatformOverride = true);
     tearDown(() => debugDesktopPlatformOverride = null);
 
@@ -96,7 +96,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: NetworkStorageScreen(service: service),
@@ -183,7 +183,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.light),
+            theme: morphieTheme.build(Brightness.light),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: NetworkStorageScreen(
@@ -210,7 +210,7 @@ void main() {
     testWidgets('the connection form is a labeled form with push buttons', (
       tester,
     ) async {
-      await pumpFolder(tester, MornyeTheme.build(Brightness.dark));
+      await pumpFolder(tester, morphieTheme.build(Brightness.dark));
       await tester.tap(
         find.widgetWithText(NetworkDesktopCapsule, 'Add connection'),
       );
@@ -263,7 +263,7 @@ void main() {
     });
   });
 
-  testWidgets('a Mornye phone keeps the settings rows', (tester) async {
+  testWidgets('a morphie phone keeps the settings rows', (tester) async {
     final service = _NetworkFixture();
     await service.save(
       const NetworkConnection(
@@ -276,7 +276,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: NetworkStorageScreen(service: service),
@@ -540,7 +540,7 @@ void main() {
     });
   });
 
-  testWidgets('a Mornye Link computer has its streaming quality edited', (
+  testWidgets('a morphie Link computer has its streaming quality edited', (
     tester,
   ) async {
     final service = _NetworkFixture();
@@ -559,7 +559,7 @@ void main() {
           linkSourceNamesProvider.overrideWithValue(const {'nas': 'NAS'}),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: NetworkStorageScreen(service: service),
@@ -567,7 +567,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Mornye Link · nas.test'), findsOneWidget);
+    expect(find.text('morphie Link · nas.test'), findsOneWidget);
 
     // The pencil opens the quality alone: Link manages the address.
     await tester.tap(find.byIcon(CupertinoIcons.pencil));
@@ -722,8 +722,8 @@ void main() {
     expect(entries.every((entry) => entry.checks == 1), isTrue);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('a refresh and a song keep the rows (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('a refresh and a song keep the rows (morphie: $morphie)', (
       tester,
     ) async {
       final service = _DelayedListings();
@@ -738,8 +738,8 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -989,10 +989,10 @@ void main() {
     expect(find.textContaining('private-host'), findsNothing);
     expect(await service.connections(), isEmpty);
   });
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final failure in ['listing', 'save']) {
       testWidgets(
-        'HTTP reports $failure failure separately (Mornye: $mornye)',
+        'HTTP reports $failure failure separately (morphie: $morphie)',
         (tester) async {
           final service = _NetworkFixture();
           if (failure == 'listing') {
@@ -1003,8 +1003,8 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               child: MaterialApp(
-                theme: mornye
-                    ? MornyeTheme.build(Brightness.dark)
+                theme: morphie
+                    ? morphieTheme.build(Brightness.dark)
                     : ThemeData(useMaterial3: true),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -1047,13 +1047,13 @@ void main() {
     }
     for (final protocol in [NetworkProtocol.smb, NetworkProtocol.webdav]) {
       testWidgets('sign-in error names a domain only for SMB '
-          '(${protocol.name}, Mornye: $mornye)', (tester) async {
+          '(${protocol.name}, morphie: $morphie)', (tester) async {
         final service = _NetworkFixture()..error = 'server returned 401';
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -1084,7 +1084,7 @@ void main() {
       });
     }
     testWidgets(
-      'a folder already in Library reads as added (Mornye: $mornye)',
+      'a folder already in Library reads as added (morphie: $morphie)',
       (tester) async {
         await tester.pumpWidget(
           ProviderScope(
@@ -1104,8 +1104,8 @@ void main() {
               ),
             ],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -1123,8 +1123,8 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        // A button on Mornye, a row of the actions' group on Material.
-        if (mornye) {
+        // A button on morphie, a row of the actions' group on Material.
+        if (morphie) {
           final added = find.widgetWithText(
             AppActionButton,
             'Folder added to Library',
@@ -1143,7 +1143,7 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
-    testWidgets('adding during a Library scan says to wait (Mornye: $mornye)', (
+    testWidgets('adding during a Library scan says to wait (morphie: $morphie)', (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -1154,8 +1154,8 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : ThemeData(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1184,12 +1184,12 @@ void main() {
       expect(tester.takeException(), isNull);
     });
     testWidgets('a folder without folders says so while picking an upload '
-        'folder (Mornye: $mornye)', (tester) async {
+        'folder (morphie: $morphie)', (tester) async {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : ThemeData(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1214,14 +1214,14 @@ void main() {
       expect(tester.takeException(), isNull);
     });
     testWidgets(
-      'back asks before losing a typed connection (Mornye: $mornye)',
+      'back asks before losing a typed connection (morphie: $morphie)',
       (tester) async {
         final service = _NetworkFixture();
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -1272,7 +1272,7 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
-    testWidgets('local permission denial can be retried (Mornye: $mornye)', (
+    testWidgets('local permission denial can be retried (morphie: $morphie)', (
       tester,
     ) async {
       final service = _NetworkFixture()
@@ -1280,8 +1280,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : ThemeData(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1311,7 +1311,7 @@ void main() {
     });
 
     testWidgets(
-      'certificate trust requires a tap and stays on its server (Mornye: $mornye)',
+      'certificate trust requires a tap and stays on its server (morphie: $morphie)',
       (tester) async {
         const certificate = NetworkCertificateException(
           origin: 'https://nas.test:6008',
@@ -1321,8 +1321,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -1377,7 +1377,7 @@ void main() {
       },
     );
     testWidgets(
-      'saved networks open their own browser and retry (Mornye: $mornye)',
+      'saved networks open their own browser and retry (morphie: $morphie)',
       (tester) async {
         final service = _NetworkFixture();
         await service.save(
@@ -1391,8 +1391,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -1424,7 +1424,7 @@ void main() {
       },
     );
     testWidgets('downloads follow a renamed or removed connection '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final service = _NetworkFixture();
       await service.save(
@@ -1448,8 +1448,8 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : ThemeData(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1497,7 +1497,7 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('removing a connection asks first (Mornye: $mornye)', (
+    testWidgets('removing a connection asks first (morphie: $morphie)', (
       tester,
     ) async {
       final service = _NetworkFixture();
@@ -1512,8 +1512,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : ThemeData(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1540,7 +1540,7 @@ void main() {
       expect(await service.connections(), isEmpty);
       expect(tester.takeException(), isNull);
     });
-    testWidgets('the upload stays reachable here (Mornye: $mornye)', (
+    testWidgets('the upload stays reachable here (morphie: $morphie)', (
       tester,
     ) async {
       final upload = _Uploading(
@@ -1552,8 +1552,8 @@ void main() {
         ProviderScope(
           overrides: [networkUploadProvider.overrideWith(() => upload)],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : ThemeData(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1596,7 +1596,7 @@ void main() {
       expect(find.text('Last upload'), findsNothing);
       expect(tester.takeException(), isNull);
     });
-    testWidgets('a paired computer shows as Mornye Link (Mornye: $mornye)', (
+    testWidgets('a paired computer shows as morphie Link (morphie: $morphie)', (
       tester,
     ) async {
       final service = _NetworkFixture();
@@ -1634,8 +1634,8 @@ void main() {
             linkPhoneSourcesProvider.overrideWithValue(const {'pocket'}),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : ThemeData(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1644,7 +1644,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Mornye Link · 192.168.1.20'), findsOneWidget);
+      expect(find.text('morphie Link · 192.168.1.20'), findsOneWidget);
       expect(find.text('Subsonic · nas.test'), findsOneWidget);
       // The connections are rows of one group, not a card each.
       final group = find.ancestor(
@@ -1658,14 +1658,14 @@ void main() {
           .icon;
       expect(
         [icon('desk'), icon('pocket')],
-        mornye
+        morphie
             ? [
                 CupertinoIcons.desktopcomputer,
                 CupertinoIcons.device_phone_portrait,
               ]
             : [Icons.computer, Icons.phone_android],
       );
-      if (!mornye) {
+      if (!morphie) {
         // The bar's buttons wear the back button's circle.
         for (final tooltip in ['Add connection', 'Refresh']) {
           final button = tester.widget<Material>(
@@ -1692,7 +1692,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
     testWidgets(
-      'connection form saves in the selected theme (Mornye: $mornye)',
+      'connection form saves in the selected theme (morphie: $morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(390, 844);
         tester.view.devicePixelRatio = 1;
@@ -1702,8 +1702,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.light)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -1716,11 +1716,11 @@ void main() {
         await tester.pumpAndSettle();
         expect(
           find.byType(CupertinoTextFormFieldRow),
-          mornye ? findsWidgets : findsNothing,
+          morphie ? findsWidgets : findsNothing,
         );
         expect(
           find.byType(TextFormField),
-          mornye ? findsNothing : findsWidgets,
+          morphie ? findsNothing : findsWidgets,
         );
         await tester.enterText(
           find.descendant(

@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/control_surface.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/control_surface.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show DesktopNoWindowDrag, desktopWindowActive;
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// For a list under a search field: dragging it puts a touch device's
@@ -46,7 +46,7 @@ class AppSearchField extends StatelessWidget {
     this.besideToolbar = false,
   });
 
-  /// The height of a [compact] Mornye desktop toolbar field.
+  /// The height of a [compact] morphie desktop toolbar field.
   static const compactHeight = 36.0;
 
   /// How far a [compact] Material field's search icon sits from its edge.
@@ -56,7 +56,7 @@ class AppSearchField extends StatelessWidget {
   /// the other controls are 22 pt.
   static const formHeight = 22.0;
 
-  /// The height of a Mornye toolbar's glass buttons.
+  /// The height of a morphie toolbar's glass buttons.
   static const toolbarHeight = 44.0;
 
   /// The style a Material 3 field gives its `hintText`, for a placeholder
@@ -85,14 +85,14 @@ class AppSearchField extends StatelessWidget {
   final FocusNode? focusNode;
   final bool autofocus;
 
-  /// See [MornyeGlass.samplesBackdrop]: false where the field scrolls over
+  /// See [morphieGlass.samplesBackdrop]: false where the field scrolls over
   /// the plain page background.
   final bool samplesBackdrop;
 
   /// A pointer-sized field for a desktop toolbar.
   final bool compact;
 
-  /// The field shares its row with a toolbar's glass buttons: in Mornye it
+  /// The field shares its row with a toolbar's glass buttons: in morphie it
   /// is as tall as they are ([toolbarHeight]). Material keeps its height.
   final bool besideToolbar;
 
@@ -102,7 +102,7 @@ class AppSearchField extends StatelessWidget {
   /// The Material clear [button] as part of the field: without the circle a
   /// toolbar gives its own buttons, and inside a compact field's focus ring.
   Widget _inField(BuildContext context, Widget button) {
-    if (context.isMornye) return button;
+    if (context.ismorphie) return button;
     final theme = Theme.of(context);
     // A touch target is wider than the circle and brings its own gap.
     final gap = theme.materialTapTargetSize == MaterialTapTargetSize.shrinkWrap
@@ -124,13 +124,13 @@ class AppSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
-    final level = !compact && mornye && besideToolbar;
+    final morphie = context.ismorphie;
+    final level = !compact && morphie && besideToolbar;
     final fixed = compact || level;
-    final form = compact && mornye && MornyeSettingsForm.of(context);
-    // A Mornye toolbar field's placeholder and glass, which render as the
+    final form = compact && morphie && morphieSettingsForm.of(context);
+    // A morphie toolbar field's placeholder and glass, which render as the
     // reference's #afafaf and #b8b8b8 in a dark window.
-    final toolbar = compact && mornye && !form;
+    final toolbar = compact && morphie && !form;
     final darkToolbar = toolbar && colorScheme.brightness == Brightness.dark;
     final hintColor = darkToolbar
         ? const Color(0xff9e9e9e)
@@ -143,18 +143,18 @@ class AppSearchField extends StatelessWidget {
     ).scale(form ? formHeight : (compact ? compactHeight : toolbarHeight));
     final glassRadius = fixed ? height / 2 : 28.0;
     final radius = BorderRadius.circular(
-      mornye ? glassRadius : context.tokens.radiusSheet,
+      morphie ? glassRadius : context.tokens.radiusSheet,
     );
     final style = compact
         ? Theme.of(
             context,
-          ).textTheme.bodyMedium?.copyWith(fontSize: mornye ? 13 : 14)
+          ).textTheme.bodyMedium?.copyWith(fontSize: morphie ? 13 : 14)
         : null;
-    // A Mornye toolbar sets its placeholder in semibold, as the reference's
+    // A morphie toolbar sets its placeholder in semibold, as the reference's
     // toolbar fields.
     final hintStyle = compact
         ? Theme.of(context).textTheme.bodyMedium?.copyWith(
-            fontSize: mornye ? 13 : 14,
+            fontSize: morphie ? 13 : 14,
             fontWeight: toolbar ? FontWeight.w600 : null,
             color: hintColor,
           )
@@ -204,7 +204,7 @@ class AppSearchField extends StatelessWidget {
               : null,
           prefixIcon:
               prefixIcon ??
-              (compact && mornye
+              (compact && morphie
                   ? Padding(
                       padding: EdgeInsetsDirectional.only(
                         start: form ? 7 : 10,
@@ -224,7 +224,7 @@ class AppSearchField extends StatelessWidget {
                       ),
                       child: AppIcon(Icons.search, size: 20),
                     )
-                  : AppIcon(mornye ? CupertinoIcons.search : Icons.search)),
+                  : AppIcon(morphie ? CupertinoIcons.search : Icons.search)),
           suffixIcon:
               suffixIcon ??
               (!showClear
@@ -241,7 +241,7 @@ class AppSearchField extends StatelessWidget {
                                 iconSize: 13,
                                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                               )
-                            : compact && !mornye
+                            : compact && !morphie
                             ? IconButton.styleFrom(
                                 fixedSize: Size.square(
                                   height - 2 * _compactClearGap,
@@ -257,7 +257,7 @@ class AppSearchField extends StatelessWidget {
                                 child: const AppIcon(Icons.clear),
                               )
                             : AppIcon(
-                                mornye
+                                morphie
                                     ? CupertinoIcons.clear_circled_solid
                                     : Icons.clear,
                               ),
@@ -279,12 +279,12 @@ class AppSearchField extends StatelessWidget {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: radius,
-            borderSide: mornye
+            borderSide: morphie
                 ? BorderSide.none
                 : BorderSide(color: colorScheme.primary, width: 2),
           ),
           filled: true,
-          fillColor: mornye ? Colors.transparent : restingFieldFill(context),
+          fillColor: morphie ? Colors.transparent : restingFieldFill(context),
           contentPadding: compact
               ? EdgeInsets.symmetric(horizontal: 8, vertical: form ? 3 : 8)
               : level
@@ -309,16 +309,16 @@ class AppSearchField extends StatelessWidget {
       builder: (context, value, _) =>
           suffixIcon != null || value.text.isEmpty ? plain : withClear,
     );
-    if (!mornye) return field;
+    if (!morphie) return field;
     if (compact) {
       return _CompactFieldFrame(
         child: SizedBox(height: height, child: field),
       );
     }
     return Consumer(
-      builder: (context, ref, child) => MornyeGlass.navigation(
+      builder: (context, ref, child) => morphieGlass.navigation(
         radius: glassRadius,
-        blurEnabled: ref.watch(mornyeBlurEnabledProvider),
+        blurEnabled: ref.watch(morphieBlurEnabledProvider),
         samplesBackdrop: samplesBackdrop,
         child: child!,
       ),
@@ -369,7 +369,7 @@ class _ClearGlyphState extends State<_ClearGlyph> {
   }
 }
 
-/// A Mornye toolbar field: a filled capsule like the toolbar's discs, with
+/// A morphie toolbar field: a filled capsule like the toolbar's discs, with
 /// a focus ring that closes in on it from a wider, faint ring.
 class _CompactFieldFrame extends StatefulWidget {
   const _CompactFieldFrame({required this.child});

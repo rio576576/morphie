@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
 
 /// The fill of a Material bar's controls, its back button and its actions,
 /// from [scheme]; a disabled control fades as Material's do.

@@ -5,19 +5,19 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
-import 'package:mornye/widgets/player_underlay.dart';
-import 'package:mornye/widgets/scroll_edge_fade.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/compact_menu.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_squircle_border.dart';
+import 'package:morphie/widgets/player_underlay.dart';
+import 'package:morphie/widgets/scroll_edge_fade.dart';
 
 /// Bounds of the tapped control or row: its top left on screen, its size in
 /// layout pixels.
-Rect? mornyeMenuAnchor(BuildContext context) {
+Rect? morphieMenuAnchor(BuildContext context) {
   final box = context.findRenderObject();
   if (box is! RenderBox || !box.hasSize) return null;
   if (box.size.height > MediaQuery.sizeOf(context).height * 0.65) return null;
@@ -27,17 +27,17 @@ Rect? mornyeMenuAnchor(BuildContext context) {
 /// A control with no round shape of its own that a menu opens from: a bare
 /// icon glyph, or a button sharing one glass capsule with others. The
 /// menu's glass presses it back as it returns, and it springs to rest. Put
-/// it above the context given to [showMornyeContextMenu].
-class MornyeMenuReturn extends StatefulWidget {
-  const MornyeMenuReturn({super.key, required this.child});
+/// it above the context given to [showmorphieContextMenu].
+class morphieMenuReturn extends StatefulWidget {
+  const morphieMenuReturn({super.key, required this.child});
 
   final Widget child;
 
   @override
-  State<MornyeMenuReturn> createState() => MornyeMenuReturnState();
+  State<morphieMenuReturn> createState() => morphieMenuReturnState();
 }
 
-class MornyeMenuReturnState extends State<MornyeMenuReturn>
+class morphieMenuReturnState extends State<morphieMenuReturn>
     with SingleTickerProviderStateMixin {
   /// How small the control gets under the returning glass.
   static const pressedScale = 0.78;
@@ -81,10 +81,10 @@ class MornyeMenuReturnState extends State<MornyeMenuReturn>
 
 /// The glass grows from nothing and returns to nothing. [roundControl] is
 /// for a round glass toolbar button standing alone: the glass then starts
-/// and ends as a round drop of that button's size. A [MornyeMenuReturn]
+/// and ends as a round drop of that button's size. A [morphieMenuReturn]
 /// above [context] is never round, and is pushed as the glass returns.
 ///
-/// [preview] is for a held item, usually a [MornyeMenuPreview]: a card lifts
+/// [preview] is for a held item, usually a [morphieMenuPreview]: a card lifts
 /// from the item to a place where the pair fits, and the menu opens under
 /// it. A caller that can hide the item gives [onLift], told true before the
 /// card leaves it and false as the card lands back on it; the card is then
@@ -92,21 +92,21 @@ class MornyeMenuReturnState extends State<MornyeMenuReturn>
 ///
 /// On desktop the menu opens as a [CompactMenu] under [anchor] instead, with
 /// no glass, motion or preview.
-Future<T?> showMornyeContextMenu<T>({
+Future<T?> showmorphieContextMenu<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   Rect? anchor,
   Offset? origin,
   bool preferAbove = false,
   bool roundControl = false,
-  double maxWidth = mornyeMenuWidth,
+  double maxWidth = morphieMenuWidth,
   Widget? preview,
   ValueChanged<bool>? onLift,
 }) {
   if (isDesktopPlatform) {
     return showCompactMenu<T>(
       context: context,
-      anchor: anchor ?? mornyeMenuAnchor(context),
+      anchor: anchor ?? morphieMenuAnchor(context),
       preferAbove: preferAbove,
       builder: builder,
     );
@@ -115,10 +115,10 @@ Future<T?> showMornyeContextMenu<T>({
   final held = MediaQuery.sizeOf(context).height >= 520 ? preview : null;
   _PreviewLift? flight;
   final navigator = Navigator.of(context, rootNavigator: true);
-  final control = context.findAncestorStateOfType<MornyeMenuReturnState>();
+  final control = context.findAncestorStateOfType<morphieMenuReturnState>();
   final plain = !roundControl || control != null;
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
-  final screenAnchor = anchor ?? mornyeMenuAnchor(context);
+  final screenAnchor = anchor ?? morphieMenuAnchor(context);
   // Interface size scales the overlay, so screen points must be mapped in.
   final overlay = navigator.overlay?.context.findRenderObject();
   final target = screenAnchor == null || overlay is! RenderBox
@@ -135,7 +135,7 @@ Future<T?> showMornyeContextMenu<T>({
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     transitionDuration: reduce
         ? Duration.zero
-        : MornyeMotion.glassMorph.duration,
+        : morphieMotion.glassMorph.duration,
     closeDuration: reduce
         ? Duration.zero
         : MotionPace.duration(const Duration(milliseconds: 240)),
@@ -178,7 +178,7 @@ Future<T?> showMornyeContextMenu<T>({
                 child: _PreviewCard(
                   lift: lift,
                   width: math.min(
-                    MornyeMenuPreview.width,
+                    morphieMenuPreview.width,
                     math.max(
                       0.0,
                       MediaQuery.sizeOf(context).width -
@@ -242,7 +242,7 @@ Future<T?> showMornyeContextMenu<T>({
 const double _widthDelay = 0.08;
 
 /// A dialog route that closes faster than it opens and freezes the underlying
-/// Mornye shell into a single texture while pouring open or closed.
+/// morphie shell into a single texture while pouring open or closed.
 class _MenuRoute<T> extends RawDialogRoute<T> with OverlayUnderlayRoute<T> {
   _MenuRoute({
     required super.pageBuilder,
@@ -264,7 +264,7 @@ const double _pressableFrom = 0.38;
 
 /// A menu's width unless its caller sets one: the system's own, so a menu
 /// reads as a small panel over the page and not as a sheet.
-const double mornyeMenuWidth = 250;
+const double morphieMenuWidth = 250;
 
 /// The drop a menu pours out of: the size of a round toolbar button.
 const double _toolbarDropSize = 44;
@@ -314,13 +314,13 @@ class _MenuFlight extends InheritedWidget {
       dropSize != oldWidget.dropSize;
 }
 
-/// One axis of the Liquid Glass opening on [MornyeMotion.glassMorph],
+/// One axis of the Liquid Glass opening on [morphieMotion.glassMorph],
 /// delayed by [delay] (a fraction of the flight).
 double _pour(double progress, double delay) {
   final t = delay <= 0
       ? progress.clamp(0.0, 1.0)
       : ((progress - delay) / (1 - delay)).clamp(0.0, 1.0);
-  return MornyeMotion.glassMorph.curve.transform(t);
+  return morphieMotion.glassMorph.curve.transform(t);
 }
 
 /// Sizes shared by the two render objects of a morphing menu.
@@ -414,8 +414,8 @@ class _LiquidMenuGlassState extends State<_LiquidMenuGlass> {
     final animation = widget.flight.animation;
     final dropSize = widget.flight.dropSize;
     final unrolls = widget.flight.unrolls;
-    final closeCurve = MornyeMotion.fast.curve;
-    final fadeCurve = MornyeMotion.effectsFast.curve;
+    final closeCurve = morphieMotion.fast.curve;
+    final fadeCurve = morphieMotion.effectsFast.curve;
     final lightGlassWhileMoving =
         defaultTargetPlatform == TargetPlatform.android &&
         Theme.of(context).brightness == Brightness.light;
@@ -497,7 +497,7 @@ class _LiquidMenuGlassState extends State<_LiquidMenuGlass> {
               height: height,
               dropSize: dropSize,
               child: lightGlassWhileMoving
-                  ? MornyeMovingGlass(
+                  ? morphieMovingGlass(
                       moving: animation.status.isAnimating,
                       child: surface,
                     )
@@ -801,7 +801,7 @@ class _PreviewLift {
 
   final Animation<double> animation;
 
-  /// See [showMornyeContextMenu]; null while the item stays on screen.
+  /// See [showmorphieContextMenu]; null while the item stays on screen.
   final ValueChanged<bool>? onLift;
 
   /// How much of the way back is left when the item shows again under the
@@ -813,7 +813,7 @@ class _PreviewLift {
   bool _landed = false;
 
   static double _opening(double progress) =>
-      MornyeMotion.glassMorph.curve.transform(progress.clamp(0.0, 1.0));
+      morphieMotion.glassMorph.curve.transform(progress.clamp(0.0, 1.0));
 
   void _onStatus(AnimationStatus status) {
     if (status != AnimationStatus.reverse) return;
@@ -901,7 +901,7 @@ class _PreviewedMenuLayout extends MultiChildLayoutDelegate {
     final top = padding.top + _margin;
     final width = math.max(0.0, size.width - padding.horizontal - _margin * 2);
     final height = math.max(0.0, size.height - padding.vertical - _margin * 2);
-    final previewWidth = math.min(MornyeMenuPreview.width, width);
+    final previewWidth = math.min(morphieMenuPreview.width, width);
     final preview = layoutChild(
       _MenuSlot.measure,
       BoxConstraints(
@@ -948,7 +948,7 @@ class _PreviewedMenuLayout extends MultiChildLayoutDelegate {
       maxWidth != oldDelegate.maxWidth;
 }
 
-/// Marks a [MornyeMenuPreview] whose card is drawn by [_PreviewCard].
+/// Marks a [morphieMenuPreview] whose card is drawn by [_PreviewCard].
 class _BarePreview extends InheritedWidget {
   const _BarePreview({required this.width, required super.child});
 
@@ -981,15 +981,15 @@ class _PreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final surface = MornyeTheme.fromContext(
+    final surface = morphieTheme.fromContext(
       context,
     ).colorScheme.surfaceContainer;
     final content = _BarePreview(width: width, child: child);
     return LayoutBuilder(
       builder: (context, constraints) {
         // A bar's round ends open into the card's corners.
-        final shape = MornyeSquircleBorder(
-          math.min(MornyeMenuPreview.radius, constraints.maxHeight / 2),
+        final shape = morphieSquircleBorder(
+          math.min(morphieMenuPreview.radius, constraints.maxHeight / 2),
         );
         final scale = width <= 0
             ? 1.0
@@ -1002,7 +1002,7 @@ class _PreviewCard extends StatelessWidget {
             decoration: ShapeDecoration(
               color: surface,
               shape: shape,
-              shadows: MornyeMenuPreview.shadows,
+              shadows: morphieMenuPreview.shadows,
             ),
             child: ClipPath(
               clipper: ShapeBorderClipper(shape: shape),
@@ -1024,8 +1024,8 @@ class _PreviewCard extends StatelessWidget {
 
 /// A held item shown over its menu: its cover, its name and up to two
 /// lines about it. A tap opens the item where [onTap] is given.
-class MornyeMenuPreview extends StatelessWidget {
-  const MornyeMenuPreview({
+class morphieMenuPreview extends StatelessWidget {
+  const morphieMenuPreview({
     super.key,
     required this.cover,
     required this.title,
@@ -1060,7 +1060,7 @@ class MornyeMenuPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = MornyeTheme.fromContext(context);
+    final theme = morphieTheme.fromContext(context);
     final scheme = theme.colorScheme;
     final text = theme.textTheme;
     final secondary = text.bodyMedium?.copyWith(
@@ -1069,7 +1069,7 @@ class MornyeMenuPreview extends StatelessWidget {
     );
     Widget art(double side) => ClipPath(
       clipper: ShapeBorderClipper(
-        shape: MornyeSquircleBorder(14 * side / coverSize),
+        shape: morphieSquircleBorder(14 * side / coverSize),
       ),
       child: SizedBox.square(dimension: side, child: cover),
     );
@@ -1123,7 +1123,7 @@ class MornyeMenuPreview extends StatelessWidget {
               ? DecoratedBox(
                   decoration: ShapeDecoration(
                     color: scheme.surfaceContainer,
-                    shape: const MornyeSquircleBorder(radius),
+                    shape: const morphieSquircleBorder(radius),
                     shadows: shadows,
                   ),
                   child: Padding(
@@ -1181,7 +1181,7 @@ class MornyeMenuPreview extends StatelessWidget {
 class _MenuSurface extends StatelessWidget {
   const _MenuSurface({required this.clear, required this.child});
 
-  /// See [MornyeContextMenu.clearGlass].
+  /// See [morphieContextMenu.clearGlass].
   final bool clear;
   final Widget child;
 
@@ -1191,7 +1191,7 @@ class _MenuSurface extends StatelessWidget {
     final dark = theme.brightness == Brightness.dark;
     Widget glass(double radius, Widget child) => clear
         // The lens's own material: the page behind gives the colour.
-        ? MornyeGlassPanel(
+        ? morphieGlassPanel(
             radius: radius,
             smoothCorners: true,
             highlightBorder: true,
@@ -1199,19 +1199,19 @@ class _MenuSurface extends StatelessWidget {
             tintOpacity: 0.40,
             child: child,
           )
-        : MornyeGlassPanel.overlay(
+        : morphieGlassPanel.overlay(
             radius: radius,
             smoothCorners: true,
             highlightBorder: true,
             highlightIntensity: 0.4,
-            tintColor: theme.extension<MornyeTheme>()?.chromeSurface != null
+            tintColor: theme.extension<morphieTheme>()?.chromeSurface != null
                 ? null
                 : dark
                 ? const Color(0xff414141)
                 : Colors.white,
             tintOpacity: dark
                 ? 0.80 -
-                      0.20 * (theme.extension<MornyeTheme>()?.glassClarity ?? 0)
+                      0.20 * (theme.extension<morphieTheme>()?.glassClarity ?? 0)
                 : 0.80,
             child: child,
           );
@@ -1222,8 +1222,8 @@ class _MenuSurface extends StatelessWidget {
   }
 }
 
-class MornyeMenuAction {
-  const MornyeMenuAction({
+class morphieMenuAction {
+  const morphieMenuAction({
     required this.icon,
     required this.label,
     required this.onPressed,
@@ -1246,8 +1246,8 @@ class MornyeMenuAction {
 }
 
 /// One frosted popover, with compact shortcuts and separated action groups.
-class MornyeContextMenu extends StatelessWidget {
-  const MornyeContextMenu({
+class morphieContextMenu extends StatelessWidget {
+  const morphieContextMenu({
     super.key,
     this.quickActions = const [],
     required this.groups,
@@ -1256,8 +1256,8 @@ class MornyeContextMenu extends StatelessWidget {
     this.dense = false,
   });
 
-  final List<MornyeMenuAction> quickActions;
-  final List<List<MornyeMenuAction>> groups;
+  final List<morphieMenuAction> quickActions;
+  final List<List<morphieMenuAction>> groups;
   final bool inheritSurface;
 
   /// Clear glass that takes its colour from the page behind it, for a menu
@@ -1270,7 +1270,7 @@ class MornyeContextMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = inheritSurface
         ? Theme.of(context)
-        : MornyeTheme.fromContext(context);
+        : morphieTheme.fromContext(context);
     final dark = theme.brightness == Brightness.dark;
     final visibleGroups = groups.where((group) => group.isNotEmpty).toList();
     if (CompactMenuScope.contains(context)) {
@@ -1383,10 +1383,10 @@ class MornyeContextMenu extends StatelessWidget {
     CupertinoIcons.share_solid,
   };
 
-  CompactMenuItem _compactItem(MornyeMenuAction action) => CompactMenuItem(
+  CompactMenuItem _compactItem(morphieMenuAction action) => CompactMenuItem(
     icon: action.icon == null || !_compactSymbols.contains(action.icon)
         ? null
-        : mornyeIconFor(action.icon!),
+        : morphieIconFor(action.icon!),
     label: action.label,
     subtitle: action.subtitle,
     onPressed: action.onPressed,
@@ -1396,7 +1396,7 @@ class MornyeContextMenu extends StatelessWidget {
 
   Widget _action(
     ThemeData theme,
-    MornyeMenuAction action, {
+    morphieMenuAction action, {
     bool compact = false,
   }) {
     final destructiveColor = theme.brightness == Brightness.dark
@@ -1412,7 +1412,7 @@ class MornyeContextMenu extends StatelessWidget {
     final icon = action.icon == null
         ? null
         : Icon(
-            mornyeIconFor(action.icon!),
+            morphieIconFor(action.icon!),
             size: compact ? 24 : 22,
             color: color,
           );

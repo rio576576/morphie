@@ -1,9 +1,9 @@
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/services/library_artist_counts.dart';
-import 'package:mornye/services/library_shadow_sql.dart';
-import 'package:mornye/services/sqlite_helpers.dart'
+import 'package:morphie/services/library_artist_counts.dart';
+import 'package:morphie/services/library_shadow_sql.dart';
+import 'package:morphie/services/sqlite_helpers.dart'
     show downloadedAlbumSampleSql;
-import 'package:mornye/utils/library_artist_name.dart';
+import 'package:morphie/utils/library_artist_name.dart';
 
 part 'library_search_typos.dart';
 

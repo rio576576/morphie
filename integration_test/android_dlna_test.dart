@@ -5,12 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/dlna_provider.dart';
-import 'package:mornye/screens/settings/dlna_section.dart';
-import 'package:mornye/services/dlna/upnp.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/history_schema.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/dlna_provider.dart';
+import 'package:morphie/screens/settings/dlna_section.dart';
+import 'package:morphie/services/dlna/upnp.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/history_schema.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:xml/xml.dart';
 

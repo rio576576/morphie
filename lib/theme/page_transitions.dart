@@ -3,14 +3,14 @@ import 'dart:math' as math;
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart' show PredictiveBackEvent;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/player_underlay.dart' show PageRecede;
-import 'package:mornye/widgets/repainting_scale_transition.dart';
-import 'package:mornye/widgets/repainting_slide_transition.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/player_underlay.dart' show PageRecede;
+import 'package:morphie/widgets/repainting_scale_transition.dart';
+import 'package:morphie/widgets/repainting_slide_transition.dart';
 
 // Every map avoids Flutter's Android default,
 // PredictiveBackPageTransitionsBuilder: its gesture detector mis-routes the
@@ -31,7 +31,7 @@ class SteadyPageRoute<T> extends MaterialPageRoute<T> with SteadyStartRoute<T> {
   });
 
   @override
-  bool get smoothFrameGaps => !isAndroidTv && !navigator!.context.isMornye;
+  bool get smoothFrameGaps => !isAndroidTv && !navigator!.context.ismorphie;
 
   // Heroes follow the route's actual clock even when the page builder
   // shows the final frame. Read the preference again for an ordinary pop.
@@ -220,9 +220,9 @@ const PageTransitionsTheme materialPageTransitionsTheme = PageTransitionsTheme(
   },
 );
 
-/// Mornye pushes the iOS way on phones and tablets, and changes pages the
+/// morphie pushes the iOS way on phones and tablets, and changes pages the
 /// way a native desktop app does on a computer.
-const PageTransitionsTheme mornyePageTransitionsTheme = PageTransitionsTheme(
+const PageTransitionsTheme morphiePageTransitionsTheme = PageTransitionsTheme(
   builders: <TargetPlatform, PageTransitionsBuilder>{
     TargetPlatform.android: ReducedMotionPageTransitionsBuilder(
       CupertinoPageTransitionsBuilder(),
@@ -231,13 +231,13 @@ const PageTransitionsTheme mornyePageTransitionsTheme = PageTransitionsTheme(
       CupertinoPageTransitionsBuilder(),
     ),
     TargetPlatform.macOS: ReducedMotionPageTransitionsBuilder(
-      MornyeDesktopPageTransitionsBuilder(),
+      morphieDesktopPageTransitionsBuilder(),
     ),
     TargetPlatform.windows: ReducedMotionPageTransitionsBuilder(
-      MornyeDesktopPageTransitionsBuilder(),
+      morphieDesktopPageTransitionsBuilder(),
     ),
     TargetPlatform.linux: ReducedMotionPageTransitionsBuilder(
-      MornyeDesktopPageTransitionsBuilder(),
+      morphieDesktopPageTransitionsBuilder(),
     ),
   },
 );
@@ -308,12 +308,12 @@ class ReducedMotionPageTransitionsBuilder extends PageTransitionsBuilder {
   }
 }
 
-/// Mornye's desktop page change, as a native music library app makes it: a
+/// morphie's desktop page change, as a native music library app makes it: a
 /// pushed page shows on the next frame, and a popped one fades out over the
 /// page below in 250 ms. There is no edge back-drag, which a mouse press
 /// would start; desktops go back with the toolbar button, Esc and Back.
-class MornyeDesktopPageTransitionsBuilder extends PageTransitionsBuilder {
-  const MornyeDesktopPageTransitionsBuilder();
+class morphieDesktopPageTransitionsBuilder extends PageTransitionsBuilder {
+  const morphieDesktopPageTransitionsBuilder();
 
   @override
   Duration get transitionDuration => Duration.zero;
@@ -672,7 +672,7 @@ class _PhonePageTransitionState extends State<_PhonePageTransition> {
 /// Whether a cover's Hero flies on a back swipe as it does on a back press.
 /// A Material page follows the swipe, and a Hero that sat the swipe out
 /// would ride off with the page instead of going back to its row.
-bool heroFollowsBackSwipe(BuildContext context) => !context.isMornye;
+bool heroFollowsBackSwipe(BuildContext context) => !context.ismorphie;
 
 /// A page with a transition of its own that the system back swipe can seek.
 abstract interface class SwipedBackRoute {
@@ -716,7 +716,7 @@ class PageBackSwipe with WidgetsBindingObserver {
       }
       return route is PageRoute &&
               (MaterialPhonePageTransitionsBuilder.moves(route) ||
-                  route is MornyeZoomPageRoute ||
+                  route is morphieZoomPageRoute ||
                   route is SwipedBackRoute) &&
               route.popGestureEnabled
           ? route
@@ -727,7 +727,7 @@ class PageBackSwipe with WidgetsBindingObserver {
 
   double _value(PageRoute<dynamic> page, double progress) => switch (page) {
     final SwipedBackRoute own => own.backSwipeValue(progress),
-    MornyeZoomPageRoute() => MornyeZoomPageRoute.backSwipeValue(progress),
+    morphieZoomPageRoute() => morphieZoomPageRoute.backSwipeValue(progress),
     _ => MaterialPhonePageTransitionsBuilder.backSwipeValue(progress),
   };
 
@@ -739,7 +739,7 @@ class PageBackSwipe with WidgetsBindingObserver {
     // Removing the route can detach it from the navigator before Android
     // sends cancel or commit. Watch once per route, even after many swipes.
     // The zoom route balances its own gesture when its detector goes away.
-    if (page is! MornyeZoomPageRoute && _watched[page] != true) {
+    if (page is! morphieZoomPageRoute && _watched[page] != true) {
       _watched[page] = true;
       final owner = page.navigator!;
       page.completed.then((_) {
@@ -771,7 +771,7 @@ class PageBackSwipe with WidgetsBindingObserver {
       return;
     }
     // A zooming page closes itself onto its card.
-    if (page is MornyeZoomPageRoute) {
+    if (page is morphieZoomPageRoute) {
       page.handleCommitBackGesture();
       return;
     }

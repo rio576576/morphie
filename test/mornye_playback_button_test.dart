@@ -2,7 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/mornye_playback_button.dart';
+import 'package:morphie/widgets/morphie_playback_button.dart';
 
 void main() {
   Future<void> pumpButton(
@@ -16,7 +16,7 @@ void main() {
         data: MediaQueryData(disableAnimations: reduceMotion),
         child: Scaffold(
           body: Center(
-            child: MornyePlaybackButton(
+            child: morphiePlaybackButton(
               icon: icon,
               tooltip: 'Playback action',
               color: Colors.white,
@@ -64,7 +64,7 @@ void main() {
           body: Center(
             child: IconButtonTheme(
               data: IconButtonThemeData(style: style),
-              child: MornyePlaybackButton(
+              child: morphiePlaybackButton(
                 icon: icon,
                 tooltip: 'Playback action',
                 color: Colors.white,
@@ -88,7 +88,7 @@ void main() {
     );
   }
 
-  final disc = find.byKey(const ValueKey('mornye-playback-press-disc'));
+  final disc = find.byKey(const ValueKey('morphie-playback-press-disc'));
   double discShade(WidgetTester tester) {
     final box = tester.widget<DecoratedBox>(
       find.descendant(of: disc, matching: find.byType(DecoratedBox)),
@@ -287,7 +287,7 @@ void main() {
     );
     double opacity() => tester.widget<Opacity>(glyph.first).opacity;
     expect(opacity(), 1);
-    final center = tester.getCenter(find.byType(MornyePlaybackButton));
+    final center = tester.getCenter(find.byType(morphiePlaybackButton));
     var press = await tester.startGesture(
       center,
       kind: PointerDeviceKind.mouse,
@@ -322,7 +322,7 @@ void main() {
       pressRelease: const Duration(milliseconds: 120),
     );
     final press = await tester.startGesture(
-      tester.getCenter(find.byType(MornyePlaybackButton)),
+      tester.getCenter(find.byType(morphiePlaybackButton)),
       kind: PointerDeviceKind.mouse,
     );
     await tester.pump();

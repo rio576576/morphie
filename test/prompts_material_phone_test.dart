@@ -3,15 +3,15 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_announcement_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/error_card.dart' show StateBadge;
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_announcement_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/error_card.dart' show StateBadge;
+import 'package:morphie/widgets/expressive_button.dart';
 
 import 'support/reduced_motion.dart';
 import 'support/tooltip_finder.dart';
@@ -271,10 +271,10 @@ void main() {
     });
   }
 
-  testWidgets('a Mornye phone keeps the corner X', (tester) async {
+  testWidgets('a morphie phone keeps the corner X', (tester) async {
     await tester.pumpWidget(
       _app(
-        MornyeTheme.build(Brightness.dark),
+        morphieTheme.build(Brightness.dark),
         (_) => AppAnnouncementDialog(
           announcements: const [
             RemoteAnnouncement(

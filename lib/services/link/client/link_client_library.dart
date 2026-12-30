@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('LinkLibrary');
 

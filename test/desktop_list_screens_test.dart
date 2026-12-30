@@ -7,25 +7,25 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_album_artwork_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/services/library_album_artwork.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/album_track_tile.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/library_album_artwork_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/services/library_album_artwork.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/album_track_tile.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -76,7 +76,7 @@ final _tracks = [
 
 Future<_Playback> _pumpAlbum(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   String? coverPath,
   double pixelRatio = 1,
   _Artwork? artwork,
@@ -117,7 +117,7 @@ Future<_Playback> _pumpAlbum(
         ],
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         navigatorKey: navigator,
@@ -186,18 +186,18 @@ void main() {
     }
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('Find Artwork shows that it runs (mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Find Artwork shows that it runs (morphie: $morphie)', (
       tester,
     ) async {
       debugDesktopPlatformOverride = true;
       final artwork = _Artwork();
-      await _pumpAlbum(tester, mornye: mornye, artwork: artwork);
+      await _pumpAlbum(tester, morphie: morphie, artwork: artwork);
       await tester.tap(find.byType(HeaderMoreButton));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Find Artwork'));
       await tester.pump();
-      // A Mornye menu row blinks before its action runs.
+      // A morphie menu row blinks before its action runs.
       await tester.pump(const Duration(milliseconds: 120));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
@@ -248,12 +248,12 @@ void main() {
     expect(find.byType(SliverTrackTable), findsNothing);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('desktop album lists songs in a table (mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('desktop album lists songs in a table (morphie: $morphie)', (
       tester,
     ) async {
       debugDesktopPlatformOverride = true;
-      final playback = await _pumpAlbum(tester, mornye: mornye);
+      final playback = await _pumpAlbum(tester, morphie: morphie);
       expect(find.byType(AlbumTrackTile), findsNothing);
       expect(find.byType(SliverTrackTable), findsOneWidget);
 
@@ -261,8 +261,8 @@ void main() {
       // a menu on the row, without the bar under it.
       await _click(tester, find.text('Charlie'), buttons: kSecondaryButton);
       await tester.pumpAndSettle();
-      final menu = mornye
-          ? find.byType(MornyeContextMenu)
+      final menu = morphie
+          ? find.byType(morphieContextMenu)
           : find.byKey(const ValueKey('song-menu'));
       expect(menu, findsOneWidget);
       expect(
@@ -282,11 +282,11 @@ void main() {
       expect(find.text('Play next'), findsNothing);
 
       // Material plays on a click, as a tap does on a phone, and the second
-      // click of a double click does not play it again. Mornye album rows
+      // click of a double click does not play it again. morphie album rows
       // mark on the first click and play on the second.
       await _click(tester, find.text('Alpha'));
       await tester.pump();
-      expect(playback.started, mornye ? isEmpty : ['2']);
+      expect(playback.started, morphie ? isEmpty : ['2']);
       await _click(tester, find.text('Alpha'));
       await tester.pumpAndSettle();
       expect(playback.started, ['2']);
@@ -295,7 +295,7 @@ void main() {
       await _click(tester, find.text('Charlie'), buttons: kSecondaryButton);
       await tester.pumpAndSettle();
       await tester.tap(
-        mornye
+        morphie
             ? find.descendant(of: menu, matching: find.text('Play'))
             : find.byKey(const ValueKey('song-menu-play')),
       );
@@ -305,9 +305,9 @@ void main() {
     });
 
     testWidgets('desktop selection bar stays bounded, or docks as a line in '
-        'Material (mornye: $mornye)', (tester) async {
+        'Material (morphie: $morphie)', (tester) async {
       debugDesktopPlatformOverride = true;
-      await _pumpAlbum(tester, mornye: mornye);
+      await _pumpAlbum(tester, morphie: morphie);
 
       final toggle = defaultTargetPlatform == TargetPlatform.macOS
           ? LogicalKeyboardKey.metaLeft
@@ -317,7 +317,7 @@ void main() {
       await tester.sendKeyUpEvent(toggle);
       await tester.pumpAndSettle();
 
-      if (!mornye) {
+      if (!morphie) {
         // One line in the middle of the page's foot.
         final line = tester.getRect(
           find.byKey(const ValueKey('desktop-selection-toolbar')),
@@ -341,11 +341,11 @@ void main() {
       expect(selectAll.right, lessThanOrEqualTo(1280 / 2 + 320));
     });
 
-    testWidgets('desktop album header and rows are compact (mornye: $mornye)', (
+    testWidgets('desktop album header and rows are compact (morphie: $morphie)', (
       tester,
     ) async {
       debugDesktopPlatformOverride = true;
-      final playback = await _pumpAlbum(tester, mornye: mornye);
+      final playback = await _pumpAlbum(tester, morphie: morphie);
 
       // No hero: the back control sits at the top of the pane and the
       // details start beside the artwork, at the list's left edge.
@@ -357,7 +357,7 @@ void main() {
 
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       addTearDown(mouse.removePointer);
-      if (!mornye) {
+      if (!morphie) {
         // Material keeps the cover in a column beside the songs, with Play in
         // its corner. A song's number turns into Play under the pointer.
         final song = find.text('Alpha');

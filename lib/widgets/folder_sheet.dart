@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/widgets/picture_sheet/folder_picture.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/widgets/picture_sheet/folder_picture.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
 
 /// Asks for the download folder in the Material style: one the app can no
 /// longer reach ([lost]), or one Android wants to be chosen once more. It

@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.Activity
 import android.content.Context
@@ -27,7 +27,7 @@ import com.google.android.gms.cast.framework.SessionManagerListener
 import com.google.android.gms.cast.framework.media.RemoteMediaClient
 import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.common.images.WebImage
-import com.mornye.backend.CastBridge
+import com.morphie.backend.CastBridge
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
@@ -59,9 +59,9 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
     private var handoverLock: PowerManager.WakeLock? = null
     private var multicastLock: WifiManager.MulticastLock? = null
     private val mainThread = Handler(Looper.getMainLooper())
-    private val mediaWorker = Executors.newSingleThreadExecutor { Thread(it, "MornyeCastMedia") }
+    private val mediaWorker = Executors.newSingleThreadExecutor { Thread(it, "morphieCastMedia") }
     // Session calls wait for the receiver; they must not hold back media requests.
-    private val sessionWorker = Executors.newSingleThreadExecutor { Thread(it, "MornyeCastSession") }
+    private val sessionWorker = Executors.newSingleThreadExecutor { Thread(it, "morphieCastSession") }
     private val bridge = lazy { CastBridge() }
     @Volatile private var pump: Thread? = null
     /** From a Rust connect until that session ends or Google's starts. */
@@ -108,8 +108,8 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
-        methods = MethodChannel(binding.binaryMessenger, "com.zarz.mornye/cast")
-        events = EventChannel(binding.binaryMessenger, "com.zarz.mornye/cast/events")
+        methods = MethodChannel(binding.binaryMessenger, "com.zarz.morphie/cast")
+        events = EventChannel(binding.binaryMessenger, "com.zarz.morphie/cast/events")
         methods.setMethodCallHandler(::handle)
         events.setStreamHandler(this)
     }
@@ -140,7 +140,7 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
                     initialize()
                     val button = MediaRouteButton(ContextThemeWrapper(
                         host, androidx.appcompat.R.style.Theme_AppCompat_DayNight))
-                    button.dialogFactory = MornyeCastDialogs
+                    button.dialogFactory = morphieCastDialogs
                     CastButtonFactory.setUpMediaRouteButton(host, button)
                     // MediaRouteButton refuses to show a dialog until attached to a window.
                     val root = host.window.decorView as ViewGroup
@@ -168,7 +168,7 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
                         .setContentType(requireNotNull(call.argument<String>("mime")))
                         .setStreamType(MediaInfo.STREAM_TYPE_BUFFERED)
                         .setMetadata(metadata)
-                        .setCustomData(JSONObject().put("mornyeToken", call.argument<Number>("token")))
+                        .setCustomData(JSONObject().put("morphieToken", call.argument<Number>("token")))
                     call.argument<Number>("duration")?.toLong()?.takeIf { it > 0 }?.let {
                         media.setStreamDuration(it)
                     }
@@ -208,7 +208,7 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
         }
     }
 
-    /** The TV streams from the Rust media server (`mornye-cast`), off the UI isolate. */
+    /** The TV streams from the Rust media server (`morphie-cast`), off the UI isolate. */
     private fun media(call: MethodCall, result: MethodChannel.Result) =
         rust(call.method, arguments(call), mediaWorker, result, code = "CAST_MEDIA")
 
@@ -310,7 +310,7 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
                     bridge.value.nextEvent(1_000UL)
                 } catch (error: Exception) {
                     // A bridge that failed to start or was closed.
-                    Log.w("MornyeCast", "Cast events stopped", error)
+                    Log.w("morphieCast", "Cast events stopped", error)
                     break
                 }
                 if (text == null) continue
@@ -320,7 +320,7 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
                 mainThread.post { receiveRust(name, payload) }
             }
             mainThread.post { if (pump === current) pump = null }
-        }, "MornyeCastEvents").apply {
+        }, "morphieCastEvents").apply {
             isDaemon = true
             start()
         }
@@ -334,16 +334,16 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
                 val line = payload["castLog"] as? Map<*, *> ?: return
                 val message = line["message"] as? String ?: return
                 when (line["level"]) {
-                    "warn" -> Log.w("MornyeCast", message)
-                    "debug" -> Log.d("MornyeCast", message)
-                    else -> Log.i("MornyeCast", message)
+                    "warn" -> Log.w("morphieCast", message)
+                    "debug" -> Log.d("morphieCast", message)
+                    else -> Log.i("morphieCast", message)
                 }
                 sink?.success(payload)
             }
             "castStatus" -> {
                 val live = payload["connected"] == true
                 if (!live && rustConnected) {
-                    Log.i("MornyeCast", "Cast session ended: ${payload["reason"] ?: "no reason given"}")
+                    Log.i("morphieCast", "Cast session ended: ${payload["reason"] ?: "no reason given"}")
                 }
                 rustConnected = live
                 updateWifiLock()
@@ -369,7 +369,7 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
             if (on) {
                 val lock = multicastLock
                     ?: (context.getSystemService(Context.WIFI_SERVICE) as WifiManager)
-                        .createMulticastLock("Mornye:CastDiscovery")
+                        .createMulticastLock("morphie:CastDiscovery")
                         .apply { setReferenceCounted(false) }
                         .also { multicastLock = it }
                 if (!lock.isHeld) lock.acquire()
@@ -377,7 +377,7 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
                 multicastLock?.let { if (it.isHeld) it.release() }
             }
         } catch (error: RuntimeException) {
-            Log.w("MornyeCast", "Could not change the multicast lock", error)
+            Log.w("morphieCast", "Could not change the multicast lock", error)
         }
     }
 
@@ -434,12 +434,12 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
         try {
             val wifi = context.getSystemService(Context.WIFI_SERVICE) as WifiManager
             @Suppress("DEPRECATION")
-            wifiLock = wifi.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "Mornye:Cast").apply {
+            wifiLock = wifi.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "morphie:Cast").apply {
                 setReferenceCounted(false)
                 acquire()
             }
         } catch (error: RuntimeException) {
-            Log.w("MornyeCast", "Could not keep Wi-Fi active for Cast", error)
+            Log.w("morphieCast", "Could not keep Wi-Fi active for Cast", error)
         }
     }
 
@@ -452,12 +452,12 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
         try {
             val lock = handoverLock
                 ?: (context.getSystemService(Context.POWER_SERVICE) as PowerManager)
-                    .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Mornye:CastHandover")
+                    .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "morphie:CastHandover")
                     .apply { setReferenceCounted(false) }
                     .also { handoverLock = it }
             lock.acquire(HANDOVER_WAKE_MS)
         } catch (error: RuntimeException) {
-            Log.w("MornyeCast", "Could not stay awake for the next song", error)
+            Log.w("morphieCast", "Could not stay awake for the next song", error)
         }
     }
 
@@ -487,7 +487,7 @@ internal class CastOutputPlugin : FlutterPlugin, ActivityAware, EventChannel.Str
             "deviceName" to session?.castDevice?.friendlyName,
             "host" to session?.castDevice?.inetAddress?.hostAddress,
             "volume" to session?.volume,
-            "token" to status?.mediaInfo?.customData?.optLong("mornyeToken"),
+            "token" to status?.mediaInfo?.customData?.optLong("morphieToken"),
             "position" to (client?.approximateStreamPosition ?: 0),
             "duration" to (client?.streamDuration ?: 0),
             "state" to status?.playerState,

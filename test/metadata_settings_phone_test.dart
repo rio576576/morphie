@@ -2,16 +2,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/metadata_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/metadata_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews.dart';
 
 import 'support/settings_part_page.dart';
 
@@ -21,7 +21,7 @@ const _tags = SettingsPartPage(SettingsPart.tags);
 Future<ProviderContainer> _pump(
   WidgetTester tester,
   Widget page, {
-  bool mornye = false,
+  bool morphie = false,
   AppSettings settings = const AppSettings(),
   Size size = _phone,
 }) async {
@@ -33,7 +33,7 @@ Future<ProviderContainer> _pump(
     ProviderScope(
       overrides: [initialSettingsProvider.overrideWithValue(settings)],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -161,10 +161,10 @@ void main() {
     });
   }
 
-  testWidgets('a Mornye phone keeps the Metadata page without previews', (
+  testWidgets('a morphie phone keeps the Metadata page without previews', (
     tester,
   ) async {
-    await _pump(tester, const MetadataSettingsPage(), mornye: true);
+    await _pump(tester, const MetadataSettingsPage(), morphie: true);
     expect(find.byType(SettingsPreviewRow), findsNothing);
     for (final title in [l10n.downloadMetadataTags, ...tagTitles]) {
       await _scrollTo(tester, find.text(title));

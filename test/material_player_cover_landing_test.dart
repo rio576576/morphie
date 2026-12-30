@@ -6,12 +6,12 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/material_player_backdrop.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/material_player_backdrop.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
 const _size = Size(820, 1180);
 const _card = Rect.fromLTWH(12, 1086, 796, 64);

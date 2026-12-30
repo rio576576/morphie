@@ -4,9 +4,9 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:mornye/services/dlna/catalog.dart';
-import 'package:mornye/services/dlna/discovery.dart';
-import 'package:mornye/services/dlna/upnp.dart';
+import 'package:morphie/services/dlna/catalog.dart';
+import 'package:morphie/services/dlna/discovery.dart';
+import 'package:morphie/services/dlna/upnp.dart';
 
 abstract interface class DlnaInput {
   int get size;

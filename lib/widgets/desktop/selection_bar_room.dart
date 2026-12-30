@@ -2,11 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/clear_of_bars.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/clear_of_bars.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
 
 /// The room a list leaves below its last item: [base], or on a computer
 /// while [selecting], enough to bring the last item clear of the selection
@@ -32,7 +32,7 @@ class _SelectionBarRoomState extends State<SelectionBarRoom> {
   bool _armed = false;
 
   bool get _measures =>
-      widget.selecting && isDesktopPlatform && !context.isMornye;
+      widget.selecting && isDesktopPlatform && !context.ismorphie;
 
   // Measured after every frame while selecting: the bar arrives a frame or
   // two late and grows with its labels and the Interface size.

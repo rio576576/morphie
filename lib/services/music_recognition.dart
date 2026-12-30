@@ -5,9 +5,9 @@ import 'dart:typed_data';
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/services.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -208,7 +208,7 @@ enum MicrophoneAccess {
   blocked,
 }
 
-/// The system's settings keep the microphone from Mornye, which Windows only
+/// The system's settings keep the microphone from morphie, which Windows only
 /// tells as a recording starts.
 class MicrophoneBlocked implements Exception {
   const MicrophoneBlocked();

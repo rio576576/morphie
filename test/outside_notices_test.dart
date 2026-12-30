@@ -7,21 +7,21 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Colors;
-import 'package:mornye/l10n/app_localizations_en.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_run_songs.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/version_watch_provider.dart';
-import 'package:mornye/services/notification_link.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/outside/notice.dart';
-import 'package:mornye/services/outside/notice_details.dart';
-import 'package:mornye/services/outside/notice_pictures.dart';
-import 'package:mornye/services/outside/outside_bridge.dart';
-import 'package:mornye/services/version_memory.dart';
+import 'package:morphie/l10n/app_localizations_en.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_run_songs.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/version_watch_provider.dart';
+import 'package:morphie/services/notification_link.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/services/outside/notice.dart';
+import 'package:morphie/services/outside/notice_details.dart';
+import 'package:morphie/services/outside/notice_pictures.dart';
+import 'package:morphie/services/outside/outside_bridge.dart';
+import 'package:morphie/services/version_memory.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Keeps what the systems other than Android are asked to show.
@@ -140,7 +140,7 @@ void main() {
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
-    folder = await Directory.systemTemp.createTemp('mornye_notices_');
+    folder = await Directory.systemTemp.createTemp('morphie_notices_');
     addTearDown(() => folder.delete(recursive: true));
     const paths = MethodChannel('plugins.flutter.io/path_provider');
     messenger.setMockMethodCallHandler(paths, (_) async => folder.path);

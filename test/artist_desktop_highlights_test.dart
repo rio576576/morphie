@@ -3,21 +3,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/artist_featured_album_card.dart';
-import 'package:mornye/widgets/in_library_badge.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/screens/artist_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/artist_featured_album_card.dart';
+import 'package:morphie/widgets/in_library_badge.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -57,7 +57,7 @@ void main() {
   Future<void> pumpArtist(
     WidgetTester tester, {
     required bool desktop,
-    bool mornye = true,
+    bool morphie = true,
     int songCount = 7,
     List<Override> overrides = const [],
     Size? size,
@@ -72,7 +72,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
     }
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (_) async => null);
@@ -81,7 +81,7 @@ void main() {
       ProviderScope(
         overrides: overrides,
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: ArtistScreen(
@@ -285,7 +285,7 @@ void main() {
     await dispose(tester);
   });
 
-  testWidgets('phones keep the stacked Mornye artist layout', (tester) async {
+  testWidgets('phones keep the stacked morphie artist layout', (tester) async {
     await pumpArtist(tester, desktop: false);
     final featured = find.byType(ArtistFeaturedAlbumCard);
     expect(featured, findsOneWidget);
@@ -316,7 +316,7 @@ void main() {
     await pumpArtist(
       tester,
       desktop: false,
-      mornye: false,
+      morphie: false,
       size: const Size(800, 1280),
     );
     final fill = settingsGroupColor(tester.element(find.text('Popular')));
@@ -336,7 +336,7 @@ void main() {
 
   testWidgets('the Material desktop joins a page of popular songs into one '
       'list', (tester) async {
-    await pumpArtist(tester, desktop: true, mornye: false);
+    await pumpArtist(tester, desktop: true, morphie: false);
     Finder row(int song) => find
         .ancestor(of: find.text('Song $song'), matching: find.byType(Material))
         .first;

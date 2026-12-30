@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.content.Intent
@@ -63,7 +63,7 @@ internal class DlnaHostPlugin : FlutterPlugin {
         context = binding.applicationContext
         documents = DlnaDocuments(context)
         val messenger = binding.binaryMessenger
-        channel = MethodChannel(messenger, "com.zarz.mornye/dlna")
+        channel = MethodChannel(messenger, "com.zarz.morphie/dlna")
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
                 "start" -> {
@@ -91,7 +91,7 @@ internal class DlnaHostPlugin : FlutterPlugin {
             }
         }
         files = MethodChannel(
-            messenger, "com.zarz.mornye/dlna_files", StandardMethodCodec.INSTANCE,
+            messenger, "com.zarz.morphie/dlna_files", StandardMethodCodec.INSTANCE,
             messenger.makeBackgroundTaskQueue(),
         )
         files.setMethodCallHandler { call, result ->

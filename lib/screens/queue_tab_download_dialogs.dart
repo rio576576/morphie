@@ -59,7 +59,7 @@ extension _QueueTabDownloadDialogs on _QueueTabState {
         title: Text(title),
         content: SingleChildScrollView(
           // Reads the theme under the dialog, whose text is smaller on a
-          // Mornye computer.
+          // morphie computer.
           child: Builder(
             builder: (inner) => Column(
               crossAxisAlignment: CrossAxisAlignment.start,

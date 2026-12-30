@@ -1,10 +1,10 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialPhoneLayout;
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialPhoneLayout;
 
 /// Timing for a track change the app started (a skip button, a headset key,
 /// autoplay): an opacity crossfade that never moves or overshoots. Each

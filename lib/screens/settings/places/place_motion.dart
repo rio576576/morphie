@@ -3,12 +3,12 @@ import 'dart:math' as math;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/settings/places/pictures/place_pictures.dart';
-import 'package:mornye/screens/settings/places/place_facts.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/settings/places/pictures/place_pictures.dart';
+import 'package:morphie/screens/settings/places/place_facts.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
 
 /// The pictures of Settings and the time they keep, shared by the tiles
 /// and the open place so that a picture goes on where the other left it.

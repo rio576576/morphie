@@ -10,33 +10,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:share_plus/share_plus.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/cover_download_service.dart';
-import 'package:mornye/services/full_size_cover.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_hero/hero_flight.dart';
-import 'package:mornye/widgets/collection_hero/hero_sliver.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/services/cover_download_service.dart';
+import 'package:morphie/services/full_size_cover.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/collection_hero/hero_flight.dart';
+import 'package:morphie/widgets/collection_hero/hero_sliver.dart'
     show RenderHeroSliver;
-import 'package:mornye/widgets/cross_extension_share_sheet.dart'
+import 'package:morphie/widgets/cross_extension_share_sheet.dart'
     show shareOriginOf;
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/expressive_pressable.dart' show PhonePressGive;
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/expressive_pressable.dart' show PhonePressGive;
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/top_bar_frost.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
 
 /// The longest side a cover is decoded at: larger pictures cost memory
 /// without showing more on any screen the app runs on.
@@ -598,8 +598,8 @@ class _CoverViewerState extends ConsumerState<CoverViewer>
         (velocity.dx * from.dx + velocity.dy * from.dy) / (distance * distance);
     _settle.animateWith(
       SpringSimulation(
-        context.isMornye
-            ? MornyeMotion.standardSpring
+        context.ismorphie
+            ? morphieMotion.standardSpring
             : MotionPace.spring(Springs.expressiveDefaultSpatial),
         1,
         0,
@@ -708,8 +708,8 @@ class _CoverViewerState extends ConsumerState<CoverViewer>
   }
 
   ThemeData _darkTheme(BuildContext context) {
-    if (context.isMornye) {
-      return MornyeTheme.fromContext(context, brightness: Brightness.dark);
+    if (context.ismorphie) {
+      return morphieTheme.fromContext(context, brightness: Brightness.dark);
     }
     final theme = Theme.of(context);
     if (theme.brightness == Brightness.dark) return theme;

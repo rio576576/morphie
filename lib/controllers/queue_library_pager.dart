@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/queue_library_refresh_policy.dart';
-import 'package:mornye/services/library_database.dart' show QueueLibraryCounts;
+import 'package:morphie/controllers/queue_library_refresh_policy.dart';
+import 'package:morphie/services/library_database.dart' show QueueLibraryCounts;
 
 typedef QueueLibraryPageScope = ({String filterMode, Object filters});
 

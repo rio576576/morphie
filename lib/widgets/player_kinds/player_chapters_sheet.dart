@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSheetChoiceRow;
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_choice_settle.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_choice_settle.dart';
 
 /// [chapter]'s title, or "Chapter n" when it has none.
 String playerChapterTitle(
@@ -32,7 +32,7 @@ Future<void> showPlayerChaptersSheet(BuildContext context) =>
         // As a page of a menu too it closes the whole sheet.
         onJumped: () => Navigator.of(sheetContext).pop(),
         // A computer's rows line up with the panel's title.
-        padding: sheetContext.isMornye && isDesktopPlatform
+        padding: sheetContext.ismorphie && isDesktopPlatform
             ? const EdgeInsets.fromLTRB(24, 0, 24, 16)
             : const EdgeInsets.fromLTRB(16, 0, 16, 16),
       ),
@@ -83,7 +83,7 @@ class _PlayerChaptersListState extends ConsumerState<PlayerChaptersList>
     });
     final current = _chosen ?? ref.watch(playerChapterIndexProvider);
     final l10n = context.l10n;
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       // A computer lists chapters as small rows: title, time, a check.
       return ListView.builder(
         key: const ValueKey('player-chapters-list'),

@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/extension_storage_service.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/services/extension_storage_service.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
 
 final unsecuredExtensionStorageProvider = FutureProvider.autoDispose<bool>(
   (ref) => ExtensionStorageService.isUnsecuredStorageEnabled(),
@@ -74,7 +74,7 @@ class ExtensionStorageSetting extends ConsumerStatefulWidget {
   const ExtensionStorageSetting({super.key, this.panel = false});
 
   /// Draws a checkbox with a 13 pt title and an 11 pt note, for the setup
-  /// panel of a Mornye computer, instead of a settings card.
+  /// panel of a morphie computer, instead of a settings card.
   final bool panel;
 
   @override

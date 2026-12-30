@@ -6,11 +6,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_squircle_border.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -28,11 +28,11 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          mornyeGlassLevelProvider.overrideWithValue(MornyeGlassLevel.frosted),
-          mornyeBlurEnabledProvider.overrideWithValue(true),
+          morphieGlassLevelProvider.overrideWithValue(morphieGlassLevel.frosted),
+          morphieBlurEnabledProvider.overrideWithValue(true),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark, glassClarity: 1),
+          theme: morphieTheme.build(Brightness.dark, glassClarity: 1),
           builder: (context, child) => RepaintBoundary(
             key: capture,
             child: MediaQuery(
@@ -48,24 +48,24 @@ void main() {
             body: Builder(
               builder: (context) => Center(
                 child: TextButton(
-                  onPressed: () => showMornyeContextMenu<void>(
+                  onPressed: () => showmorphieContextMenu<void>(
                     context: context,
                     anchor: anchor,
                     roundControl: round,
-                    builder: (context) => MornyeContextMenu(
+                    builder: (context) => morphieContextMenu(
                       groups: [
                         [
-                          MornyeMenuAction(
+                          morphieMenuAction(
                             icon: Icons.play_arrow,
                             label: 'Play',
                             onPressed: () => Navigator.pop(context),
                           ),
-                          MornyeMenuAction(
+                          morphieMenuAction(
                             icon: Icons.queue_music,
                             label: 'Add to queue',
                             onPressed: () {},
                           ),
-                          MornyeMenuAction(
+                          morphieMenuAction(
                             icon: Icons.album,
                             label: 'Go to album',
                             onPressed: () {},
@@ -87,19 +87,19 @@ void main() {
   }
 
   Rect visibleBounds(WidgetTester tester) {
-    final box = tester.renderObject<RenderBox>(find.byType(MornyeGlassPanel));
+    final box = tester.renderObject<RenderBox>(find.byType(morphieGlassPanel));
     return Rect.fromPoints(
       box.localToGlobal(Offset.zero),
       box.localToGlobal(box.size.bottomRight(Offset.zero)),
     );
   }
 
-  MornyeGlassPanel panel(WidgetTester tester) =>
-      tester.widget<MornyeGlassPanel>(find.byType(MornyeGlassPanel));
+  morphieGlassPanel panel(WidgetTester tester) =>
+      tester.widget<morphieGlassPanel>(find.byType(morphieGlassPanel));
 
   /// The box the menu keeps throughout its flight.
   Size resting(WidgetTester tester) =>
-      tester.renderObject<RenderBox>(find.byType(MornyeContextMenu)).size;
+      tester.renderObject<RenderBox>(find.byType(morphieContextMenu)).size;
 
   Future<Color> surfaceColor(WidgetTester tester, GlobalKey capture) async =>
       (await tester.runAsync(() async {
@@ -107,7 +107,7 @@ void main() {
           find.byKey(capture),
         );
         final menu = tester.renderObject<RenderBox>(
-          find.byType(MornyeGlassPanel),
+          find.byType(morphieGlassPanel),
         );
         final point = boundary.globalToLocal(
           menu.localToGlobal(Offset(12, menu.size.height / 2)),
@@ -150,10 +150,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       final flying = visibleBounds(tester);
       expect(flying.width, greaterThan(first.width));
-      expect(flying.width, lessThan(mornyeMenuWidth));
+      expect(flying.width, lessThan(morphieMenuWidth));
       expect(
         flying.height / resting(tester).height,
-        greaterThan(flying.width / mornyeMenuWidth),
+        greaterThan(flying.width / morphieMenuWidth),
         reason: 'the height runs ahead of the width',
       );
       expect(panel(tester).glassProgress, 1);
@@ -167,15 +167,15 @@ void main() {
       }
       expect(
         widest,
-        greaterThan(mornyeMenuWidth),
+        greaterThan(morphieMenuWidth),
         reason: 'the glass runs past its size',
       );
-      expect(widest, lessThan(mornyeMenuWidth * 1.04));
+      expect(widest, lessThan(morphieMenuWidth * 1.04));
       expect(panel(tester).glassProgress, 1);
       expect(tester.element(find.byType(BackdropFilter)), same(backdrop));
       await tester.pumpAndSettle();
       final resting_ = visibleBounds(tester);
-      expect(resting_.width, closeTo(mornyeMenuWidth, 0.01));
+      expect(resting_.width, closeTo(morphieMenuWidth, 0.01));
       expect(panel(tester).glassProgress, 1);
       final settledColor = await surfaceColor(tester, capture);
       // The material keeps its tint while it grows. Only the modal barrier
@@ -194,14 +194,14 @@ void main() {
           .widgetList<DecoratedBox>(find.byType(DecoratedBox))
           .map((w) => w.decoration)
           .whereType<ShapeDecoration>();
-      expect(shapes.any((d) => d.shape is MornyeSquircleBorder), isTrue);
+      expect(shapes.any((d) => d.shape is morphieSquircleBorder), isTrue);
       await tester.tap(find.text('Play'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 160));
       expect(panel(tester).glassProgress, 1);
       expect(tester.element(find.byType(BackdropFilter)), same(backdrop));
       await tester.pumpAndSettle();
-      expect(find.byType(MornyeContextMenu), findsNothing);
+      expect(find.byType(morphieContextMenu), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
@@ -211,11 +211,11 @@ void main() {
   ) async {
     await open(tester, const Rect.fromLTWH(325, 100, 44, 44), reduced: true);
     await tester.pump();
-    expect(visibleBounds(tester).width, mornyeMenuWidth);
+    expect(visibleBounds(tester).width, morphieMenuWidth);
     expect(panel(tester).glassProgress, 1);
     await tester.tap(find.text('Play'));
     await tester.pumpAndSettle();
-    expect(find.byType(MornyeContextMenu), findsNothing);
+    expect(find.byType(morphieContextMenu), findsNothing);
   });
 
   testWidgets('a menu with no round button to pour from grows from nothing', (
@@ -229,7 +229,7 @@ void main() {
         .widget<Visibility>(
           find
               .descendant(
-                of: find.byType(MornyeContextMenu),
+                of: find.byType(morphieContextMenu),
                 matching: find.byType(Visibility),
               )
               .first,
@@ -239,13 +239,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     expect(painted(), isTrue);
     final flying = visibleBounds(tester);
-    expect(flying.width, lessThan(mornyeMenuWidth));
+    expect(flying.width, lessThan(morphieMenuWidth));
     // It pours down from the control toward the menu's place under it.
     expect(flying.left, lessThanOrEqualTo(anchor.center.dx));
     expect(flying.right, greaterThanOrEqualTo(anchor.center.dx));
     expect(flying.top, greaterThanOrEqualTo(anchor.center.dy));
     await tester.pumpAndSettle();
-    expect(visibleBounds(tester).width, closeTo(mornyeMenuWidth, 0.01));
+    expect(visibleBounds(tester).width, closeTo(morphieMenuWidth, 0.01));
     await tester.tap(find.text('Play'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
@@ -259,9 +259,9 @@ void main() {
       round: false,
     );
     await tester.pump();
-    expect(visibleBounds(tester).width, mornyeMenuWidth);
+    expect(visibleBounds(tester).width, morphieMenuWidth);
     await tester.tap(find.text('Play'));
     await tester.pumpAndSettle();
-    expect(find.byType(MornyeContextMenu), findsNothing);
+    expect(find.byType(morphieContextMenu), findsNothing);
   });
 }

@@ -6,16 +6,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/player_underlay.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/screens/now_playing_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/player_underlay.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _page = Key('page');
@@ -187,7 +187,7 @@ void main() {
   testWidgets('under a sheet from the full player the player recedes', (
     tester,
   ) async {
-    const backend = MethodChannel('com.zarz.mornye/backend');
+    const backend = MethodChannel('com.zarz.morphie/backend');
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       backend,
       (_) async => null,

@@ -4,10 +4,10 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/services/backend/ffi_backend_transport.dart';
-import 'package:mornye/services/backend/native_backend_transport.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/services/backend/ffi_backend_transport.dart';
+import 'package:morphie/services/backend/native_backend_transport.dart';
+import 'package:morphie/services/backend/rust_ffi_backend.dart';
 
 class _Call {
   _Call(this.id, this.method, this.args, this.bytes);
@@ -411,13 +411,13 @@ void main() {
     test('prefers the environment override', () {
       expect(
         desktopBackendLibraryCandidates(
-          environment: {'MORNYE_DESKTOP_LIB': '/dev/libmornye_desktop.dylib'},
+          environment: {'morphie_DESKTOP_LIB': '/dev/libmorphie_desktop.dylib'},
           operatingSystem: 'macos',
-          executable: '/Applications/Mornye.app/Contents/MacOS/Mornye',
+          executable: '/Applications/morphie.app/Contents/MacOS/morphie',
         ),
         [
-          '/dev/libmornye_desktop.dylib',
-          '/Applications/Mornye.app/Contents/Frameworks/libmornye_desktop.dylib',
+          '/dev/libmorphie_desktop.dylib',
+          '/Applications/morphie.app/Contents/Frameworks/libmorphie_desktop.dylib',
         ],
       );
     });
@@ -427,17 +427,17 @@ void main() {
         desktopBackendLibraryCandidates(
           environment: const {},
           operatingSystem: 'windows',
-          executable: r'C:\Program Files\Mornye\mornye.exe',
+          executable: r'C:\Program Files\morphie\morphie.exe',
         ),
-        [r'C:\Program Files\Mornye\mornye_desktop.dll'],
+        [r'C:\Program Files\morphie\morphie_desktop.dll'],
       );
       expect(
         desktopBackendLibraryCandidates(
           environment: const {},
           operatingSystem: 'linux',
-          executable: '/opt/mornye/mornye',
+          executable: '/opt/morphie/morphie',
         ),
-        ['/opt/mornye/lib/libmornye_desktop.so'],
+        ['/opt/morphie/lib/libmorphie_desktop.so'],
       );
     });
   });

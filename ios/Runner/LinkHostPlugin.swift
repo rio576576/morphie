@@ -1,7 +1,7 @@
 import Flutter
-import MornyeBackend
+import morphieBackend
 
-/// Carries the `link*` calls and events of the phone's own Mornye Link
+/// Carries the `link*` calls and events of the phone's own morphie Link
 /// server (`LinkBridge`), used while "Share with other phones" is on, on the
 /// channels Android's plugin uses. Dart decides when the server runs and
 /// advertises it through Bonjour, so no multicast entitlement is needed.
@@ -11,7 +11,7 @@ final class LinkHostPlugin: NSObject, FlutterStreamHandler {
     // Concurrent, so a slow catalog load or server start does not hold back
     // the replies other phones are waiting for.
     private let queue = DispatchQueue(
-        label: "com.zarz.mornye.link",
+        label: "com.zarz.morphie.link",
         qos: .userInitiated,
         attributes: .concurrent
     )
@@ -22,8 +22,8 @@ final class LinkHostPlugin: NSObject, FlutterStreamHandler {
     private var sink: FlutterEventSink?
 
     init(messenger: FlutterBinaryMessenger) {
-        methods = FlutterMethodChannel(name: "com.zarz.mornye/link", binaryMessenger: messenger)
-        events = FlutterEventChannel(name: "com.zarz.mornye/link/events", binaryMessenger: messenger)
+        methods = FlutterMethodChannel(name: "com.zarz.morphie/link", binaryMessenger: messenger)
+        events = FlutterEventChannel(name: "com.zarz.morphie/link/events", binaryMessenger: messenger)
         super.init()
         methods.setMethodCallHandler { [weak self] call, result in
             self?.handle(call, result: result)

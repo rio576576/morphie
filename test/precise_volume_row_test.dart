@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/playback_settings_page.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/settings_part_page.dart';

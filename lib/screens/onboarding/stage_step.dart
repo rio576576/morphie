@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/onboarding_stage.dart';
-import 'package:mornye/screens/onboarding/onboarding_words.dart';
-import 'package:mornye/theme/material_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_words.dart';
+import 'package:morphie/theme/material_motion.dart';
 
 /// One page of a flow on the stage: its colours, its words, its picture and
 /// how it comes in over the page before.

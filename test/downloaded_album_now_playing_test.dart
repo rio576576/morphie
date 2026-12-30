@@ -5,25 +5,25 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/providers/album_gap_fill_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_track_tile.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/album_track_time.dart';
+import 'package:morphie/providers/album_gap_fill_provider.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/downloaded_album_screen.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/album_track_tile.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/song_row_tap.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/app_icon_finder.dart';
@@ -39,12 +39,12 @@ class _History extends DownloadHistoryNotifier {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'desktop album format and duration follow Library preferences ($mornye)',
+      'desktop album format and duration follow Library preferences ($morphie)',
       (tester) => _rowsFollowPlayback(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         tapPlays: false,
         desktop: true,
       ),
@@ -52,9 +52,9 @@ void main() {
     for (final tapPlays in [false, true]) {
       testWidgets(
         'downloaded album rows follow playback '
-        '(mornye: $mornye, tapPlays: $tapPlays)',
+        '(morphie: $morphie, tapPlays: $tapPlays)',
         (tester) =>
-            _rowsFollowPlayback(tester, mornye: mornye, tapPlays: tapPlays),
+            _rowsFollowPlayback(tester, morphie: morphie, tapPlays: tapPlays),
       );
     }
   }
@@ -62,7 +62,7 @@ void main() {
 
 Future<void> _rowsFollowPlayback(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required bool tapPlays,
   bool desktop = false,
 }) async {
@@ -73,7 +73,7 @@ Future<void> _rowsFollowPlayback(
   // row_player_test.dart. A phone on its side does not.
   tester.view.physicalSize = desktop
       ? const Size(1200, 1200)
-      : mornye
+      : morphie
       ? const Size(430, 1200)
       : const Size(900, 430);
   tester.view.devicePixelRatio = 1;
@@ -132,7 +132,7 @@ Future<void> _rowsFollowPlayback(
         playbackLoadingProvider.overrideWith((ref) => false),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const DownloadedAlbumScreen(
@@ -215,8 +215,8 @@ Future<void> _rowsFollowPlayback(
   expect(rowText(credit), findsOneWidget);
   expect(tester.widget<AlbumTrackTile>(row('Second')).isCurrent, isTrue);
   expect(tester.widget<AlbumTrackTile>(row('First')).isCurrent, isFalse);
-  // A Mornye phone row shows a More glyph in place of the play button.
-  final rowGlyph = tapPlays || mornye ? findsNothing : findsOneWidget;
+  // A morphie phone row shows a More glyph in place of the play button.
+  final rowGlyph = tapPlays || morphie ? findsNothing : findsOneWidget;
   expect(
     find.descendant(of: row('Second'), matching: findByTooltip('Pause')),
     rowGlyph,
@@ -228,7 +228,7 @@ Future<void> _rowsFollowPlayback(
   // A tap plays, so each row's button opens the details instead.
   expect(
     findByTooltip('Show details'),
-    tapPlays && !mornye ? findsNWidgets(2) : findsNothing,
+    tapPlays && !morphie ? findsNWidgets(2) : findsNothing,
   );
   expect(
     find.descendant(
@@ -240,17 +240,17 @@ Future<void> _rowsFollowPlayback(
   expect(
     find.descendant(
       of: row('Second'),
-      matching: findAppIcon(mornye ? CupertinoIcons.pause_fill : Icons.pause),
+      matching: findAppIcon(morphie ? CupertinoIcons.pause_fill : Icons.pause),
     ),
     rowGlyph,
   );
-  if (!mornye) return;
+  if (!morphie) return;
   // Its menu offers Pause for the playing row.
   await tester.tap(
     find.descendant(of: row('Second'), matching: findByTooltip('Show menu')),
   );
   await pumpFrames(tester);
-  final menu = find.byType(MornyeContextMenu);
+  final menu = find.byType(morphieContextMenu);
   expect(find.descendant(of: menu, matching: find.text('Pause')), findsOne);
   expect(find.descendant(of: menu, matching: find.text('Play')), findsNothing);
 }

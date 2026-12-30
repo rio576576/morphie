@@ -58,7 +58,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
         : () => _performSearch(_urlController.text.trim());
 
     // A computer says it in a short gray line, with Retry as a capsule.
-    if (searchMornyeDesktop(context)) {
+    if (searchmorphieDesktop(context)) {
       final (title, message) = isRateLimit
           ? (l10n.errorRateLimited, l10n.errorRateLimitedMessage)
           : isUrlNotRecognized
@@ -97,7 +97,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
     if (isUrlNotRecognized) {
       return AppContentCard(
         elevation: 0,
-        mornyeSurface: false,
+        morphieSurface: false,
         // Matches ErrorCard: a solid container with its paired on-color.
         color: colorScheme.errorContainer,
         shape: RoundedRectangleBorder(
@@ -161,7 +161,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
     final emptyTitle = filter == 'track'
         ? context.l10n.errorNoTracksFound
         : context.l10n.searchNoResults;
-    if (searchMornyeDesktop(context)) {
+    if (searchmorphieDesktop(context)) {
       return _SearchDesktopNotice(
         key: const ValueKey('search-desktop-empty'),
         title: emptyTitle,
@@ -365,7 +365,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
 
     // A computer sets collections as flat rows under 15 pt headings and the
     // songs as the song table.
-    if (searchMornyeDesktop(context)) {
+    if (searchmorphieDesktop(context)) {
       for (final (sorted, kind, title, open) in collections) {
         if (sorted.isEmpty) continue;
         slivers
@@ -500,7 +500,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
       if (error != null)
         SliverToBoxAdapter(
           child: Padding(
-            padding: searchMornyeDesktop(context)
+            padding: searchmorphieDesktop(context)
                 ? const EdgeInsets.only(top: 72, bottom: 24)
                 : const EdgeInsets.symmetric(horizontal: 16),
             child: _buildErrorWidget(error, colorScheme),
@@ -580,7 +580,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
   }) {
     // Material result groups are grouped rows, on the settings group tier.
     final sectionColor = colorScheme.surfaceContainer;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final plain = _plainSearchRows(context);
     // A column's sides are inset once, around both columns.
     final inset = inColumn ? 0.0 : homeContentInset(context);
@@ -650,7 +650,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
                 ),
               );
             }
-            if (mornye) {
+            if (morphie) {
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Material(
@@ -696,20 +696,20 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
   }
 
   /// Sort, then the [viewToggle] when given. Material groups them as Library
-  /// pages do; Mornye keeps a text Sort and an icon button.
+  /// pages do; morphie keeps a text Sort and an icon button.
   List<Widget> _buildSearchResultTools(
     ColorScheme colorScheme, {
     required bool showSortButton,
     ToolButton? viewToggle,
   }) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final sorted = _searchSortOption != HomeSearchSortOption.defaultOrder;
     final sortLabel = sorted
         ? _sortOptionLabel(_searchSortOption)
         : context.l10n.libraryFilterSort;
     // A computer sets Sort as small gray text that opens a compact menu, and
     // the view switch as a gray glyph, neither with a tooltip.
-    if (searchMornyeDesktop(context)) {
+    if (searchmorphieDesktop(context)) {
       return [
         if (showSortButton)
           Builder(
@@ -734,7 +734,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
       ];
     }
     return [
-      if (!mornye && (showSortButton || viewToggle != null))
+      if (!morphie && (showSortButton || viewToggle != null))
         ToolButtonGroup(
           tools: [
             if (showSortButton)
@@ -747,7 +747,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
           ],
         ),
       // Keeps ExpressiveButton's 48dp minimum touch target.
-      if (mornye && showSortButton)
+      if (morphie && showSortButton)
         ExpressiveButton(
           text: true,
           onPressed: () => _showSortOptions(colorScheme),
@@ -763,7 +763,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
             ),
           ),
         ),
-      if (mornye && viewToggle != null)
+      if (morphie && viewToggle != null)
         AppIconButton(
           tooltip: viewToggle.tooltip,
           icon: IconTheme(
@@ -786,8 +786,8 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
     bool first = false,
     double? inset,
   }) {
-    final mornye = context.isMornye;
-    if (searchMornyeDesktop(context)) {
+    final morphie = context.ismorphie;
+    if (searchmorphieDesktop(context)) {
       return SliverToBoxAdapter(
         child: _SearchDesktopHeading(
           title: title,
@@ -806,7 +806,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
       );
     }
     // The title and chevron both open the section's complete results.
-    if (mornye && onShowAll != null) {
+    if (morphie && onShowAll != null) {
       return SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(
@@ -906,7 +906,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
       child: Padding(
         // Aligned with the clamped result list below on wide screens.
         padding:
-            (mornye
+            (morphie
                     ? const EdgeInsetsDirectional.fromSTEB(20, 16, 12, 10)
                     : const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 8))
                 .add(
@@ -917,7 +917,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
             Expanded(
               child: Text(
                 title,
-                style: mornye
+                style: morphie
                     ? Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
@@ -1099,11 +1099,11 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
     Widget filterChip(String id, String label, {IconData? icon}) {
       void select() => _selectSearchFilter(id);
 
-      return context.isMornye
-          ? MornyeFilterChip(
+      return context.ismorphie
+          ? morphieFilterChip(
               label: label,
               selected: selectedFilter == id,
-              icon: icon == null ? null : mornyeIconFor(icon),
+              icon: icon == null ? null : morphieIconFor(icon),
               onTap: select,
             )
           : AppChoiceChip(
@@ -1138,7 +1138,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal:
-            (context.isMornye && !isDesktopPlatform ? mornyePageMargin() : 16) +
+            (context.ismorphie && !isDesktopPlatform ? morphiePageMargin() : 16) +
             homeContentInset(context),
       ),
       child: tools == null
@@ -1197,13 +1197,13 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
                 label: context.l10n.libraryFilterTitle,
                 icon: CupertinoIcons.line_horizontal_3_decrease,
                 onPressed: () async {
-                  final selected = await showMornyeContextMenu<String>(
+                  final selected = await showmorphieContextMenu<String>(
                     context: buttonContext,
-                    builder: (menuContext) => MornyeContextMenu(
+                    builder: (menuContext) => morphieContextMenu(
                       dense: true,
                       groups: [
                         [
-                          MornyeMenuAction(
+                          morphieMenuAction(
                             icon: null,
                             label: context.l10n.historyFilterAll,
                             selected: selectedFilter == 'all',
@@ -1214,10 +1214,10 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
                                 canonicalExtensionSearchFilterId(filter.id) !=
                                 'all',
                           ))
-                            MornyeMenuAction(
+                            morphieMenuAction(
                               icon: filter.icon == null
                                   ? null
-                                  : mornyeIconFor(_getFilterIcon(filter.icon!)),
+                                  : morphieIconFor(_getFilterIcon(filter.icon!)),
                               label: _searchFilterLabel(filter),
                               selected: selectedFilter == filter.id,
                               onPressed: () =>
@@ -1289,7 +1289,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
     final hasText = _urlController.text.isNotEmpty;
     // Material keeps the resting field clean; import and paste appear once
     // it is focused.
-    final showInputActions = context.isMornye || _searchFocusNode.hasFocus;
+    final showInputActions = context.ismorphie || _searchFocusNode.hasFocus;
 
     final searchingLibrary = _searchingLibrary;
     final compact = _compactSearchField;
@@ -1378,7 +1378,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
     );
   }
 
-  /// Identifies a song nearby; searches for it when it is not in Mornye.
+  /// Identifies a song nearby; searches for it when it is not in morphie.
   Future<void> _openMusicRecognition() async {
     _searchFocusNode.unfocus();
     final query = await openMusicRecognition(

@@ -3,9 +3,9 @@ import 'dart:math';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/scrobbling/scrobble_listening.dart';
-import 'package:mornye/services/scrobbling/scrobble_store.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/scrobbling/scrobble_listening.dart';
+import 'package:morphie/services/scrobbling/scrobble_store.dart';
 
 enum ScrobbleProblem {
   connection,

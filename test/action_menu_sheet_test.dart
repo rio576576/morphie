@@ -1,17 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/song_action_sheet.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_menu_button.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/song_action_sheet.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -28,7 +28,7 @@ void main() {
     required List<List<ContextMenuAction>> groups,
     List<ContextMenuAction> quickActions = const [],
     Size size = _phone,
-    bool mornye = false,
+    bool morphie = false,
     String? title,
   }) async {
     tester.view
@@ -40,7 +40,7 @@ void main() {
       ProviderScope(
         overrides: [settingsProvider.overrideWith(FixedSettingsNotifier.new)],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
           home: Scaffold(
             body: Align(
               alignment: Alignment.topRight,
@@ -234,16 +234,16 @@ void main() {
     expect(find.text('Play next'), findsOneWidget);
   });
 
-  testWidgets('a Mornye phone keeps its own menu', (tester) async {
+  testWidgets('a morphie phone keeps its own menu', (tester) async {
     await pumpMenu(
       tester,
-      mornye: true,
+      morphie: true,
       groups: [
         [action('Play next')],
       ],
     );
     expect(find.byType(SongActionSheet), findsNothing);
-    expect(find.byType(MornyeContextMenu), findsOneWidget);
+    expect(find.byType(morphieContextMenu), findsOneWidget);
   });
 
   /// Pumps [build]'s control at the top of a Material page of [size].

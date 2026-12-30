@@ -1,20 +1,20 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// Which sections a style's Home has, and how a move among them is saved.
 @immutable
 class HomeArrangement {
   const HomeArrangement({
-    required this.mornye,
+    required this.morphie,
     required this.stage,
     required this.player,
     required this.radio,
   });
 
-  final bool mornye;
+  final bool morphie;
 
   /// Home leads with the stage of Top Picks: the Material Home anywhere but
   /// on TV.
@@ -25,7 +25,7 @@ class HomeArrangement {
   final bool radio;
 
   bool available(HomeSection section) => section.availableIn(
-    mornye: mornye,
+    morphie: morphie,
     player: player,
     radio: radio,
     desktop: isDesktopPlatform,
@@ -34,7 +34,7 @@ class HomeArrangement {
 
   /// A computer keeps the Shortcuts beside the greeting, where they are only
   /// shown or hidden.
-  bool get keepsShortcuts => isDesktopPlatform && !mornye;
+  bool get keepsShortcuts => isDesktopPlatform && !morphie;
 
   List<HomeSection> sectionsOf(HomeLayout layout) =>
       stage ? layout.stageSections : layout.sections;
@@ -67,13 +67,13 @@ class HomeArrangement {
   @override
   bool operator ==(Object other) =>
       other is HomeArrangement &&
-      mornye == other.mornye &&
+      morphie == other.morphie &&
       stage == other.stage &&
       player == other.player &&
       radio == other.radio;
 
   @override
-  int get hashCode => Object.hash(mornye, stage, player, radio);
+  int get hashCode => Object.hash(morphie, stage, player, radio);
 }
 
 /// [stage] as in [HomeArrangement.stage]: the mixes then are the Top Picks.

@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/recognition/recognition_parts.dart';
-import 'package:mornye/screens/recognition/recognition_stage.dart';
-import 'package:mornye/widgets/desktop/control_cursor.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/recognition/recognition_parts.dart';
+import 'package:morphie/screens/recognition/recognition_stage.dart';
+import 'package:morphie/widgets/desktop/control_cursor.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart'
     show isContextMenuKey;
 
 /// A colour of the page that follows what lies under it.

@@ -1,8 +1,8 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// An iOS-style slider: a thin rounded track and a white shadowed knob.
 ///
@@ -10,8 +10,8 @@ import 'package:mornye/utils/desktop_platform.dart';
 /// inside the range (gain, balance) and the slider can stand [vertical], with
 /// [min] at the bottom. A vertical slider only claims vertical drags, so a
 /// row of them still scrolls sideways.
-class MornyeLevelSlider extends StatelessWidget {
-  const MornyeLevelSlider({
+class morphieLevelSlider extends StatelessWidget {
+  const morphieLevelSlider({
     super.key,
     required this.value,
     required this.onChanged,
@@ -172,7 +172,7 @@ class _LevelPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final r = knobRadius;
-    const t = MornyeLevelSlider._trackThickness;
+    const t = morphieLevelSlider._trackThickness;
     final length = (vertical ? size.height : size.width) - r * 2;
     Offset at(double f) => vertical
         ? Offset(size.width / 2, r + (1 - f) * length)

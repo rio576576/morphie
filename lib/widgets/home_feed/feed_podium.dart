@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/widgets/home_feed/feed_host.dart';
-import 'package:mornye/widgets/home_feed/feed_songs.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/widgets/home_feed/feed_host.dart';
+import 'package:morphie/widgets/home_feed/feed_songs.dart';
 
 /// The first three of a chart, or of songs chosen for someone, over the rows
 /// of the others: the first one large, the second and the third beside each

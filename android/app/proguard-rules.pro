@@ -11,11 +11,11 @@
 # UniFFI/JNA resolves FFI methods and structure fields by their generated names.
 # Preserve JNA runtime internals and the generated Rust FFI bridge surface.
 -keep class com.sun.jna.** { *; }
--keep class com.mornye.backend.UniffiLib { *; }
--keep class com.mornye.backend.UniffiLib$* { *; }
--keep class com.mornye.backend.* implements com.sun.jna.Structure$ByValue { *; }
--keep class com.mornye.backend.* extends com.sun.jna.Structure { *; }
--keep class com.mornye.backend.* implements com.sun.jna.Callback { *; }
+-keep class com.morphie.backend.UniffiLib { *; }
+-keep class com.morphie.backend.UniffiLib$* { *; }
+-keep class com.morphie.backend.* implements com.sun.jna.Structure$ByValue { *; }
+-keep class com.morphie.backend.* extends com.sun.jna.Structure { *; }
+-keep class com.morphie.backend.* implements com.sun.jna.Callback { *; }
 # JNA's desktop AWT helpers are unavailable and unused on Android.
 # https://github.com/java-native-access/jna/blob/master/www/FrequentlyAskedQuestions.md#jna-on-android
 -dontwarn java.awt.Component
@@ -45,13 +45,13 @@
 # Android instantiates these components from the manifest. Preserve only their
 # names and constructors; normal reachability can now shrink/optimize helpers,
 # coroutine state machines, and unused members in the rest of the app package.
--keep,allowoptimization class com.zarz.mornye.MainActivity {
+-keep,allowoptimization class com.zarz.morphie.MainActivity {
     public <init>();
 }
--keep,allowoptimization class com.zarz.mornye.DownloadService {
+-keep,allowoptimization class com.zarz.morphie.DownloadService {
     public <init>();
 }
--keep,allowoptimization class com.zarz.mornye.DownloadQueueWidgetProvider {
+-keep,allowoptimization class com.zarz.morphie.DownloadQueueWidgetProvider {
     public <init>();
 }
 
@@ -61,7 +61,7 @@
 }
 
 # Flutter's fragment builders instantiate this class through reflection.
--keep,allowoptimization class com.zarz.mornye.MainActivity$ImpellerAwareFlutterFragment {
+-keep,allowoptimization class com.zarz.morphie.MainActivity$ImpellerAwareFlutterFragment {
     public <init>();
 }
 

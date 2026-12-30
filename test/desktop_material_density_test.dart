@@ -1,25 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 void main() {
   setUp(() => debugDesktopPlatformOverride = true);
   tearDown(() => debugDesktopPlatformOverride = null);
 
-  Widget app({required bool mornye, required Widget child}) => MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+  Widget app({required bool morphie, required Widget child}) => MaterialApp(
+    theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -50,12 +50,12 @@ void main() {
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       late double inset;
       late double rowHeight;
       await tester.pumpWidget(
         app(
-          mornye: mornye,
+          morphie: morphie,
           child: Builder(
             builder: (context) {
               inset = wideListInset(context);
@@ -69,12 +69,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         inset,
-        mornye
+        morphie
             ? (1920 - desktopContentMaxWidth) / 2
             : (1920 - desktopMaterialContentMaxWidth) / 2,
-        reason: 'Mornye=$mornye',
+        reason: 'morphie=$morphie',
       );
-      expect(rowHeight, mornye ? 40 : 44, reason: 'Mornye=$mornye');
+      expect(rowHeight, morphie ? 40 : 44, reason: 'morphie=$morphie');
     }
   });
 
@@ -85,7 +85,7 @@ void main() {
       debugDesktopPlatformOverride = desktop;
       await tester.pumpWidget(
         app(
-          mornye: false,
+          morphie: false,
           child: SettingsGroup(
             children: [
               SettingsItem(
@@ -141,7 +141,7 @@ void main() {
 
     for (final desktop in [true, false]) {
       debugDesktopPlatformOverride = desktop;
-      await tester.pumpWidget(app(mornye: false, child: bar()));
+      await tester.pumpWidget(app(morphie: false, child: bar()));
       await tester.pumpAndSettle();
       final buttons = find.byType(SelectionActionButton);
       final first = tester.getRect(buttons.at(0));
@@ -175,12 +175,12 @@ void main() {
     }
   });
 
-  testWidgets('a Mornye computer spaces a tab title as the reference app', (
+  testWidgets('a morphie computer spaces a tab title as the reference app', (
     tester,
   ) async {
     await tester.pumpWidget(
       app(
-        mornye: true,
+        morphie: true,
         child: const CustomScrollView(
           slivers: [AppSliverHeader.tabRoot(title: 'Home')],
         ),
@@ -201,7 +201,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         app(
-          mornye: false,
+          morphie: false,
           child: Builder(
             builder: (context) => TextButton(
               onPressed: () => Navigator.of(context).push(

@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/playlist_order_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/playlist_order_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 UserPlaylistCollection _playlist(String id, int day) => UserPlaylistCollection(

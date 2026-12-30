@@ -2,11 +2,11 @@ import 'package:audio_session/audio_session.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/rewind_music.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/rewind_music.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/rewind_sounds.dart';

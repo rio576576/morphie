@@ -8,23 +8,23 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show contextMenuOriginOf;
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/radio/radio_services.dart';
-import 'package:mornye/widgets/radio/radio_station_logo.dart';
-import 'package:mornye/widgets/radio/radio_station_tile.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/radio/radio_services.dart';
+import 'package:morphie/widgets/radio/radio_station_logo.dart';
+import 'package:morphie/widgets/radio/radio_station_tile.dart';
+import 'package:morphie/widgets/shelf_tile_ink.dart';
 
 /// The stations of [stations] and the [guests] that are not among them, the
 /// guests first: what the dial turns through.
@@ -638,7 +638,7 @@ class _DialLogo extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final playback = ref.watch(radioStationPlaybackProvider(station.id));
     final radius = BorderRadius.circular(
-      size * (context.isMornye ? 0.1 : 0.235),
+      size * (context.ismorphie ? 0.1 : 0.235),
     );
     final logo = PhonePressable(
       builder: (context, pressed) => ShelfTileInk(
@@ -721,8 +721,8 @@ class _PlayBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
-    final foreground = mornye ? Colors.white : colors.onPrimaryContainer;
+    final morphie = context.ismorphie;
+    final foreground = morphie ? Colors.white : colors.onPrimaryContainer;
     final motion = AppMotion.spatial(
       context,
       const AppMotionSpec(Duration(milliseconds: 200), Curves.easeOut),
@@ -737,17 +737,17 @@ class _PlayBadge extends StatelessWidget {
           height: _size,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: mornye
+            color: morphie
                 ? Colors.black.withValues(alpha: 0.55)
                 : colors.primaryContainer,
-            borderRadius: BorderRadius.circular(mornye ? _size / 2 : 16),
+            borderRadius: BorderRadius.circular(morphie ? _size / 2 : 16),
           ),
           child: loading
               ? AppLoadingIndicator(size: 24, color: foreground)
               : AppIcon.adaptive(
                   // What it turned into, while it leaves.
                   playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                  size: mornye ? 22 : 28,
+                  size: morphie ? 22 : 28,
                   color: foreground,
                 ),
         ),
@@ -776,7 +776,7 @@ class _StationLines extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final playback = ref.watch(radioStationPlaybackProvider(station.id));
     final favorite = ref.watch(
       radioProvider.select((state) => state.isFavorite(station.id)),
@@ -790,7 +790,7 @@ class _StationLines extends ConsumerWidget {
         ? l10n.playerLiveConnecting
         : onAir ?? radioStationDetails(context, station);
     final name = theme.textTheme.headlineSmall?.copyWith(
-      fontSize: mornye ? 24 : 26,
+      fontSize: morphie ? 24 : 26,
       height: 1.2,
       fontWeight: FontWeight.w700,
       color: colors.onSurface,
@@ -1087,7 +1087,7 @@ class RadioTunerSkeleton extends StatelessWidget {
               SkeletonBox(
                 width: size,
                 height: size,
-                borderRadius: size * (context.isMornye ? 0.1 : 0.235),
+                borderRadius: size * (context.ismorphie ? 0.1 : 0.235),
               ),
               const SizedBox(height: 20),
               const SkeletonBox(width: 180, height: 24, borderRadius: 8),

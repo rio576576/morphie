@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/autoplay_history.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/music_player_service.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/app_state_database.dart';
+import 'package:morphie/services/autoplay_history.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/music_player_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'support/music_player_automix_harness.dart';

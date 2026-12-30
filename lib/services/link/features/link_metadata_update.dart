@@ -1,20 +1,20 @@
 import 'dart:async';
 
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/link/features/link_track_refs.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart'
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/services/link/features/link_track_refs.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_protocol.dart'
     show linkFileLyricsText;
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/network_library_scanner.dart'
+import 'package:morphie/services/metadata_persistence_service.dart';
+import 'package:morphie/services/network_library_scanner.dart'
     show networkLibraryRow;
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/playback_metadata.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/utils/file_access.dart' show fileExists;
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/playback_metadata.dart';
+import 'package:morphie/services/source_metadata_events.dart';
+import 'package:morphie/utils/file_access.dart' show fileExists;
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('LinkMetadata');
 

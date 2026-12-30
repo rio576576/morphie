@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/stream_gateway.dart';
-import 'package:mornye/services/streaming/icy.dart';
-import 'package:mornye/services/streaming/open_http.dart';
-import 'package:mornye/services/streaming/stream_playlist.dart';
-import 'package:mornye/services/streaming/stream_relay.dart';
-import 'package:mornye/services/streaming/stream_resolver.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/music_player_runtime.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/stream_gateway.dart';
+import 'package:morphie/services/streaming/icy.dart';
+import 'package:morphie/services/streaming/open_http.dart';
+import 'package:morphie/services/streaming/stream_playlist.dart';
+import 'package:morphie/services/streaming/stream_relay.dart';
+import 'package:morphie/services/streaming/stream_resolver.dart';
 
 /// What a station link turned out to be, for the screen that adds one.
 sealed class StreamProbe {

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/update_progress_notifications.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/services/update_progress_notifications.dart';
 
 /// One user-started operation, from confirmation until the current file and
 /// any database writes have finished. Waiting for a review is a separate step.

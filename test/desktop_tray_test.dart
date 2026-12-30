@@ -5,20 +5,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/outside/notice.dart';
-import 'package:mornye/services/outside/notice_pictures.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_tray.dart';
-import 'package:mornye/widgets/desktop/desktop_tray_card.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/outside/notice.dart';
+import 'package:morphie/services/outside/notice_pictures.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_tray.dart';
+import 'package:morphie/widgets/desktop/desktop_tray_card.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -85,7 +85,7 @@ void main() {
       overrides: [settingsProvider.overrideWith(() => FixedSettingsNotifier())],
     );
     final menu = desktopTrayMenu(container.read(desktopTrayProvider), l10n);
-    expect(menu['show'], l10n.desktopShowMornye);
+    expect(menu['show'], l10n.desktopShowmorphie);
     expect(menu['downloads'], l10n.libraryDownloads);
     expect(menu['quit'], l10n.updateQuitApp);
     expect(menu['hide'], isFalse);
@@ -168,7 +168,7 @@ void main() {
       _state(behavior: DesktopCloseBehavior.quit, playing: true),
     );
     expect(quit['hide'], isFalse);
-    expect(quit['show'], l10n.desktopShowMornye);
+    expect(quit['show'], l10n.desktopShowmorphie);
     expect(menu(_state(behavior: DesktopCloseBehavior.always))['hide'], isTrue);
     expect(menu(_state(playing: true))['hide'], isTrue);
     expect(menu(_state(downloading: true))['hide'], isTrue);
@@ -327,7 +327,7 @@ void main() {
   testWidgets('the Dock menu controls the player without the menu bar item', (
     tester,
   ) async {
-    const channel = MethodChannel('com.zarz.mornye/window');
+    const channel = MethodChannel('com.zarz.morphie/window');
     final messenger = tester.binding.defaultBinaryMessenger;
     final sent = <MethodCall>[];
     final player = _Player();
@@ -399,7 +399,7 @@ void main() {
   testWidgets('native menu controls the current player and opens Downloads', (
     tester,
   ) async {
-    const channel = MethodChannel('com.zarz.mornye/window');
+    const channel = MethodChannel('com.zarz.morphie/window');
     final messenger = tester.binding.defaultBinaryMessenger;
     final menus = <Map<Object?, Object?>>[];
     final player = _Player();
@@ -473,7 +473,7 @@ void main() {
   testWidgets('the menu gets a drawn card, whose buttons reach the player', (
     tester,
   ) async {
-    const channel = MethodChannel('com.zarz.mornye/window');
+    const channel = MethodChannel('com.zarz.morphie/window');
     const codec = StandardMethodCodec();
     final messenger = tester.binding.defaultBinaryMessenger;
     SharedPreferences.setMockInitialValues({});

@@ -2,24 +2,24 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/artist_picture_provider.dart';
-import 'package:mornye/providers/collection_track_sort_provider.dart';
-import 'package:mornye/providers/library_artist_songs_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_hero/collection_collage.dart';
-import 'package:mornye/widgets/collection_hero/collection_hero.dart';
-import 'package:mornye/widgets/collection_hero/cover_collage.dart';
-import 'package:mornye/widgets/library_mix_cover.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/artist_picture_provider.dart';
+import 'package:morphie/providers/collection_track_sort_provider.dart';
+import 'package:morphie/providers/library_artist_songs_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_genres_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/utils/cover_art_utils.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/collection_hero/collection_collage.dart';
+import 'package:morphie/widgets/collection_hero/collection_hero.dart';
+import 'package:morphie/widgets/collection_hero/cover_collage.dart';
+import 'package:morphie/widgets/library_mix_cover.dart';
 
 /// A tile that opens a page with several covers. A finger that rests on it
 /// starts what the page does first: its songs, the covers of its header at

@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.Activity
 import android.content.Context
@@ -35,7 +35,7 @@ class CodeScannerPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCall
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
-        channel = MethodChannel(binding.binaryMessenger, "com.zarz.mornye/scanner")
+        channel = MethodChannel(binding.binaryMessenger, "com.zarz.morphie/scanner")
         channel.setMethodCallHandler(this)
     }
 

@@ -1,8 +1,8 @@
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 
 /// Where the song is on its line, 0 to 1. It follows playback as reported,
 /// and glides when the song jumps: a restart, the next song, a tapped lyric.
@@ -81,7 +81,7 @@ class PlaceGlide extends ChangeNotifier {
     // A line can be hidden or motion reduced between position reports.
     // Discard the old offset before the line is shown again.
     if (!glides && !_clock.isAnimating) return;
-    if (!live || MaterialMotionScope.reduced(context) || context.isMornye) {
+    if (!live || MaterialMotionScope.reduced(context) || context.ismorphie) {
       _clock.stop();
       return;
     }

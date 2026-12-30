@@ -4,10 +4,10 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/semantics.dart' show SemanticsProperties;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/stage_glyphs.dart';
-import 'package:mornye/widgets/cover_poster.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/stage_glyphs.dart';
+import 'package:morphie/widgets/cover_poster.dart';
 
 part 'home_places_painter.dart';
 

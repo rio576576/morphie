@@ -7,16 +7,16 @@
 #include <vector>
 
 // Keep the embedder's C handle distinct from the FlutterEngine ObjC class.
-#define FLUTTER_API_SYMBOL_PREFIX Mornye
+#define FLUTTER_API_SYMBOL_PREFIX morphie
 #include "embedder.h"
 #undef FLUTTER_API_SYMBOL_PREFIX
 
-// Flutter #175041, Mornye #1116. The macOS bridge chooses a root from
+// Flutter #175041, morphie #1116. The macOS bridge chooses a root from
 // its first batch. An orphan (e.g. an overlay without its traversal
 // parent) can become that root and later be reparented despite having
 // no parent. Only pass the tree reachable from Flutter's real root, 0.
 // Retain IDs only. The engine owns every pointer in an update.
-class MornyeSemantics {
+class morphieSemantics {
  public:
   void Reset() { children_.clear(); }
 

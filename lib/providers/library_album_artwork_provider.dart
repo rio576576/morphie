@@ -3,15 +3,15 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/library_album_artwork.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/player_motion_artwork_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/library_album_artwork.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/motion_artwork_store.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('AlbumArtwork');
 

@@ -1,12 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/link_pairing/desk/desk_pairing_page.dart';
-import 'package:mornye/screens/link_pairing/desk/desk_pairing_scene.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/features/link_paired_songs.dart';
-import 'package:mornye/services/link/link_pairing_code.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/screens/link_pairing/desk/desk_pairing_page.dart';
+import 'package:morphie/screens/link_pairing/desk/desk_pairing_scene.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/features/link_paired_songs.dart';
+import 'package:morphie/services/link/link_pairing_code.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 import 'support/desk_devices_shell.dart';
 import 'support/link_desktop_fakes.dart';

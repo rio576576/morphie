@@ -4,18 +4,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -56,7 +56,7 @@ List<LocalLibraryItem> _tracks({bool twoDiscs = false}) => [
 
 Future<_Playback> _pumpAlbum(
   WidgetTester tester, {
-  bool mornye = true,
+  bool morphie = true,
   bool twoDiscs = false,
 }) async {
   SharedPreferences.setMockInitialValues({});
@@ -76,7 +76,7 @@ Future<_Playback> _pumpAlbum(
         playbackProvider.overrideWith(() => playback),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         navigatorKey: navigator,
@@ -324,7 +324,7 @@ void main() {
   });
 
   testWidgets('Material desktop keeps play on a click', (tester) async {
-    final playback = await _pumpAlbum(tester, mornye: false);
+    final playback = await _pumpAlbum(tester, morphie: false);
     await _click(tester, find.text('Bravo'));
     await tester.pumpAndSettle();
     expect(playback.started, ['2']);

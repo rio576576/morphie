@@ -1,45 +1,45 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/controllers/track_redownload.dart';
-import 'package:mornye/services/link/link_protocol.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/controllers/local_track_batch_actions.dart';
+import 'package:morphie/controllers/track_redownload.dart';
+import 'package:morphie/services/link/link_protocol.dart'
     show isLinkPhoneSourceId;
-import 'package:mornye/services/local_track_redownload_service.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/file_access.dart'
+import 'package:morphie/services/local_track_redownload_service.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/album_track_time.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/file_access.dart'
     show isContentUri, stripCueTrackSuffix;
-import 'package:mornye/utils/saf_display_path.dart' show formatSafUriForDisplay;
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_link_transfer_actions.dart';
-import 'package:mornye/widgets/desktop/reveal_action.dart';
-import 'package:mornye/widgets/device_transfer_sheet.dart';
-import 'package:mornye/widgets/hires_batch_check_sheet.dart';
-import 'package:mornye/widgets/library_selection_playback_actions.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/utils/saf_display_path.dart' show formatSafUriForDisplay;
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_link_transfer_actions.dart';
+import 'package:morphie/widgets/desktop/reveal_action.dart';
+import 'package:morphie/widgets/device_transfer_sheet.dart';
+import 'package:morphie/widgets/hires_batch_check_sheet.dart';
+import 'package:morphie/widgets/library_selection_playback_actions.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/sheet_pages.dart' show SheetFlow;
-import 'package:mornye/widgets/song_share_sheet.dart' show showSongShare;
-import 'package:mornye/widgets/track_collection_quick_actions.dart';
-import 'package:mornye/services/network_offline_saver.dart';
-import 'package:mornye/widgets/network_offline_actions.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/widgets/network_upload_actions.dart';
+import 'package:morphie/widgets/sheet_pages.dart' show SheetFlow;
+import 'package:morphie/widgets/song_share_sheet.dart' show showSongShare;
+import 'package:morphie/widgets/track_collection_quick_actions.dart';
+import 'package:morphie/services/network_offline_saver.dart';
+import 'package:morphie/widgets/network_offline_actions.dart';
+import 'package:morphie/providers/network_upload_provider.dart';
+import 'package:morphie/widgets/network_upload_actions.dart';
 
 /// Context menu groups for library files (downloaded or scanned), acting on
 /// [items]: the selection the menu was opened on.
 ///
 /// The playback and playlist actions match [LibrarySelectionPlaybackActions];
 /// the screen passes its own selection-bar callbacks for the rest, and omits
-/// those it does not offer. Mornye Link adds "Send to (phone)" and "Save to
+/// those it does not offer. morphie Link adds "Send to (phone)" and "Save to
 /// this computer" while a phone is connected. Actions that finish with the
 /// menu (play, queue, playlist, transfers, album, copy, details) call
 /// [onDone] to end the selection; the bulk actions keep it and end it
@@ -185,7 +185,7 @@ List<List<ContextMenuAction>> libraryTrackMenuGroups(
             _named(items.single.artistName) != null)
           ContextMenuAction(
             icon: Icons.person_outline_rounded,
-            label: l10n.mornyeGoToArtist,
+            label: l10n.morphieGoToArtist,
             kind: MenuKind.artist,
             short: items.single.artistName,
             value: l10n.trackArtist,
@@ -500,15 +500,15 @@ ContextMenuAction _favoriteAction(
 }) {
   final l10n = context.l10n;
   final track = item.toTrack();
-  final mornye = context.isMornye;
+  final morphie = context.ismorphie;
   // Material's menu has a heart that fills, and stays open for it.
   final heart = materialRefreshedLayout(context);
   ContextMenuAction action(bool loved, [WidgetRef? menu]) => ContextMenuAction(
     icon: heart
         ? (loved ? Icons.favorite : Icons.favorite_border)
         : (loved ? Icons.star_rounded : Icons.star_outline_rounded),
-    label: mornye
-        ? (loved ? l10n.mornyeFavorited : l10n.mornyeFavorite)
+    label: morphie
+        ? (loved ? l10n.morphieFavorited : l10n.morphieFavorite)
         : (loved
               ? l10n.trackOptionRemoveFromLoved
               : l10n.trackOptionAddToLoved),

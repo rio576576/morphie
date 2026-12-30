@@ -1,21 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mornye/services/headphones/autoeq_directory.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/controllers/clickable_metadata.dart' show pushPage;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/settings/donate_page.dart';
-import 'package:mornye/screens/settings/log_screen.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_part_scope.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
+import 'package:morphie/services/headphones/autoeq_directory.dart';
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/controllers/clickable_metadata.dart' show pushPage;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/settings/donate_page.dart';
+import 'package:morphie/screens/settings/log_screen.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_part_scope.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -250,7 +250,7 @@ class _AppHeaderCard extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Material sits on the settings group tier beside the groups below.
-    final cardColor = !context.isMornye
+    final cardColor = !context.ismorphie
         ? settingsGroupColor(context)
         : isDark
         ? Color.alphaBlend(
@@ -267,7 +267,7 @@ class _AppHeaderCard extends StatelessWidget {
           context,
         ).scale(1.0).clamp(1.0, 1.4);
         // A computer shows the mark and name on the page, without a card.
-        final plain = MornyeSettingsTheme.desktopList(context);
+        final plain = morphieSettingsTheme.desktopList(context);
         final logoSize = plain ? 64.0 : (shortestSide * 0.22).clamp(72.0, 88.0);
         final contentPadding = plain
             ? 8.0
@@ -377,7 +377,7 @@ class _AboutSettingsItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return SettingsSearchTarget(
         label: title,
         child: SettingsFormLinkRow(
@@ -393,7 +393,7 @@ class _AboutSettingsItem extends StatelessWidget {
       );
     }
 
-    final desktop = MornyeSettingsTheme.desktopList(context);
+    final desktop = morphieSettingsTheme.desktopList(context);
     final edge = desktop ? context.tokens.rowPaddingH : 20.0;
     final content = Column(
       mainAxisSize: MainAxisSize.min,
@@ -417,7 +417,7 @@ class _AboutSettingsItem extends StatelessWidget {
                       height: 40,
                       child: AppIcon(
                         context.adaptiveIcon(icon),
-                        color: context.isMornye
+                        color: context.ismorphie
                             ? colorScheme.primary
                             : colorScheme.onSurfaceVariant,
                         size: 24,

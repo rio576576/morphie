@@ -2,12 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations_en.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/desktop_holiday_icon.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
+import 'package:morphie/l10n/app_localizations_en.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/desktop_holiday_icon.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -20,7 +20,7 @@ void main() {
   });
 
   test('the icon follows the season and its switch', () async {
-    const channel = MethodChannel('com.zarz.mornye/window');
+    const channel = MethodChannel('com.zarz.morphie/window');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     final shown = <Object?>[];

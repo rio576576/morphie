@@ -3,26 +3,26 @@ import 'dart:io';
 
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/backup_restore_flow.dart';
+import 'package:morphie/widgets/backup_restore_flow.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/file_export.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/app_backup_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/auto_backup.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/file_access.dart' show isContentUri;
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
+import 'package:morphie/services/file_export.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/app_backup_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/auto_backup.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_folders.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/file_access.dart' show isContentUri;
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
 
 /// A folder chosen for automatic backups: a path or storage tree, the name
 /// it is shown by, and on iOS its access bookmark.
@@ -222,7 +222,7 @@ class _BackupRestorePageState extends ConsumerState<BackupRestorePage> {
     final settings = ref.watch(settingsProvider);
     final autoBackup = ref.watch(autoBackupStatusProvider);
 
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: SettingsPageFrame(
         title: l10n.backupTitle,
         slivers: materialRefreshedLayout(context)

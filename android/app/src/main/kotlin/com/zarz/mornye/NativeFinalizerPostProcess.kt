@@ -1,7 +1,7 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
-import com.zarz.mornye.SafDownloadHandler.mimeTypeForExt
+import com.zarz.morphie.SafDownloadHandler.mimeTypeForExt
 import org.json.JSONObject
 import java.io.File
 

@@ -61,7 +61,7 @@ jobs:
     needs: get-version
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.mobile }}
     env:
-      MORNYE_DISCORD_SDK: "1"
+      morphie_DISCORD_SDK: "1"
 
     steps:
       - name: Free disk space
@@ -179,7 +179,7 @@ jobs:
           export KEY_PASSWORD="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
 
           umask 077
-          signing_dir="$(mktemp -d "$RUNNER_TEMP/mornye-signing.XXXXXX")"
+          signing_dir="$(mktemp -d "$RUNNER_TEMP/morphie-signing.XXXXXX")"
           trap 'rm -rf "$signing_dir"' EXIT
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$signing_dir/release.jks"
           build_tools="$ANDROID_HOME/build-tools/37.0.0"
@@ -189,7 +189,7 @@ jobs:
           for target in arm64-v8a:arm64 armeabi-v7a:arm32; do
             abi="${target%%:*}"
             label="${target##*:}"
-            apk="$apk_dir/Mornye-${VERSION}-${label}.apk"
+            apk="$apk_dir/morphie-${VERSION}-${label}.apk"
             "$apksigner" sign \
               --ks "$signing_dir/release.jks" \
               --ks-key-alias "$KEY_ALIAS" \
@@ -234,20 +234,20 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p 'test_check_backend_apk.py'
           apk_dir=build/app/outputs/flutter-apk
-          python3 scripts/check_backend_apk.py "$apk_dir/Mornye-${VERSION}-arm64.apk" \
+          python3 scripts/check_backend_apk.py "$apk_dir/morphie-${VERSION}-arm64.apk" \
             --backend rust --abis arm64-v8a --discord-sdk
-          python3 scripts/check_backend_apk.py "$apk_dir/Mornye-${VERSION}-arm32.apk" \
+          python3 scripts/check_backend_apk.py "$apk_dir/morphie-${VERSION}-arm32.apk" \
             --backend rust --abis armeabi-v7a --discord-sdk
           for abi in arm64 arm32; do
             "$ANDROID_HOME/build-tools/37.0.0/zipalign" -c -P 16 4 \
-              "$apk_dir/Mornye-${VERSION}-${abi}.apk"
+              "$apk_dir/morphie-${VERSION}-${abi}.apk"
             # Every app icon choice must still have an icon of its own.
             icons=$("$ANDROID_HOME/build-tools/37.0.0/aapt2" dump xmltree --file AndroidManifest.xml \
-              "$apk_dir/Mornye-${VERSION}-${abi}.apk" \
+              "$apk_dir/morphie-${VERSION}-${abi}.apk" \
               | awk '/ E: /{alias=/activity-alias/} alias && /:icon\(/{sub(/.*=/, ""); print}' | sort | uniq -u | wc -l)
             [ "$icons" -eq 9 ] || { echo "Expected 9 different app icons, found $icons" >&2; exit 1; }
           done
-          (cd "$apk_dir" && sha256sum Mornye-*.apk > SHA256SUMS.txt)
+          (cd "$apk_dir" && sha256sum morphie-*.apk > SHA256SUMS.txt)
 
       - name: Record Android symbol provenance
         run: |
@@ -255,7 +255,7 @@ jobs:
           test -s build/symbols/android/app.android-arm.symbols
           test -s build/app/outputs/mapping/release/mapping.txt
           git rev-parse HEAD > build/symbols/android/commit.txt
-          sha256sum build/app/outputs/flutter-apk/Mornye-*.apk > build/symbols/android/apk-sha256.txt
+          sha256sum build/app/outputs/flutter-apk/morphie-*.apk > build/symbols/android/apk-sha256.txt
 
       - name: Retain Android debug symbols
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -273,8 +273,8 @@ jobs:
           name: android-apk
           if-no-files-found: error
           path: |
-            build/app/outputs/flutter-apk/Mornye-*.apk
-            build/app/outputs/flutter-apk/Mornye-*.apk.idsig
+            build/app/outputs/flutter-apk/morphie-*.apk
+            build/app/outputs/flutter-apk/morphie-*.apk.idsig
             build/app/outputs/flutter-apk/SHA256SUMS.txt
 
   build-ios:
@@ -282,7 +282,7 @@ jobs:
     needs: get-version # Only depends on version, NOT android build!
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.mobile }}
     env:
-      MORNYE_DISCORD_SDK: "1"
+      morphie_DISCORD_SDK: "1"
 
     steps:
       - name: Checkout repository
@@ -305,7 +305,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ios/Pods
-          key: pods-rust-${{ runner.os }}-${{ hashFiles('ios/Podfile', 'ios/Podfile.lock', 'rust_backend/MornyeBackend.podspec', 'rust_backend/Cargo.lock') }}
+          key: pods-rust-${{ runner.os }}-${{ hashFiles('ios/Podfile', 'ios/Podfile.lock', 'rust_backend/morphieBackend.podspec', 'rust_backend/Cargo.lock') }}
           restore-keys: pods-rust-${{ runner.os }}-
 
       - name: Setup Flutter
@@ -333,11 +333,11 @@ jobs:
       - name: Configure Rust application pods
         working-directory: ios
         run: |
-          test -f ../third_party/mornye_discord/ios/Frameworks/discord_partner_sdk.xcframework/Info.plist || {
+          test -f ../third_party/morphie_discord/ios/Frameworks/discord_partner_sdk.xcframework/Info.plist || {
             echo "Production requires the official Discord SDK. Run scripts/setup_discord_sdk.sh in the build environment first." >&2
             exit 1
           }
-          test -f ../third_party/mornye_discord/ios/Frameworks/Discord-License-Notices.txt
+          test -f ../third_party/morphie_discord/ios/Frameworks/Discord-License-Notices.txt
           pod install
 
       - name: Build iOS (unsigned)
@@ -347,7 +347,7 @@ jobs:
         run: |
           flutter build ios --release --no-codesign --config-only --target lib/main.dart \
             --obfuscate --split-debug-info=build/symbols/ios \
-            --dart-define="MORNYE_MOBILE=true" \
+            --dart-define="morphie_MOBILE=true" \
             --dart-define="LASTFM_API_KEY=$LASTFM_API_KEY" \
             --dart-define="LASTFM_API_SECRET=$LASTFM_API_SECRET" \
             --dart-define="GIT_COMMIT=$(git rev-parse --short=8 HEAD)"
@@ -371,7 +371,7 @@ jobs:
           for required in \
             Extensions/LinkNowPlaying.appex/LinkNowPlaying \
             Frameworks/discord_partner_sdk.framework/discord_partner_sdk \
-            Frameworks/mornye_discord.framework/Discord-License-Notices.txt; do
+            Frameworks/morphie_discord.framework/Discord-License-Notices.txt; do
             test -s "$app/$required" || {
               echo "Required Discord file missing or empty: $app/$required" >&2
               exit 1
@@ -400,7 +400,7 @@ jobs:
           if [ -d "$assets" ]; then
             dart "$GITHUB_WORKSPACE/scripts/filter_native_assets.dart" ios "$assets"
           fi
-          ipa="$GITHUB_WORKSPACE/build/ios/ipa/Mornye-${VERSION}-ios-unsigned.ipa"
+          ipa="$GITHUB_WORKSPACE/build/ios/ipa/morphie-${VERSION}-ios-unsigned.ipa"
           rm -f "$ipa"
           if command -v 7z >/dev/null 2>&1; then
             7z a -tzip -mx=9 "$ipa" Payload >/dev/null
@@ -414,7 +414,7 @@ jobs:
           VERSION: ${{ needs.get-version.outputs.version }}
         run: |
           ls -la build/ios/ipa/
-          if [ ! -f "build/ios/ipa/Mornye-${VERSION}-ios-unsigned.ipa" ]; then
+          if [ ! -f "build/ios/ipa/morphie-${VERSION}-ios-unsigned.ipa" ]; then
             echo "ERROR: IPA not created!"
             exit 1
           fi
@@ -431,7 +431,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ios-ipa
-          path: build/ios/ipa/Mornye-*.ipa
+          path: build/ios/ipa/morphie-*.ipa
 
   # Desktop builds mirror .github/workflows/desktop.yml without its Cargo
   # cache, then package: a universal dmg (ad hoc signed, not notarized),
@@ -466,7 +466,7 @@ jobs:
 
       - name: Build Rust desktop library
         env:
-          MORNYE_MACOS_ARCH: ${{ matrix.xcode_arch }}
+          morphie_MACOS_ARCH: ${{ matrix.xcode_arch }}
         run: bash scripts/build_rust_backend.sh desktop
 
       # The from-source LGPL build only changes with the script, which pins
@@ -512,16 +512,16 @@ jobs:
           MACOS_SIGNING_P12_PASSWORD: ${{ secrets.MACOS_SIGNING_P12_PASSWORD }}
         run: |
           identity="$(bash scripts/setup_macos_signing.sh)"
-          echo "MORNYE_CODE_SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
+          echo "morphie_CODE_SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
 
       # The Xcode "Embed Rust Backend" and "Embed FFmpeg" phases embed the
       # library and the FFmpeg tools built above. Each job builds only its
       # own architecture, as the DMG keeps only that slice.
       - name: Build macOS app
         env:
-          MORNYE_SKIP_RUST_BUILD: "1"
-          MORNYE_REQUIRE_FFMPEG: "1"
-          MORNYE_MACOS_ARCH: ${{ matrix.arch }}
+          morphie_SKIP_RUST_BUILD: "1"
+          morphie_REQUIRE_FFMPEG: "1"
+          morphie_MACOS_ARCH: ${{ matrix.arch }}
           FLUTTER_XCODE_ARCHS: ${{ matrix.xcode_arch }}
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_API_SECRET: ${{ secrets.LASTFM_API_SECRET }}
@@ -535,16 +535,16 @@ jobs:
       - name: Package disk image
         env:
           VERSION: ${{ needs.get-version.outputs.version }}
-          MORNYE_MACOS_ARCH: ${{ matrix.xcode_arch }}
+          morphie_MACOS_ARCH: ${{ matrix.xcode_arch }}
         run: |
-          app="build/macos/Build/Products/Release/Mornye.app"
-          test -s "$app/Contents/Frameworks/libmornye_desktop.dylib"
+          app="build/macos/Build/Products/Release/morphie.app"
+          test -s "$app/Contents/Frameworks/libmorphie_desktop.dylib"
           for tool in ffmpeg ffprobe; do
             test -x "$app/Contents/Resources/ffmpeg/$tool"
             lipo "$app/Contents/Resources/ffmpeg/$tool" -verify_arch "${{ matrix.xcode_arch }}"
           done
-          bash scripts/package_macos_dmg.sh "$app" "build/desktop/Mornye-${VERSION}-macos-${{ matrix.arch }}.dmg"
-          (cd build/desktop && shasum -a 256 Mornye-*.dmg > "SHA256SUMS-macos-${{ matrix.arch }}.txt")
+          bash scripts/package_macos_dmg.sh "$app" "build/desktop/morphie-${VERSION}-macos-${{ matrix.arch }}.dmg"
+          (cd build/desktop && shasum -a 256 morphie-*.dmg > "SHA256SUMS-macos-${{ matrix.arch }}.txt")
 
       - name: Upload macOS symbol artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -560,7 +560,7 @@ jobs:
           name: desktop-release-macos-${{ matrix.arch }}
           if-no-files-found: error
           path: |
-            build/desktop/Mornye-*.dmg
+            build/desktop/morphie-*.dmg
             build/desktop/SHA256SUMS-macos-${{ matrix.arch }}.txt
 
   build-linux:
@@ -679,8 +679,8 @@ jobs:
 
       - name: Validate desktop entry and AppStream metadata
         run: |
-          desktop-file-validate linux/packaging/com.zarz.mornye.desktop
-          appstreamcli validate --no-net --explain linux/packaging/com.zarz.mornye.metainfo.xml ||
+          desktop-file-validate linux/packaging/com.zarz.morphie.desktop
+          appstreamcli validate --no-net --explain linux/packaging/com.zarz.morphie.metainfo.xml ||
             echo "::warning::AppStream metadata has validation issues"
 
       - name: Package AppImage and deb
@@ -691,20 +691,20 @@ jobs:
           FLUTTER_ARCH: ${{ matrix.flutter_arch }}
         run: |
           bundle="build/linux/${FLUTTER_ARCH}/release/bundle"
-          test -x "$bundle/mornye"
-          test -s "$bundle/lib/libmornye_desktop.so"
+          test -x "$bundle/morphie"
+          test -s "$bundle/lib/libmorphie_desktop.so"
           test -x "$bundle/lib/ffmpeg/ffmpeg"
           test -x "$bundle/lib/ffmpeg/ffprobe"
           test -s "$bundle/lib/ffmpeg/LICENSE.txt"
-          export MORNYE_PACKAGE_ARCH="$ARCH"
+          export morphie_PACKAGE_ARCH="$ARCH"
           bash scripts/package_linux.sh appimage "$bundle" "$VERSION" \
-            "build/desktop/Mornye-${VERSION}-linux-${ARCH}.AppImage"
+            "build/desktop/morphie-${VERSION}-linux-${ARCH}.AppImage"
           bash scripts/package_linux.sh deb "$bundle" "$VERSION" \
-            "build/desktop/Mornye-${VERSION}-linux-${DEB_ARCH}.deb"
-          dpkg-deb --contents "build/desktop/Mornye-${VERSION}-linux-${DEB_ARCH}.deb" |
-            grep -E 'usr/share/applications/com.zarz.mornye.desktop|usr/lib/mornye/mornye$'
-          file "build/desktop/Mornye-${VERSION}-linux-${ARCH}.AppImage"
-          (cd build/desktop && sha256sum Mornye-* > "SHA256SUMS-linux-${ARCH}.txt")
+            "build/desktop/morphie-${VERSION}-linux-${DEB_ARCH}.deb"
+          dpkg-deb --contents "build/desktop/morphie-${VERSION}-linux-${DEB_ARCH}.deb" |
+            grep -E 'usr/share/applications/com.zarz.morphie.desktop|usr/lib/morphie/morphie$'
+          file "build/desktop/morphie-${VERSION}-linux-${ARCH}.AppImage"
+          (cd build/desktop && sha256sum morphie-* > "SHA256SUMS-linux-${ARCH}.txt")
 
       - name: Upload Linux symbol artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -720,8 +720,8 @@ jobs:
           name: desktop-release-linux-${{ matrix.arch }}
           if-no-files-found: error
           path: |
-            build/desktop/Mornye-*.AppImage
-            build/desktop/Mornye-*.deb
+            build/desktop/morphie-*.AppImage
+            build/desktop/morphie-*.deb
             build/desktop/SHA256SUMS-linux-*.txt
 
   # Keep the Flutter binary compatible with Ubuntu 22.04. The GNOME SDK
@@ -755,18 +755,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y flatpak flatpak-builder
           (cd build/input && sha256sum --check "SHA256SUMS-linux-${ARCH}.txt")
-          dpkg-deb --extract "build/input/Mornye-${VERSION}-linux-${DEB_ARCH}.deb" build/input/tree
+          dpkg-deb --extract "build/input/morphie-${VERSION}-linux-${DEB_ARCH}.deb" build/input/tree
           flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          artifact="Mornye-${VERSION}-linux-${ARCH}.flatpak"
-          bash scripts/package_linux.sh flatpak build/input/tree/usr/lib/mornye "$VERSION" "build/desktop/$artifact"
+          artifact="morphie-${VERSION}-linux-${ARCH}.flatpak"
+          bash scripts/package_linux.sh flatpak build/input/tree/usr/lib/morphie "$VERSION" "build/desktop/$artifact"
           flatpak --user install --noninteractive "build/desktop/$artifact"
-          installed="$(flatpak --user info --show-location com.zarz.mornye)"
-          grep -F -- '--command=mornye' "$installed/export/share/applications/com.zarz.mornye.desktop"
-          flatpak run --command=sh com.zarz.mornye -ec '
-            test -x /app/bin/mornye
-            /app/lib/mornye/lib/ffmpeg/ffprobe -version
+          installed="$(flatpak --user info --show-location com.zarz.morphie)"
+          grep -F -- '--command=morphie' "$installed/export/share/applications/com.zarz.morphie.desktop"
+          flatpak run --command=sh com.zarz.morphie -ec '
+            test -x /app/bin/morphie
+            /app/lib/morphie/lib/ffmpeg/ffprobe -version
           '
-          flatpak run --command=python3 com.zarz.mornye -c \
+          flatpak run --command=python3 com.zarz.morphie -c \
             'import ctypes; assert ctypes.CDLL("libmpv.so.2").mpv_client_api_version() > 0'
           (cd build/desktop && sha256sum "$artifact" > "SHA256SUMS-flatpak-${ARCH}.txt")
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -774,7 +774,7 @@ jobs:
           name: desktop-release-flatpak-${{ matrix.arch }}
           if-no-files-found: error
           path: |
-            build/desktop/Mornye-*.flatpak
+            build/desktop/morphie-*.flatpak
             build/desktop/SHA256SUMS-flatpak-*.txt
 
   build-windows:
@@ -886,7 +886,7 @@ jobs:
       - name: Prepare Flutter framework patch
         run: dart scripts/prepare_flutter_sdk.dart
 
-      # windows/CMakeLists.txt installs the Rust library next to mornye.exe
+      # windows/CMakeLists.txt installs the Rust library next to morphie.exe
       # and the FFmpeg tools staged above into ffmpeg\.
       - name: Build Windows app
         env:
@@ -899,10 +899,10 @@ jobs:
           $bundle = 'build\windows\${{ matrix.arch }}\runner\Release'
           Get-ChildItem -LiteralPath $bundle -Recurse -File -Include '*.pdb','*.lib','*.exp','*.ilk' | Remove-Item -Force -ErrorAction SilentlyContinue
           ./scripts/check_windows_bundle.ps1 -BundleDir $bundle -Arch ${{ matrix.arch }}
-          "MORNYE_WINDOWS_BUNDLE=$bundle" >> $env:GITHUB_ENV
-          $productVersion = (Get-Item "$bundle\mornye.exe").VersionInfo.ProductVersion
+          "morphie_WINDOWS_BUNDLE=$bundle" >> $env:GITHUB_ENV
+          $productVersion = (Get-Item "$bundle\morphie.exe").VersionInfo.ProductVersion
           if ([string]::IsNullOrWhiteSpace($productVersion)) { throw 'App ProductVersion is missing' }
-          "MORNYE_WINDOWS_APP_VERSION=$productVersion" >> $env:GITHUB_ENV
+          "morphie_WINDOWS_APP_VERSION=$productVersion" >> $env:GITHUB_ENV
 
       - name: Upload unsigned app for signing
         id: unsigned-app
@@ -914,7 +914,7 @@ jobs:
           retention-days: 1
           path: build/windows/${{ matrix.arch }}/runner/Release/
 
-      - name: Sign Mornye app
+      - name: Sign morphie app
         if: env.SIGNPATH_ENABLED == 'true'
         uses: signpath/github-action-submit-signing-request@f6d04783b4569d051e0c80105fe66e82819d0092 # v3.0
         with:
@@ -925,7 +925,7 @@ jobs:
           artifact-configuration-slug: ${{ vars.SIGNPATH_APP_ARTIFACT_CONFIGURATION }}
           github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id }}
           parameters: |
-            version: ${{ toJSON(env.MORNYE_WINDOWS_APP_VERSION) }}
+            version: ${{ toJSON(env.morphie_WINDOWS_APP_VERSION) }}
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: build/windows-signed
@@ -935,19 +935,19 @@ jobs:
         env:
           CERTIFICATE_THUMBPRINT: ${{ vars.SIGNPATH_CERTIFICATE_THUMBPRINT }}
         run: |
-          ./scripts/check_windows_signature.ps1 -Path 'build\windows-signed\mornye.exe' -CertificateThumbprint $env:CERTIFICATE_THUMBPRINT
+          ./scripts/check_windows_signature.ps1 -Path 'build\windows-signed\morphie.exe' -CertificateThumbprint $env:CERTIFICATE_THUMBPRINT
           ./scripts/check_windows_bundle.ps1 -BundleDir 'build\windows-signed' -Arch ${{ matrix.arch }} -InspectOnly
-          "MORNYE_WINDOWS_BUNDLE=build\windows-signed" >> $env:GITHUB_ENV
+          "morphie_WINDOWS_BUNDLE=build\windows-signed" >> $env:GITHUB_ENV
 
       - name: Package installer and portable zip
         env:
           VERSION: ${{ needs.get-version.outputs.version }}
         run: |
-          ./scripts/package_windows.ps1 -Version $env:VERSION -Arch ${{ matrix.arch }} -BundleDir $env:MORNYE_WINDOWS_BUNDLE
-          $installer = Get-Item "build\desktop\Mornye-$env:VERSION-windows-${{ matrix.arch }}-setup.exe"
+          ./scripts/package_windows.ps1 -Version $env:VERSION -Arch ${{ matrix.arch }} -BundleDir $env:morphie_WINDOWS_BUNDLE
+          $installer = Get-Item "build\desktop\morphie-$env:VERSION-windows-${{ matrix.arch }}-setup.exe"
           $productVersion = $installer.VersionInfo.ProductVersion
           if ([string]::IsNullOrWhiteSpace($productVersion)) { throw 'Installer ProductVersion is missing' }
-          "MORNYE_WINDOWS_INSTALLER_VERSION=$productVersion" >> $env:GITHUB_ENV
+          "morphie_WINDOWS_INSTALLER_VERSION=$productVersion" >> $env:GITHUB_ENV
 
       - name: Upload unsigned installer for signing
         id: unsigned-installer
@@ -957,7 +957,7 @@ jobs:
           name: windows-unsigned-installer-${{ matrix.arch }}
           if-no-files-found: error
           retention-days: 1
-          path: build/desktop/Mornye-*-setup.exe
+          path: build/desktop/morphie-*-setup.exe
 
       - name: Sign installer
         if: env.SIGNPATH_ENABLED == 'true'
@@ -970,7 +970,7 @@ jobs:
           artifact-configuration-slug: ${{ vars.SIGNPATH_INSTALLER_ARTIFACT_CONFIGURATION }}
           github-artifact-id: ${{ steps.unsigned-installer.outputs.artifact-id }}
           parameters: |
-            version: ${{ toJSON(env.MORNYE_WINDOWS_INSTALLER_VERSION) }}
+            version: ${{ toJSON(env.morphie_WINDOWS_INSTALLER_VERSION) }}
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: build/windows-signed-installer
@@ -982,7 +982,7 @@ jobs:
           VERSION: ${{ needs.get-version.outputs.version }}
           CERTIFICATE_THUMBPRINT: ${{ vars.SIGNPATH_CERTIFICATE_THUMBPRINT }}
         run: |
-          $name = "Mornye-$env:VERSION-windows-${{ matrix.arch }}-setup.exe"
+          $name = "morphie-$env:VERSION-windows-${{ matrix.arch }}-setup.exe"
           $signed = Join-Path 'build\windows-signed-installer' $name
           ./scripts/check_windows_signature.ps1 -Path $signed -CertificateThumbprint $env:CERTIFICATE_THUMBPRINT
           Copy-Item -LiteralPath $signed -Destination (Join-Path 'build\desktop' $name) -Force
@@ -990,7 +990,7 @@ jobs:
 
       - name: Record checksums
         run: |
-          $lines = Get-ChildItem build\desktop -File -Filter 'Mornye-*' | Sort-Object Name | ForEach-Object {
+          $lines = Get-ChildItem build\desktop -File -Filter 'morphie-*' | Sort-Object Name | ForEach-Object {
             '{0}  {1}' -f (Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLowerInvariant(), $_.Name
           }
           if (-not $lines) { throw 'No Windows packages were created' }
@@ -1011,12 +1011,12 @@ jobs:
           name: desktop-release-windows-${{ matrix.arch }}
           if-no-files-found: error
           path: |
-            build/desktop/Mornye-*-setup.exe
-            build/desktop/Mornye-*-portable.zip
+            build/desktop/morphie-*-setup.exe
+            build/desktop/morphie-*-portable.zip
             build/desktop/SHA256SUMS-windows-${{ matrix.arch }}.txt
 
   # The phone release. Desktop packages are released separately in
-  # mornyeapp/Mornye-Desktop by create-desktop-release.
+  # morphieapp/morphie-Desktop by create-desktop-release.
   create-release:
     runs-on: ubuntu-latest
     needs: [get-version, build-android, build-ios]
@@ -1067,7 +1067,7 @@ jobs:
           cd release
           sha256sum --check SHA256SUMS.txt
           rm -f SHA256SUMS.txt
-          sha256sum Mornye-* > SHA256SUMS.txt
+          sha256sum morphie-* > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Prepare release body
@@ -1099,8 +1099,8 @@ jobs:
           ### Downloads
 
           #### Android
-          - **arm64**: \`Mornye-${VERSION}-arm64.apk\` (recommended for modern devices)
-          - **arm32**: \`Mornye-${VERSION}-arm32.apk\` (older devices)
+          - **arm64**: \`morphie-${VERSION}-arm64.apk\` (recommended for modern devices)
+          - **arm32**: \`morphie-${VERSION}-arm32.apk\` (older devices)
           - \`*.apk.idsig\`: V4 signatures for \`adb install --incremental\` only; normal installs do not need them
 
           [Verify either APK](https://github.com/${REPO_OWNER}/${REPO_NAME}/blob/${GITHUB_SHA}/README.md#apk-signature-verification)
@@ -1111,7 +1111,7 @@ jobs:
           \`\`\`
 
           #### iOS
-          - **iOS**: \`Mornye-${VERSION}-ios-unsigned.ipa\` (sideload required)
+          - **iOS**: \`morphie-${VERSION}-ios-unsigned.ipa\` (sideload required)
 
           \`SHA256SUMS.txt\` lists the SHA-256 of every file above.
 
@@ -1127,7 +1127,7 @@ jobs:
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
           tag_name: ${{ needs.get-version.outputs.version }}
-          name: Mornye ${{ needs.get-version.outputs.version }}
+          name: morphie ${{ needs.get-version.outputs.version }}
           body_path: /tmp/release_body.txt
           files: ./release/*
           draft: false
@@ -1135,7 +1135,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # Desktop packages are released in mornyeapp/Mornye-Desktop, where the
+  # Desktop packages are released in morphieapp/morphie-Desktop, where the
   # desktop updater looks. Releases stay drafts until the repository variable
   # DESKTOP_RELEASES_PUBLIC is 'true', so nothing ships before testing ends.
   create-desktop-release:
@@ -1179,7 +1179,7 @@ jobs:
             sha256sum --check "$sums"
           done
           rm -f SHA256SUMS-*.txt
-          sha256sum Mornye-* > SHA256SUMS.txt
+          sha256sum morphie-* > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Prepare release body
@@ -1219,35 +1219,35 @@ jobs:
               printf "| %s | \`%s\` | %s |\n" "$1" "$2" "$3" >> /tmp/release_body.txt
             fi
           }
-          desktop_row "macOS" "Mornye-${VERSION}-macos-arm64.dmg" "Apple silicon, macOS 12 or later"
-          desktop_row "macOS" "Mornye-${VERSION}-macos-x64.dmg" "Intel, macOS 12 or later"
-          desktop_row "macOS" "Mornye-${VERSION}-macos-universal.dmg" "Apple silicon and Intel, macOS 12 or later"
-          desktop_row "Windows" "Mornye-${VERSION}-windows-x64-setup.exe" "Installer (x64), no administrator rights needed"
-          desktop_row "Windows" "Mornye-${VERSION}-windows-x64-portable.zip" "Portable (x64): extract and run mornye.exe"
-          desktop_row "Windows" "Mornye-${VERSION}-windows-arm64-setup.exe" "Installer (ARM64), no administrator rights needed"
-          desktop_row "Windows" "Mornye-${VERSION}-windows-arm64-portable.zip" "Portable (ARM64): extract and run mornye.exe"
-          desktop_row "Linux" "Mornye-${VERSION}-linux-x86_64.AppImage" "AppImage (x86_64), updates itself"
-          desktop_row "Linux" "Mornye-${VERSION}-linux-aarch64.AppImage" "AppImage (aarch64), updates itself"
-          desktop_row "Linux" "Mornye-${VERSION}-linux-amd64.deb" "Debian/Ubuntu (amd64)"
-          desktop_row "Linux" "Mornye-${VERSION}-linux-arm64.deb" "Debian/Ubuntu (arm64)"
-          desktop_row "Linux" "Mornye-${VERSION}-linux-x86_64.flatpak" "Flatpak (x86_64)"
-          desktop_row "Linux" "Mornye-${VERSION}-linux-aarch64.flatpak" "Flatpak (aarch64)"
+          desktop_row "macOS" "morphie-${VERSION}-macos-arm64.dmg" "Apple silicon, macOS 12 or later"
+          desktop_row "macOS" "morphie-${VERSION}-macos-x64.dmg" "Intel, macOS 12 or later"
+          desktop_row "macOS" "morphie-${VERSION}-macos-universal.dmg" "Apple silicon and Intel, macOS 12 or later"
+          desktop_row "Windows" "morphie-${VERSION}-windows-x64-setup.exe" "Installer (x64), no administrator rights needed"
+          desktop_row "Windows" "morphie-${VERSION}-windows-x64-portable.zip" "Portable (x64): extract and run morphie.exe"
+          desktop_row "Windows" "morphie-${VERSION}-windows-arm64-setup.exe" "Installer (ARM64), no administrator rights needed"
+          desktop_row "Windows" "morphie-${VERSION}-windows-arm64-portable.zip" "Portable (ARM64): extract and run morphie.exe"
+          desktop_row "Linux" "morphie-${VERSION}-linux-x86_64.AppImage" "AppImage (x86_64), updates itself"
+          desktop_row "Linux" "morphie-${VERSION}-linux-aarch64.AppImage" "AppImage (aarch64), updates itself"
+          desktop_row "Linux" "morphie-${VERSION}-linux-amd64.deb" "Debian/Ubuntu (amd64)"
+          desktop_row "Linux" "morphie-${VERSION}-linux-arm64.deb" "Debian/Ubuntu (arm64)"
+          desktop_row "Linux" "morphie-${VERSION}-linux-x86_64.flatpak" "Flatpak (x86_64)"
+          desktop_row "Linux" "morphie-${VERSION}-linux-aarch64.flatpak" "Flatpak (aarch64)"
 
           cat >> /tmp/release_body.txt << FOOTER
 
           \`SHA256SUMS.txt\` lists the SHA-256 of every file above.
 
           ### Installation
-          **macOS**: Open the dmg and drag Mornye to Applications. Mornye is not notarized yet, so macOS blocks the first launch: open System Settings > Privacy & Security, scroll to Security and click "Open Anyway" next to the Mornye message, then confirm with "Open". Later updates open the new dmg for you.
-          **Windows**: Run the setup, or extract the portable ZIP and run \`mornye.exe\`.
+          **macOS**: Open the dmg and drag morphie to Applications. morphie is not notarized yet, so macOS blocks the first launch: open System Settings > Privacy & Security, scroll to Security and click "Open Anyway" next to the morphie message, then confirm with "Open". Later updates open the new dmg for you.
+          **Windows**: Run the setup, or extract the portable ZIP and run \`morphie.exe\`.
           [Code signing policy](https://github.com/${REPOSITORY}/blob/${VERSION}/.github/signpath/README.md#code-signing-policy).
-          **Linux**: AppImage: \`chmod +x\` the file and run it. deb: \`sudo apt install ./Mornye-${VERSION}-linux-amd64.deb\` (or the arm64 file); deb installs update through new releases.
-          For Flatpak, install the file for your CPU with \`flatpak install --user ./Mornye-${VERSION}-linux-x86_64.flatpak\` (use \`aarch64\` on ARM). Open Mornye from the application menu or run \`flatpak run com.zarz.mornye\`. Install the new bundle the same way to update.
+          **Linux**: AppImage: \`chmod +x\` the file and run it. deb: \`sudo apt install ./morphie-${VERSION}-linux-amd64.deb\` (or the arm64 file); deb installs update through new releases.
+          For Flatpak, install the file for your CPU with \`flatpak install --user ./morphie-${VERSION}-linux-x86_64.flatpak\` (use \`aarch64\` on ARM). Open morphie from the application menu or run \`flatpak run com.zarz.morphie\`. Install the new bundle the same way to update.
           FOOTER
 
           if [ "$WINDOWS_SIGNED" = 'true' ]; then
-            printf '\nWindows installers and mornye.exe have verified, timestamped SignPath signatures. SmartScreen may still display a reputation warning.\n' >> /tmp/release_body.txt
-          elif compgen -G 'release/Mornye-*-windows-*-setup.exe' > /dev/null; then
+            printf '\nWindows installers and morphie.exe have verified, timestamped SignPath signatures. SmartScreen may still display a reputation warning.\n' >> /tmp/release_body.txt
+          elif compgen -G 'release/morphie-*-windows-*-setup.exe' > /dev/null; then
             printf '\nWindows packages in this release are unsigned.\n' >> /tmp/release_body.txt
           fi
 
@@ -1257,10 +1257,10 @@ jobs:
       - name: Create desktop release
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
-          repository: mornyeapp/Mornye-Desktop
-          token: ${{ secrets.MORNYE_DESKTOP_RELEASE_TOKEN }}
+          repository: morphieapp/morphie-Desktop
+          token: ${{ secrets.morphie_DESKTOP_RELEASE_TOKEN }}
           tag_name: ${{ needs.get-version.outputs.version }}
-          name: Mornye ${{ needs.get-version.outputs.version }}
+          name: morphie ${{ needs.get-version.outputs.version }}
           body_path: /tmp/release_body.txt
           files: ./release/*
           draft: ${{ vars.DESKTOP_RELEASES_PUBLIC != 'true' }}
@@ -1324,7 +1324,7 @@ jobs:
           jq --arg ver "$VERSION_NUM" \
              --arg bundle "$BUNDLE_ID" \
              --arg date "$DATE" \
-             --arg url "https://github.com/${REPOSITORY}/releases/download/${VERSION}/Mornye-${VERSION}-ios-unsigned.ipa" \
+             --arg url "https://github.com/${REPOSITORY}/releases/download/${VERSION}/morphie-${VERSION}-ios-unsigned.ipa" \
              --argjson size "$IPA_SIZE" \
              '.apps[0].bundleIdentifier = $bundle | .apps[0].version = $ver | .apps[0].versionDate = $date | .apps[0].downloadURL = $url | .apps[0].size = $size' \
              apps.json > apps.json.tmp && mv apps.json.tmp apps.json
@@ -1382,7 +1382,7 @@ jobs:
       - name: Send to Telegram Channel
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHANNEL_ID: '@mornyeupdates'
+          TELEGRAM_CHANNEL_ID: '@morphieupdates'
           VERSION: ${{ needs.get-version.outputs.version }}
           REPOSITORY: ${{ github.repository }}
         run: |
@@ -1390,7 +1390,7 @@ jobs:
 
           # Prepare message with changelog (HTML format)
           printf '%s\n' \
-            "<b>Mornye ${VERSION} Released!</b>" \
+            "<b>morphie ${VERSION} Released!</b>" \
             "" \
             "<b>What's New:</b>" \
             "${CHANGELOG}" \

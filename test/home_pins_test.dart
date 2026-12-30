@@ -7,31 +7,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/home_pin.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_pins_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/library_directory_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/library_directory_screen.dart';
-import 'package:mornye/screens/settings/home_layout_page.dart';
-import 'package:mornye/services/library_directory_index.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/models/home_pin.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/home_pins_provider.dart';
+import 'package:morphie/providers/home_recommendations_provider.dart';
+import 'package:morphie/providers/home_top_picks_provider.dart';
+import 'package:morphie/providers/library_directory_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/screens/library_directory_screen.dart';
+import 'package:morphie/screens/settings/home_layout_page.dart';
+import 'package:morphie/services/library_directory_index.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -83,7 +83,7 @@ List<Override> _libraryOverrides() => [
 /// Home with nothing but its pins: no extensions, feed, played song or
 /// Library shelves.
 Widget _home({
-  required bool mornye,
+  required bool morphie,
   bool targetsExist = true,
   Widget page = const HomeTab(mode: HomeTabMode.browse),
 }) => ProviderScope(
@@ -117,7 +117,7 @@ Widget _home({
     ...noSpokenShelves,
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+    theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: page,
@@ -307,7 +307,7 @@ void main() {
     testWidgets('a Material tablet ${size.width.round()} wide sets its pins '
         'among the shortcut pills', (tester) async {
       _savePins([_folderPin('First Album'), HomePin.loved]);
-      await _open(tester, _home(mornye: false), size: size);
+      await _open(tester, _home(morphie: false), size: size);
       expect(tester.takeException(), isNull);
       final row = find.byKey(const ValueKey('home-shortcut-pills'));
       expect(find.text('Pinned'), findsNothing);
@@ -326,7 +326,7 @@ void main() {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
     _savePins([_folderPin('First Album'), HomePin.loved]);
-    await _open(tester, _home(mornye: false), size: const Size(1280, 800));
+    await _open(tester, _home(morphie: false), size: const Size(1280, 800));
     expect(tester.takeException(), isNull);
     // The shortcuts sit beside the greeting; the pins keep their section.
     final chips = find.byKey(const ValueKey('home-shortcut-chips'));
@@ -351,17 +351,17 @@ void main() {
     expect(find.text('Unpin'), findsOneWidget);
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('the $style Home shows its pins', (tester) async {
       _savePins([_folderPin('First Album'), HomePin.loved]);
-      await _open(tester, _home(mornye: mornye));
+      await _open(tester, _home(morphie: morphie));
       expect(tester.takeException(), isNull);
 
       expect(find.text('First Album'), findsOneWidget);
       expect(find.text('Loved'), findsOneWidget);
-      if (mornye) {
+      if (morphie) {
         expect(find.text('Pinned'), findsOneWidget);
         expect(find.text('Folder'), findsOneWidget);
         expect(find.text('Shortcuts'), findsNothing);
@@ -385,7 +385,7 @@ void main() {
 
     testWidgets('a pin on the $style Home opens its folder', (tester) async {
       _savePins([_folderPin('Second Album')]);
-      await _open(tester, _home(mornye: mornye));
+      await _open(tester, _home(morphie: morphie));
 
       await _reveal(tester, 'Second Album');
       await tester.tap(find.text('Second Album'));
@@ -407,7 +407,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           page: ProviderScope(
             overrides: [
               homePinTargetExistsProvider.overrideWithValue(
@@ -456,7 +456,7 @@ void main() {
     testWidgets('a pin on the $style Home whose target is gone says so and '
         'offers to unpin', (tester) async {
       _savePins([_folderPin('First Album')]);
-      await _open(tester, _home(mornye: mornye, targetsExist: false));
+      await _open(tester, _home(morphie: morphie, targetsExist: false));
 
       await _reveal(tester, 'First Album');
       await tester.tap(find.text('First Album'));
@@ -476,7 +476,7 @@ void main() {
     testWidgets('a long press on a $style pin moves it to the front or '
         'unpins it', (tester) async {
       _savePins([_folderPin('First Album'), _folderPin('Second Album')]);
-      await _open(tester, _home(mornye: mornye));
+      await _open(tester, _home(morphie: morphie));
 
       await _reveal(tester, 'Second Album');
       await tester.longPress(find.text('Second Album'));
@@ -514,8 +514,8 @@ void main() {
             settingsProvider.overrideWith(FixedSettingsNotifier.new),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -572,8 +572,8 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,

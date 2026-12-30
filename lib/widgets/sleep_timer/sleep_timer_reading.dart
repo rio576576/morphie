@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_flower.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_flower.dart'
     show sleepFlowerMaxMinutes;
 
 /// The minutes the flower shows for an item that ends the timer: its whole

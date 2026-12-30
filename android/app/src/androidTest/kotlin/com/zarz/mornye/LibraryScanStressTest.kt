@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.graphics.Bitmap
 import android.graphics.Color

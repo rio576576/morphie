@@ -1,20 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/home_shortcut.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/lyrics_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/home_shortcut.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/lyrics_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/playback_settings_page.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/settings_part_page.dart';
@@ -26,7 +26,7 @@ Future<void> _pump(
   WidgetTester tester,
   Widget page, {
   required AppSettings settings,
-  bool mornye = false,
+  bool morphie = false,
 }) async {
   SharedPreferences.setMockInitialValues({});
   tester.view.physicalSize = const Size(400, 2400);
@@ -40,8 +40,8 @@ Future<void> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye
-            ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+        theme: morphie
+            ? morphieTheme.build(Brightness.dark, accent: morphieAccent.blue)
             : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: appLocalizationsDelegates,
@@ -132,14 +132,14 @@ void main() {
   });
 
   group('Playback settings', () {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('another app leaves only the player choice '
-          '(Mornye=$mornye)', (tester) async {
+          '(morphie=$morphie)', (tester) async {
         await _pump(
           tester,
           const PlaybackSettingsPage(),
           settings: _external,
-          mornye: mornye,
+          morphie: morphie,
         );
         final l10n = AppLocalizations.of(
           tester.element(find.byType(PlaybackSettingsPage)),
@@ -215,16 +215,16 @@ void main() {
       expect(find.text(l10n.optionsEmbedLyrics), findsOneWidget);
     });
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets(
-        'preferred lyrics follow the lock screen switch (Mornye: $mornye)',
+        'preferred lyrics follow the lock screen switch (morphie: $morphie)',
         (tester) async {
           await _pump(
             tester,
-            // Mornye shows every row on one page.
-            mornye ? const LyricsSettingsPage() : _reading,
+            // morphie shows every row on one page.
+            morphie ? const LyricsSettingsPage() : _reading,
             settings: const AppSettings(),
-            mornye: mornye,
+            morphie: morphie,
           );
           final l10n = tester.element(find.byType(LyricsSettingsPage)).l10n;
           // Material's group has the same title as its switch.
@@ -239,7 +239,7 @@ void main() {
           );
           final keep = find.text(l10n.lyricsLockScreenKeepTitle);
           final notification = find.text(l10n.lyricsLockScreenNotification);
-          if (mornye) {
+          if (morphie) {
             expect(
               tester.getTopLeft(master).dy,
               lessThan(tester.getTopLeft(row).dy),
@@ -266,7 +266,7 @@ void main() {
             tester.getTopLeft(row).dy,
             lessThan(tester.getTopLeft(keep).dy),
           );
-          expect(notification, mornye ? findsNothing : findsOneWidget);
+          expect(notification, morphie ? findsNothing : findsOneWidget);
           expect(
             tester.widget<SettingsItem>(item).subtitle,
             l10n.lyricsOriginal,
@@ -294,7 +294,7 @@ void main() {
           );
           await tester.tap(master);
           await tester.pumpAndSettle();
-          if (mornye) {
+          if (morphie) {
             expect(tester.widget<SettingsItem>(item).onTap, isNull);
             expect(
               tester.widget<SettingsItem>(item).subtitle,
@@ -305,7 +305,7 @@ void main() {
           }
         },
         variant: TargetPlatformVariant.only(
-          mornye ? TargetPlatform.iOS : TargetPlatform.android,
+          morphie ? TargetPlatform.iOS : TargetPlatform.android,
         ),
       );
     }

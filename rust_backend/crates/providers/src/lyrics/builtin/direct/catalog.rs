@@ -1,7 +1,7 @@
 //! Search spellings are provider-specific. A shorter query must still match
 //! the original recording, including its artist and known duration.
 use super::{Check, LyricsError, SearchRequest, matching};
-use mornye_core::tags::split_artists;
+use morphie_core::tags::split_artists;
 use regex::Regex;
 use std::borrow::Cow;
 use std::sync::LazyLock;

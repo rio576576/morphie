@@ -3,37 +3,37 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_context_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/preview_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/library_mixes.dart';
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/services/suggestion_outcomes.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/home_feed/feed_page.dart';
-import 'package:mornye/widgets/home_feed/feed_picks.dart';
-import 'package:mornye/widgets/home_feed/feed_podium.dart';
-import 'package:mornye/widgets/home_feed/feed_preview.dart';
-import 'package:mornye/widgets/home_feed/feed_songs.dart';
-import 'package:mornye/widgets/home_feed/feed_wall.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/home_context_provider.dart';
+import 'package:morphie/providers/home_recommendations_provider.dart';
+import 'package:morphie/providers/home_top_picks_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/preview_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/library_mixes.dart';
+import 'package:morphie/services/music_player_runtime.dart';
+import 'package:morphie/services/suggestion_outcomes.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/home_feed/feed_page.dart';
+import 'package:morphie/widgets/home_feed/feed_picks.dart';
+import 'package:morphie/widgets/home_feed/feed_podium.dart';
+import 'package:morphie/widgets/home_feed/feed_preview.dart';
+import 'package:morphie/widgets/home_feed/feed_songs.dart';
+import 'package:morphie/widgets/home_feed/feed_wall.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -200,7 +200,7 @@ Future<_Home> _open(
   WidgetTester tester,
   List<Track> daily, {
   Size size = const Size(393, 852),
-  bool mornye = false,
+  bool morphie = false,
   double text = 1,
   Map<String, FutureOr<List<Track>>> genres = const {},
 }) async {
@@ -283,7 +283,7 @@ Future<_Home> _open(
         playbackResumeProvider.overrideWith((ref) async => null),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
@@ -581,8 +581,8 @@ void main() {
     await _leave(tester);
   });
 
-  testWidgets('Mornye keeps its shelf', (tester) async {
-    await _open(tester, _list('Song', 4), mornye: true);
+  testWidgets('morphie keeps its shelf', (tester) async {
+    await _open(tester, _list('Song', 4), morphie: true);
     expect(find.text('Recommended for you'), findsOneWidget);
     expect(find.byType(FeedPicks), findsNothing);
     await _leave(tester);

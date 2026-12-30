@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 private val sidecarExtension = Regex("[a-z0-9]{1,8}")
 

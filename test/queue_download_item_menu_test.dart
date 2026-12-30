@@ -3,26 +3,26 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/completion_bridge_tracker.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_download_row.dart';
-import 'package:mornye/widgets/desktop/library_track_menu.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/controllers/completion_bridge_tracker.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/network_upload_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/queue_tab.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_download_row.dart';
+import 'package:morphie/widgets/desktop/library_track_menu.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -133,7 +133,7 @@ DownloadItem _download(
 Future<AppLocalizations> _pumpQueue(
   WidgetTester tester,
   DownloadItem item, {
-  required bool mornye,
+  required bool morphie,
   bool settle = true,
   bool grid = false,
   bool inline = false,
@@ -160,7 +160,7 @@ Future<AppLocalizations> _pumpQueue(
         downloadQueueProvider.overrideWith(() => _Queue([item, ...others])),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -230,10 +230,10 @@ void main() {
           ).read(downloadQueueProvider.notifier)
           as _Queue;
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
       'desktop Delete and Backspace confirm only the focused download '
-      '(Mornye: $mornye)',
+      '(morphie: $morphie)',
       (tester) async {
         debugDesktopPlatformOverride = true;
         final first = _download(DownloadStatus.downloading, progress: 0.5);
@@ -241,7 +241,7 @@ void main() {
         final l10n = await _pumpQueue(
           tester,
           first,
-          mornye: mornye,
+          morphie: morphie,
           others: [second],
           settle: false,
         );
@@ -293,7 +293,7 @@ void main() {
   ) async {
     debugDesktopPlatformOverride = true;
     final item = _download(DownloadStatus.failed);
-    final l10n = await _pumpQueue(tester, item, mornye: true);
+    final l10n = await _pumpQueue(tester, item, morphie: true);
     final queue = queueOf(tester);
     await tester.tap(find.text(item.track.name), kind: PointerDeviceKind.mouse);
     await tester.pumpAndSettle();
@@ -313,7 +313,7 @@ void main() {
     ) async {
       debugDesktopPlatformOverride = true;
       final item = _download(DownloadStatus.finalizing);
-      final l10n = await _pumpQueue(tester, item, mornye: false, settle: false);
+      final l10n = await _pumpQueue(tester, item, morphie: false, settle: false);
       final queue = queueOf(tester);
       await tester.tap(
         find.text(item.track.name),
@@ -429,7 +429,7 @@ void main() {
           tester,
           _download(DownloadStatus.queued, name: 'Earlier'),
           others: [_download(DownloadStatus.downloading, name: 'Later')],
-          mornye: false,
+          morphie: false,
           inline: true,
           grid: grid,
           settle: false,
@@ -458,13 +458,13 @@ void main() {
     );
   }
 
-  for (final (type, mornye, desktop) in [
+  for (final (type, morphie, desktop) in [
     (TrackCard, false, false),
     (TrackCard, true, false),
     (TrackGridCard, false, false),
     (DesktopDownloadRow, true, true),
   ]) {
-    testWidgets('progress keeps the $type in place (Mornye: $mornye)', (
+    testWidgets('progress keeps the $type in place (morphie: $morphie)', (
       tester,
     ) async {
       debugDesktopPlatformOverride = desktop;
@@ -472,7 +472,7 @@ void main() {
       await _pumpQueue(
         tester,
         _download(DownloadStatus.downloading, progress: 0.2),
-        mornye: mornye,
+        morphie: morphie,
         grid: grid,
         settle: false,
       );
@@ -497,17 +497,17 @@ void main() {
     });
   }
 
-  for (final (look, mornye, grid) in [
+  for (final (look, morphie, grid) in [
     ('a Material row', false, false),
     ('a Material grid cell', false, true),
-    ('a Mornye row', true, false),
+    ('a morphie row', true, false),
   ]) {
     testWidgets('$look shows only its own slow session check', (tester) async {
       debugDesktopPlatformOverride = false;
       final l10n = await _pumpQueue(
         tester,
         _download(DownloadStatus.downloading, progress: 0.42),
-        mornye: mornye,
+        morphie: morphie,
         grid: grid,
         settle: false,
         others: [
@@ -544,13 +544,13 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('$look ${mornye ? 'swaps' : 'fades'} its cover scrim and '
+    testWidgets('$look ${morphie ? 'swaps' : 'fades'} its cover scrim and '
         'ring as a download starts and fails', (tester) async {
       debugDesktopPlatformOverride = false;
       await _pumpQueue(
         tester,
         _download(grid ? DownloadStatus.downloading : DownloadStatus.queued),
-        mornye: mornye,
+        morphie: morphie,
         grid: grid,
         settle: false,
       );
@@ -567,7 +567,7 @@ void main() {
         queue.become(DownloadStatus.downloading, progress: 0.3);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 32));
-        if (mornye) {
+        if (morphie) {
           expect(_paintedOpacity(tester, _scrim), 1);
         } else {
           expect(_paintedOpacity(tester, _scrim), inExclusiveRange(0, 1));
@@ -580,7 +580,7 @@ void main() {
       queue.become(DownloadStatus.failed);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 32));
-      if (mornye) {
+      if (morphie) {
         expect(_scrim, findsNothing);
       } else {
         // On their way out with the row's control, not cut.
@@ -602,7 +602,7 @@ void main() {
     await _pumpQueue(
       tester,
       _download(DownloadStatus.downloading, progress: 0.42),
-      mornye: false,
+      morphie: false,
       grid: true,
       settle: false,
     );
@@ -616,9 +616,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a downloading row only updates changed text '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       debugDesktopPlatformOverride = false;
       await _pumpQueue(
         tester,
@@ -626,7 +626,7 @@ void main() {
           DownloadStatus.downloading,
           progress: 0.5,
         ).copyWith(speedMBps: 1, bytesTotal: 10 * 1024 * 1024),
-        mornye: mornye,
+        morphie: morphie,
         settle: false,
       );
       final queue =
@@ -667,13 +667,13 @@ void main() {
     });
 
     testWidgets('a queued row adds album and copy to its menu '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       debugDesktopPlatformOverride = false;
       final copied = _mockClipboard(tester);
       final l10n = await _pumpQueue(
         tester,
         _download(DownloadStatus.queued),
-        mornye: mornye,
+        morphie: morphie,
       );
 
       // The only waiting download is next and has nowhere to move.
@@ -703,7 +703,7 @@ void main() {
     });
 
     testWidgets('only the download next in line drops Download next '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       debugDesktopPlatformOverride = false;
       final l10n = await _pumpQueue(
         tester,
@@ -712,7 +712,7 @@ void main() {
           _download(DownloadStatus.queued, name: 'Later'),
           _download(DownloadStatus.queued, name: 'Last'),
         ],
-        mornye: mornye,
+        morphie: morphie,
       );
 
       expect(_rowButton(l10n.queueDownloadNext), findsNWidgets(2));
@@ -731,13 +731,13 @@ void main() {
     });
 
     testWidgets('a failed row gets album and copy and keeps its dialog '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       debugDesktopPlatformOverride = false;
       final copied = _mockClipboard(tester);
       final l10n = await _pumpQueue(
         tester,
         _download(DownloadStatus.failed),
-        mornye: mornye,
+        morphie: morphie,
       );
 
       await tester.tap(find.text('Song'));
@@ -768,12 +768,12 @@ void main() {
     });
 
     testWidgets('a downloading row opens album and copy on right-click '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       debugDesktopPlatformOverride = true;
       final l10n = await _pumpQueue(
         tester,
         _download(DownloadStatus.downloading, progress: 0.5),
-        mornye: mornye,
+        morphie: morphie,
         settle: false,
       );
 

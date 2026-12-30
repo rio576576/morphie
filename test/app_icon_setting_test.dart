@@ -7,22 +7,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/app_icon_variant.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/app_icon_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/services/app_icon_service.dart';
-import 'package:mornye/theme/dynamic_color_wrapper.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_setting.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/app_icon_variant.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/app_icon_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/services/app_icon_service.dart';
+import 'package:morphie/theme/dynamic_color_wrapper.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_setting.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const _channel = MethodChannel('com.zarz.mornye/app_icon');
+const _channel = MethodChannel('com.zarz.morphie/app_icon');
 
 late AppLocalizations _l10n;
 
@@ -73,7 +73,7 @@ Future<ProviderContainer> _open(
           locale: locale,
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const MornyeSettingsTheme(
+          home: const morphieSettingsTheme(
             child: Scaffold(
               body: SingleChildScrollView(child: AppIconSetting()),
             ),

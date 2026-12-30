@@ -2,20 +2,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/link_desktop_settings_page.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/link_pairing_code.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/link/link_pairing_qr.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/link_desktop_settings_page.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/link_pairing_code.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/beta_badge.dart';
+import 'package:morphie/widgets/link/link_pairing_qr.dart';
+import 'package:morphie/widgets/link/link_transfers_view.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/link_desktop_fakes.dart';
@@ -47,7 +47,7 @@ void main() {
 
   Future<void> pumpPage(
     WidgetTester tester, {
-    bool mornye = false,
+    bool morphie = false,
     bool enabled = true,
     bool pushed = false,
     Locale? locale,
@@ -70,8 +70,8 @@ void main() {
           ...linkHostOverrides(backend: backend, player: FakeLinkPlayer()),
         ],
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           locale: locale,
           localizationsDelegates: appLocalizationsDelegates,
@@ -104,14 +104,14 @@ void main() {
     },
   );
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: the switch starts the server and shows its status', (
       tester,
     ) async {
-      await pumpPage(tester, mornye: mornye, enabled: false);
-      expect(find.text('Share with Mornye on your phone'), findsOneWidget);
+      await pumpPage(tester, morphie: morphie, enabled: false);
+      expect(find.text('Share with morphie on your phone'), findsOneWidget);
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('link-enable')),
@@ -122,7 +122,7 @@ void main() {
       expect(find.byKey(const ValueKey('link-firewall-hint')), findsNothing);
       // The Material page keeps the row, out of use.
       final pair = find.byKey(const ValueKey('link-pair'));
-      expect(pair, mornye ? findsNothing : findsOneWidget);
+      expect(pair, morphie ? findsNothing : findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('link-enable')));
       await settle(tester);
@@ -142,16 +142,16 @@ void main() {
       await settle(tester);
       expect(backend.calls.last, 'devices');
       expect(backend.calls, contains('stop'));
-      expect(pair, mornye ? findsNothing : findsOneWidget);
-      if (!mornye) expect(tester.widget<SettingsItem>(pair).onTap, isNull);
+      expect(pair, morphie ? findsNothing : findsOneWidget);
+      if (!morphie) expect(tester.widget<SettingsItem>(pair).onTap, isNull);
       expect(tester.takeException(), isNull);
     });
   }
 
-  // The Mornye style asks in a dialog; the Material page of a computer is in
+  // The morphie style asks in a dialog; the Material page of a computer is in
   // desk_pairing_page_test.dart.
   testWidgets('the pairing dialog closes when a phone pairs', (tester) async {
-    await pumpPage(tester, mornye: true);
+    await pumpPage(tester, morphie: true);
     await tester.tap(find.byKey(const ValueKey('link-pair')));
     await settle(tester);
 
@@ -203,7 +203,7 @@ void main() {
   });
 
   testWidgets('cancelling the pairing dialog ends the window', (tester) async {
-    await pumpPage(tester, mornye: true);
+    await pumpPage(tester, morphie: true);
     await tester.tap(find.byKey(const ValueKey('link-pair')));
     await settle(tester);
     await tester.tap(find.text('Cancel'));
@@ -215,7 +215,7 @@ void main() {
   testWidgets('the end event after cancelling does not pop the page', (
     tester,
   ) async {
-    await pumpPage(tester, mornye: true, pushed: true);
+    await pumpPage(tester, morphie: true, pushed: true);
     await tester.tap(find.byKey(const ValueKey('link-pair')));
     await settle(tester);
     await tester.tap(find.text('Cancel'));
@@ -231,7 +231,7 @@ void main() {
   });
 
   testWidgets('an expired or exhausted window is reported', (tester) async {
-    await pumpPage(tester, mornye: true);
+    await pumpPage(tester, morphie: true);
     await tester.tap(find.byKey(const ValueKey('link-pair')));
     await settle(tester);
     backend.pairingEvent(
@@ -262,7 +262,7 @@ void main() {
   testWidgets(
     'adding a USB link updates the address and open QR without a new PIN',
     (tester) async {
-      await pumpPage(tester, mornye: true);
+      await pumpPage(tester, morphie: true);
       await tester.tap(find.byKey(const ValueKey('link-pair')));
       await settle(tester);
       LinkPairingCode read() => LinkPairingCode.parse(
@@ -316,7 +316,7 @@ void main() {
       expiresMs: DateTime.now().millisecondsSinceEpoch + 2500,
       fingerprint: fakeFingerprint,
     );
-    await pumpPage(tester, mornye: true);
+    await pumpPage(tester, morphie: true);
     await tester.tap(find.byKey(const ValueKey('link-pair')));
     await settle(tester);
     expect(pin(), findsOneWidget);
@@ -350,7 +350,7 @@ void main() {
         lastSeenMs: 1700000000000,
       ),
     ];
-    await pumpPage(tester, mornye: true);
+    await pumpPage(tester, morphie: true);
     expect(find.text('Connected'), findsOneWidget);
     expect(find.textContaining('Subsonic app · Last seen'), findsOneWidget);
 
@@ -377,7 +377,7 @@ void main() {
     backend.deviceList = [
       const LinkPairedDevice(deviceId: 'p1', name: 'Pixel', platform: 'ios'),
     ];
-    await pumpPage(tester, mornye: true, enabled: false);
+    await pumpPage(tester, morphie: true, enabled: false);
     expect(find.byKey(const ValueKey('link-device-p1')), findsOneWidget);
     expect(find.byKey(const ValueKey('link-pair')), findsNothing);
     expect(find.byKey(const ValueKey('link-add-app')), findsNothing);
@@ -466,12 +466,12 @@ void main() {
     expect(container.read(linkDesktopHostProvider).trustNetwork, isFalse);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      '${mornye ? 'Mornye' : 'Material'}: a Transfers row follows paired phones',
+      '${morphie ? 'morphie' : 'Material'}: a Transfers row follows paired phones',
       (tester) async {
         final row = find.byKey(const ValueKey('link-transfers-row'));
-        await pumpPage(tester, mornye: mornye);
+        await pumpPage(tester, morphie: morphie);
         expect(row, findsNothing);
         // A fresh scope loads the paired phones again.
         await tester.pumpWidget(const SizedBox());
@@ -483,7 +483,7 @@ void main() {
             platform: 'ios',
           ),
         ];
-        await pumpPage(tester, mornye: mornye);
+        await pumpPage(tester, morphie: morphie);
         expect(row, findsOneWidget);
         expect(
           find.descendant(of: row, matching: find.text('No transfers yet')),
@@ -533,7 +533,7 @@ void main() {
     expect(backend.calls, contains('createKey:Desk player'));
     expect(find.text('Connect Desk player'), findsOneWidget);
     expect(find.text('secret-key-1'), findsOneWidget);
-    expect(find.text('mornye'), findsOneWidget);
+    expect(find.text('morphie'), findsOneWidget);
 
     await tester.tap(findByTooltip('Copy Password or API key'));
     await settle(tester);

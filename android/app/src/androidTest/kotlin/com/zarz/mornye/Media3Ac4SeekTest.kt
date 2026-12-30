@@ -1,6 +1,6 @@
 @file:OptIn(UnstableApi::class)
 
-package com.zarz.mornye
+package com.zarz.morphie
 
 import androidx.annotation.OptIn
 import androidx.media3.common.C

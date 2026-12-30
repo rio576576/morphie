@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart' show AppSettings;
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/screens/settings/metadata_separator_settings_page.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart' show AppSettings;
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/utils/artist_utils.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/screens/settings/metadata_separator_settings_page.dart';
+import 'package:morphie/widgets/settings_choice_item.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
 
 class MetadataSettingsPage extends ConsumerWidget {
   const MetadataSettingsPage({super.key});
@@ -42,7 +42,7 @@ class MetadataSettingsPage extends ConsumerWidget {
     );
   }
 
-  /// The page as Mornye and a television show it.
+  /// The page as morphie and a television show it.
   List<Widget> _allSlivers(BuildContext context, _MetadataRows rows) {
     final embed = rows.settings.embedMetadata;
     return [

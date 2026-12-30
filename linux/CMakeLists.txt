@@ -3,10 +3,10 @@ project(runner LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "mornye")
+set(BINARY_NAME "morphie")
 # The unique GTK application identifier for this application. See:
 # https://wiki.gnome.org/HowDoI/ChooseApplicationID
-set(APPLICATION_ID "com.zarz.mornye")
+set(APPLICATION_ID "com.zarz.morphie")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.
@@ -108,8 +108,8 @@ install(FILES "${FLUTTER_ICU_DATA_FILE}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}
   COMPONENT Runtime)
 
 # Window icon loaded by my_application.cc. Packaging adds the desktop entry.
-install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/../assets/brand/logo/png/mornye-badge@1x.png"
-  DESTINATION "${INSTALL_BUNDLE_DATA_DIR}" RENAME "mornye.png"
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/../assets/brand/logo/png/morphie-badge@1x.png"
+  DESTINATION "${INSTALL_BUNDLE_DATA_DIR}" RENAME "morphie.png"
   COMPONENT Runtime)
 
 install(FILES "${FLUTTER_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
@@ -123,15 +123,15 @@ endforeach(bundled_library)
 
 # Rust desktop backend, loaded by dart:ffi from the bundle's lib/ directory.
 # It is prebuilt by `bash scripts/build_rust_backend.sh desktop`.
-set(MORNYE_DESKTOP_LIBRARY
-  "${CMAKE_CURRENT_SOURCE_DIR}/../rust_backend/target/desktop/linux/libmornye_desktop.so")
-if(NOT EXISTS "${MORNYE_DESKTOP_LIBRARY}")
+set(morphie_DESKTOP_LIBRARY
+  "${CMAKE_CURRENT_SOURCE_DIR}/../rust_backend/target/desktop/linux/libmorphie_desktop.so")
+if(NOT EXISTS "${morphie_DESKTOP_LIBRARY}")
   message(FATAL_ERROR
-    "The Rust desktop backend was not built: ${MORNYE_DESKTOP_LIBRARY} "
+    "The Rust desktop backend was not built: ${morphie_DESKTOP_LIBRARY} "
     "is missing. Run `bash scripts/build_rust_backend.sh desktop` from the "
     "repository root, then build again.")
 endif()
-install(FILES "${MORNYE_DESKTOP_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+install(FILES "${morphie_DESKTOP_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
   COMPONENT Runtime)
 
 # LGPL ffmpeg and ffprobe, found by lib/services/ffmpeg_desktop.dart in the
@@ -139,29 +139,29 @@ install(FILES "${MORNYE_DESKTOP_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}
 # `bash scripts/fetch_desktop_ffmpeg.sh linux-<arch>`; without them the app
 # falls back to an ffmpeg on PATH, so a missing stage is only a warning.
 if(DEFINED FLUTTER_TARGET_PLATFORM)
-  set(MORNYE_FFMPEG_TARGET "${FLUTTER_TARGET_PLATFORM}")
+  set(morphie_FFMPEG_TARGET "${FLUTTER_TARGET_PLATFORM}")
 elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$")
-  set(MORNYE_FFMPEG_TARGET "linux-arm64")
+  set(morphie_FFMPEG_TARGET "linux-arm64")
 else()
-  set(MORNYE_FFMPEG_TARGET "linux-x64")
+  set(morphie_FFMPEG_TARGET "linux-x64")
 endif()
-set(MORNYE_FFMPEG_DIR
-  "${CMAKE_CURRENT_SOURCE_DIR}/../build/ffmpeg/${MORNYE_FFMPEG_TARGET}")
-if(EXISTS "${MORNYE_FFMPEG_DIR}/ffmpeg" AND EXISTS "${MORNYE_FFMPEG_DIR}/ffprobe")
-  install(PROGRAMS "${MORNYE_FFMPEG_DIR}/ffmpeg" "${MORNYE_FFMPEG_DIR}/ffprobe"
+set(morphie_FFMPEG_DIR
+  "${CMAKE_CURRENT_SOURCE_DIR}/../build/ffmpeg/${morphie_FFMPEG_TARGET}")
+if(EXISTS "${morphie_FFMPEG_DIR}/ffmpeg" AND EXISTS "${morphie_FFMPEG_DIR}/ffprobe")
+  install(PROGRAMS "${morphie_FFMPEG_DIR}/ffmpeg" "${morphie_FFMPEG_DIR}/ffprobe"
     DESTINATION "${INSTALL_BUNDLE_LIB_DIR}/ffmpeg" COMPONENT Runtime)
-  file(GLOB MORNYE_FFMPEG_LIBS "${MORNYE_FFMPEG_DIR}/lib*.so*")
-  if(MORNYE_FFMPEG_LIBS)
-    install(FILES ${MORNYE_FFMPEG_LIBS}
+  file(GLOB morphie_FFMPEG_LIBS "${morphie_FFMPEG_DIR}/lib*.so*")
+  if(morphie_FFMPEG_LIBS)
+    install(FILES ${morphie_FFMPEG_LIBS}
       DESTINATION "${INSTALL_BUNDLE_LIB_DIR}/ffmpeg" COMPONENT Runtime)
   endif()
-  install(FILES "${MORNYE_FFMPEG_DIR}/LICENSE.txt" "${MORNYE_FFMPEG_DIR}/SOURCE.txt"
+  install(FILES "${morphie_FFMPEG_DIR}/LICENSE.txt" "${morphie_FFMPEG_DIR}/SOURCE.txt"
     DESTINATION "${INSTALL_BUNDLE_LIB_DIR}/ffmpeg" COMPONENT Runtime)
 else()
   message(WARNING
-    "No LGPL FFmpeg is staged in ${MORNYE_FFMPEG_DIR}; the bundle will use "
+    "No LGPL FFmpeg is staged in ${morphie_FFMPEG_DIR}; the bundle will use "
     "ffmpeg from PATH. Run `bash scripts/fetch_desktop_ffmpeg.sh "
-    "${MORNYE_FFMPEG_TARGET}` from the repository root to bundle it.")
+    "${morphie_FFMPEG_TARGET}` from the repository root to bundle it.")
 endif()
 
 set(NATIVE_ASSETS_DIR "${PROJECT_BUILD_DIR}native_assets/linux/")
@@ -170,7 +170,7 @@ install(DIRECTORY "${NATIVE_ASSETS_DIR}"
    COMPONENT Runtime)
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/../scripts/install_flutter_assets.cmake")
-mornye_install_flutter_assets()
+morphie_install_flutter_assets()
 
 if(NOT CMAKE_BUILD_TYPE MATCHES "Debug")
   install(FILES "${AOT_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"

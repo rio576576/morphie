@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart' hide TextDirection;
-import 'package:mornye/screens/listening_rewind/opening_pages.dart';
-import 'package:mornye/screens/listening_rewind/rewind_page.dart';
+import 'package:morphie/screens/listening_rewind/opening_pages.dart';
+import 'package:morphie/screens/listening_rewind/rewind_page.dart';
 
 /// Twelve months on one wheel, each as large as its listening and with the
 /// artist heard longest in it.
@@ -249,9 +249,9 @@ class LoyalPage extends RewindPage with RewindHeading {
   Color get onColor => const Color(0xFFE6F4EB);
   Color get _quiet => const Color(0xFFA9D3BB);
   Color get _off =>
-      stage.mornye ? const Color(0x40FFFFFF) : const Color(0xFF4D8069);
+      stage.morphie ? const Color(0x40FFFFFF) : const Color(0xFF4D8069);
   Color get _on =>
-      stage.mornye ? const Color(0xFF7CE0AE) : const Color(0xFFE6F4EB);
+      stage.morphie ? const Color(0xFF7CE0AE) : const Color(0xFFE6F4EB);
   @override
   String? get picture => tale.coverOf(_name);
   @override
@@ -411,7 +411,7 @@ class LoyalPage extends RewindPage with RewindHeading {
       _paintDays(canvas, grid, t, until);
     } else {
       // The artist can keep turning without recording the whole year again.
-      final layout = (grid, stage.rtl, stage.mornye, stage.still);
+      final layout = (grid, stage.rtl, stage.morphie, stage.still);
       if (_dotLayout != layout) {
         final recorder = ui.PictureRecorder();
         _paintDays(Canvas(recorder), grid, t, until);
@@ -491,7 +491,7 @@ class WeekPage extends RewindPage with RewindHeading {
   @override
   Color get onColor => const Color(0xFF13214A);
   Color get _bar =>
-      stage.mornye ? const Color(0x33FFFFFF) : const Color(0xFF1F3170);
+      stage.morphie ? const Color(0x33FFFFFF) : const Color(0xFF1F3170);
   Color get _onBar => const Color(0xFFC9D4FF);
   static const _mark = Color(0xFFFFB0A5);
   @override

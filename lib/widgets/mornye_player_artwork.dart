@@ -1,16 +1,16 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/player_artwork_video_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/motion_header_banner.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/player_artwork_video_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/motion_header_banner.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
-class MornyePlayerArtwork extends ConsumerStatefulWidget {
-  const MornyePlayerArtwork({
+class morphiePlayerArtwork extends ConsumerStatefulWidget {
+  const morphiePlayerArtwork({
     super.key,
     required this.mediaItem,
     this.videoUrl,
@@ -37,11 +37,11 @@ class MornyePlayerArtwork extends ConsumerStatefulWidget {
   final AppMotionSpec? crossfade;
 
   @override
-  ConsumerState<MornyePlayerArtwork> createState() =>
-      _MornyePlayerArtworkState();
+  ConsumerState<morphiePlayerArtwork> createState() =>
+      _morphiePlayerArtworkState();
 }
 
-class _MornyePlayerArtworkState extends ConsumerState<MornyePlayerArtwork> {
+class _morphiePlayerArtworkState extends ConsumerState<morphiePlayerArtwork> {
   final _shown = ShownArtworkVideo();
 
   @override

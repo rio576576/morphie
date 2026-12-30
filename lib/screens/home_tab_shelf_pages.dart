@@ -49,7 +49,7 @@ class _HomeTopPicksPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final inset =
-        (context.isMornye ? mornyePageMargin() - 8 : 16) +
+        (context.ismorphie ? morphiePageMargin() - 8 : 16) +
         homeContentInset(context);
     // As on Home: mixes need the built-in player, releases a network.
     final mixes = ref.watch(playerUiEnabledProvider)
@@ -141,9 +141,9 @@ class _HomeRecommendedPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final inset =
-        (context.isMornye ? mornyePageMargin() - 8 : 16) +
+        (context.ismorphie ? morphiePageMargin() - 8 : 16) +
         homeContentInset(context);
-    final shelfInset = context.isMornye ? inset + 8 : inset;
+    final shelfInset = context.ismorphie ? inset + 8 : inset;
     final daily =
         ref.watch(homeRecommendationsProvider.select((s) => s.value)) ??
         const <Track>[];
@@ -222,7 +222,7 @@ class _HomeShelfSkeleton extends StatelessWidget {
             // Without a count, enough to fill a tablet's width.
             itemCount: count > 0
                 ? count
-                : context.isMornye
+                : context.ismorphie
                 ? 6
                 : _homeShelfLimit,
             itemBuilder: (context, _) => SizedBox(

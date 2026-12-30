@@ -3,11 +3,11 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart'
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart'
     show placePath;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
 
 /// Lets a new theme grow out of the button that chose it: the page as it was
 /// stays on top, and a soft shape opens in it over the new one.

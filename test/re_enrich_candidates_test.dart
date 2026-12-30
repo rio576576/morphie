@@ -3,22 +3,22 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart' show AppSheetOption;
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/metadata_editor_fields.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/re_enrich_candidate_sheet.dart';
-import 'package:mornye/widgets/re_enrich_review_sheet.dart';
+import 'package:morphie/controllers/local_track_batch_actions.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/batch_metadata_re_enrich.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart' show AppSheetOption;
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/metadata_editor_fields.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/re_enrich_candidate_sheet.dart';
+import 'package:morphie/widgets/re_enrich_review_sheet.dart';
 
 LocalLibraryItem _song(String id, {String album = 'Album'}) => LocalLibraryItem(
   id: id,
@@ -267,8 +267,8 @@ void main() {
   for (final computer in [true, false]) {
     testWidgets(
       computer
-          ? 'a Mornye computer panel lists results as plain rows'
-          : 'a Mornye phone keeps its result tiles',
+          ? 'a morphie computer panel lists results as plain rows'
+          : 'a morphie phone keeps its result tiles',
       (tester) async {
         debugDesktopPlatformOverride = computer;
         addTearDown(() => debugDesktopPlatformOverride = null);
@@ -279,7 +279,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: MornyeTheme.build(Brightness.dark),
+              theme: morphieTheme.build(Brightness.dark),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(

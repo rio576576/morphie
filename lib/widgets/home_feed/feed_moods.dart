@@ -1,13 +1,13 @@
 import 'package:material_color_utilities/hct/hct.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/home_feed/feed_art.dart';
-import 'package:mornye/widgets/home_feed/feed_host.dart';
-import 'package:mornye/widgets/home_feed/feed_plan.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/home_feed/feed_art.dart';
+import 'package:morphie/widgets/home_feed/feed_host.dart';
+import 'package:morphie/widgets/home_feed/feed_plan.dart';
 
 /// The colour of [mood]: the one its service gives it, else the next hue
 /// around the wheel for its place.

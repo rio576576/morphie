@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Settings extends SettingsNotifier {
@@ -14,7 +14,7 @@ class _Settings extends SettingsNotifier {
 }
 
 /// The card on screen; a second, unseen copy only sizes the pair.
-Finder _card() => find.byType(MornyeMenuPreview).hitTestable();
+Finder _card() => find.byType(morphieMenuPreview).hitTestable();
 
 /// Opens a menu with a preview from a held item at [held]. [lifts] hears
 /// whether the item is to hide, as an item that can hide would ask.
@@ -37,26 +37,26 @@ Future<void> _hold(
         backdropBlurEnabledProvider.overrideWithValue(false),
       ],
       child: MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
         home: Scaffold(
           body: Builder(
             builder: (context) => TextButton(
-              onPressed: () => showMornyeContextMenu<void>(
+              onPressed: () => showmorphieContextMenu<void>(
                 context: context,
                 anchor: held,
                 onLift: lifts?.add,
-                preview: MornyeMenuPreview(
+                preview: morphieMenuPreview(
                   cover: const ColoredBox(color: Colors.teal),
                   title: 'Held song',
                   subtitle: 'Its artist',
                   caption: 'Its album',
                   onTap: onPreviewTap,
                 ),
-                builder: (menuContext) => MornyeContextMenu(
+                builder: (menuContext) => morphieContextMenu(
                   groups: [
                     [
                       for (final label in ['One', 'Two', 'Three'])
-                        MornyeMenuAction(
+                        morphieMenuAction(
                           icon: null,
                           label: label,
                           onPressed: () => Navigator.pop(menuContext),
@@ -86,9 +86,9 @@ void main() {
       await _hold(tester, held: const Rect.fromLTWH(16, 730, 358, 56));
 
       final preview = tester.getRect(_card());
-      final menu = tester.getRect(find.byType(MornyeContextMenu));
-      expect(preview.width, MornyeMenuPreview.width);
-      expect(menu.width, mornyeMenuWidth);
+      final menu = tester.getRect(find.byType(morphieContextMenu));
+      expect(preview.width, morphieMenuPreview.width);
+      expect(menu.width, morphieMenuWidth);
       expect(menu.top, closeTo(preview.bottom + 10, 0.01));
       expect(preview.top, greaterThanOrEqualTo(16));
       expect(menu.bottom, lessThanOrEqualTo(844 - 16));
@@ -105,7 +105,7 @@ void main() {
     await _hold(tester, held: held);
 
     final preview = tester.getRect(_card());
-    final menu = tester.getRect(find.byType(MornyeContextMenu));
+    final menu = tester.getRect(find.byType(morphieContextMenu));
     expect(preview.center.dy, closeTo(held.center.dy, 0.01));
     // An item on the left keeps its menu on the left, inside the preview.
     expect(preview.left, 16);
@@ -133,8 +133,8 @@ void main() {
       size: const Size(844, 390),
       lifts: lifts,
     );
-    expect(find.byType(MornyeMenuPreview), findsNothing);
-    expect(find.byType(MornyeContextMenu), findsOneWidget);
+    expect(find.byType(morphieMenuPreview), findsNothing);
+    expect(find.byType(morphieContextMenu), findsOneWidget);
     // With no card to stand for it, the item is never asked to hide.
     expect(lifts, isEmpty);
   });
@@ -150,11 +150,11 @@ void main() {
     await tester.pump();
     Rect card() => tester.getRect(
       find.ancestor(
-        of: find.byType(MornyeMenuPreview),
+        of: find.byType(morphieMenuPreview),
         matching: find.byType(FittedBox),
       ),
     );
-    Rect menu() => tester.getRect(find.byType(MornyeContextMenu));
+    Rect menu() => tester.getRect(find.byType(morphieContextMenu));
     expect(card(), bar);
     final menuSize = menu().size;
 
@@ -176,7 +176,7 @@ void main() {
     }
     await tester.pumpAndSettle();
     final resting = card();
-    expect(resting.width, MornyeMenuPreview.width);
+    expect(resting.width, morphieMenuPreview.width);
     expect(menu().bottom, lessThanOrEqualTo(844 - 16));
     expect(tester.getRect(_card()), resting);
     expect(lifts, [true]);
@@ -188,7 +188,7 @@ void main() {
     var landedAt = -1;
     // A closing route takes no touches, so the card is found by its box.
     final box = find.ancestor(
-      of: find.byType(MornyeMenuPreview),
+      of: find.byType(morphieMenuPreview),
       matching: find.byType(FittedBox),
     );
     for (var frame = 0; frame < 40; frame++) {
@@ -203,7 +203,7 @@ void main() {
       last = now;
     }
     await tester.pumpAndSettle();
-    expect(find.byType(MornyeMenuPreview), findsNothing);
+    expect(find.byType(morphieMenuPreview), findsNothing);
     expect(lifts.first, isTrue);
     expect(lifts.last, isFalse);
     expect(landedAt, greaterThanOrEqualTo(0));
@@ -216,12 +216,12 @@ void main() {
     await _hold(tester, held: tile, settle: false);
     await tester.pump();
     final box = find.ancestor(
-      of: find.byType(MornyeMenuPreview),
+      of: find.byType(morphieMenuPreview),
       matching: find.byType(FittedBox),
     );
     // A smaller card centred on the tile, not yet opaque.
     expect(tester.getRect(box).center, tile.center);
-    expect(tester.getRect(box).width, MornyeMenuPreview.width * 0.86);
+    expect(tester.getRect(box).width, morphieMenuPreview.width * 0.86);
     final fade = tester.widget<Opacity>(
       find.ancestor(of: box, matching: find.byType(Opacity)).first,
     );

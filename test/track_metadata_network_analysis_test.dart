@@ -2,16 +2,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/audio_analysis_widget.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/hires_check_card.dart';
-import 'package:mornye/widgets/song_details/song_sound.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/audio_analysis_widget.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/hires_check_card.dart';
+import 'package:morphie/widgets/song_details/song_sound.dart';
 
 import 'support/pump_frames.dart';
 import 'support/song_menu.dart';
@@ -42,9 +42,9 @@ void main() {
     }
     await storage.dispose();
   });
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('Edit of a server song comes in with the page and stays '
-        '(Mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       LocalLibraryItem song(String name) => LocalLibraryItem(
         id: name,
         filePath: 'network://delete-webdav/$name.flac',
@@ -59,8 +59,8 @@ void main() {
         ProviderScope(
           child: MaterialApp(
             navigatorKey: navigator,
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : ThemeData.dark(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -101,7 +101,7 @@ void main() {
       await tester.pump(const Duration(seconds: 6));
     });
     for (final protocol in NetworkProtocol.values) {
-      testWidgets('network delete capability: $protocol (Mornye=$mornye)', (
+      testWidgets('network delete capability: $protocol (morphie=$morphie)', (
         tester,
       ) async {
         final item = LocalLibraryItem(
@@ -115,8 +115,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : ThemeData.dark(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -140,7 +140,7 @@ void main() {
           // The sidecar saves write beside the song on the NAS.
           expect(find.text('Save Cover Art'), findsWidgets);
           expect(find.text('Save Lyrics (.lrc)'), findsWidgets);
-          if (!mornye) {
+          if (!morphie) {
             // Back from the tools to the menu itself.
             await tester.binding.handlePopRoute();
             await pumpFrames(tester);
@@ -172,7 +172,7 @@ void main() {
     }
     for (final format in ['flac', 'wav', 'mp3']) {
       testWidgets(
-        'network $format exposes supported analysers (Mornye=$mornye)',
+        'network $format exposes supported analysers (morphie=$morphie)',
         (tester) async {
           final item = LocalLibraryItem(
             id: 'network://fixture/track.$format',
@@ -185,8 +185,8 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               child: MaterialApp(
-                theme: mornye
-                    ? MornyeTheme.build(Brightness.dark)
+                theme: morphie
+                    ? morphieTheme.build(Brightness.dark)
                     : ThemeData.dark(useMaterial3: true),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -196,7 +196,7 @@ void main() {
           );
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 300));
-          if (!mornye) {
+          if (!morphie) {
             // One button reads the file for both checks.
             expect(find.byType(SongSoundSection), findsOneWidget);
             expect(find.text('Check'), findsOneWidget);

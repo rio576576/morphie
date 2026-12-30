@@ -1,6 +1,6 @@
-//! Mornye Link: the desktop app's HTTPS server for the phone app. It speaks
-//! OpenSubsonic for the library (`/rest`), Mornye endpoints under
-//! `/mornye/v1` forwarded to the app, song files sent by the phone, and a
+//! morphie Link: the desktop app's HTTPS server for the phone app. It speaks
+//! OpenSubsonic for the library (`/rest`), morphie endpoints under
+//! `/morphie/v1` forwarded to the app, song files sent by the phone, and a
 //! WebSocket for pushes. The contract is
 //! `docs/internal/desktop/LINK_CONTRACT.md`.
 //!
@@ -48,7 +48,7 @@ use tokio_util::sync::CancellationToken;
 use tokio_util::task::TaskTracker;
 
 /// Shown when the app passes no name.
-const DEFAULT_NAME: &str = "Mornye";
+const DEFAULT_NAME: &str = "morphie";
 /// Platform of keys minted for third-party Subsonic apps.
 pub(crate) const SUBSONIC_PLATFORM: &str = "subsonic";
 /// The feature every server announces: it pairs through `pair/start` and
@@ -90,10 +90,10 @@ impl LinkServer {
         let identity = tls::load_or_create(&config.state_dir)?;
         let runtime = tokio::runtime::Builder::new_multi_thread()
             .worker_threads(2)
-            .thread_name("mornye-link")
+            .thread_name("morphie-link")
             .enable_all()
             .build()
-            .map_err(|error| format!("Cannot start the Mornye Link runtime: {error}"))?;
+            .map_err(|error| format!("Cannot start the morphie Link runtime: {error}"))?;
         let bound = {
             let _context = runtime.enter();
             server::bind(config.port, store.port(), tuning.bind).and_then(|listener| {

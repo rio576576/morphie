@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_flower.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_flower.dart';
 
 /// Darkens the player over the sleep timer's last minute and after it paused
 /// the music, until a touch: whoever touches it is awake.

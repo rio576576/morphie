@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/mornye_glass_press.dart';
+import 'package:morphie/widgets/morphie_glass_press.dart';
 
 void main() {
   const box = ValueKey('glass');
@@ -17,7 +17,7 @@ void main() {
         data: MediaQueryData(disableAnimations: reduceMotion),
         child: Scaffold(
           body: Center(
-            child: MornyeGlassPress(
+            child: morphieGlassPress(
               radius: 18,
               enabled: enabled,
               child: GestureDetector(

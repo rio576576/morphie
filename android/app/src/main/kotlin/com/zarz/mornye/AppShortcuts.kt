@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.PendingIntent
 import android.content.ComponentName
@@ -57,8 +57,8 @@ internal object AppShortcuts {
 
 /** Opens the app and runs the action [id] there. */
 internal fun appActionIntent(context: Context, id: String): Intent =
-    Intent("com.zarz.mornye.action.APP_ACTION")
-        .setClass(context, MornyeActivity::class.java)
+    Intent("com.zarz.morphie.action.APP_ACTION")
+        .setClass(context, morphieActivity::class.java)
         .putExtra(AppActionBridge.EXTRA_ACTION, id)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 

@@ -3,12 +3,12 @@ import 'dart:math' as math;
 import 'package:flutter/physics.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/playlist_pocket/playlist_pocket.dart';
-import 'package:mornye/widgets/playlist_pocket/pocket_motion.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/playlist_pocket/playlist_pocket.dart';
+import 'package:morphie/widgets/playlist_pocket/pocket_motion.dart';
 
 /// Where [key]'s box is on the screen.
 Rect? globalRectOf(GlobalKey key) {

@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
 
 void main() {
   test('spring curves start at rest and settle within their duration', () {
@@ -39,8 +39,8 @@ void main() {
 
   test('a leaving child goes the way the spring moves, fastest first', () {
     for (final spec in [
-      MornyeMotion.standard,
-      MornyeMotion.effects,
+      morphieMotion.standard,
+      morphieMotion.effects,
       AppMotionSpec(
         SpringCurve.effectsDefault.duration,
         SpringCurve.effectsDefault,
@@ -58,35 +58,35 @@ void main() {
     }
   });
 
-  test('Mornye springs settle without overshoot, except the snappy one', () {
+  test('morphie springs settle without overshoot, except the snappy one', () {
     double peak(AppMotionSpec spec) => [
       for (var t = 0.0; t <= 1; t += 0.005) spec.curve.transform(t),
     ].reduce((a, b) => a > b ? a : b);
 
     for (final spec in [
-      MornyeMotion.fast,
-      MornyeMotion.standard,
-      MornyeMotion.slow,
-      MornyeMotion.effectsFast,
-      MornyeMotion.effects,
+      morphieMotion.fast,
+      morphieMotion.standard,
+      morphieMotion.slow,
+      morphieMotion.effectsFast,
+      morphieMotion.effects,
     ]) {
       expect(spec.curve.transform(0), 0);
       expect(spec.curve.transform(1), 1);
       expect(peak(spec), lessThanOrEqualTo(1));
       expect(spec.duration.inMilliseconds, inInclusiveRange(150, 800));
     }
-    expect(peak(MornyeMotion.snappy), inExclusiveRange(1, 1.05));
-    expect(peak(MornyeMotion.glassPress), inExclusiveRange(1.01, 1.05));
-    expect(peak(MornyeMotion.glassMorph), inExclusiveRange(1.01, 1.04));
+    expect(peak(morphieMotion.snappy), inExclusiveRange(1, 1.05));
+    expect(peak(morphieMotion.glassPress), inExclusiveRange(1.01, 1.05));
+    expect(peak(morphieMotion.glassMorph), inExclusiveRange(1.01, 1.04));
     // Most of the way early: a spring is not a slow ease.
-    expect(MornyeMotion.standard.curve.transform(0.5), greaterThan(0.9));
+    expect(morphieMotion.standard.curve.transform(0.5), greaterThan(0.9));
     expect(
-      MornyeMotion.fast.duration,
-      lessThan(MornyeMotion.standard.duration),
+      morphieMotion.fast.duration,
+      lessThan(morphieMotion.standard.duration),
     );
     expect(
-      MornyeMotion.standard.duration,
-      lessThan(MornyeMotion.slow.duration),
+      morphieMotion.standard.duration,
+      lessThan(morphieMotion.slow.duration),
     );
   });
 
@@ -97,7 +97,7 @@ void main() {
     required ThemeData theme,
     bool reduceMotion = false,
     AppMotionSpec fallback = eased,
-    AppMotionSpec? mornye,
+    AppMotionSpec? morphie,
   }) async {
     late AppMotionSpec spec;
     await tester.pumpWidget(
@@ -107,7 +107,7 @@ void main() {
           data: MediaQueryData(disableAnimations: reduceMotion),
           child: Builder(
             builder: (context) {
-              spec = AppMotion.spatial(context, fallback, mornye: mornye);
+              spec = AppMotion.spatial(context, fallback, morphie: morphie);
               return const SizedBox();
             },
           ),
@@ -124,10 +124,10 @@ void main() {
   ) async {
     final material = await resolve(tester, theme: AppTheme.light());
     expect(material.curve, isA<SpringCurve>());
-    expect(material, isNot(same(MornyeMotion.standard)));
+    expect(material, isNot(same(morphieMotion.standard)));
     for (final theme in [
       AppTheme.light(),
-      MornyeTheme.build(Brightness.light),
+      morphieTheme.build(Brightness.light),
     ]) {
       final spec = await resolve(tester, theme: theme, reduceMotion: true);
       expect(spec.curve, Curves.easeOutCubic);
@@ -656,34 +656,34 @@ void main() {
     tearDown(() => MotionPace.speed = 1);
 
     test('leaves the designed motion alone at normal speed', () {
-      final designed = MornyeMotion.standard;
-      expect(MornyeMotion.standard, same(designed));
+      final designed = morphieMotion.standard;
+      expect(morphieMotion.standard, same(designed));
       expect(
         MotionPace.duration(const Duration(milliseconds: 300)),
         const Duration(milliseconds: 300),
       );
-      expect(MornyeMotion.standardSpring, same(MornyeMotion.standardSpring));
+      expect(morphieMotion.standardSpring, same(morphieMotion.standardSpring));
     });
 
     test('shortens and lengthens the presets, keeping their curves', () {
-      final designed = MornyeMotion.standard;
+      final designed = morphieMotion.standard;
       final page = AppMotion.materialPage;
       MotionPace.speed = 2;
-      expect(MornyeMotion.standard.duration, designed.duration * 0.5);
-      expect(MornyeMotion.standard.curve, same(designed.curve));
+      expect(morphieMotion.standard.duration, designed.duration * 0.5);
+      expect(morphieMotion.standard.curve, same(designed.curve));
       expect(AppMotion.materialPage.duration, page.duration * 0.5);
       MotionPace.speed = 0.5;
-      expect(MornyeMotion.standard.duration, designed.duration * 2);
+      expect(morphieMotion.standard.duration, designed.duration * 2);
       for (final invalid in [0.0, -1.0, double.nan, double.infinity]) {
         MotionPace.speed = invalid;
-        expect(MornyeMotion.standard, same(designed));
+        expect(morphieMotion.standard, same(designed));
       }
     });
 
     test('a paced spring is the designed spring on a faster clock', () {
-      final designed = MornyeMotion.snappySpring;
+      final designed = morphieMotion.snappySpring;
       MotionPace.speed = 2;
-      final paced = MornyeMotion.snappySpring;
+      final paced = morphieMotion.snappySpring;
       final a = SpringSimulation(designed, 0, 1, 0);
       final b = SpringSimulation(paced, 0, 1, 0);
       for (final t in [0.05, 0.1, 0.2, 0.35, 0.6]) {
@@ -691,9 +691,9 @@ void main() {
       }
     });
 
-    testWidgets('Material and Mornye sites follow it; reduced motion does '
+    testWidgets('Material and morphie sites follow it; reduced motion does '
         'not', (tester) async {
-      final themes = [AppTheme.light(), MornyeTheme.build(Brightness.light)];
+      final themes = [AppTheme.light(), morphieTheme.build(Brightness.light)];
       for (final theme in themes) {
         final designed = await resolve(tester, theme: theme);
         MotionPace.speed = 2;
@@ -707,28 +707,28 @@ void main() {
     });
   });
 
-  testWidgets('Mornye uses its own spring where the site animates', (
+  testWidgets('morphie uses its own spring where the site animates', (
     tester,
   ) async {
-    final theme = MornyeTheme.build(Brightness.light);
-    expect(await resolve(tester, theme: theme), same(MornyeMotion.standard));
+    final theme = morphieTheme.build(Brightness.light);
+    expect(await resolve(tester, theme: theme), same(morphieMotion.standard));
 
     // A site that does not move outside Material stays still.
     const still = AppMotionSpec(Duration.zero, Curves.linear);
     expect(await resolve(tester, theme: theme, fallback: still), same(still));
 
-    // A site may name its own Mornye motion.
+    // A site may name its own morphie motion.
     expect(
-      await resolve(tester, theme: theme, mornye: MornyeMotion.snappy),
-      same(MornyeMotion.snappy),
+      await resolve(tester, theme: theme, morphie: morphieMotion.snappy),
+      same(morphieMotion.snappy),
     );
     expect(
       await resolve(
         tester,
         theme: AppTheme.light(),
-        mornye: MornyeMotion.snappy,
+        morphie: morphieMotion.snappy,
       ),
-      isNot(same(MornyeMotion.snappy)),
+      isNot(same(morphieMotion.snappy)),
     );
   });
 
@@ -759,15 +759,15 @@ void main() {
         return style;
       }
 
-      final mornyeStyle = await readStyle(MornyeTheme.build(Brightness.light));
-      expect(mornyeStyle, isNotNull);
-      expect(mornyeStyle!.duration, MornyeMotion.slow.duration);
-      expect(mornyeStyle.curve, MornyeMotion.slow.curve);
-      expect(mornyeStyle.reverseDuration, MornyeMotion.fast.duration);
-      expect(mornyeStyle.reverseCurve, same(MornyeMotion.fastLeaving));
+      final morphieStyle = await readStyle(morphieTheme.build(Brightness.light));
+      expect(morphieStyle, isNotNull);
+      expect(morphieStyle!.duration, morphieMotion.slow.duration);
+      expect(morphieStyle.curve, morphieMotion.slow.curve);
+      expect(morphieStyle.reverseDuration, morphieMotion.fast.duration);
+      expect(morphieStyle.reverseCurve, same(morphieMotion.fastLeaving));
       expect(
-        mornyeStyle.reverseCurve!.transform(0.75),
-        closeTo(MornyeMotion.fast.leaving.transform(0.75), 1e-9),
+        morphieStyle.reverseCurve!.transform(0.75),
+        closeTo(morphieMotion.fast.leaving.transform(0.75), 1e-9),
       );
 
       final materialStyle = await readStyle(AppTheme.light());
@@ -778,14 +778,14 @@ void main() {
       expect(materialStyle.reverseCurve!.transform(0.75), lessThan(0.6));
 
       MotionPace.speed = 2;
-      final fastMornye = await readStyle(MornyeTheme.build(Brightness.light));
-      expect(fastMornye!.duration, mornyeStyle.duration! * 0.5);
-      expect(fastMornye.reverseDuration, mornyeStyle.reverseDuration! * 0.5);
+      final fastmorphie = await readStyle(morphieTheme.build(Brightness.light));
+      expect(fastmorphie!.duration, morphieStyle.duration! * 0.5);
+      expect(fastmorphie.reverseDuration, morphieStyle.reverseDuration! * 0.5);
       MotionPace.speed = 1;
 
       for (final theme in [
         AppTheme.light(),
-        MornyeTheme.build(Brightness.light),
+        morphieTheme.build(Brightness.light),
       ]) {
         final reduced = await readStyle(theme, reduceMotion: true);
         expect(reduced, AnimationStyle.noAnimation);

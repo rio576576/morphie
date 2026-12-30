@@ -3,14 +3,14 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/player_gesture_regions.dart';
-import 'package:mornye/widgets/up_next/up_next_scene.dart';
-import 'package:mornye/widgets/up_next/up_next_stage.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/player_gesture_regions.dart';
+import 'package:morphie/widgets/up_next/up_next_scene.dart';
+import 'package:morphie/widgets/up_next/up_next_stage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Shows a listener who has just opened the player that it folds into its

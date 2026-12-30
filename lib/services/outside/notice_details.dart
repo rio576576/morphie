@@ -1,6 +1,6 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:mornye/services/notification_link.dart';
-import 'package:mornye/services/outside/notice.dart';
+import 'package:morphie/services/notification_link.dart';
+import 'package:morphie/services/outside/notice.dart';
 
 /// The rows of buttons a notice can have. Apple's systems want to know them
 /// before the first notice.

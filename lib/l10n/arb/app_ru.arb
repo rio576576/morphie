@@ -130,7 +130,7 @@
       }
     }
   },
-  "mornyeGetInfo": "Свойства",
+  "morphieGetInfo": "Свойства",
   "autoHideLyricsControls": "Автоматический полноэкранный текст",
   "@autoHideLyricsControls": {
     "description": "Playback switch that lets lyrics take more screen space after five idle seconds"
@@ -1772,7 +1772,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "Пожалуйста, выберите .mornye-ext-файл",
+  "snackbarSelectExtFile": "Пожалуйста, выберите .morphie-ext-файл",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -2764,7 +2764,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "Установите .mornye-ext файлы для добавления новых провайдеров",
+  "extensionsNoExtensionsSubtitle": "Установите .morphie-ext файлы для добавления новых провайдеров",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -5227,7 +5227,7 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "Автоматическая папка",
-  "storageAutomaticDownloadFolder": "Использует папку «Download/Mornye», если она доступна для записи, в противном случае используется хранилище приложения",
+  "storageAutomaticDownloadFolder": "Использует папку «Download/morphie», если она доступна для записи, в противном случае используется хранилище приложения",
   "storageSafRecommended": "Выбрать папку (Рекомендуется)",
   "storageDownloadFolderHint": "В окне выбора папок Android откройте папку «Загрузки» и выберите Morphie. Если этой папки нет, создайте её, нажав «Новая папка», а затем нажмите «Использовать эту папку», чтобы предоставить доступ.",
   "downloadFolderAccessLostTitle": "Доступ к папке загрузок потерян",
@@ -8383,8 +8383,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "Поиск",
-  "mornyeContinuePlaying": "Продолжить воспроизведение",
+  "morphieSearch": "Поиск",
+  "morphieContinuePlaying": "Продолжить воспроизведение",
   "metadataCopyAll": "Скопировать все метаданные",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8397,17 +8397,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "В избранное",
-  "mornyeGoToArtist": "Перейти к исполнителю",
+  "morphieFavorite": "В избранное",
+  "morphieGoToArtist": "Перейти к исполнителю",
   "artistInYourLibrary": "В вашей медиатеке",
   "artistOnline": "Онлайн",
   "artistOnlineHint": "Найти все альбомы и песни",
   "artistOnlineSavedHint": "Страница, какой вы видели её в последний раз",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "Избранное",
-  "@mornyeFavorited": {
+  "morphieFavorited": "Избранное",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "Плавный переход с подгонкой темпа и сохранением тональности. При невозможности синхронизации битов применяется кроссфейд.",

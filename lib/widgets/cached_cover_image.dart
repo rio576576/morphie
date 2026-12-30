@@ -6,20 +6,20 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/song_file_ahead.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/song_file_ahead.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/cover_art_utils.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
 
 class CachedCoverImage extends StatelessWidget {
   static const int _defaultMinCacheExtent = 64;
@@ -444,7 +444,7 @@ class _OpeningCoversState extends State<OpeningCovers> {
     _started = true;
     _afterLayout();
     final Object? route = ModalRoute.of(context);
-    if (route is! SteadyStartRoute || context.isMornye || isAndroidTv) return;
+    if (route is! SteadyStartRoute || context.ismorphie || isAndroidTv) return;
     route.holdStart(
       _decoded.future.timeout(detailCoverHeadStart(context), onTimeout: () {}),
     );
@@ -1005,7 +1005,7 @@ Future<void> precacheDownloadedTrackDetailsCover(
   required String? embeddedCoverPath,
   required String? coverUrl,
 }) {
-  if (context.isMornye) return Future<void>.value();
+  if (context.ismorphie) return Future<void>.value();
   return precacheMetadataCover(
     context,
     embeddedCoverPath ?? metadataRemoteCoverUrl(coverUrl) ?? coverUrl,
@@ -1037,7 +1037,7 @@ Future<void> precacheMetadataCover(
   // a cover is seen.
   final paletteSource = network ? normalized : coverFilePath(normalized);
   final brightness = Theme.of(context).brightness;
-  final neutral = !context.isMornye;
+  final neutral = !context.ismorphie;
   try {
     await Future.wait([
       // The row flies in while a file decodes. Only an already visible
@@ -1060,7 +1060,7 @@ Future<void> precacheMetadataCover(
 /// Two frames for a cached cover. A slower decode can finish while the
 /// Material page opens. Keep the existing allowance for other layouts.
 Duration detailCoverHeadStart(BuildContext context) =>
-    context.isMornye || isAndroidTv
+    context.ismorphie || isAndroidTv
     ? const Duration(milliseconds: 80)
     : SteadyStartTicks.frameFor(context) * 2;
 
@@ -1094,7 +1094,7 @@ Future<void> prepareTrackDetailsCover(
         embeddedCoverPath: embedded,
         coverUrl: fallback,
       );
-    } else if (context.isMornye) {
+    } else if (context.ismorphie) {
       precacheCoverImage(
         context,
         embedded ?? fallback,
@@ -1135,7 +1135,7 @@ class RestedTouch {
 /// Lets the page behind [child] start early, once the finger has rested on it
 /// briefly. A fling, a cancelled touch or a recycled cell should never queue
 /// more artwork. A quick tap still opens through the page's ordinary path, as
-/// everything does in Mornye and on a television.
+/// everything does in morphie and on a television.
 class RestedPress extends StatefulWidget {
   const RestedPress({
     super.key,
@@ -1170,9 +1170,9 @@ class _RestedPressState extends State<RestedPress> {
     }
     _touch?._end();
     _touch = null;
-    if (context.isMornye || isAndroidTv) return;
+    if (context.ismorphie || isAndroidTv) return;
     _timer = Timer(const Duration(milliseconds: 36), () {
-      if (context.isMornye || !TickerMode.valuesOf(context).enabled) return;
+      if (context.ismorphie || !TickerMode.valuesOf(context).enabled) return;
       widget.onRest(context, _touch = RestedTouch());
     });
   }

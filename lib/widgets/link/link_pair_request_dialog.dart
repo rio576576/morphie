@@ -3,22 +3,22 @@ import 'dart:collection';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/link/desk/desk_devices.dart';
-import 'package:mornye/widgets/link/desk/desk_pair_request.dart';
-import 'package:mornye/widgets/link/link_pair_request_answer.dart';
-import 'package:mornye/widgets/link/link_pairing_digits.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/link/desk/desk_devices.dart';
+import 'package:morphie/widgets/link/desk/desk_pair_request.dart';
+import 'package:morphie/widgets/link/link_pair_request_answer.dart';
+import 'package:morphie/widgets/link/link_pairing_digits.dart';
 
-final _log = AppLogger('MornyeLink');
+final _log = AppLogger('morphieLink');
 
 /// "Allow `phone`?": a phone asks to pair without a PIN. Shows the phone's
 /// address, which tells requests apart, and the code to compare with the one
@@ -147,7 +147,7 @@ Future<void> _ask(
   final pairedAs = paired == null
       ? null
       : (paired.name.isEmpty ? paired.deviceId : paired.name);
-  final onComputer = isDesktopPlatform && !context.isMornye;
+  final onComputer = isDesktopPlatform && !context.ismorphie;
   // Where the devices are in sight, the phone goes from the question there.
   final flight = onComputer
       ? DeskPhoneFlight(() => ref.read(deskDevicesProvider), request.deviceId)

@@ -6,29 +6,29 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/controllers/open_audio_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/local_player_api.dart';
-import 'package:mornye/services/music_playback_deck.dart'
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/controllers/open_audio_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/local_player_api.dart';
+import 'package:morphie/services/music_playback_deck.dart'
     show usbHardwareVolume;
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/open_audio_button.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_first_run.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_now_playing.dart'
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/open_audio_button.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_first_run.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_now_playing.dart'
     show desktopPanelOnScreen, toggleDesktopPanel;
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/desktop/desktop_window_controls.dart';
-import 'package:mornye/widgets/sleep_timer/desk/sleep_timer_host.dart'
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/desktop/desktop_window_controls.dart';
+import 'package:morphie/widgets/sleep_timer/desk/sleep_timer_host.dart'
     show desktopSleepCard;
 import 'package:url_launcher/url_launcher.dart';
 
@@ -254,8 +254,8 @@ class _DesktopShortcutsState extends ConsumerState<DesktopShortcuts> {
       case DesktopCommand.upNext:
         toggleDesktopPanel(DesktopInspectorPanel.upNext);
       case DesktopCommand.toggleSidebar:
-        context.isMornye
-            ? toggleMornyeSidebar(_windowWidth)
+        context.ismorphie
+            ? togglemorphieSidebar(_windowWidth)
             : toggleDesktopSidebar();
       case DesktopCommand.refresh:
         AppRefreshIndicator.refreshVisible();
@@ -525,7 +525,7 @@ class _DesktopMenuBarState extends ConsumerState<_DesktopMenuBar> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final showPlayer = ref.watch(playerUiEnabledProvider);
     const showStore = false;
     final showRadio = ref.watch(
@@ -539,7 +539,7 @@ class _DesktopMenuBarState extends ConsumerState<_DesktopMenuBar> {
       desktopBindings.recording,
       l10n,
       material,
-      mornye,
+      morphie,
       showPlayer,
       showStore,
       showRadio,
@@ -577,7 +577,7 @@ class _DesktopMenuBarState extends ConsumerState<_DesktopMenuBar> {
       ShellTab.home => l10n.navHome,
       ShellTab.library => l10n.navLibrary,
       ShellTab.radio => l10n.navRadio,
-      ShellTab.search => l10n.mornyeSearch,
+      ShellTab.search => l10n.morphieSearch,
       ShellTab.settings => l10n.navSettings,
     };
     return [
@@ -616,7 +616,7 @@ class _DesktopMenuBarState extends ConsumerState<_DesktopMenuBar> {
         menus: [
           _command(l10n.openAudioFiles, DesktopCommand.openAudioFiles),
           _command(l10n.openAudioFolder, DesktopCommand.openAudioFolder),
-          _command(l10n.mornyeSearch, DesktopCommand.search),
+          _command(l10n.morphieSearch, DesktopCommand.search),
         ],
       ),
       PlatformMenu(

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:mornye/models/equalizer_settings.dart';
+import 'package:morphie/models/equalizer_settings.dart';
 
 /// The frequencies a [SoundLine] is read at: evenly spaced for the ear, from
 /// the lowest note to the highest.

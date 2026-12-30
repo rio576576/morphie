@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.HandoffActivityData
 import android.app.HandoffActivityDataRequestInfo
@@ -63,7 +63,7 @@ internal fun backendMethodDispatcher(method: String): CoroutineDispatcher = when
     else -> Dispatchers.Main
 }
 
-// Android runs it as MornyeActivity. ".MainActivity" is now a launcher alias.
+// Android runs it as morphieActivity. ".MainActivity" is now a launcher alias.
 open class MainActivity: DiscordRpcActivity() {
     // Mirrors audio_service's AudioServiceFragmentActivity: the shared engine
     // is owned by AudioServicePlugin's FlutterEngineCache. Without the
@@ -108,7 +108,7 @@ open class MainActivity: DiscordRpcActivity() {
         }
     }
 
-    private val CHANNEL = "com.zarz.mornye/backend"
+    private val CHANNEL = "com.zarz.morphie/backend"
     private val LARGE_JSON_RESULT_FILE_KEY = "__json_file"
     private val LARGE_JSON_RESULT_FILE_THRESHOLD_BYTES = 256 * 1024
     private var keyboardDismissalPending = false
@@ -395,7 +395,7 @@ open class MainActivity: DiscordRpcActivity() {
             mapOf(LARGE_JSON_RESULT_FILE_KEY to file.absolutePath)
         } catch (e: Exception) {
             android.util.Log.w(
-                "Mornye",
+                "morphie",
                 "Failed to spill large bridge JSON result to file: ${e.message}",
             )
             payload
@@ -522,7 +522,7 @@ open class MainActivity: DiscordRpcActivity() {
         try {
             setOpeningTheme(switcher.desired())
         } catch (e: Exception) {
-            android.util.Log.w("Mornye", "Could not set the opening theme: ${e.message}")
+            android.util.Log.w("morphie", "Could not set the opening theme: ${e.message}")
         }
     }
 
@@ -560,7 +560,7 @@ open class MainActivity: DiscordRpcActivity() {
             val attributes = window.attributes
             if (attributes.preferredDisplayModeId == best.id) return
             android.util.Log.i(
-                "Mornye",
+                "morphie",
                 "Display at ${current.refreshRate} Hz of " +
                     "${modesAtResolutionOf(current, modes).map { it.refreshRate.toInt() }.sorted()}, " +
                     "asking for ${best.refreshRate} Hz",
@@ -568,7 +568,7 @@ open class MainActivity: DiscordRpcActivity() {
             attributes.preferredDisplayModeId = best.id
             window.attributes = attributes
         } catch (e: Exception) {
-            android.util.Log.w("Mornye", "Refresh rate request failed: ${e.message}")
+            android.util.Log.w("morphie", "Refresh rate request failed: ${e.message}")
         }
     }
 
@@ -634,7 +634,7 @@ open class MainActivity: DiscordRpcActivity() {
     }
 
     internal fun reportLibraryScanError(path: String, operation: String, message: String) {
-        android.util.Log.e("Mornye", "Library scan: $operation [$path]: $message")
+        android.util.Log.e("morphie", "Library scan: $operation [$path]: $message")
         recordSafScanFailure(path, message)
         val payload = mapOf(
             "path" to path,
@@ -808,7 +808,7 @@ open class MainActivity: DiscordRpcActivity() {
                             result.success(
                                 LinkConnectionService.start(
                                     this@MainActivity,
-                                    call.argument<String>("name") ?: "Mornye",
+                                    call.argument<String>("name") ?: "morphie",
                                 ),
                             )
                         }

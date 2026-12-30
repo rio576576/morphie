@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Icons;
-import 'package:mornye/utils/conversion_size.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/song_menu/menu_kind.dart';
+import 'package:morphie/utils/conversion_size.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/song_menu/menu_kind.dart';
 
 ContextMenuAction _action(String label, [MenuKind? kind, bool gone = false]) =>
     ContextMenuAction(

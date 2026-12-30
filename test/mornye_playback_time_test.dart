@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/mornye_playback_time.dart';
-import 'package:mornye/widgets/player_lyrics_controls.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/morphie_playback_time.dart';
+import 'package:morphie/widgets/player_lyrics_controls.dart';
 
 Widget _app(int seconds, {bool remaining = false, bool reduceMotion = false}) =>
     MaterialApp(
@@ -12,7 +12,7 @@ Widget _app(int seconds, {bool remaining = false, bool reduceMotion = false}) =>
         child: Scaffold(
           body: Align(
             alignment: Alignment.centerRight,
-            child: MornyePlaybackTime(
+            child: morphiePlaybackTime(
               seconds: seconds,
               remaining: remaining,
               style: const TextStyle(fontSize: 14),
@@ -34,7 +34,7 @@ void main() {
     final previous = debugOnRebuildDirtyWidget;
     debugOnRebuildDirtyWidget = (element, builtOnce) {
       previous?.call(element, builtOnce);
-      if (element.widget is MornyePlaybackTime) labelBuilds++;
+      if (element.widget is morphiePlaybackTime) labelBuilds++;
     };
     addTearDown(() => debugOnRebuildDirtyWidget = previous);
     // Draw a frame at each 8 ms vsync only when something asked for one.
@@ -61,7 +61,7 @@ void main() {
         await tester.pumpWidget(_app(increasing ? 34 : 35));
         final oldPosition = tester.getTopLeft(find.text(oldDigit));
         final colonPosition = tester.getTopLeft(find.text(':'));
-        final initialSize = tester.getSize(find.byType(MornyePlaybackTime));
+        final initialSize = tester.getSize(find.byType(morphiePlaybackTime));
 
         await tester.pumpWidget(_app(increasing ? 35 : 34));
         await tester.pump(const Duration(milliseconds: 80));
@@ -76,7 +76,7 @@ void main() {
           increasing ? greaterThan(oldPosition.dy) : lessThan(oldPosition.dy),
         );
         expect(tester.getTopLeft(find.text(':')), colonPosition);
-        expect(tester.getSize(find.byType(MornyePlaybackTime)), initialSize);
+        expect(tester.getSize(find.byType(morphiePlaybackTime)), initialSize);
 
         await tester.pump(const Duration(milliseconds: 400));
         await tester.pump();

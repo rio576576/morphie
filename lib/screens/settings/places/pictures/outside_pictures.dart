@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_canvas.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_canvas.dart';
 
 /// What the app shows outside its window: a run of downloads and the notice
 /// it ends with, as they are set now.

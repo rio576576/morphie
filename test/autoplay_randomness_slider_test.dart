@@ -3,24 +3,24 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/autoplay_randomness_slider.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/autoplay_randomness_slider.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/slider_value_header.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final locale in ['en', 'id', 'ar']) {
       testWidgets(
-        'Autoplay slider follows style and text scale ($mornye, $locale)',
+        'Autoplay slider follows style and text scale ($morphie, $locale)',
         (tester) async {
           SharedPreferences.setMockInitialValues({});
           tester.view.physicalSize = const Size(320, 1000);
@@ -38,10 +38,10 @@ void main() {
             UncontrolledProviderScope(
               container: container,
               child: MaterialApp(
-                theme: mornye
-                    ? MornyeTheme.build(
+                theme: morphie
+                    ? morphieTheme.build(
                         Brightness.dark,
-                        accent: MornyeAccent.blue,
+                        accent: morphieAccent.blue,
                       )
                     : AppTheme.light(),
                 locale: Locale(locale),

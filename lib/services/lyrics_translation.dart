@@ -4,12 +4,12 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/services/lyrics_translation_alignment.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyric_supplement_tags.dart';
-import 'package:mornye/utils/lyrics_draft.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/services/lyrics_ai_client.dart';
+import 'package:morphie/services/lyrics_translation_alignment.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyric_supplement_tags.dart';
+import 'package:morphie/utils/lyrics_draft.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 import 'package:path_provider/path_provider.dart';
 
 final _log = AppLogger('LyricsTranslation');

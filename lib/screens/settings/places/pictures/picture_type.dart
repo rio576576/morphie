@@ -1,10 +1,10 @@
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_look.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_symbols.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_look.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_symbols.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
 
 /// Words and glyphs laid out once and drawn in any size.
 ///

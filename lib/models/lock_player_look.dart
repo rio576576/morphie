@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// Whether the player can come over the lock screen here, or show while a
 /// computer is left alone. An iPhone lets no app on its lock screen.

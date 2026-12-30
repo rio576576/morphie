@@ -6,16 +6,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/lyric_supplement_transition.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/lyric_supplement_transition.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
 
 ParsedLyrics _tallLines({
   int count = 80,
@@ -73,7 +73,7 @@ _narrowPanel(
   int count = 80,
   bool still = true,
   bool credits = false,
-  bool mornye = false,
+  bool morphie = false,
   bool showTranslation = false,
   Stream<PlaybackState>? playback,
   ValueNotifier<String>? songKey,
@@ -93,7 +93,7 @@ _narrowPanel(
   addTearDown(seek.dispose);
   addTearDown(visible.dispose);
   addTearDown(lyrics.dispose);
-  final theme = mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark();
+  final theme = morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark();
   final page = ProviderScope(
     overrides: [
       playbackStateProvider.overrideWith(
@@ -388,8 +388,8 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('hidden Mornye lyrics can take a shorter song', (tester) async {
-    final panel = _narrowPanel(tester, start: 60, mornye: true);
+  testWidgets('hidden morphie lyrics can take a shorter song', (tester) async {
+    final panel = _narrowPanel(tester, start: 60, morphie: true);
     await tester.pumpWidget(panel.page);
     await tester.pumpAndSettle();
     panel.visible.value = false;

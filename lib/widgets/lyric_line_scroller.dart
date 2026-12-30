@@ -8,7 +8,7 @@ import 'package:flutter/rendering.dart'
         PipelineOwner,
         RenderConstrainedOverflowBox;
 import 'package:flutter/widgets.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 
 /// Slides a lyric line too wide for its space so the part being sung stays
 /// in view, in place of an ellipsis: the line holds at its start until the

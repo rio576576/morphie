@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show Icons;
-import 'package:mornye_symbols/symbols.dart';
+import 'package:morphie_symbols/symbols.dart';
 
 /// Material Symbols Rounded counterpart of a legacy Material icon.
 ///
@@ -12,7 +12,7 @@ typedef MaterialSymbol = ({IconData icon, bool filled});
 /// Rounded Material Symbols for the legacy icons used by the Material theme,
 /// or null for icons without a counterpart (and for non-Material fonts).
 ///
-/// Call sites keep `Icons.*` so the Mornye Cupertino mapping stays keyed by the
+/// Call sites keep `Icons.*` so the morphie Cupertino mapping stays keyed by the
 /// same constants.
 MaterialSymbol? materialSymbolFor(IconData? icon) {
   if (icon == null || icon.fontFamily != Icons.add.fontFamily) return null;
@@ -167,7 +167,7 @@ final Map<IconData, IconData> _filledSymbols = {
   Icons.public: Symbols.public_rounded,
   Icons.qr_code_2_rounded: Symbols.qr_code_2_rounded,
   Icons.queue_music: Symbols.queue_music_rounded,
-  // Radio is the broadcast mark, as in Mornye, not a drawn radio set.
+  // Radio is the broadcast mark, as in morphie, not a drawn radio set.
   Icons.radio: Symbols.sensors_rounded,
   Icons.refresh: Symbols.refresh_rounded,
   Icons.refresh_rounded: Symbols.refresh_rounded,

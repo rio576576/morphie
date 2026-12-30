@@ -3,9 +3,9 @@ use super::paths::{album_folder, filename};
 use crate::download::native_error_response;
 use crate::manager::is_audio_extension;
 use crate::manifest::ExtensionManifest;
-use mornye_core::downloads::DownloadRequest;
-use mornye_core::metadata::reenrich::text;
-use mornye_providers::resolver::Check;
+use morphie_core::downloads::DownloadRequest;
+use morphie_core::metadata::reenrich::text;
+use morphie_providers::resolver::Check;
 use serde_json::{Value, json};
 use std::path::Path;
 

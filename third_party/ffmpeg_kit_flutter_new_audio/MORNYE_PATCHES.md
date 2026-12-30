@@ -39,7 +39,7 @@ method channel.
 
 This fork no longer declares Windows, macOS, or Linux native plugins in
 `pubspec.yaml`. Flutter therefore does not register, link, or bundle any
-desktop FFmpegKit native libraries. Mornye already routes desktop conversion,
+desktop FFmpegKit native libraries. morphie already routes desktop conversion,
 probing, analysis, and cancellation through `FFmpegExecution` to the
 standalone `ffmpeg` and `ffprobe` processes. The package's pure Dart argument
 parser and media information models remain available. Mobile plugins
@@ -62,7 +62,7 @@ could not be built for Linux arm64 at all.
 On an architecture without a bundle, and with no `FFMPEGKIT_LOCAL_DIR`, the
 plugin is now built without `libffmpegkit.so` and a CMake warning says so.
 The plugin already loads the library with `dlopen()` and answers every call
-with an error when it is missing. Mornye desktop never calls FFmpegKit's
+with an error when it is missing. morphie desktop never calls FFmpegKit's
 native layer: it runs the bundled `ffmpeg` and `ffprobe` executables
 (`lib/services/ffmpeg_desktop.dart` in the app) and uses only the package's
 Dart code (argument parsing and the media information model).

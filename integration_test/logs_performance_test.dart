@@ -1,21 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/app_crash_provider.dart';
-import 'package:mornye/screens/settings/log_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/app_crash_provider.dart';
+import 'package:morphie/screens/settings/log_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'performance_probe.dart';
 
 void main() {
   final binding = PerformanceTestBinding.ensureInitialized();
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'mornye' : 'material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'material';
     testWidgets('$style production logs scrolling, burst and idle', (
       tester,
     ) async {
@@ -41,8 +41,8 @@ void main() {
         ProviderScope(
           overrides: [latestAppCrashProvider.overrideWith((ref) async => null)],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,

@@ -3,16 +3,16 @@ import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_announcement_dialog.dart';
-import 'package:mornye/widgets/desktop/desktop_alert_panel.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/update_dialog.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/services/update_checker.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_announcement_dialog.dart';
+import 'package:morphie/widgets/desktop/desktop_alert_panel.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/update_dialog.dart';
 
 import 'support/reduced_motion.dart';
 
@@ -34,18 +34,18 @@ const _notice = RemoteAnnouncement(
 
 Future<void> _open(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required void Function(BuildContext context) show,
   Size size = const Size(1200, 800),
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  if (!mornye) reduceMotion(tester);
+  if (!morphie) reduceMotion(tester);
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -73,13 +73,13 @@ void main() {
   setUp(() => debugDesktopPlatformOverride = true);
   tearDown(() => debugDesktopPlatformOverride = null);
 
-  testWidgets('a Mornye computer shows the update as an alert panel', (
+  testWidgets('a morphie computer shows the update as an alert panel', (
     tester,
   ) async {
     var disabled = 0;
     await _open(
       tester,
-      mornye: true,
+      morphie: true,
       show: (context) => showUpdateDialog(
         context,
         updateInfo: _update,
@@ -106,7 +106,7 @@ void main() {
           .getSize(
             find.descendant(
               of: find.byType(DesktopAlertPanel),
-              matching: find.byType(MornyeGlassPanel),
+              matching: find.byType(morphieGlassPanel),
             ),
           )
           .width,
@@ -121,7 +121,7 @@ void main() {
   testWidgets('a required update offers no way to put it off', (tester) async {
     await _open(
       tester,
-      mornye: true,
+      morphie: true,
       show: (context) => showUpdateDialog(
         context,
         updateInfo: const UpdateInfo(
@@ -140,13 +140,13 @@ void main() {
     expect(_push('View Release'), findsOneWidget);
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
-  testWidgets('a Mornye computer closes a notice with a push button', (
+  testWidgets('a morphie computer closes a notice with a push button', (
     tester,
   ) async {
     var dismissals = 0;
     await _open(
       tester,
-      mornye: true,
+      morphie: true,
       show: (context) => showAppAnnouncementDialog(
         context,
         announcements: const [_notice],
@@ -162,10 +162,10 @@ void main() {
     expect(find.byType(AppAnnouncementDialog), findsNothing);
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
-  for (final (style, mornye, desktop) in [
-    ('Mornye computer', true, true),
+  for (final (style, morphie, desktop) in [
+    ('morphie computer', true, true),
     ('Material computer', false, true),
-    ('Mornye phone', true, false),
+    ('morphie phone', true, false),
     ('Material phone', false, false),
   ]) {
     testWidgets('a link that cannot open says so in the notice ($style)', (
@@ -178,7 +178,7 @@ void main() {
       addTearDown(() => messenger.setMockMethodCallHandler(launcher, null));
       await _open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         size: desktop ? const Size(1200, 800) : const Size(400, 800),
         show: (context) => showAppAnnouncementDialog(
           context,
@@ -199,15 +199,15 @@ void main() {
     }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('other layouts keep their dialogs (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('other layouts keep their dialogs (morphie: $morphie)', (
       tester,
     ) async {
-      // Material on a computer, or Mornye on a phone.
-      if (mornye) debugDesktopPlatformOverride = false;
+      // Material on a computer, or morphie on a phone.
+      if (morphie) debugDesktopPlatformOverride = false;
       await _open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         show: (context) => showUpdateDialog(
           context,
           updateInfo: _update,

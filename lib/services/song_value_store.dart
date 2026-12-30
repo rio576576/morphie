@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/preference_blob_store.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/preference_blob_store.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// A value of type [T] some songs keep for themselves, newest last. Only

@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Square extension icon with a tinted fallback.
 class ExtensionAvatar extends StatelessWidget {
@@ -120,7 +120,7 @@ class ExtensionRow extends StatelessWidget {
     final trailing = this.trailing;
     final trailingWidth = this.trailingWidth;
     // A computer's Settings starts the row where its plain rows start.
-    final desktop = MornyeSettingsTheme.desktopList(context);
+    final desktop = morphieSettingsTheme.desktopList(context);
 
     Widget text({Widget? below}) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,

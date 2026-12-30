@@ -1,17 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_scan_failure.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/library_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_scan_failure.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/library_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -51,7 +51,7 @@ class _History extends DownloadHistoryNotifier {
 void main() {
   final sheets = find.byType(BottomSheet, skipOffstage: false);
 
-  Future<_Library> open(WidgetTester tester, {bool mornye = false}) async {
+  Future<_Library> open(WidgetTester tester, {bool morphie = false}) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(430, 1000);
     tester.view.devicePixelRatio = 1;
@@ -69,10 +69,10 @@ void main() {
           downloadHistoryProvider.overrideWith(_History.new),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: mornye
+          home: morphie
               ? const LibrarySettingsPage()
               : const SettingsPartPage(SettingsPart.folders),
         ),
@@ -113,8 +113,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('in Mornye the sheet closes before the question', (tester) async {
-    final library = await open(tester, mornye: true);
+  testWidgets('in morphie the sheet closes before the question', (tester) async {
+    final library = await open(tester, morphie: true);
     await tester.tap(find.text('Remove library folder'));
     await tester.pumpAndSettle();
     expect(sheets, findsNothing);

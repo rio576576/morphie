@@ -2,19 +2,19 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoTextField;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/song_bpm_provider.dart';
-import 'package:mornye/services/song_bpm.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/beat_taps.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/song_bpm_provider.dart';
+import 'package:morphie/services/song_bpm.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/beat_taps.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/expressive_button.dart';
 
 /// Reads the time of a tap; a test sets its own.
 @visibleForTesting
@@ -182,7 +182,7 @@ class _PlaybackBpmControlsState extends ConsumerState<PlaybackBpmControls> {
     final twice = known && bpm * 2 <= maxSongBpm
         ? () => _correct(bpm * 2)
         : null;
-    final small = context.isMornye && isDesktopPlatform;
+    final small = context.ismorphie && isDesktopPlatform;
     final field = _numberField(context, enabled: known, small: small);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -378,7 +378,7 @@ class _PlaybackBpmControlsState extends ConsumerState<PlaybackBpmControls> {
       label: '${context.l10n.songTempo}, BPM',
       child: SizedBox(
         width: width,
-        child: context.isMornye
+        child: context.ismorphie
             ? CupertinoTextField(
                 key: key,
                 controller: _field,

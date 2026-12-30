@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_downloads_button.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/desktop/desktop_downloads_button.dart';
 
 DownloadItem _item(String id, DownloadStatus status) => DownloadItem(
   id: id,
@@ -42,8 +42,8 @@ class _WaitingItem extends DownloadItem {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    testWidgets('the ring counts waiting rows without reading them ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('the ring counts waiting rows without reading them ($morphie)', (
       tester,
     ) async {
       var reads = 0;
@@ -62,7 +62,7 @@ void main() {
             downloadQueueLookupProvider.overrideWithValue(queue.lookup),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const Scaffold(body: Center(child: DesktopDownloadsButton())),
@@ -91,7 +91,7 @@ void main() {
       expect(reads, 0);
     });
 
-    testWidgets('the ring fades in and out with the queue ($mornye)', (
+    testWidgets('the ring fades in and out with the queue ($morphie)', (
       tester,
     ) async {
       final ring = find.byKey(const ValueKey('desktop-downloads-progress'));
@@ -103,7 +103,7 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const Scaffold(body: Center(child: DesktopDownloadsButton())),
@@ -129,7 +129,7 @@ void main() {
       expect(ring, findsNothing);
     });
 
-    testWidgets('the popover counts failed downloads ($mornye)', (
+    testWidgets('the popover counts failed downloads ($morphie)', (
       tester,
     ) async {
       Future<void> pump(List<DownloadItem> items) => tester.pumpWidget(
@@ -140,7 +140,7 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: DesktopDownloadsPopover(onShowAll: () {})),

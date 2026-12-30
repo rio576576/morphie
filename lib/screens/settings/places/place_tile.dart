@@ -2,15 +2,15 @@ import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/settings/places/pictures/place_pictures.dart';
-import 'package:mornye/screens/settings/places/pictures/small_app.dart';
-import 'package:mornye/screens/settings/places/place_motion.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/home_stage/stage_layout.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/screens/settings/places/pictures/place_pictures.dart';
+import 'package:morphie/screens/settings/places/pictures/small_app.dart';
+import 'package:morphie/screens/settings/places/place_motion.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/home_stage/stage_layout.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// The look the pictures of Settings are drawn with here.
 PictureLook placeLookOf(BuildContext context) {

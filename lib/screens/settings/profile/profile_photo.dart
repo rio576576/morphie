@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:mornye/services/user_profile_store.dart';
+import 'package:morphie/services/user_profile_store.dart';
 
 /// The largest photo that is read, before it is made smaller.
 const _largestPhoto = 20 * 1024 * 1024;

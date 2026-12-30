@@ -2,18 +2,18 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/player_track_navigation.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/controllers/player_track_navigation.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopWindowActive;
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
-import 'package:mornye/widgets/player_collection_actions.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_queue_artwork.dart';
-import 'package:mornye/widgets/song_share_sheet.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_squircle_border.dart';
+import 'package:morphie/widgets/player_collection_actions.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_queue_artwork.dart';
+import 'package:morphie/widgets/song_share_sheet.dart';
 
 /// The fill of a marked Up Next row: 0,93,205 where the accent is
 /// 10,132,255, a little lighter than a song list's.
@@ -29,8 +29,8 @@ Color queuePanelSelectionColor(ColorScheme scheme) {
 /// 48 pt row with a 34 pt cover, two lines over a rule and a More button
 /// whose dots take the accent while the pointer is on the row. A click
 /// marks it, a double click plays it and a right click opens its menu.
-class MornyeQueuePanelRow extends StatefulWidget {
-  const MornyeQueuePanelRow({
+class morphieQueuePanelRow extends StatefulWidget {
+  const morphieQueuePanelRow({
     super.key,
     required this.item,
     required this.colorScheme,
@@ -57,10 +57,10 @@ class MornyeQueuePanelRow extends StatefulWidget {
   final ValueChanged<Rect> onMenu;
 
   @override
-  State<MornyeQueuePanelRow> createState() => _MornyeQueuePanelRowState();
+  State<morphieQueuePanelRow> createState() => _morphieQueuePanelRowState();
 }
 
-class _MornyeQueuePanelRowState extends State<MornyeQueuePanelRow> {
+class _morphieQueuePanelRowState extends State<morphieQueuePanelRow> {
   final _moreKey = GlobalKey();
   bool _hovered = false;
 
@@ -106,7 +106,7 @@ class _MornyeQueuePanelRowState extends State<MornyeQueuePanelRow> {
         onSecondaryTapUp: (details) =>
             widget.onMenu(details.globalPosition & Size.zero),
         child: SizedBox(
-          height: MornyeQueuePanelRow.height,
+          height: morphieQueuePanelRow.height,
           child: Stack(
             children: [
               // The rule runs from the text to 16 pt before the panel's end.
@@ -131,7 +131,7 @@ class _MornyeQueuePanelRowState extends State<MornyeQueuePanelRow> {
                       const SizedBox(width: 5.5),
                       ClipPath(
                         clipper: const ShapeBorderClipper(
-                          shape: MornyeSquircleBorder(4),
+                          shape: morphieSquircleBorder(4),
                         ),
                         child: SizedBox.square(
                           dimension: 34,
@@ -228,14 +228,14 @@ Future<void> showQueuePanelEntryMenu(
   final controller = ref.read(musicPlayerControllerProvider);
   final song = mediaKindOf(item).isSong;
   final loved = readPlayerItemLoved(ref, item);
-  MornyeMenuAction row(
+  morphieMenuAction row(
     BuildContext menuContext,
     String value,
     String label, {
     IconData? icon,
     bool disclosure = false,
     bool selected = false,
-  }) => MornyeMenuAction(
+  }) => morphieMenuAction(
     icon: icon,
     label: label,
     disclosure: disclosure,
@@ -243,11 +243,11 @@ Future<void> showQueuePanelEntryMenu(
     onPressed: () => Navigator.of(menuContext).pop(value),
   );
 
-  final action = await showMornyeContextMenu<String>(
+  final action = await showmorphieContextMenu<String>(
     context: context,
     anchor: anchor,
     maxWidth: 240,
-    builder: (menuContext) => MornyeContextMenu(
+    builder: (menuContext) => morphieContextMenu(
       dense: true,
       groups: [
         if (!locked) [row(menuContext, 'remove', l10n.queueRemoveEntry)],
@@ -266,7 +266,7 @@ Future<void> showQueuePanelEntryMenu(
             row(
               menuContext,
               'favorite',
-              loved ? l10n.mornyeFavorited : l10n.mornyeFavorite,
+              loved ? l10n.morphieFavorited : l10n.morphieFavorite,
               selected: loved,
             ),
           ],
@@ -274,7 +274,7 @@ Future<void> showQueuePanelEntryMenu(
             if ((item.album ?? '').trim().isNotEmpty)
               row(menuContext, 'album', l10n.homeGoToAlbum),
             if ((item.artist ?? '').trim().isNotEmpty)
-              row(menuContext, 'artist', l10n.mornyeGoToArtist),
+              row(menuContext, 'artist', l10n.morphieGoToArtist),
           ],
           [
             row(

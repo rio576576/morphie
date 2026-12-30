@@ -7,21 +7,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/files_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/services/backend/native_backend_transport.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/library_reorganizer.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/files_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/services/backend/native_backend_transport.dart';
+import 'package:morphie/services/backend/rust_ffi_backend.dart';
+import 'package:morphie/services/library_reorganizer.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -112,9 +112,9 @@ void main() {
     },
   );
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      '${mornye ? 'Mornye' : 'Material'} edits, validates and previews folder templates',
+      '${morphie ? 'morphie' : 'Material'} edits, validates and previews folder templates',
       (tester) async {
         final desktop = const {
           TargetPlatform.windows,
@@ -127,7 +127,7 @@ void main() {
             : const Size(430, 932);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
-        const channel = MethodChannel('com.zarz.mornye/backend');
+        const channel = MethodChannel('com.zarz.morphie/backend');
         final messenger = tester.binding.defaultBinaryMessenger;
         messenger.setMockMethodCallHandler(
           channel,
@@ -150,12 +150,12 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
-              home: mornye ? const FilesSettingsPage() : _files,
+              home: morphie ? const FilesSettingsPage() : _files,
             ),
           ),
         );
@@ -214,7 +214,7 @@ void main() {
     tester.view.physicalSize = const Size(430, 932);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
       channel,
@@ -278,7 +278,7 @@ void main() {
     tester.view.physicalSize = const Size(1200, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
       channel,
@@ -301,11 +301,11 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeSettingsForm(
+            body: morphieSettingsForm(
               child: Navigator(
                 onGenerateRoute: (_) => MaterialPageRoute<void>(
                   builder: (_) => const FilesSettingsPage(),
@@ -408,15 +408,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(row);
     await tester.pumpAndSettle();
-    expect(find.text('Mornye/Nama Artis/Lagu.flac'), findsOneWidget);
-    expect(find.text('Mornye/Artis/Album/Lagu.flac'), findsOneWidget);
+    expect(find.text('morphie/Nama Artis/Lagu.flac'), findsOneWidget);
+    expect(find.text('morphie/Artis/Album/Lagu.flac'), findsOneWidget);
     expect(find.textContaining('Artist Name'), findsNothing);
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('${mornye ? 'Mornye' : 'Material'} refuses an empty filename '
+  for (final morphie in [false, true]) {
+    testWidgets('${morphie ? 'morphie' : 'Material'} refuses an empty filename '
         'format or an unknown tag', (tester) async {
       tester.view.physicalSize = const Size(430, 932);
       tester.view.devicePixelRatio = 1;
@@ -429,12 +429,12 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: mornye ? const FilesSettingsPage() : _files,
+            home: morphie ? const FilesSettingsPage() : _files,
           ),
         ),
       );

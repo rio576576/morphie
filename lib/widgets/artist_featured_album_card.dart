@@ -1,12 +1,12 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/editorial_notes.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/cover_stand_in.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/editorial_notes.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/cover_stand_in.dart';
 
 /// The artist's newest album, with a short note and a download action.
 ///

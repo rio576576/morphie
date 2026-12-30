@@ -5,12 +5,12 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/song_details/fact_tile.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/song_details/fact_tile.dart';
 
 /// Carries a song's cover aside, with the neighbours' covers next to it, and
 /// lets the page turn to one of them.

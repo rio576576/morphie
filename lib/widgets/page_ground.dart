@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
 
 /// Tells the shell the background of a page that has its own colour, as a
 /// page tinted by its cover, so the floating chrome fades into that colour.

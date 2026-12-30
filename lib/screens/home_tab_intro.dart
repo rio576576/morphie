@@ -10,24 +10,24 @@ int _homeSongShelfLimit(Ref ref) =>
 const _homeShelfCoverSize = 120.0;
 const _homeMixCoverSize = 152.0;
 const _homeDesktopShelfCoverSize = 168.0;
-const _homeMornyeShelfGap = 16.0;
+const _homemorphieShelfGap = 16.0;
 
 /// Measured on the reference app's desktop Home: 204pt covers 20pt apart.
-const _homeMornyeDesktopCoverSize = 204.0;
-const _homeMornyeDesktopShelfGap = 20.0;
+const _homemorphieDesktopCoverSize = 204.0;
+const _homemorphieDesktopShelfGap = 20.0;
 
 /// The widest a quiet card of a tablet's Home gets.
 const _homeWideColumnsMinWidth = 720.0;
 
 /// Whether Home is the covers page of `home_tab_covers.dart`: the Material
-/// desktop app. The Mornye style keeps its own Home.
+/// desktop app. The morphie style keeps its own Home.
 bool _homeDesktop(BuildContext context) =>
-    isDesktopPlatform && !context.isMornye;
+    isDesktopPlatform && !context.ismorphie;
 
 /// The Material Home on a phone: one row of pill shortcuts, compact Quick
-/// play tiles and one shelf card. TV, desktop and Mornye keep theirs.
+/// play tiles and one shelf card. TV, desktop and morphie keep theirs.
 bool _homeMaterialPhone(BuildContext context) =>
-    !context.isMornye &&
+    !context.ismorphie &&
     !isDesktopPlatform &&
     MediaQuery.navigationModeOf(context) != NavigationMode.directional &&
     MediaQuery.sizeOf(context).shortestSide < 600;
@@ -38,7 +38,7 @@ bool _homeMaterialWide(BuildContext context) =>
     materialWideLayout(context) &&
     MediaQuery.navigationModeOf(context) != NavigationMode.directional;
 
-/// The refreshed Material Home at any size. TV and Mornye keep theirs.
+/// The refreshed Material Home at any size. TV and morphie keep theirs.
 bool _homeRefreshed(BuildContext context) =>
     _homeMaterialPhone(context) || _homeMaterialWide(context);
 
@@ -63,7 +63,7 @@ double _homeShelfCoverSizeOf(BuildContext context) => _homeDesktop(context)
     ? _homePhoneShelfCoverSize
     : _homeShelfCoverSize;
 
-double _homeShelfRadiusOf(BuildContext context) => context.isMornye
+double _homeShelfRadiusOf(BuildContext context) => context.ismorphie
     ? 10
     : _homeRefreshed(context)
     ? context.tokens.radiusControl
@@ -80,7 +80,7 @@ double _homePhoneHeadingSlack(BuildContext context) {
 }
 
 bool _homeCompactText(BuildContext context) =>
-    context.isMornye && isDesktopPlatform;
+    context.ismorphie && isDesktopPlatform;
 
 bool _libraryItemExplicit(UnifiedLibraryItem? item) =>
     item?.localItem?.explicit == true || item?.historyItem?.explicit == true;
@@ -427,7 +427,7 @@ class _HomeSections extends ConsumerStatefulWidget {
 class _HomeSectionsState extends ConsumerState<_HomeSections> {
   bool _hasShownContent = false;
 
-  /// Runs while Mornye's shelves may still open together.
+  /// Runs while morphie's shelves may still open together.
   Timer? _gather;
 
   @override
@@ -436,7 +436,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
     // A slow read only holds back what is there for so long.
     _gather = Timer(const Duration(milliseconds: 400), () {
       _gather = null;
-      if (mounted && !_hasShownContent && context.isMornye) setState(() {});
+      if (mounted && !_hasShownContent && context.ismorphie) setState(() {});
     });
   }
 
@@ -478,9 +478,9 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
     final inset = widget.inset;
     final l10n = context.l10n;
     final showPlayer = ref.watch(playerUiEnabledProvider);
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     // Without a listening record the day's albums take On repeat's place.
-    // Mornye's Top Picks offer the first of them either way.
+    // morphie's Top Picks offer the first of them either way.
     final recordsListening =
         showPlayer &&
         ref.watch(settingsProvider.select((s) => s.listeningStatisticsEnabled));
@@ -522,7 +522,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
     // the section stays while either is left. A computer has them in its
     // header.
     final hasShortcuts =
-        !mornye && !covers && _HomeShortcuts.hasContent(ref, pins: true);
+        !morphie && !covers && _HomeShortcuts.hasContent(ref, pins: true);
     final order = refreshed ? layout.stageSections : layout.sections;
     final resumesInPicks = refreshed && layout.shows(HomeSection.mixes);
 
@@ -594,7 +594,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
       final readsRepeat = showPlayer && reads(HomeSection.onRepeat);
       // The Material Home's Top Picks are its mixes section.
       final picks = refreshed ? HomeSection.mixes : HomeSection.topPicks;
-      final takesPicks = mornye || refreshed && showPlayer;
+      final takesPicks = morphie || refreshed && showPlayer;
       final dayAlbums =
           takesPicks && reads(picks) ||
               !recordsListening && reads(HomeSection.onRepeat)
@@ -613,17 +613,17 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
           ? const <LibraryBrowseEntry>[]
           : dayAlbums.skip(pickedAlbums.length).toList();
       final readsMixes =
-          showPlayer && !mornye && !refreshed && reads(HomeSection.mixes);
+          showPlayer && !morphie && !refreshed && reads(HomeSection.mixes);
       final readsReleases =
           reads(HomeSection.newReleases) ||
-          mornye && reads(HomeSection.topPicks);
+          morphie && reads(HomeSection.topPicks);
       final hasReleases =
           readsReleases && hasItems(homeNewReleasesProvider) && !offline;
       final readsRecommendations = reads(HomeSection.recommended);
 
       // Shown or not, played albums keep the Continue listening card away.
       final readsRecentlyPlayed =
-          mornye &&
+          morphie &&
           showPlayer &&
           (reads(HomeSection.recentlyPlayed) || showContinue);
       final hasRecentlyPlayed =
@@ -632,10 +632,10 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
       // loads, it would show and then give way to Recently Played.
       final recentlyPlayedLoading =
           readsRecentlyPlayed && !answered(homeRecentlyPlayedProvider);
-      final readsTopPicks = mornye && reads(HomeSection.topPicks);
+      final readsTopPicks = morphie && reads(HomeSection.topPicks);
       if (readsTopPicks) {
         // Ready before the shelf's first frame.
-        warmMornyeBannerField();
+        warmmorphieBannerField();
         loads.addAll([
           homeTopPicksProvider,
           if (showPlayer) libraryMixesProvider,
@@ -899,7 +899,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
               shelf: refreshed,
               child: resume ?? const _HomeContinueListeningCard(),
             ),
-        // Mornye exposes these tools in the player and Settings. The
+        // morphie exposes these tools in the player and Settings. The
         // refreshed Material Home sets them as one row of pills that names
         // itself.
         if (hasShortcuts)
@@ -925,7 +925,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
             shelf: true,
             child: _HomeSpokenContinueShelf(
               items: spoken,
-              inset: mornye ? inset + 8 : inset,
+              inset: morphie ? inset + 8 : inset,
             ),
           )
         else if (holdsSpoken())
@@ -946,13 +946,13 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
             inset: inset,
             shelf: true,
             child: _HomeQuickPlay(
-              inset: mornye ? inset + 8 : inset,
+              inset: morphie ? inset + 8 : inset,
               expected: kept(HomeSection.quickPlay),
             ),
           ),
         // On Material phones and tablets the pins sit among the Shortcuts.
         if (reads(HomeSection.pins) &&
-            mornye &&
+            morphie &&
             _HomePinsSection.hasContent(ref))
           HomeSection.pins: _HomePinsSection(inset: inset),
         if (reads(HomeSection.link) && _HomeLinkSection.hasContent(ref))
@@ -982,7 +982,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
               shelf: true,
               trailing: refreshed ? day : null,
               child: _HomeRecentlyAddedShelf(
-                inset: mornye ? inset + 8 : inset,
+                inset: morphie ? inset + 8 : inset,
                 onLead: onLead,
               ),
             ),
@@ -996,7 +996,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
                 pushPage<void>(context, (_) => const PodcastsScreen()),
             child: _HomeNewEpisodesShelf(
               episodes: newEpisodes.take(_homeSpokenShelfLimit).toList(),
-              inset: mornye ? inset + 8 : inset,
+              inset: morphie ? inset + 8 : inset,
             ),
           )
         else if (holdsEpisodes())
@@ -1018,7 +1018,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
                 pushPage<void>(context, (_) => const RadioScreen()),
             child: _HomeStationsShelf(
               stations: stations,
-              inset: mornye ? inset + 8 : inset,
+              inset: morphie ? inset + 8 : inset,
             ),
           ),
         if (readsUnfinished && _HomeUnfinishedSection.hasContent(ref))
@@ -1049,7 +1049,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
                 ),
                 child: _HomeRecommendationsShelf(
                   tracks: tracks,
-                  inset: mornye ? inset + 8 : inset,
+                  inset: morphie ? inset + 8 : inset,
                 ),
               );
             },
@@ -1063,14 +1063,14 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
               context,
               (_) => const WeeklyReleasesScreen(days: homeReleaseDays),
             ),
-            child: _HomeNewReleasesShelf(inset: mornye ? inset + 8 : inset),
+            child: _HomeNewReleasesShelf(inset: morphie ? inset + 8 : inset),
           ),
         if (readsRepeat && hasItems(homeOnRepeatProvider))
           HomeSection.onRepeat: _HomeSection(
             title: l10n.homeOnRepeat,
             inset: inset,
             shelf: true,
-            child: _HomePlayedShelf(inset: mornye ? inset + 8 : inset),
+            child: _HomePlayedShelf(inset: morphie ? inset + 8 : inset),
           )
         else if (libraryAlbums.isNotEmpty)
           HomeSection.onRepeat: _HomeSection(
@@ -1079,7 +1079,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
             shelf: true,
             child: _HomeLibraryAlbumsShelf(
               albums: libraryAlbums,
-              inset: mornye ? inset + 8 : inset,
+              inset: morphie ? inset + 8 : inset,
             ),
           )
         else if (holdsRepeat())
@@ -1113,7 +1113,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
       settled =
           bare &&
           loads.difference(shownLoads).every(answered) &&
-          !(mornye && showPlayer && !answered(homeRecentlyPlayedProvider));
+          !(morphie && showPlayer && !answered(homeRecentlyPlayedProvider));
     }
     final sections = {
       for (final section in order)
@@ -1199,10 +1199,10 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
       final searches = ref.watch(_searchExtensionProvider) != null;
       nothingYet = ConstrainedBox(
         constraints: BoxConstraints(
-          minHeight: MediaQuery.sizeOf(context).height * (mornye ? 0.5 : 0.3),
+          minHeight: MediaQuery.sizeOf(context).height * (morphie ? 0.5 : 0.3),
         ),
         // With another app playing, nothing played is recorded here. A
-        // Mornye computer draws it as every page's gray notice.
+        // morphie computer draws it as every page's gray notice.
         child: EmptyState(
           icon: Icons.music_note,
           title: l10n.homeNothingYetTitle,
@@ -1231,7 +1231,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
     if (sections.isEmpty && !bare && shownLoads.every(answered)) {
       allHidden = ConstrainedBox(
         constraints: BoxConstraints(
-          minHeight: MediaQuery.sizeOf(context).height * (mornye ? 0.5 : 0.3),
+          minHeight: MediaQuery.sizeOf(context).height * (morphie ? 0.5 : 0.3),
         ),
         child: EmptyState(
           icon: Icons.visibility_off_outlined,
@@ -1246,9 +1246,9 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
       );
     }
 
-    // Mornye keeps no places, so the first shelf to answer would stand at the
+    // morphie keeps no places, so the first shelf to answer would stand at the
     // top and be pushed off the page by those above it.
-    if (mornye &&
+    if (morphie &&
         !_hasShownContent &&
         _gather != null &&
         sections.isNotEmpty &&
@@ -1265,7 +1265,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
     }
     if (sections.isNotEmpty) _hasShownContent = true;
 
-    final notice = mornye && sections.isEmpty ? nothingYet ?? allHidden : null;
+    final notice = morphie && sections.isEmpty ? nothingYet ?? allHidden : null;
     // The refreshed way to Edit Home waits for the Library's shelves;
     // otherwise it shows under the first one and is pushed away as the rest
     // arrive.
@@ -1286,11 +1286,11 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
         const _HomeEditButton(),
       ],
     ];
-    // Mornye desktop keeps its tighter spacing. The refreshed Material Home
+    // morphie desktop keeps its tighter spacing. The refreshed Material Home
     // keeps 32 to each heading's text, past its press area.
-    final desktopMornye = mornye && isDesktopPlatform;
+    final desktopmorphie = morphie && isDesktopPlatform;
     final slack = refreshed ? _homePhoneHeadingSlack(context) : 0.0;
-    final top = desktopMornye
+    final top = desktopmorphie
         ? 2.0
         : covers
         ? _homeCoversTop
@@ -1306,7 +1306,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
     // What a stage that leads the page adds to [top].
     final stageTop = refreshed && !covers ? _homeStageTop - top : 0.0;
     double gapBefore(HomeSection section, [HomeSection? under]) {
-      if (desktopMornye) return 23;
+      if (desktopmorphie) return 23;
       if (!refreshed) return 28;
       final at = shownKeys.indexOf(section);
       final above = under ?? (at > 0 ? shownKeys[at - 1] : null);
@@ -1335,7 +1335,7 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
           folds &&
           (topmost == null ||
               order.indexOf(stageSection) < order.indexOf(topmost));
-      // Mount the first Mornye shelves at full height. Once anything is
+      // Mount the first morphie shelves at full height. Once anything is
       // visible, keep the slots so later arrivals move it smoothly.
       if (sections.isNotEmpty || footer.isNotEmpty) _hasShownContent = true;
       // When switching players, Downloads takes its full space immediately.
@@ -1345,12 +1345,12 @@ class _HomeSectionsState extends ConsumerState<_HomeSections> {
               (id) =>
                   id == stageSection ||
                   id.availableIn(
-                    mornye: false,
+                    morphie: false,
                     player: showPlayer,
                     desktop: covers,
                   ),
             )
-          : mornye && !_hasShownContent
+          : morphie && !_hasShownContent
           ? const <HomeSection>[]
           : order;
       // The sections come in one after another when the first Home leaves.
@@ -1583,7 +1583,7 @@ class _HomeFoldState extends State<_HomeFold>
     }
     _curve = motion.curve;
     final time = _time ??= AnimationController(
-      vsync: context.isMornye ? this : SteadyStartTicks(this),
+      vsync: context.ismorphie ? this : SteadyStartTicks(this),
     );
     time.value = 0;
     time.animateTo(1, duration: motion.duration).then((_) {
@@ -1654,7 +1654,7 @@ class _HomeEditButton extends StatelessWidget {
             onTap: () => _editHome(context),
           )
         // A neutral capsule on a computer, as beside an album's Play.
-        : _homeMornyeDesktop(context)
+        : _homemorphieDesktop(context)
         ? HeaderFilledButton(
             icon: Icons.tune,
             label: context.l10n.homeEdit,
@@ -1752,8 +1752,8 @@ class _HomeSection extends StatelessWidget {
         else
           Padding(
             padding: EdgeInsets.symmetric(
-              // A Mornye phone's cards start under the heading.
-              horizontal: context.isMornye && !isDesktopPlatform
+              // A morphie phone's cards start under the heading.
+              horizontal: context.ismorphie && !isDesktopPlatform
                   ? inset + 8
                   : inset,
             ),
@@ -1867,7 +1867,7 @@ class _HomeSection extends StatelessWidget {
 }
 
 /// The active track or the last dismissed session, with its saved progress,
-/// in Mornye and on TV. The Material Home has it on its stage.
+/// in morphie and on TV. The Material Home has it on its stage.
 class _HomeContinueListeningCard extends ConsumerStatefulWidget {
   const _HomeContinueListeningCard();
 
@@ -1920,8 +1920,8 @@ class _HomeContinueListeningCardState
     final artist = mediaItem.artist ?? '';
     final album = mediaItem.album ?? '';
     final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
-    // Mornye uses a neutral surface for the resume card.
-    final neutral = context.isMornye;
+    // morphie uses a neutral surface for the resume card.
+    final neutral = context.ismorphie;
     final container = neutral
         ? colorScheme.surfaceContainerHigh
         : colorScheme.primaryContainer;
@@ -2001,7 +2001,7 @@ class _HomeContinueListeningCardState
       ),
     );
 
-    if (_homeMornyeDesktop(context)) {
+    if (_homemorphieDesktop(context)) {
       // No card on a computer: the cover and text sit on the page, with the
       // album page's Play capsule as the one action.
       const coverSize = 120.0;
@@ -2150,7 +2150,7 @@ class _HomeContinueListeningProgress extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colorScheme = Theme.of(context).colorScheme;
-    final neutral = context.isMornye;
+    final neutral = context.ismorphie;
     final durationMs = duration.inMilliseconds;
     final visible = TickerMode.valuesOf(context).enabled;
     final Duration position =
@@ -2162,7 +2162,7 @@ class _HomeContinueListeningProgress extends ConsumerWidget {
     final progress = durationMs > 0
         ? (positionMs / durationMs).clamp(0.0, 1.0)
         : 0.0;
-    if (_homeMornyeDesktop(context)) {
+    if (_homemorphieDesktop(context)) {
       return RepaintBoundary(
         child: Directionality(
           textDirection: TextDirection.ltr,
@@ -2305,7 +2305,7 @@ class _HomeShelf extends StatelessWidget {
   /// Told which tile leads the shelf as it scrolls.
   final ValueChanged<int>? onLead;
 
-  /// Sets every tile in rows on a Mornye computer, as a page that shows a
+  /// Sets every tile in rows on a morphie computer, as a page that shows a
   /// shelf in full.
   final bool wrap;
 
@@ -2316,15 +2316,15 @@ class _HomeShelf extends StatelessWidget {
     if (wrap && _homeCompactText(context)) {
       return _HomeShelfRows(
         inset: inset,
-        gap: _homeMornyeDesktopShelfGap,
+        gap: _homemorphieDesktopShelfGap,
         children: [for (var i = 0; i < itemCount; i++) itemBuilder(context, i)],
       );
     }
-    final gap = !context.isMornye
+    final gap = !context.ismorphie
         ? 12.0
         : isDesktopPlatform
-        ? _homeMornyeDesktopShelfGap
-        : _homeMornyeShelfGap;
+        ? _homemorphieDesktopShelfGap
+        : _homemorphieShelfGap;
     return SizedBox(
       height: coverSize + 52 * textScale,
       child: DesktopScrollArrows(
@@ -2373,7 +2373,7 @@ class _HomeShelfRows extends StatelessWidget {
 }
 
 /// Hands [builder] the shelf cover size, fitting about six covers across a
-/// Mornye desktop pane.
+/// morphie desktop pane.
 class _HomeShelfSize extends StatelessWidget {
   const _HomeShelfSize({required this.inset, required this.builder});
 
@@ -2382,11 +2382,11 @@ class _HomeShelfSize extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return builder(context, _homeShelfCoverSizeOf(context));
     }
     if (!isDesktopPlatform) return builder(context, 160);
-    return builder(context, _homeMornyeDesktopCoverSize);
+    return builder(context, _homemorphieDesktopCoverSize);
   }
 }
 
@@ -2410,7 +2410,7 @@ class _HomeShelfTile extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
 
-  /// Ends the title with the explicit mark on a Mornye computer, as the
+  /// Ends the title with the explicit mark on a morphie computer, as the
   /// reference app marks its shelves.
   final bool explicit;
 
@@ -2436,13 +2436,13 @@ class _HomeShelfTile extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final size = this.size ?? _homeShelfCoverSizeOf(context);
     final radius = _homeShelfRadiusOf(context);
-    // Mornye captions a cover in small regular type on every device; only
+    // morphie captions a cover in small regular type on every device; only
     // its desktop also sets the shelf's heading smaller. The refreshed
     // Material Home names it in the card label style.
-    final compactText = context.isMornye;
+    final compactText = context.ismorphie;
     final refreshed = _homeRefreshed(context);
     final marked = explicit && _homeCompactText(context);
-    final tile = MornyeZoomSource(
+    final tile = morphieZoomSource(
       radius: radius,
       child: Semantics(
         button: true,
@@ -3120,9 +3120,9 @@ class _HomeMixesShelf extends ConsumerWidget {
     final mixes =
         ref.watch(libraryMixesProvider.select((s) => s.value)) ??
         const <LibraryMixView>[];
-    // A Mornye computer's shelves are as large as the reference app's.
+    // A morphie computer's shelves are as large as the reference app's.
     final coverSize = _homeCompactText(context)
-        ? _homeMornyeDesktopCoverSize
+        ? _homemorphieDesktopCoverSize
         : _homeMixCoverSize;
     return _HomeShelf(
       inset: inset,
@@ -3155,7 +3155,7 @@ class _HomeMixesShelf extends ConsumerWidget {
   }
 }
 
-/// The most Library albums and new releases Mornye's Top Picks offer.
+/// The most Library albums and new releases morphie's Top Picks offer.
 const _homeTopPickLibraryAlbums = 3;
 const _homeTopPickReleases = 2;
 
@@ -3250,7 +3250,7 @@ List<_TopPick> _homeTopPicksOrder({
   ]),
 ]);
 
-/// Mornye's first shelf: tall cards, a little over three to the pane on
+/// morphie's first shelf: tall cards, a little over three to the pane on
 /// desktop and one with its neighbor peeking on phones. Mixes and playlists
 /// are banners drawn here, whose color fields move; albums show their cover.
 class _HomeTopPicksShelf extends StatefulWidget {
@@ -3337,7 +3337,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
     required Widget child,
     required VoidCallback onTap,
   }) {
-    return MornyeZoomSource(
+    return morphieZoomSource(
       radius: 12,
       child: Semantics(
         button: true,
@@ -3365,7 +3365,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
     );
   }
 
-  /// Mixes and playlists share the banner, so they read as Mornye's own
+  /// Mixes and playlists share the banner, so they read as morphie's own
   /// whichever service a playlist came from.
   Widget _banner({
     required int seed,
@@ -3377,7 +3377,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
   }) => _card(
     label: subtitle.isEmpty ? title : '$title, $subtitle',
     onTap: onTap,
-    child: MornyeMixBanner(
+    child: morphieMixBanner(
       seed: seed,
       title: title,
       eyebrow: eyebrow,
@@ -3399,7 +3399,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
           label: '$title, $subtitle',
           onTap: () =>
               pushCardPage<void>(context, (_) => LibraryMixScreen(view: view)),
-          child: MornyeRadioPick(
+          child: morphieRadioPick(
             seed: seed!,
             title: title,
             subtitle: subtitle,
@@ -3444,7 +3444,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
           onTap: () => _openHomeLibraryAlbum(context, album),
           child: _LibraryAlbumArt(
             album: album,
-            builder: (context, artUri) => MornyeAlbumPick(
+            builder: (context, artUri) => morphieAlbumPick(
               artUri: artUri,
               title: album.name,
               eyebrow: l10n.homeFromYourLibrary,
@@ -3462,10 +3462,10 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
             albumId: release.id,
             artistName: release.artist,
             coverUrl: release.coverUrl,
-            previewCacheWidth: MornyeAlbumPick.coverCacheWidth(context, width),
+            previewCacheWidth: morphieAlbumPick.coverCacheWidth(context, width),
             extensionId: release.providerId,
           ),
-          child: MornyeAlbumPick(
+          child: morphieAlbumPick(
             artUri: release.coverUrl,
             title: release.name,
             eyebrow: l10n.homeNewRelease,
@@ -3477,7 +3477,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
         return _card(
           label: l10n.a11yOpenAlbum(item.name),
           onTap: () {
-            final previewWidth = MornyeAlbumPick.coverCacheWidth(
+            final previewWidth = morphieAlbumPick.coverCacheWidth(
               context,
               width,
             );
@@ -3492,7 +3492,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
               ),
             );
           },
-          child: MornyeAlbumPick(
+          child: morphieAlbumPick(
             artUri: item.coverUrl,
             title: item.name,
             eyebrow: l10n.recentTypeAlbum,
@@ -3515,7 +3515,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
     final order = widget.picks;
     // Banners beside each other never share a palette, with or without an
     // album between them.
-    final seeds = mornyeBannerSeeds([
+    final seeds = morphieBannerSeeds([
       for (final pick in order)
         if (pick case _MixPick(:final view))
           '${view.mix.kind.name}/${view.mix.key}'
@@ -3541,16 +3541,16 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
       builder: (context, constraints) {
         final inset = widget.inset;
         final content = constraints.maxWidth - 2 * inset;
-        final mornyeDesktop = isDesktopPlatform && context.isMornye;
+        final morphieDesktop = isDesktopPlatform && context.ismorphie;
         // Measured on the reference app: 260pt cards 20pt apart.
-        final gap = mornyeDesktop ? 20.0 : _gap;
-        final width = mornyeDesktop
+        final gap = morphieDesktop ? 20.0 : _gap;
+        final width = morphieDesktop
             ? math.min(260.0, content)
             : isDesktopPlatform
             ? ((content + _gap) / 4.6 - _gap).clamp(180.0, 320.0)
             // A phone shows one card and a good part of the next.
             : math.min(constraints.maxWidth * 0.61, 280.0);
-        if (widget.wrap && mornyeDesktop) {
+        if (widget.wrap && morphieDesktop) {
           // Every card is laid out; the page's own visibility gates the clock.
           final banners = seedOf.any((seed) => seed != null);
           if (_bannerInView != banners) {
@@ -3593,7 +3593,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
 
         updateBanners(_shelfOffset);
         return SizedBox(
-          height: width / MornyeMixBanner.aspectRatio,
+          height: width / morphieMixBanner.aspectRatio,
           child: NotificationListener<Notification>(
             onNotification: (notification) {
               switch (notification) {
@@ -3621,7 +3621,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
   }
 }
 
-/// Mornye's first section: the day's mixes, with albums and the extension's
+/// morphie's first section: the day's mixes, with albums and the extension's
 /// playlists between them.
 class _HomeTopPicksSection extends ConsumerWidget {
   const _HomeTopPicksSection({
@@ -3767,8 +3767,8 @@ class _HomeShortcuts extends ConsumerWidget {
 
     // The first shortcut is the one emphasized action; the others share a
     // neutral tile so color marks importance rather than varying per tile.
-    // Mornye keeps all shortcut tiles neutral.
-    final emphasized = context.isMornye ? -1 : 0;
+    // morphie keeps all shortcut tiles neutral.
+    final emphasized = context.ismorphie ? -1 : 0;
     final tiles = [
       for (final (index, shortcut) in shortcuts.indexed)
         if (_entry(context, ref, shortcut) case final entry)

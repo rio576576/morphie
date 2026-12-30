@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/utils/cover_art_utils.dart';
 
 /// A cover's address: a URL, a file URI or the plain path of a file.
 Uri? coverUriOf(String source) {

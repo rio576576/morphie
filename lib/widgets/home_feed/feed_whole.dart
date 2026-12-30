@@ -1,16 +1,16 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/widgets/home_feed/feed_art.dart';
-import 'package:mornye/widgets/home_feed/feed_host.dart';
-import 'package:mornye/widgets/home_feed/feed_mosaic.dart';
-import 'package:mornye/widgets/home_feed/feed_moods.dart';
-import 'package:mornye/widgets/home_feed/feed_plan.dart';
-import 'package:mornye/widgets/home_feed/feed_podium.dart';
-import 'package:mornye/widgets/home_feed/feed_shelves.dart';
-import 'package:mornye/widgets/home_feed/feed_songs.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/widgets/home_feed/feed_art.dart';
+import 'package:morphie/widgets/home_feed/feed_host.dart';
+import 'package:morphie/widgets/home_feed/feed_mosaic.dart';
+import 'package:morphie/widgets/home_feed/feed_moods.dart';
+import 'package:morphie/widgets/home_feed/feed_plan.dart';
+import 'package:morphie/widgets/home_feed/feed_podium.dart';
+import 'package:morphie/widgets/home_feed/feed_shelves.dart';
+import 'package:morphie/widgets/home_feed/feed_songs.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
 
 /// Every entry of a section: songs as rows, a chart and what was chosen for
 /// someone under their first three, playlists that say something of themselves

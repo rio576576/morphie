@@ -2,11 +2,11 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/home_first/home_places.dart';
-import 'package:mornye/screens/link_pairing/link_pairing_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/screens/home_first/home_places.dart';
+import 'package:morphie/screens/link_pairing/link_pairing_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 
 /// One icon drawn on a canvas. It is laid out again only when its look
 /// changes, so a device that turns for hours costs nothing here.

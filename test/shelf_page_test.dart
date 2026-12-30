@@ -2,21 +2,21 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/screens/repo/extension_details_screen.dart';
-import 'package:mornye/screens/repo/shelf/shelf_ability.dart';
-import 'package:mornye/screens/repo/shelf/shelf_extension_page.dart';
-import 'package:mornye/screens/repo/shelf/shelf_list.dart';
-import 'package:mornye/screens/repo/shelf/shelf_motion.dart';
-import 'package:mornye/screens/repo/shelf/shelf_page.dart';
-import 'package:mornye/screens/repo/shelf/shelf_parts.dart';
-import 'package:mornye/screens/repo_tab.dart';
-import 'package:mornye/screens/settings/extension_detail_page.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/connected_tabs.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/extension_row.dart';
+import 'package:morphie/models/extension.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/screens/repo/extension_details_screen.dart';
+import 'package:morphie/screens/repo/shelf/shelf_ability.dart';
+import 'package:morphie/screens/repo/shelf/shelf_extension_page.dart';
+import 'package:morphie/screens/repo/shelf/shelf_list.dart';
+import 'package:morphie/screens/repo/shelf/shelf_motion.dart';
+import 'package:morphie/screens/repo/shelf/shelf_page.dart';
+import 'package:morphie/screens/repo/shelf/shelf_parts.dart';
+import 'package:morphie/screens/repo_tab.dart';
+import 'package:morphie/screens/settings/extension_detail_page.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/connected_tabs.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/extension_row.dart';
 
 import 'support/pump_frames.dart';
 import 'support/shelf_fixture.dart';
@@ -59,13 +59,13 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('no form for a repository while the saved ones are read '
-        '($mornye)', (tester) async {
+        '($morphie)', (tester) async {
       final (repo, _) = await pumpShelf(
         tester,
         const RepoTab(),
-        mornye: mornye,
+        morphie: morphie,
         repo: const RepoState(),
       );
       await tester.pump(const Duration(milliseconds: 50));
@@ -778,8 +778,8 @@ void main() {
     expect(find.text('End'), findsNothing);
   });
 
-  testWidgets('Mornye keeps the store it had', (tester) async {
-    await pumpShelf(tester, const RepoTab(), mornye: true);
+  testWidgets('morphie keeps the store it had', (tester) async {
+    await pumpShelf(tester, const RepoTab(), morphie: true);
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(ShelfPage), findsNothing);
     expect(find.byType(ExtensionRow), findsWidgets);

@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/screens/network_storage_screen.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/network_library_upload.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/library_selection_playback_actions.dart';
-import 'package:mornye/widgets/mornye_chrome.dart' show MornyeGlassPanel;
-import 'package:mornye/widgets/network_upload_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/network_upload_provider.dart';
+import 'package:morphie/screens/network_storage_screen.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/services/network_library_upload.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/library_selection_playback_actions.dart';
+import 'package:morphie/widgets/morphie_chrome.dart' show morphieGlassPanel;
+import 'package:morphie/widgets/network_upload_actions.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -50,7 +50,7 @@ void main() {
     WidgetTester tester, {
     required List<UnifiedLibraryItem> items,
     required List<NetworkConnection> writable,
-    bool mornye = false,
+    bool morphie = false,
     NetworkUploadNotifier? upload,
   }) async {
     await tester.pumpWidget(
@@ -62,7 +62,7 @@ void main() {
           if (upload != null) networkUploadProvider.overrideWith(() => upload),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -83,15 +83,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('songs on this device offer the upload ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('songs on this device offer the upload ($morphie)', (
       tester,
     ) async {
       await pump(
         tester,
         items: [song('/music/a.flac'), song('network://nas/b.flac')],
         writable: [nas],
-        mornye: mornye,
+        morphie: morphie,
       );
       expect(find.text(label), findsOneWidget);
       expect(findByTooltip(label), findsOneWidget);
@@ -99,8 +99,8 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('a closed progress sheet leads back to it ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('a closed progress sheet leads back to it ($morphie)', (
       tester,
     ) async {
       final upload = _Uploading();
@@ -108,7 +108,7 @@ void main() {
         tester,
         items: [song('/music/a.flac')],
         writable: [nas],
-        mornye: mornye,
+        morphie: morphie,
         upload: upload,
       );
       await tester.tap(findByTooltip(label));
@@ -123,9 +123,9 @@ void main() {
         'The upload continues. Network storage shows its progress.',
       );
       expect(message, findsOneWidget);
-      if (mornye) {
+      if (morphie) {
         expect(
-          find.ancestor(of: message, matching: find.byType(MornyeGlassPanel)),
+          find.ancestor(of: message, matching: find.byType(morphieGlassPanel)),
           findsOneWidget,
         );
       } else {
@@ -192,8 +192,8 @@ void main() {
     expect(findByTooltip(label), findsNothing);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('the folder browser returns the chosen folder ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('the folder browser returns the chosen folder ($morphie)', (
       tester,
     ) async {
       final service = _Folders();
@@ -201,7 +201,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Builder(

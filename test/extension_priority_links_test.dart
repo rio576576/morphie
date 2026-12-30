@@ -2,26 +2,26 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/download_fallback_extensions_page.dart';
-import 'package:mornye/screens/settings/download_settings_page.dart';
-import 'package:mornye/screens/settings/extensions_page.dart';
-import 'package:mornye/screens/settings/metadata_provider_priority_page.dart';
-import 'package:mornye/screens/settings/provider_priority_list_page.dart';
-import 'package:mornye/screens/settings/provider_priority_page.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/priority_settings_scaffold.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/download_fallback_extensions_page.dart';
+import 'package:morphie/screens/settings/download_settings_page.dart';
+import 'package:morphie/screens/settings/extensions_page.dart';
+import 'package:morphie/screens/settings/metadata_provider_priority_page.dart';
+import 'package:morphie/screens/settings/provider_priority_list_page.dart';
+import 'package:morphie/screens/settings/provider_priority_page.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/priority_settings_scaffold.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -79,7 +79,7 @@ void main() {
   ];
   Future<ProviderContainer> pumpPickers(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     required _Extensions extensions,
     _Feed? feed,
     AppSettings settings = const AppSettings(),
@@ -96,7 +96,7 @@ void main() {
           if (feed != null) exploreProvider.overrideWith(() => feed),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const ExtensionsPage(),
@@ -119,7 +119,7 @@ void main() {
     final extensions = _Extensions(searchable);
     final container = await pumpPickers(
       tester,
-      mornye: false,
+      morphie: false,
       extensions: extensions,
     );
     SettingsItem row(String title) => tester.widget(
@@ -166,13 +166,13 @@ void main() {
     expect(row('Search Feed Provider').onTap, isNotNull);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('Search Provider keeps Auto selectable ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Search Provider keeps Auto selectable ($morphie)', (
       tester,
     ) async {
       final container = await pumpPickers(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         extensions: _Extensions(searchable),
         settings: const AppSettings(searchProvider: 'example.music'),
       );
@@ -186,13 +186,13 @@ void main() {
     });
 
     testWidgets(
-      'feed choices keep Auto, Off and the disabled empty row ($mornye)',
+      'feed choices keep Auto, Off and the disabled empty row ($morphie)',
       (tester) async {
         final feed = _Feed();
         final extensions = _Extensions(extension);
         final container = await pumpPickers(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           extensions: extensions,
           feed: feed,
         );
@@ -240,7 +240,7 @@ void main() {
       (true, true, false),
     ]) {
       for (final (title, subtitle, destination) in rows) {
-        testWidgets('$title ($mornye, $enabled, $download, $metadata)', (
+        testWidgets('$title ($morphie, $enabled, $download, $metadata)', (
           tester,
         ) async {
           final available =
@@ -263,8 +263,8 @@ void main() {
                 ),
               ],
               child: MaterialApp(
-                theme: mornye
-                    ? MornyeTheme.build(Brightness.dark)
+                theme: morphie
+                    ? morphieTheme.build(Brightness.dark)
                     : ThemeData(),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -329,10 +329,10 @@ void main() {
 
     for (final page in [ExtensionsPage, DownloadSettingsPage]) {
       testWidgets('Fallback Extensions says it needs Auto Fallback '
-          '($mornye, $page)', (tester) async {
+          '($morphie, $page)', (tester) async {
         // Material hides the row while Auto Fallback is off at every size;
         // a TV keeps the whole Download page with the note.
-        final tv = !mornye && page == DownloadSettingsPage;
+        final tv = !morphie && page == DownloadSettingsPage;
         debugAndroidTvOverride = tv ? true : null;
         addTearDown(() => debugAndroidTvOverride = null);
         tester.view.physicalSize = Size(tv ? 960 : 430, 2400);
@@ -349,7 +349,7 @@ void main() {
               extensionProvider.overrideWith(() => _Extensions(extension)),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: page == ExtensionsPage
@@ -369,7 +369,7 @@ void main() {
     }
 
     testWidgets('Primary Provider without a search extension keeps its width '
-        'and a short choice ($mornye)', (tester) async {
+        'and a short choice ($morphie)', (tester) async {
       tester.view.physicalSize = const Size(430, 2400);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -380,7 +380,7 @@ void main() {
             extensionProvider.overrideWith(() => _Extensions(extension)),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             // A phone keeps both rows in the landing's Search Source group.
@@ -398,7 +398,7 @@ void main() {
           .getSize(find.byWidget(target(label), skipOffstage: false))
           .width;
       expect(width('Primary Provider'), width('Default Search Tab'));
-      if (!mornye) {
+      if (!morphie) {
         // A Material phone titles both like the rows around them.
         final body = Theme.of(
           tester.element(find.byType(DownloadSettingsPage)),
@@ -424,7 +424,7 @@ void main() {
     });
 
     for (final metadata in [true, false]) {
-      testWidgets('metadata priority page words ($mornye, $metadata)', (
+      testWidgets('metadata priority page words ($morphie, $metadata)', (
         tester,
       ) async {
         await tester.pumpWidget(
@@ -438,7 +438,7 @@ void main() {
               ),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: const MetadataProviderPriorityPage(),
@@ -478,10 +478,10 @@ void main() {
             extensionProvider.overrideWith(() => _Extensions(extension)),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: const MornyeSettingsForm(child: DownloadSettingsPage()),
+            home: const morphieSettingsForm(child: DownloadSettingsPage()),
           ),
         ),
       );
@@ -512,7 +512,7 @@ void main() {
           extensionProvider.overrideWith(() => _Extensions(extension)),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: ProviderPriorityListPage(
@@ -555,10 +555,10 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const MornyeSettingsForm(child: MetadataProviderPriorityPage()),
+          home: const morphieSettingsForm(child: MetadataProviderPriorityPage()),
         ),
       ),
     );

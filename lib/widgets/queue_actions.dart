@@ -1,8 +1,8 @@
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
 
 /// Empties Up Next of [upcoming], every song after the current one, and
 /// offers to put them back. Another device's songs cannot be put back.

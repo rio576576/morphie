@@ -3,13 +3,13 @@ import 'dart:io';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/models/lock_player_state.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/lock_player_feed.dart';
-import 'package:mornye/services/lock_player_service.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/models/lock_player_state.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/lock_player_feed.dart';
+import 'package:morphie/services/lock_player_service.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Handler extends BaseAudioHandler {

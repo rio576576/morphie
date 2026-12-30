@@ -1,21 +1,21 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/services/batch_metadata_re_enrich.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopHairline, DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/metadata_candidate_tile.dart';
-import 'package:mornye/widgets/metadata_editor_fields.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart' show SheetFlow;
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/metadata_candidate_tile.dart';
+import 'package:morphie/widgets/metadata_editor_fields.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart' show SheetFlow;
 
 /// Lets a person pick the online result a song is updated from. Results that
 /// fit come first; the rest stay folded under Other results, since a search
@@ -131,11 +131,11 @@ class _CandidateListState extends State<_CandidateList> {
   late bool _showOthers = _likely.isEmpty;
 
   List<Widget> _rows(List<Map<String, dynamic>> candidates) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     return [
       for (var index = 0; index < candidates.length; index++) ...[
-        // Material groups set rows apart with gaps, Mornye with hairlines.
-        if (mornye && index > 0)
+        // Material groups set rows apart with gaps, morphie with hairlines.
+        if (morphie && index > 0)
           Divider(
             height: 1,
             indent: 88,
@@ -279,7 +279,7 @@ class _CandidateListState extends State<_CandidateList> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    if (context.isMornye && isDesktopPlatform) return _desktop(context);
+    if (context.ismorphie && isDesktopPlatform) return _desktop(context);
     if (materialRefreshedLayout(context)) return _refreshed(context);
     return ListView(
       // The sheet is as tall as its results, up to its cap.

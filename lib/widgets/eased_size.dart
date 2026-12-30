@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:mornye/theme/app_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
 
 /// Moves to a new height of [child] instead of jumping there. Without motion
 /// it steps aside: an [AnimatedSize] of no duration dirties itself in layout.

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_normalization.dart';
-import 'package:mornye/services/song_gain_store.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_normalization.dart';
+import 'package:morphie/services/song_gain_store.dart';
 
 import 'support/music_player_automix_harness.dart';
 

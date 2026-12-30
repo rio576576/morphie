@@ -1,11 +1,11 @@
 {
   "name": "Morphie Source",
-  "identifier": "com.zarz.mornye.source",
+  "identifier": "com.zarz.morphie.source",
   "subtitle": "FLAC Downloader for iOS",
   "apps": [
     {
       "name": "Morphie",
-      "bundleIdentifier": "com.zarz.mornye",
+      "bundleIdentifier": "com.zarz.morphie",
       "developerName": "zarzet",
       "version": "5.6.1",
       "versionDate": "2026-12-28",

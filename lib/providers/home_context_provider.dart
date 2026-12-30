@@ -1,19 +1,19 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/providers/library_counts_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/connectivity_monitor.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart'
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/providers/library_counts_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/connectivity_monitor.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart'
     show linkClientSupportedProvider;
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// The Library's own Hi-Res quality filter: 24-bit and up.
 const homeHiResQuality = 'hires';

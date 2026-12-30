@@ -4,17 +4,17 @@ import 'dart:io';
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_first_run.dart';
-import 'package:mornye/widgets/desktop/folder_catcher.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_first_run.dart';
+import 'package:morphie/widgets/desktop/folder_catcher.dart';
 
 /// The folders a drop adds to the Library, in the order they came: dropped
 /// folders, and the folders that hold dropped music files. Other files are
@@ -181,7 +181,7 @@ class _DropOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     return IgnorePointer(
       child: ColoredBox(
         color: colorScheme.surface.withValues(alpha: 0.9),
@@ -190,15 +190,15 @@ class _DropOverlay extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               border: Border.all(color: colorScheme.primary, width: 2),
-              borderRadius: BorderRadius.circular(mornye ? 16 : 28),
+              borderRadius: BorderRadius.circular(morphie ? 16 : 28),
             ),
             child: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
-                    mornye
-                        ? mornyeIconFor(Icons.library_add_outlined)
+                    morphie
+                        ? morphieIconFor(Icons.library_add_outlined)
                         : Icons.library_add_outlined,
                     size: 48,
                     color: colorScheme.primary,

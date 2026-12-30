@@ -4,22 +4,22 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_bpm_provider.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/song_bpm.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/playback_bpm_controls.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/song_bpm_provider.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/song_bpm.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/playback_bpm_controls.dart';
+import 'package:morphie/widgets/playback_tempo_sheet.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _song = MediaItem(id: 'song', title: 'Song', artist: 'Artist');
@@ -69,7 +69,7 @@ Future<_Sheet> _open(
   MediaItem item = _song,
   double speed = 1,
   SongTempo? own,
-  bool mornye = false,
+  bool morphie = false,
   bool desktop = false,
   bool settle = true,
 }) async {
@@ -104,7 +104,7 @@ Future<_Sheet> _open(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -177,14 +177,14 @@ void main() {
     playbackTempoSupport.value = PlaybackTempoSupport.full;
   });
 
-  for (final (name, mornye, desktop) in [
+  for (final (name, morphie, desktop) in [
     ('Material phone', false, false),
     ('Material computer', false, true),
-    ('Mornye phone', true, false),
-    ('Mornye computer', true, true),
+    ('morphie phone', true, false),
+    ('morphie computer', true, true),
   ]) {
     testWidgets('$name: a typed tempo sets the exact speed', (tester) async {
-      final sheet = await _open(tester, mornye: mornye, desktop: desktop);
+      final sheet = await _open(tester, morphie: morphie, desktop: desktop);
       expect(find.text('This song is 120 BPM'), findsOneWidget);
       expect(_shown(tester), '120');
 
@@ -316,7 +316,7 @@ void main() {
 
   testWidgets('an output without speed disables it', (tester) async {
     playbackTempoSupport.value = PlaybackTempoSupport.none;
-    await _open(tester, mornye: true, desktop: true);
+    await _open(tester, morphie: true, desktop: true);
     for (final key in [_slower, _faster]) {
       expect(
         tester.widget<DesktopGlyphButton>(find.byKey(key)).onPressed,

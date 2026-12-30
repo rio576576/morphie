@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/home_first/home_places.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart'
+import 'package:morphie/screens/home_first/home_places.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart'
     show SoftShape;
 
 /// What the first Home does with the page below it.

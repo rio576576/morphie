@@ -12,29 +12,29 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show LiquidGlassWidgets;
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mornye_bottom_bar.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_liquid_backdrop.dart';
-import 'package:mornye/widgets/mornye_motion_glass.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/morphie_bottom_bar.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_liquid_backdrop.dart';
+import 'package:morphie/widgets/morphie_motion_glass.dart';
 
 import 'performance_probe.dart';
 
 void main() {
   final binding = PerformanceTestBinding.ensureInitialized();
-  const focused = bool.fromEnvironment('MORNYE_GLASS_FOCUS');
+  const focused = bool.fromEnvironment('morphie_GLASS_FOCUS');
   for (final clarity in focused ? [0.75, 1.0] : [0.0, 0.1, 0.6, 0.75, 1.0]) {
-    testWidgets('Mornye real rendering at clarity $clarity', (tester) async {
+    testWidgets('morphie real rendering at clarity $clarity', (tester) async {
       final probe = PerformanceProbe(
         binding,
         tester,
-        suite: 'mornye_chrome_${(clarity * 100).round()}',
+        suite: 'morphie_chrome_${(clarity * 100).round()}',
       );
       final fixture = (await tester.runAsync(_Fixture.create))!;
       addTearDown(() async {
@@ -46,14 +46,14 @@ void main() {
       await tester.runAsync(() async {
         await LiquidGlassWidgets.initialize(enablePerformanceMonitor: false);
         if (ui.ImageFilter.isShaderFilterSupported) {
-          await MornyeMotionGlass.prepare();
+          await morphieMotionGlass.prepare();
         }
         await ui.FragmentProgram.fromAsset(
-          'assets/shaders/mornye_selection_mask.frag',
+          'assets/shaders/morphie_selection_mask.frag',
         );
         await probe.wait(const Duration(milliseconds: 600));
       });
-      expect(find.byType(MornyeBottomBar), findsOneWidget);
+      expect(find.byType(morphieBottomBar), findsOneWidget);
       expect(find.byType(MiniPlayer), findsOneWidget);
       final player = tester.state(find.byType(MiniPlayer));
       final backdrops = <String, Object>{};
@@ -89,7 +89,7 @@ void main() {
         await probe.measure('tab_changes', () async {
           for (final label in ['Library', 'Repo', 'Search', 'Home']) {
             final tab = find.descendant(
-              of: find.byType(MornyeTabBar),
+              of: find.byType(morphieTabBar),
               matching: find.text(label),
             );
             await tester.tapAt(tester.getCenter(tab.first));
@@ -101,7 +101,7 @@ void main() {
 
       if (clarity > 0.2) {
         await probe.measure('held_lens_drag', () async {
-          final tabs = find.byType(MornyeTabBar);
+          final tabs = find.byType(morphieTabBar);
           final home = tester.getCenter(
             find.descendant(of: tabs, matching: find.text('Home')).first,
           );
@@ -111,19 +111,19 @@ void main() {
           final gesture = await tester.startGesture(home);
           await probe.wait(const Duration(milliseconds: 280));
           final lens = find.byWidgetPredicate(
-            (widget) => widget is MornyeLiquidBackdrop && widget.interaction,
+            (widget) => widget is morphieLiquidBackdrop && widget.interaction,
           );
           if (ui.ImageFilter.isShaderFilterSupported) {
             // Await the final painted pose even if the emulator delays a frame.
             for (
               var attempt = 0;
-              tester.widget<MornyeLiquidBackdrop>(lens).progress < 1 &&
+              tester.widget<morphieLiquidBackdrop>(lens).progress < 1 &&
                   attempt < 20;
               attempt++
             ) {
               await probe.wait(const Duration(milliseconds: 100));
             }
-            expect(tester.widget<MornyeLiquidBackdrop>(lens).progress, 1);
+            expect(tester.widget<morphieLiquidBackdrop>(lens).progress, 1);
           }
           for (var step = 1; step <= 60; step++) {
             final fraction = (1 - math.cos(step / 60 * math.pi * 2)) / 2;
@@ -159,7 +159,7 @@ void main() {
           'tracks': 2000,
           'unique_local_covers': fixture.covers.length,
           'scope':
-              'production Mornye chrome and MiniPlayer over a fixture grid',
+              'production morphie chrome and MiniPlayer over a fixture grid',
         },
       );
     });
@@ -211,14 +211,14 @@ class _Fixture {
   final Directory directory;
   final List<Uint8List> covers;
   final Uri artUri;
-  final chrome = MornyeChromeController();
+  final chrome = morphieChromeController();
   final scroll = ScrollController();
   final activeTab = ValueNotifier<int>(0);
   final media = StreamController<MediaItem?>.broadcast(sync: true);
 
   static Future<_Fixture> create() async {
     final temp = await getTemporaryDirectory();
-    final directory = await temp.createTemp('mornye-benchmark-art-');
+    final directory = await temp.createTemp('morphie-benchmark-art-');
     final covers = <Uint8List>[];
     for (var index = 0; index < 24; index++) {
       final recorder = ui.PictureRecorder();
@@ -287,10 +287,10 @@ class _Fixture {
       musicPlayerControllerProvider.overrideWithValue(MusicPlayerController()),
       lowEndDeviceProvider.overrideWithValue(false),
       backdropBlurEnabledProvider.overrideWithValue(true),
-      mornyeGlassLevelProvider.overrideWithValue(MornyeGlassLevel.liquid),
+      morphieGlassLevelProvider.overrideWithValue(morphieGlassLevel.liquid),
     ],
     child: MaterialApp(
-      theme: MornyeTheme.build(Brightness.dark, glassClarity: clarity),
+      theme: morphieTheme.build(Brightness.dark, glassClarity: clarity),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
@@ -343,7 +343,7 @@ class _Fixture {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: ListenableBuilder(
               listenable: Listenable.merge([chrome, activeTab]),
-              builder: (context, child) => MornyeBottomBar(
+              builder: (context, child) => morphieBottomBar(
                 collapsed: chrome.value,
                 destinations: const [
                   NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
@@ -397,7 +397,7 @@ class _Fixture {
     activeTab.dispose();
     await directory.delete(recursive: true);
     debugPrint(
-      'Mornye fixture cache after cleanup: ${imageCache.currentSizeBytes} bytes',
+      'morphie fixture cache after cleanup: ${imageCache.currentSizeBytes} bytes',
     );
   }
 }

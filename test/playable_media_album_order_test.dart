@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/playable_media.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/playable_media.dart';
 
 PlayableMedia _song(
   int? track, {

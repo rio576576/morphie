@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/theme/app_motion.dart' show MotionPace;
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/theme/app_motion.dart' show MotionPace;
 
 /// What moves in the song table beside a cover: the row that plays is taller
 /// than the others and its fill slides on to the next song, as the highlight

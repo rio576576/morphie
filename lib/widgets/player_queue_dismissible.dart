@@ -2,15 +2,15 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoColors, CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/swipe_commit_haptic.dart';
-import 'package:mornye/widgets/swipe_glyph.dart';
+import 'package:morphie/widgets/swipe_commit_haptic.dart';
+import 'package:morphie/widgets/swipe_glyph.dart';
 
 /// Removing a row affects the queue only, never the song on disk.
 ///
@@ -82,8 +82,8 @@ class _PlayerQueueDismissibleState extends State<PlayerQueueDismissible>
   // disposed before it can remove anything.
   Future<bool> _confirmRemove() async {
     if (!MediaQuery.disableAnimationsOf(context)) {
-      if (context.isMornye) {
-        final motion = MornyeMotion.fast;
+      if (context.ismorphie) {
+        final motion = morphieMotion.fast;
         _collapse.duration = motion.duration;
         _heightCurve.curve = motion.curve;
       } else {
@@ -126,20 +126,20 @@ class _PlayerQueueDismissibleState extends State<PlayerQueueDismissible>
     direction: widget.enabled
         ? DismissDirection.endToStart
         : DismissDirection.none,
-    dismissThresholds: context.isMornye
+    dismissThresholds: context.ismorphie
         ? const {DismissDirection.endToStart: 0.5}
         : const {},
     onUpdate: (details) {
       _haptic.update(details.reached);
-      if (context.isMornye) {
+      if (context.ismorphie) {
         _progress.value = details.progress;
       } else if (materialRefreshedLayout(context)) {
         _swipe.value = details;
       }
     },
     confirmDismiss: (_) => _confirmRemove(),
-    background: context.isMornye
-        ? _buildMornyeBackground(context)
+    background: context.ismorphie
+        ? _buildmorphieBackground(context)
         : materialRefreshedLayout(context)
         ? ValueListenableBuilder(
             valueListenable: _swipe,
@@ -176,7 +176,7 @@ class _PlayerQueueDismissibleState extends State<PlayerQueueDismissible>
       actions: actions,
       enabled: widget.enabled,
       // Matches the row's corners, as the removal strip does.
-      borderRadius: context.isMornye
+      borderRadius: context.ismorphie
           ? BorderRadius.circular(12)
           : widget.materialRadius,
       // One node, so screen readers find Play next on the row itself.
@@ -228,7 +228,7 @@ class _PlayerQueueDismissibleState extends State<PlayerQueueDismissible>
     );
   }
 
-  Widget _buildMornyeBackground(BuildContext context) => DecoratedBox(
+  Widget _buildmorphieBackground(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       color: CupertinoColors.systemRed.resolveFrom(context),
       borderRadius: BorderRadius.circular(12),

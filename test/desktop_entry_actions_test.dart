@@ -4,10 +4,10 @@ library;
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations_en.dart';
-import 'package:mornye/services/app_actions.dart';
+import 'package:morphie/l10n/app_localizations_en.dart';
+import 'package:morphie/services/app_actions.dart';
 
-const _entry = 'linux/packaging/com.zarz.mornye.desktop';
+const _entry = 'linux/packaging/com.zarz.morphie.desktop';
 
 /// The keys of each group, in order.
 Map<String, Map<String, String>> _groups(String text) {
@@ -41,7 +41,7 @@ void main() {
     for (final action in AppAction.values) {
       expect(groups['Desktop Action ${action.name}'], {
         'Name': action.title(l10n),
-        'Exec': 'mornye --action=${action.name}',
+        'Exec': 'morphie --action=${action.name}',
       });
     }
   });

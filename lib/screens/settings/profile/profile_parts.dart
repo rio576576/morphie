@@ -1,21 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/profile_overview_provider.dart';
-import 'package:mornye/screens/settings/profile/profile_artists.dart';
-import 'package:mornye/screens/settings/profile/profile_figures.dart';
-import 'package:mornye/screens/settings/profile/profile_goals.dart';
-import 'package:mornye/screens/settings/profile/profile_motion.dart';
-import 'package:mornye/screens/settings/profile/profile_pictures.dart';
-import 'package:mornye/screens/settings/profile/profile_songs.dart';
-import 'package:mornye/screens/settings/profile/profile_stage.dart';
-import 'package:mornye/screens/settings/profile/profile_ways.dart';
-import 'package:mornye/screens/settings/profile_share_screen.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/profile_overview_provider.dart';
+import 'package:morphie/screens/settings/profile/profile_artists.dart';
+import 'package:morphie/screens/settings/profile/profile_figures.dart';
+import 'package:morphie/screens/settings/profile/profile_goals.dart';
+import 'package:morphie/screens/settings/profile/profile_motion.dart';
+import 'package:morphie/screens/settings/profile/profile_pictures.dart';
+import 'package:morphie/screens/settings/profile/profile_songs.dart';
+import 'package:morphie/screens/settings/profile/profile_stage.dart';
+import 'package:morphie/screens/settings/profile/profile_ways.dart';
+import 'package:morphie/screens/settings/profile_share_screen.dart'
     show profileDuration;
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/widgets/played_songs_actions.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/widgets/played_songs_actions.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// What follows the ring: how far the listener has come, who and what they
 /// return to, and the ways on from here.

@@ -7,19 +7,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/lyric_line_scroller.dart';
-import 'package:mornye/widgets/player_lyric_preview.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/lyric_line_scroller.dart';
+import 'package:morphie/widgets/player_lyric_preview.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -77,7 +77,7 @@ void main() {
     WidgetTester tester, {
     required PlayerMetadataController metadata,
     AppSettings settings = _enabled,
-    bool mornye = true,
+    bool morphie = true,
     VoidCallback? onTap,
   }) async {
     final playback = StreamController<PlaybackState>.broadcast();
@@ -94,7 +94,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -127,9 +127,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     testWidgets(
-      'the lyric arrow moves during a shorter line fade (mornye: $mornye)',
+      'the lyric arrow moves during a shorter line fade (morphie: $morphie)',
       (tester) async {
         final view = await pumpPreview(
           tester,
@@ -138,10 +138,10 @@ void main() {
               '[00:01.00]A much longer first line\n[00:04.00]Short',
             ),
           ),
-          mornye: mornye,
+          morphie: morphie,
         );
         final arrow = find.byIcon(
-          mornye ? CupertinoIcons.forward : Icons.chevron_right,
+          morphie ? CupertinoIcons.forward : Icons.chevron_right,
         );
         view.playback.add(_at(const Duration(seconds: 2), playing: false));
         await tester.pumpAndSettle();
@@ -166,7 +166,7 @@ void main() {
     );
 
     testWidgets('the preview keeps the lead over a TTML backing vocal '
-        '(mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final lyrics = LyricsParser.parse(
         '<tt xmlns="http://www.w3.org/ns/ttml" '
         'xmlns:m="http://www.w3.org/ns/ttml#metadata"><body>'
@@ -179,7 +179,7 @@ void main() {
       final view = await pumpPreview(
         tester,
         metadata: await _metadata(lyrics),
-        mornye: mornye,
+        morphie: morphie,
       );
       view.playback.add(_at(const Duration(seconds: 104), playing: false));
       await tester.pumpAndSettle();
@@ -202,17 +202,17 @@ void main() {
       expect(sung().text, 'Main line');
     });
 
-    testWidgets('follows the sung line and opens lyrics (mornye: $mornye)', (
+    testWidgets('follows the sung line and opens lyrics (morphie: $morphie)', (
       tester,
     ) async {
       var opened = 0;
       final view = await pumpPreview(
         tester,
         metadata: await _metadata(),
-        mornye: mornye,
+        morphie: morphie,
         onTap: () => opened++,
       );
-      final chevron = mornye ? CupertinoIcons.forward : Icons.chevron_right;
+      final chevron = morphie ? CupertinoIcons.forward : Icons.chevron_right;
 
       view.playback.add(_at(const Duration(seconds: 1), playing: false));
       await tester.pumpAndSettle();
@@ -460,9 +460,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     testWidgets('slides a long right-to-left line towards its end on the '
-        'left (mornye: $mornye)', (tester) async {
+        'left (morphie: $morphie)', (tester) async {
       tester.view.physicalSize = const Size(320, 800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -479,7 +479,7 @@ void main() {
       final view = await pumpPreview(
         tester,
         metadata: await _metadata(lyrics),
-        mornye: mornye,
+        morphie: morphie,
       );
       Rect line() => tester.getRect(
         find.ancestor(
@@ -747,16 +747,16 @@ void main() {
       return seen;
     }
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('between two songs with lyrics the row never moves '
-          '(mornye: $mornye)', (tester) async {
+          '(morphie: $morphie)', (tester) async {
         final metadata = controller();
         answer('network://example/a', lrcFor('a'));
         await metadata.load(song('a'));
         final view = await pumpPreview(
           tester,
           metadata: metadata,
-          mornye: mornye,
+          morphie: morphie,
         );
         view.playback.add(_at(const Duration(seconds: 6), playing: false));
         await tester.pumpAndSettle();
@@ -789,14 +789,14 @@ void main() {
       });
 
       testWidgets('the row closes and opens once, without a bounce '
-          '(mornye: $mornye)', (tester) async {
+          '(morphie: $morphie)', (tester) async {
         final metadata = controller();
         answer('network://example/a', lrcFor('a'));
         await metadata.load(song('a'));
         final view = await pumpPreview(
           tester,
           metadata: metadata,
-          mornye: mornye,
+          morphie: morphie,
         );
         view.playback.add(_at(const Duration(seconds: 6), playing: false));
         await tester.pumpAndSettle();

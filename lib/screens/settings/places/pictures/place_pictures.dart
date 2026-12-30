@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/settings/places/pictures/app_pictures.dart';
-import 'package:mornye/screens/settings/places/pictures/appearance_pictures.dart';
-import 'package:mornye/screens/settings/places/pictures/download_pictures.dart';
-import 'package:mornye/screens/settings/places/pictures/library_pictures.dart';
-import 'package:mornye/screens/settings/places/pictures/lock_pictures.dart';
-import 'package:mornye/screens/settings/places/pictures/lyrics_pictures.dart';
-import 'package:mornye/screens/settings/places/pictures/outside_pictures.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_canvas.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_facts.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_look.dart';
-import 'package:mornye/screens/settings/places/pictures/playback_pictures.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/places/pictures/app_pictures.dart';
+import 'package:morphie/screens/settings/places/pictures/appearance_pictures.dart';
+import 'package:morphie/screens/settings/places/pictures/download_pictures.dart';
+import 'package:morphie/screens/settings/places/pictures/library_pictures.dart';
+import 'package:morphie/screens/settings/places/pictures/lock_pictures.dart';
+import 'package:morphie/screens/settings/places/pictures/lyrics_pictures.dart';
+import 'package:morphie/screens/settings/places/pictures/outside_pictures.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_canvas.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_facts.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_look.dart';
+import 'package:morphie/screens/settings/places/pictures/playback_pictures.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
 
-export 'package:mornye/screens/settings/places/pictures/picture_facts.dart';
-export 'package:mornye/screens/settings/places/pictures/picture_look.dart';
+export 'package:morphie/screens/settings/places/pictures/picture_facts.dart';
+export 'package:morphie/screens/settings/places/pictures/picture_look.dart';
 
 /// All the pictures of Settings, with the springs, shapes, covers and words
 /// they share. One lives while Settings is on screen; it paints every tile

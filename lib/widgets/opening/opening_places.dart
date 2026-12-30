@@ -2,13 +2,13 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart'
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart'
     show SoftShape;
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/app_icon_mark.dart';
-import 'package:mornye/widgets/home_stage/cover_kick.dart';
-import 'package:mornye/widgets/home_stage/page_fold.dart';
-import 'package:mornye/widgets/motion/mark_title_latch.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/app_icon_mark.dart';
+import 'package:morphie/widgets/home_stage/cover_kick.dart';
+import 'package:morphie/widgets/home_stage/page_fold.dart';
+import 'package:morphie/widgets/motion/mark_title_latch.dart';
 
 /// What the opening of the app looks for on the first page.
 enum OpeningPlace {

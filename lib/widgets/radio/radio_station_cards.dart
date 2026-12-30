@@ -2,31 +2,31 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/services/radio/radio_genres.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/cover_caption.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/services/radio/radio_genres.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/cover_caption.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/desktop/hover_play_button.dart'
     show DesktopCoverHover;
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/radio/media_wall.dart' show mediaMarkShade;
-import 'package:mornye/widgets/radio/radio_common.dart';
-import 'package:mornye/widgets/radio/radio_services.dart';
-import 'package:mornye/widgets/radio/radio_station_logo.dart';
-import 'package:mornye/widgets/radio/radio_station_tile.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/track_card.dart' show materialTileCoverRadius;
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/radio/media_wall.dart' show mediaMarkShade;
+import 'package:morphie/widgets/radio/radio_common.dart';
+import 'package:morphie/widgets/radio/radio_services.dart';
+import 'package:morphie/widgets/radio/radio_station_logo.dart';
+import 'package:morphie/widgets/radio/radio_station_tile.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/shelf_tile_ink.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/track_card.dart' show materialTileCoverRadius;
 
 const _presetGap = 8.0;
 const _presetArt = 44.0;
@@ -40,10 +40,10 @@ double _presetHeight(BuildContext context) =>
     math.max(_presetArt, MediaQuery.textScalerOf(context).scale(40)) + 16;
 
 BorderRadius _presetRadius(BuildContext context) =>
-    BorderRadius.circular(context.isMornye ? 12 : 16);
+    BorderRadius.circular(context.ismorphie ? 12 : 16);
 
-Color _presetFill(BuildContext context) => context.isMornye
-    ? MornyeTheme.controlFill(context)
+Color _presetFill(BuildContext context) => context.ismorphie
+    ? morphieTheme.controlFill(context)
     : settingsGroupColor(context);
 
 SliverGridDelegate _presetDelegate(BuildContext context, double width) =>
@@ -104,17 +104,17 @@ class RadioPresetTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final playback = ref.watch(radioStationPlaybackProvider(station.id));
     final current = playback.isCurrent;
     final fill = !current
         ? _presetFill(context)
-        : mornye
+        : morphie
         ? colors.primary.withValues(alpha: 0.14)
         : colors.secondaryContainer;
     final foreground = !current
         ? colors.onSurface
-        : mornye
+        : morphie
         ? colors.primary
         : colors.onSecondaryContainer;
     void menu(Offset position) =>
@@ -259,18 +259,18 @@ class _PresetSkeleton extends StatelessWidget {
   }
 }
 
-/// The side of a station card in a shelf. A Mornye computer takes the
+/// The side of a station card in a shelf. A morphie computer takes the
 /// reference app's 204pt station tiles, 20 apart; Material Home's 148 on a
 /// phone or a tablet and 168 on a computer.
 double radioCardSize(BuildContext context) => isDesktopPlatform
-    ? (context.isMornye ? 204 : 168)
-    : context.isMornye
+    ? (context.ismorphie ? 204 : 168)
+    : context.ismorphie
     ? 160
     : materialRefreshedLayout(context)
     ? 148
     : 128;
 
-double _cardGap(BuildContext context) => !context.isMornye
+double _cardGap(BuildContext context) => !context.ismorphie
     ? 12
     : isDesktopPlatform
     ? 20
@@ -279,7 +279,7 @@ double _cardGap(BuildContext context) => !context.isMornye
 BorderRadius _cardRadius(BuildContext context) => BorderRadius.circular(
   materialRefreshedLayout(context)
       ? materialTileCoverRadius
-      : !context.isMornye
+      : !context.ismorphie
       ? context.tokens.radiusCover
       : isDesktopPlatform
       ? 6
@@ -478,12 +478,12 @@ abstract class _StationTile extends ConsumerWidget {
                             )
                           : theme.textTheme.labelLarge?.copyWith(
                               color: titleColor,
-                              // Small regular type under a cover in Mornye, as
+                              // Small regular type under a cover in morphie, as
                               // on Home.
-                              fontSize: context.isMornye ? 13 : null,
+                              fontSize: context.ismorphie ? 13 : null,
                               fontWeight: current
                                   ? FontWeight.w600
-                                  : context.isMornye
+                                  : context.ismorphie
                                   ? FontWeight.w400
                                   : null,
                             ),
@@ -603,7 +603,7 @@ class RadioLogoRow extends StatelessWidget {
 /// The corners of a station logo [size] wide on the Radio page.
 BorderRadius radioLogoRadius(BuildContext context, double size) =>
     BorderRadius.circular(
-      context.isMornye
+      context.ismorphie
           ? (size * 0.1).clamp(8.0, 14.0)
           : (size * 0.29).clamp(12.0, 26.0),
     );
@@ -629,7 +629,7 @@ class RadioLogoTile extends _StationTile {
     Theme.of(context).textTheme.bodySmall?.copyWith(
       fontSize: 13,
       height: 1.3,
-      fontWeight: context.isMornye ? FontWeight.w400 : FontWeight.w500,
+      fontWeight: context.ismorphie ? FontWeight.w400 : FontWeight.w500,
     ),
   );
 
@@ -648,7 +648,7 @@ class RadioOnAirMark extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       color: mediaMarkShade,
-      borderRadius: BorderRadius.circular(context.isMornye ? 6 : 10),
+      borderRadius: BorderRadius.circular(context.ismorphie ? 6 : 10),
     ),
     child: Padding(
       padding: const EdgeInsets.all(6),
@@ -662,7 +662,7 @@ class RadioOnAirMark extends StatelessWidget {
 }
 
 /// Opens a station's menu on a right-click: on a computer through the shared
-/// region, so Mornye opens it on the press and the menu key works, elsewhere
+/// region, so morphie opens it on the press and the menu key works, elsewhere
 /// on the click's release.
 class RadioStationMenuRegion extends StatelessWidget {
   const RadioStationMenuRegion({

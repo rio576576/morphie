@@ -4,7 +4,7 @@ import QuartzCore
 
 // Only Flutter's channel boundary is stubbed. A real AVPlayer plays a
 // generated sine file (muted) through the production wrapper while its rate
-// moves between 1, 1.02 and 0.98, as Mornye Link Play together nudges it.
+// moves between 1, 1.02 and 0.98, as morphie Link Play together nudges it.
 @MainActor final class AudioplayersDarwinPlugin {
   func controlAudioSession() {}
 }

@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/utils/lyric_supplement_tags.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/utils/lyric_supplement_tags.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 
 LyricWord _word(String text, int start, int end) => LyricWord(
   time: Duration(milliseconds: start),

@@ -3,45 +3,45 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_full_screen_cover_bar.dart';
-import 'package:mornye/widgets/mornye_landscape_player.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
-import 'package:mornye/widgets/overflow_marquee.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_gesture_regions.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_widgets.dart';
-import 'package:mornye/widgets/player_lyric_preview.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
-import 'package:mornye/widgets/player_lyrics_controls.dart';
-import 'package:mornye/widgets/player_metadata_title.dart';
-import 'package:mornye/widgets/playback_source_label.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
-import 'package:mornye/widgets/player_track_swipe.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_full_screen_cover_bar.dart';
+import 'package:morphie/widgets/morphie_landscape_player.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
+import 'package:morphie/widgets/morphie_player_queue.dart';
+import 'package:morphie/widgets/player_volume_control.dart';
+import 'package:morphie/widgets/overflow_marquee.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/player_gesture_regions.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_widgets.dart';
+import 'package:morphie/widgets/player_lyric_preview.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
+import 'package:morphie/widgets/player_lyrics_controls.dart';
+import 'package:morphie/widgets/player_metadata_title.dart';
+import 'package:morphie/widgets/playback_source_label.dart';
+import 'package:morphie/widgets/player_playback_controls.dart';
+import 'package:morphie/widgets/player_track_swipe.dart';
 
-const _mornyeContentInset = mornyeLyricsContentInset;
-const _mornyeHeaderButtonSize = 48.0;
-const _mornyeCompactIconSize = 28.0;
+const _morphieContentInset = morphieLyricsContentInset;
+const _morphieHeaderButtonSize = 48.0;
+const _morphieCompactIconSize = 28.0;
 
 /// How far below the small cover the queue and the resting lyrics start.
 const _panelGap = 16.0;
 
 // The theme's body line height (1.43) would set the artist far from the title.
-const _mornyeHeaderLineHeight = 1.2;
+const _morphieHeaderLineHeight = 1.2;
 
 /// Keys stay owned by the surface that measures contrast and route dismissal.
-typedef MornyePlayerArtworkKeys = ({
+typedef morphiePlayerArtworkKeys = ({
   GlobalKey header,
   GlobalKey controls,
   GlobalKey volume,
@@ -49,8 +49,8 @@ typedef MornyePlayerArtworkKeys = ({
   GlobalKey compact,
 });
 
-class MornyePlayerLayout extends ConsumerWidget {
-  const MornyePlayerLayout({
+class morphiePlayerLayout extends ConsumerWidget {
+  const morphiePlayerLayout({
     super.key,
     required this.mediaItem,
     required this.metadata,
@@ -93,7 +93,7 @@ class MornyePlayerLayout extends ConsumerWidget {
   final ValueListenable<double> lyricsRoomBelow;
   final bool insetArtwork;
   final double artworkTopInset;
-  final MornyePlayerArtworkKeys artworkKeys;
+  final morphiePlayerArtworkKeys artworkKeys;
 
   /// False where the Playing on row names the song's source instead.
   final bool showSourceLabel;
@@ -139,7 +139,7 @@ class MornyePlayerLayout extends ConsumerWidget {
 
     // Opening a panel moves the cover and the panels as content, in step
     // with the background behind them.
-    final motion = mornyePlayerPanelMotion(context);
+    final motion = morphiePlayerPanelMotion(context);
     final showVolume = ref.watch(
       settingsProvider.select((s) => s.playerShowVolume),
     );
@@ -161,7 +161,7 @@ class MornyePlayerLayout extends ConsumerWidget {
         );
         // Made once per layout, so the panel switch moves the same panels and
         // artwork subtrees on every frame instead of rebuilding them.
-        late final queuePanel = MornyePlayerQueue(colorScheme: colorScheme);
+        late final queuePanel = morphiePlayerQueue(colorScheme: colorScheme);
         late final lyricsPanel = lyricsBuilder(false);
         // The shadow hides with the cover: left behind by a cover on its way
         // to the mini player, it shows as a dark square.
@@ -317,7 +317,7 @@ class MornyePlayerLayout extends ConsumerWidget {
                                         ),
                                         child: queuePanel,
                                       )
-                                    : _mornyeLyricsViewport(
+                                    : _morphieLyricsViewport(
                                         context,
                                         lyricsPanel,
                                         visibleHeight:
@@ -359,9 +359,9 @@ class MornyePlayerLayout extends ConsumerWidget {
                             Rect.fromLTWH(
                               Directionality.of(context) == TextDirection.rtl
                                   ? stage.maxWidth -
-                                        _mornyeContentInset -
+                                        _morphieContentInset -
                                         compactCoverSize
-                                  : _mornyeContentInset,
+                                  : _morphieContentInset,
                               8,
                               compactCoverSize,
                               compactCoverSize,
@@ -442,14 +442,14 @@ class MornyePlayerLayout extends ConsumerWidget {
           final landscapeHeader = headerAt(1);
           final landscapeLyrics = lyricsBuilder(true);
           final landscapeLyricsOptions = showLyrics ? lyricsOptions : null;
-          final landscapeQueue = MornyePlayerQueue(colorScheme: colorScheme);
+          final landscapeQueue = morphiePlayerQueue(colorScheme: colorScheme);
           final landscapeControls = controls();
           final landscapeVolume = showVolume
               ? const PlayerVolumeControl()
               : null;
           return RepaintBoundary(
             child: Consumer(
-              builder: (context, ref, _) => MornyeLandscapePlayer(
+              builder: (context, ref, _) => morphieLandscapePlayer(
                 page: page,
                 isPlaying: ref.watch(playbackPlayingProvider),
                 autoHideLyricsControls: ref.watch(
@@ -507,7 +507,7 @@ class MornyePlayerLayout extends ConsumerWidget {
             delegate: _PlayerHeaderLayout(
               progress: progress,
               compactHeight: compactHeaderHeight,
-              compactStart: _mornyeContentInset + compactCoverSize + 12,
+              compactStart: _morphieContentInset + compactCoverSize + 12,
               expandLyrics: showLyrics,
               lyricsRoomBelow: lyricsRoomBelow,
               textDirection: Directionality.of(context),
@@ -598,7 +598,7 @@ class MornyePlayerLayout extends ConsumerWidget {
                 // Run backwards, this is the first part of the change.
                 switchOutCurve: const Interval(1 - _leaveShare, 1),
                 child: coverFills
-                    ? MornyeFullScreenCoverBar(
+                    ? morphieFullScreenCoverBar(
                         mediaItem: mediaItem,
                         metadata: metadata,
                         seekPreview: seekPreview,
@@ -649,7 +649,7 @@ class MornyePlayerLayout extends ConsumerWidget {
             maxLines: 1,
             style: TextStyle(
               fontSize: compact ? 18 : 20,
-              height: _mornyeHeaderLineHeight,
+              height: _morphieHeaderLineHeight,
               fontWeight: FontWeight.w600,
               color: colorScheme.onSurface,
             ),
@@ -665,7 +665,7 @@ class MornyePlayerLayout extends ConsumerWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: compact ? 16 : 18,
-                height: _mornyeHeaderLineHeight,
+                height: _morphieHeaderLineHeight,
                 color: colorScheme.onSurface.withValues(alpha: 0.72),
               ),
             ),
@@ -694,11 +694,11 @@ class MornyePlayerLayout extends ConsumerWidget {
         onPressed: () {
           // Anchor the menu to the unscaled 48 pt target, even mid-morph.
           final control = buttonContext
-              .findAncestorStateOfType<MornyeMenuReturnState>();
+              .findAncestorStateOfType<morphieMenuReturnState>();
           onMoreActions(
             buttonContext,
             mediaItem,
-            mornyeMenuAnchor(control?.context ?? buttonContext),
+            morphieMenuAnchor(control?.context ?? buttonContext),
           );
         },
       ),
@@ -708,9 +708,9 @@ class MornyePlayerLayout extends ConsumerWidget {
     late final expandedTitle = titleLines(mediaItem, false);
     late final compactTitle = titleLines(mediaItem, true);
     late final expandedFavorite = favorite(24);
-    late final compactFavorite = favorite(_mornyeCompactIconSize);
+    late final compactFavorite = favorite(_morphieCompactIconSize);
     late final expandedMore = more(24);
-    late final compactMore = more(_mornyeCompactIconSize);
+    late final compactMore = more(_morphieCompactIconSize);
     late final preview = kind.isSong
         ? PlayerLyricPreview(
             metadata: metadata,
@@ -726,7 +726,7 @@ class MornyePlayerLayout extends ConsumerWidget {
     return (progress) {
       final transitioning = progress > 0.001 && progress < 0.999;
       final settledCompact = progress >= 0.999;
-      final actionSize = 24 + (_mornyeCompactIconSize - 24) * progress;
+      final actionSize = 24 + (_morphieCompactIconSize - 24) * progress;
       // Keep crisp native glyphs at both resting sizes and picture-scale during
       // the 500ms morph so opening lyrics does not rebuild the glyph atlas on
       // every frame.
@@ -776,9 +776,9 @@ class MornyePlayerLayout extends ConsumerWidget {
                 child: settledCompact ? compactFavorite : expandedFavorite,
               ),
               // The closing menu presses the bare glyph back into place.
-              MornyeMenuReturn(
+              morphieMenuReturn(
                 child: SizedBox.square(
-                  dimension: _mornyeHeaderButtonSize,
+                  dimension: _morphieHeaderButtonSize,
                   child: Transform.scale(
                     scale: iconScale,
                     filterQuality: transitioning ? FilterQuality.low : null,
@@ -806,7 +806,7 @@ class MornyePlayerLayout extends ConsumerWidget {
     };
   }
 
-  Widget _mornyeLyricsViewport(
+  Widget _morphieLyricsViewport(
     BuildContext context,
     Widget child, {
     required double visibleHeight,
@@ -815,7 +815,7 @@ class MornyePlayerLayout extends ConsumerWidget {
     // In step with the controls fading over it.
     duration: PlayerLyricsControlsVisibility.motion(context).duration,
     curve: PlayerLyricsControlsVisibility.motion(context).curve,
-    builder: (context, reveal, child) => MornyeLyricsFadeMask(
+    builder: (context, reveal, child) => morphieLyricsFadeMask(
       opaque: reveal == 1,
       maskKey: (visibleHeight, reveal),
       clipBottom: reveal == 0 ? visibleHeight : null,
@@ -913,8 +913,8 @@ class _PlayerHeaderLayout extends MultiChildLayoutDelegate {
     // Align the visible ellipsis with the timeline while leaving its touch
     // target wider than the glyph and interpolating the same live header.
     const compactEnd =
-        _mornyeContentInset -
-        (_mornyeHeaderButtonSize - _mornyeCompactIconSize) / 2;
+        _morphieContentInset -
+        (_morphieHeaderButtonSize - _morphieCompactIconSize) / 2;
     final end = 28 + (compactEnd - 28) * progress;
     final left = rtl ? end : start;
     final header = layoutChild(
@@ -961,8 +961,8 @@ class _PlayerHeaderLayout extends MultiChildLayoutDelegate {
         _PlayerHeaderSlot.lyricsOptions,
         Offset(
           rtl
-              ? _mornyeContentInset
-              : size.width - options.width - _mornyeContentInset,
+              ? _morphieContentInset
+              : size.width - options.width - _morphieContentInset,
           contentHeight - options.height - 8,
         ),
       );

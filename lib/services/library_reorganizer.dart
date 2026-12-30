@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/mime_utils.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_collections_database.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/mime_utils.dart';
 
 final _log = AppLogger('LibraryReorganizer');
 

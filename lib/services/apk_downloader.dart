@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/native_file_hash.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/native_file_hash.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('ApkDownloader');
 
@@ -165,7 +165,7 @@ class ApkDownloader {
   static File _apkFile(Directory directory, String version) {
     final safeVersion = version.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
     return File(
-      '${directory.path}${Platform.pathSeparator}Mornye-$safeVersion.apk',
+      '${directory.path}${Platform.pathSeparator}morphie-$safeVersion.apk',
     );
   }
 

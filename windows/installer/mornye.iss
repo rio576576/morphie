@@ -7,12 +7,12 @@
 ;   /DArch=x64 or arm64
 ;   /DOutputDir=<path> /DOutputBaseName=<file name without .exe>
 ;
-; Installs to %LOCALAPPDATA%\Programs\Mornye without elevation, adds a Start
-; Menu shortcut (desktop shortcut optional), registers the mornye:// URL
-; protocol under HKCU\Software\Classes and closes a running Mornye before
+; Installs to %LOCALAPPDATA%\Programs\morphie without elevation, adds a Start
+; Menu shortcut (desktop shortcut optional), registers the morphie:// URL
+; protocol under HKCU\Software\Classes and closes a running morphie before
 ; replacing files. The in-app updater runs the installer with
 ;   /SILENT /SP- /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /RELAUNCH=1
-; and /RELAUNCH=1 starts Mornye again once a silent install finishes.
+; and /RELAUNCH=1 starts morphie again once a silent install finishes.
 
 #ifndef AppVersion
   #error AppVersion is required
@@ -30,12 +30,12 @@
   #define OutputDir "."
 #endif
 #ifndef OutputBaseName
-  #define OutputBaseName "Mornye-setup"
+  #define OutputBaseName "morphie-setup"
 #endif
 
 #define AppName "Morphie"
-#define AppExe "mornye.exe"
-#define AppUserModelId "com.zarz.mornye"
+#define AppExe "morphie.exe"
+#define AppUserModelId "com.zarz.morphie"
 #define AppUrl "https://github.com/rio576576/morphie"
 
 #if Arch == "arm64"
@@ -98,18 +98,18 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; AppUserModelID: "
 
 [Registry]
 ; Register an optional player. Never change the user's default or UserChoice.
-Root: HKCU; Subkey: "Software\Classes\Mornye.Audio"; ValueType: string; ValueName: ""; ValueData: "Morphie audio"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\Mornye.Audio\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"",0"
-Root: HKCU; Subkey: "Software\Classes\Mornye.Audio\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
+Root: HKCU; Subkey: "Software\Classes\morphie.Audio"; ValueType: string; ValueName: ""; ValueData: "Morphie audio"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\morphie.Audio\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"",0"
+Root: HKCU; Subkey: "Software\Classes\morphie.Audio\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
 Root: HKCU; Subkey: "Software\Classes\Applications\{#AppExe}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "{#AppName}"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\Applications\{#AppExe}\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
-Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "Mornye"; ValueData: "Software\Mornye\Capabilities"; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Mornye\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "{#AppName}"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Mornye\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Play audio files with Morphie"
+Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "morphie"; ValueData: "Software\morphie\Capabilities"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\morphie\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "{#AppName}"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\morphie\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Play audio files with Morphie"
 #sub RegisterAudioExtension
-Root: HKCU; Subkey: "Software\Classes\.{#AudioExt}\OpenWithProgids"; ValueType: string; ValueName: "Mornye.Audio"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.{#AudioExt}\OpenWithProgids"; ValueType: string; ValueName: "morphie.Audio"; ValueData: ""; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\Classes\Applications\{#AppExe}\SupportedTypes"; ValueType: string; ValueName: ".{#AudioExt}"; ValueData: ""
-Root: HKCU; Subkey: "Software\Mornye\Capabilities\FileAssociations"; ValueType: string; ValueName: ".{#AudioExt}"; ValueData: "Mornye.Audio"
+Root: HKCU; Subkey: "Software\morphie\Capabilities\FileAssociations"; ValueType: string; ValueName: ".{#AudioExt}"; ValueData: "morphie.Audio"
 #endsub
 #define AudioExt "mp3"
 #call RegisterAudioExtension
@@ -131,10 +131,10 @@ Root: HKCU; Subkey: "Software\Mornye\Capabilities\FileAssociations"; ValueType: 
 #call RegisterAudioExtension
 #define AudioExt "m4a"
 #call RegisterAudioExtension
-Root: HKCU; Subkey: "Software\Classes\mornye"; ValueType: string; ValueName: ""; ValueData: "URL:{#AppName} Protocol"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\mornye"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
-Root: HKCU; Subkey: "Software\Classes\mornye\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"",0"
-Root: HKCU; Subkey: "Software\Classes\mornye\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
+Root: HKCU; Subkey: "Software\Classes\morphie"; ValueType: string; ValueName: ""; ValueData: "URL:{#AppName} Protocol"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\morphie"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKCU; Subkey: "Software\Classes\morphie\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"",0"
+Root: HKCU; Subkey: "Software\Classes\morphie\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent

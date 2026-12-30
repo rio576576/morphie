@@ -2,15 +2,15 @@ import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_announcement_dialog.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/picture_sheet/news_picture.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_announcement_dialog.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/picture_sheet/news_picture.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
 
 import 'support/reduced_motion.dart';
 import 'support/tooltip_finder.dart';
@@ -30,7 +30,7 @@ RemoteAnnouncement _message(
 Future<List<String>> _open(
   WidgetTester tester,
   List<RemoteAnnouncement> messages, {
-  bool mornye = false,
+  bool morphie = false,
   bool desktop = false,
   Map<String, VoidCallback> pages = const {},
 }) async {
@@ -41,12 +41,12 @@ Future<List<String>> _open(
       : const Size(400, 800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  if (!mornye) reduceMotion(tester);
+  if (!morphie) reduceMotion(tester);
   final closed = <String>[];
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
@@ -73,11 +73,11 @@ Future<List<String>> _open(
 void main() {
   final platform = TargetPlatformVariant.only(TargetPlatform.macOS);
 
-  for (final (style, mornye, desktop) in [
+  for (final (style, morphie, desktop) in [
     ('Material phone', false, false),
     ('Material computer', false, true),
-    ('Mornye phone', true, false),
-    ('Mornye computer', true, true),
+    ('morphie phone', true, false),
+    ('morphie computer', true, true),
   ]) {
     testWidgets('several messages take turns in one sheet ($style)', (
       tester,
@@ -92,7 +92,7 @@ void main() {
             {'label': 'Done'},
           ]),
         ],
-        mornye: mornye,
+        morphie: morphie,
         desktop: desktop,
       );
       expect(find.text('Title b'), findsNothing);
@@ -179,7 +179,7 @@ void main() {
     }, variant: platform);
   }
 
-  testWidgets('a Mornye computer has the first button at the end', (
+  testWidgets('a morphie computer has the first button at the end', (
     tester,
   ) async {
     await _open(
@@ -190,7 +190,7 @@ void main() {
           {'label': 'Close it'},
         ]),
       ],
-      mornye: true,
+      morphie: true,
       desktop: true,
       pages: {'donate': () {}},
     );
@@ -204,7 +204,7 @@ void main() {
     );
   }, variant: platform);
 
-  testWidgets('a Mornye phone has the X only for a button without words', (
+  testWidgets('a morphie phone has the X only for a button without words', (
     tester,
   ) async {
     await _open(tester, [
@@ -212,7 +212,7 @@ void main() {
         {'label': 'Close it'},
       ]),
       _message('b', const []),
-    ], mornye: true);
+    ], morphie: true);
     expect(findByTooltip('Close'), findsNothing);
     await tester.tap(find.text('Close it'));
     await tester.pumpAndSettle();

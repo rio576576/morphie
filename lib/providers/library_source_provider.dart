@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/library_source.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
+import 'package:morphie/models/library_source.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
 
 /// The part of the Library its lists show, a [LibrarySource] value. Songs,
 /// Albums, Artists and the Library's search read this one choice, so it

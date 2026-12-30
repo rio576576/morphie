@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
 
 /// A player whose sleep timer the tests set and let run out.
 class SleepTimerPlayer extends MusicPlayerController {

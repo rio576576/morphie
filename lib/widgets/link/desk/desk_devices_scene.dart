@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/link_pairing/link_pairing_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/widgets/link/desk/desk_devices.dart';
-import 'package:mornye/widgets/link/desk/desk_devices_room.dart';
-import 'package:mornye/widgets/link/link_device_picture.dart';
+import 'package:morphie/screens/link_pairing/link_pairing_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/widgets/link/desk/desk_devices.dart';
+import 'package:morphie/widgets/link/desk/desk_devices_room.dart';
+import 'package:morphie/widgets/link/link_device_picture.dart';
 
 /// Where the music plays.
 enum DeskPlace { computer, phone, both }

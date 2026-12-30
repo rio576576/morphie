@@ -9,18 +9,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/podcasts/podcast_database.dart';
-import 'package:mornye/services/podcasts/podcast_downloads.dart';
-import 'package:mornye/services/podcasts/podcast_refresher.dart';
-import 'package:mornye/services/podcasts/podcast_repository.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/podcasts/podcast_database.dart';
+import 'package:morphie/services/podcasts/podcast_downloads.dart';
+import 'package:morphie/services/podcasts/podcast_refresher.dart';
+import 'package:morphie/services/podcasts/podcast_repository.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'support/fixed_settings.dart';
@@ -205,7 +205,7 @@ void main() {
       const externalOnly = 'https://example.org/show/2';
       const overlap = 'https://example.org/old-handler/rss';
       feeds[overlap] = _feed(['original']);
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final messenger =
           TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {
@@ -263,7 +263,7 @@ void main() {
 
   Future<PodcastFeed> openEpisode(String key, String name, {String? date}) {
     final page = 'https://example.org/episode/$key';
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger =
         TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (call) async {

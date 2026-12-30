@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/utils/cover_art_utils.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 
 /// Folder picture names in the order the Library scan prefers them.
 const _folderImageStems = ['cover', 'folder', 'front', 'album', 'albumart'];

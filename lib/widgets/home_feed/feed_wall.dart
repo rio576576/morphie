@@ -3,21 +3,21 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart'
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart'
     show mix, smooth;
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/status_icons.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/home_feed/feed_art.dart';
-import 'package:mornye/widgets/home_feed/feed_tone.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/status_icons.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/home_feed/feed_art.dart';
+import 'package:morphie/widgets/home_feed/feed_tone.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
 
 /// One piece of a [FeedWall]: a cover, or a bare shape in a colour.
 @immutable

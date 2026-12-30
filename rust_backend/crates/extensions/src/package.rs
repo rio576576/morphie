@@ -2,8 +2,8 @@
 
 use crate::host::decode_go_utf8;
 use crate::manifest::ExtensionManifest;
-use mornye_core::fs::OpenOptionsPortableExt;
-use mornye_core::matching::lowercase;
+use morphie_core::fs::OpenOptionsPortableExt;
+use morphie_core::matching::lowercase;
 use sha2::{Digest, Sha256};
 use std::collections::HashSet;
 use std::fs::{self, File, OpenOptions};
@@ -14,7 +14,7 @@ use zip::ZipArchive;
 const MAX_ENTRIES: u64 = 2048;
 const MAX_EXTRACTED: u64 = 256 * 1024 * 1024;
 const MAX_MANIFEST: u64 = 1024 * 1024;
-pub(crate) const ARCHIVE_DIGEST: &str = ".mornye-package-sha256";
+pub(crate) const ARCHIVE_DIGEST: &str = ".morphie-package-sha256";
 const INVALID_ARCHIVE: &str =
     "cannot open extension file: the file may be corrupted or not a valid extension package";
 
@@ -34,7 +34,7 @@ fn io_error(message: &str, cause: impl std::fmt::Display) -> PackageError {
 
 pub fn is_package_path(path: &Path) -> bool {
     let name = lowercase(&path.to_string_lossy());
-    name.ends_with(".mornye-ext") || name.ends_with(".spotiflac-ext") || name.ends_with(".sflx")
+    name.ends_with(".morphie-ext") || name.ends_with(".spotiflac-ext") || name.ends_with(".sflx")
 }
 
 struct Entry {
@@ -57,7 +57,7 @@ impl ExtensionPackage {
     pub fn open(path: &Path) -> Result<Self, PackageError> {
         if !is_package_path(path) {
             return Err(error(
-                "invalid file format: please select a .mornye-ext or .sflx file",
+                "invalid file format: please select a .morphie-ext or .sflx file",
             ));
         }
         let mut input = OpenOptions::new()
@@ -235,7 +235,7 @@ impl ExtensionPackage {
                 .open(destination.join(ARCHIVE_DIGEST))
                 .map_err(corrupt)?;
             output
-                .write_all(mornye_core::lower_hex(&hash.finalize()).as_bytes())
+                .write_all(morphie_core::lower_hex(&hash.finalize()).as_bytes())
                 .map_err(corrupt)?;
             output.sync_all().map_err(corrupt)?;
         }
@@ -393,7 +393,7 @@ mod branding_tests {
     #[test]
     fn current_and_legacy_package_extensions_remain_supported() {
         for name in [
-            "example.mornye-ext",
+            "example.morphie-ext",
             "example.spotiflac-ext",
             "example.sflx",
         ] {

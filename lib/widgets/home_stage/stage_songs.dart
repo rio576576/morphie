@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/motion/rolling_line.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/motion/rolling_line.dart';
 
 /// Draws one cover at a side.
 typedef StageCover = Widget Function(BuildContext context, double side);

@@ -1,15 +1,15 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/screens/recognition/desk/desk_cell.dart';
-import 'package:mornye/screens/recognition/desk/desk_layout.dart';
-import 'package:mornye/screens/recognition/desk/desk_words.dart' show DeskLink;
-import 'package:mornye/screens/recognition/recognition_flow.dart';
-import 'package:mornye/screens/recognition/recognition_parts.dart';
-import 'package:mornye/screens/recognition/recognition_stage.dart';
-import 'package:mornye/widgets/desktop/list_tab_stop.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/screens/recognition/desk/desk_cell.dart';
+import 'package:morphie/screens/recognition/desk/desk_layout.dart';
+import 'package:morphie/screens/recognition/desk/desk_words.dart' show DeskLink;
+import 'package:morphie/screens/recognition/recognition_flow.dart';
+import 'package:morphie/screens/recognition/recognition_parts.dart';
+import 'package:morphie/screens/recognition/recognition_stage.dart';
+import 'package:morphie/widgets/desktop/list_tab_stop.dart';
 
 /// The songs that fit beside each other, by the middle of each, and where
 /// the name of each day begins.

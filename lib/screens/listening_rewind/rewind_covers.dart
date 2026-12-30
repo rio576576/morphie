@@ -3,10 +3,10 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:material_color_utilities/hct/hct.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/cover_poster.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/cover_poster.dart';
 
 /// The hue a page takes from the cover it talks about.
 @immutable

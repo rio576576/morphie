@@ -7,22 +7,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/reorderable_priority_item.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_button_group.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/reorderable_priority_item.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/tooltip_finder.dart';
@@ -435,7 +435,7 @@ void main() {
     expect(calls, 3);
   });
 
-  testWidgets('Mornye keeps Cupertino actions and its own surfaces', (
+  testWidgets('morphie keeps Cupertino actions and its own surfaces', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -457,7 +457,7 @@ void main() {
             AppSwitch(value: true, onChanged: (_) {}),
           ],
         ),
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
         reduceMotion: true,
       ),
     );
@@ -636,7 +636,7 @@ void main() {
     await tester.pumpWidget(
       _host(
         segment(first: true, last: true),
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
       ),
     );
     await tester.pumpAndSettle();
@@ -666,7 +666,7 @@ void main() {
     await tester.pumpWidget(
       _host(
         row(first: true, last: false),
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
       ),
     );
     await tester.pumpAndSettle();

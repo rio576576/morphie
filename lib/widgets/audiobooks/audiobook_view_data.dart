@@ -4,12 +4,12 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/services/audiobooks/audiobook_chapters.dart';
-import 'package:mornye/services/media_chapters.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/utils/page_choices.dart';
-import 'package:mornye/widgets/spoken/spoken_now.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/services/audiobooks/audiobook_chapters.dart';
+import 'package:morphie/services/media_chapters.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/utils/page_choices.dart';
+import 'package:morphie/widgets/spoken/spoken_now.dart';
 
 /// The chapters inside file [partIndex] of [book]; empty when it has none.
 typedef AudiobookPartChapters =

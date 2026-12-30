@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/user_profile_store.dart';
+import 'package:morphie/services/user_profile_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The already loaded preference cache, scoped to the running app.

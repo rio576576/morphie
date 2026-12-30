@@ -9,29 +9,29 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show WidgetRef;
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_menu_button.dart';
+import 'package:morphie/widgets/desktop/compact_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopOwnTitleBarFor, desktopTitleBarHeightFor;
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialPhoneLayout, materialWideLayout;
-import 'package:mornye/widgets/song_menu/menu_kind.dart';
-import 'package:mornye/widgets/song_menu/song_menu_sheet.dart';
+import 'package:morphie/widgets/song_menu/menu_kind.dart';
+import 'package:morphie/widgets/song_menu/song_menu_sheet.dart';
 
-export 'package:mornye/widgets/song_menu/menu_kind.dart' show MenuKind;
-export 'package:mornye/widgets/song_menu/song_menu_sheet.dart' show MenuSubject;
+export 'package:morphie/widgets/song_menu/menu_kind.dart' show MenuKind;
+export 'package:morphie/widgets/song_menu/song_menu_sheet.dart' show MenuSubject;
 
-/// One row of a desktop context menu. Use `Icons.*`; Mornye swaps in the
+/// One row of a desktop context menu. Use `Icons.*`; morphie swaps in the
 /// Cupertino glyph.
 class ContextMenuAction {
   const ContextMenuAction({
@@ -114,8 +114,8 @@ class ContextMenuAction {
   }
 }
 
-/// Mornye menus are as wide as the iOS popover, minus its touch padding.
-const double _mornyeMenuWidth = 280;
+/// morphie menus are as wide as the iOS popover, minus its touch padding.
+const double _morphieMenuWidth = 280;
 
 /// Shows [groups] as a context menu at [position], in global coordinates.
 ///
@@ -124,17 +124,17 @@ const double _mornyeMenuWidth = 280;
 /// card on a tablet and a menu with pages beside it on a computer. Rows that
 /// have no kind, about nothing with a [subject], open on a tablet or a
 /// computer as the M3E menu popup of More buttons, or under reduced motion a
-/// [MenuAnchor] with the M3 Expressive menu container. Mornye opens the dense
-/// [MornyeContextMenu]. Empty groups are dropped and a
+/// [MenuAnchor] with the M3 Expressive menu container. morphie opens the dense
+/// [morphieContextMenu]. Empty groups are dropped and a
 /// divider sets the remaining ones apart, inside the one menu surface. The
 /// chosen action runs once the menu has been dismissed, so it can open its
 /// own dialog or sheet. The future completes after that action has started,
 /// with whether a row was chosen.
 ///
-/// The Mornye menu opens out of [origin], the control that asked for it,
+/// The morphie menu opens out of [origin], the control that asked for it,
 /// or else out of [position]. It shows [quickActions] as a row of
 /// shortcuts above the groups; Material lists them as its first group.
-/// [roundControl] is as in [showMornyeContextMenu]. On desktop Mornye opens
+/// [roundControl] is as in [showmorphieContextMenu]. On desktop morphie opens
 /// the compact [CompactMenu] at [position] instead, with [quickActions] as
 /// its first group.
 ///
@@ -162,19 +162,19 @@ Future<bool> showContextMenu(
   BuildContext? coverFrom,
   bool flat = false,
 }) async {
-  final mornye = context.isMornye;
+  final morphie = context.ismorphie;
   final visible = [
-    if (!mornye && quickActions.isNotEmpty) quickActions,
+    if (!morphie && quickActions.isNotEmpty) quickActions,
     for (final group in groups)
       if (group.isNotEmpty) group,
   ];
   if (visible.isEmpty && quickActions.isEmpty) return false;
   final navigator = Navigator.of(context, rootNavigator: true);
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
-  if (mornye) {
-    MornyeMenuAction row(BuildContext menuContext, ContextMenuAction action) =>
-        MornyeMenuAction(
-          icon: mornyeIconFor(action.icon),
+  if (morphie) {
+    morphieMenuAction row(BuildContext menuContext, ContextMenuAction action) =>
+        morphieMenuAction(
+          icon: morphieIconFor(action.icon),
           label: action.label,
           selected: action.checked,
           destructive: action.destructive,
@@ -182,7 +182,7 @@ Future<bool> showContextMenu(
               ? null
               : () => Navigator.pop(menuContext, action),
         );
-    Widget menu(BuildContext menuContext) => MornyeContextMenu(
+    Widget menu(BuildContext menuContext) => morphieContextMenu(
       dense: true,
       quickActions: [
         for (final action in quickActions) row(menuContext, action),
@@ -199,21 +199,21 @@ Future<bool> showContextMenu(
             anchor: position & Size.zero,
             builder: menu,
           )
-        : await showMornyeContextMenu<ContextMenuAction>(
+        : await showmorphieContextMenu<ContextMenuAction>(
             context: context,
             // The layout aligns the menu's trailing edge with the anchor's,
             // so a menu-wide anchor puts its leading edge at the pointer.
             anchor: Rect.fromLTWH(
               position.dx,
               position.dy - 8,
-              _mornyeMenuWidth,
+              _morphieMenuWidth,
               0,
             ),
             // That anchor is as wide as the menu, so its center is not the
             // control.
             origin: origin ?? position,
             roundControl: roundControl,
-            maxWidth: _mornyeMenuWidth,
+            maxWidth: _morphieMenuWidth,
             builder: menu,
           );
     chosen?.onSelected?.call();
@@ -439,7 +439,7 @@ const double materialPointerMenuRowHeight = 36;
 /// menus take, an edge that shows over any background, and the tonal fill
 /// of a checked row. A computer adds pointer-sized rows that touch, room for
 /// the whole menu, and quick motion. [fitted] is a theme from
-/// [menuFittingLabels]; a phone, Mornye and TV get it back unchanged.
+/// [menuFittingLabels]; a phone, morphie and TV get it back unchanged.
 M3EMenuTheme? wideMaterialMenuTheme(
   BuildContext context, [
   M3EMenuTheme? fitted,
@@ -808,9 +808,9 @@ class _DesktopContextMenuRegionState extends State<DesktopContextMenuRegion>
       GestureBinding.instance.cancelPointer(event.pointer);
       _open(event.position);
     }
-    // As in the reference app, a Mornye menu opens on the right press
+    // As in the reference app, a morphie menu opens on the right press
     // itself, from the innermost region under it.
-    if (context.isMornye &&
+    if (context.ismorphie &&
         event.kind == PointerDeviceKind.mouse &&
         event.buttons == kSecondaryButton &&
         _openedFor != event.pointer) {
@@ -843,7 +843,7 @@ class _DesktopContextMenuRegionState extends State<DesktopContextMenuRegion>
       child: Listener(
         onPointerDown: _handlePointerDown,
         child: GestureDetector(
-          onSecondaryTapUp: context.isMornye
+          onSecondaryTapUp: context.ismorphie
               ? null
               : (details) => _open(details.globalPosition),
           child: widget.child,

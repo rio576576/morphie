@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/picture_sheet/sheet_pen.dart';
+import 'package:morphie/widgets/picture_sheet/sheet_pen.dart';
 
 /// The browser has a question for an extension: a pulse goes over to it and
 /// comes back with the answer.

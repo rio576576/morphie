@@ -2,7 +2,7 @@ part of 'home_tab.dart';
 
 /// Whether Search takes the refreshed Material layout: boxed rows in
 /// connected runs, bold headings, pills, on phones, tablets and computers.
-/// Mornye and TV (directional navigation) keep their own rows.
+/// morphie and TV (directional navigation) keep their own rows.
 bool _plainSearchRows(BuildContext context) =>
     materialRefreshedLayout(context) &&
     MediaQuery.navigationModeOf(context) != NavigationMode.directional;
@@ -146,7 +146,7 @@ class _SearchProviderDropdown extends ConsumerWidget {
       ),
     );
     final colorScheme = Theme.of(context).colorScheme;
-    final desktopMornye = searchMornyeDesktop(context);
+    final desktopmorphie = searchmorphieDesktop(context);
 
     final searchProviders = extensions
         .where((ext) => ext.enabled && ext.hasCustomSearch)
@@ -236,7 +236,7 @@ class _SearchProviderDropdown extends ConsumerWidget {
                         errorBuilder: (_, e, st) => Icon(displayIcon, size: 20),
                       ),
                     )
-                  else if (desktopMornye)
+                  else if (desktopmorphie)
                     AppIcon.adaptive(
                       displayIcon,
                       size: 16,
@@ -245,7 +245,7 @@ class _SearchProviderDropdown extends ConsumerWidget {
                   else
                     Icon(displayIcon, size: 20),
                   // A computer marks the pop-up with a small chevron.
-                  if (desktopMornye) ...[
+                  if (desktopmorphie) ...[
                     const SizedBox(width: 3),
                     Icon(
                       CupertinoIcons.chevron_down,
@@ -616,7 +616,7 @@ class _TrackItemWithStatus extends ConsumerWidget {
                           track.name,
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
-                                fontWeight: context.isMornye
+                                fontWeight: context.ismorphie
                                     ? FontWeight.w600
                                     : FontWeight.w500,
                               ),
@@ -918,7 +918,7 @@ class _CollectionItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final row = _buildRow(context);
-    if (!isDesktopPlatform || context.isMornye) return row;
+    if (!isDesktopPlatform || context.ismorphie) return row;
     // A computer opens the row's menu at the pointer, as a wide cell does.
     return DesktopContextMenuRegion(
       onContextMenu: (position) => showContextMenu(
@@ -1058,7 +1058,7 @@ class _CollectionItemWidget extends StatelessWidget {
                       Text(
                         item.name,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontWeight: context.isMornye
+                          fontWeight: context.ismorphie
                               ? FontWeight.w600
                               : FontWeight.w500,
                         ),
@@ -1077,7 +1077,7 @@ class _CollectionItemWidget extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (!context.isMornye)
+                if (!context.ismorphie)
                   Icon(
                     Icons.chevron_right,
                     color: colorScheme.onSurfaceVariant,
@@ -1426,7 +1426,7 @@ class _QuickPicksPageViewState extends State<_QuickPicksPageView> {
                 final dot = AppMotion.spatialFast(
                   context,
                   const AppMotionSpec(Duration.zero, Curves.linear),
-                  mornye: MornyeMotion.fast,
+                  morphie: morphieMotion.fast,
                 );
                 // Plain dots stay small; the page is marked by the accent.
                 final activeSize = plain ? 6.0 : 8.0;
@@ -1605,7 +1605,7 @@ class _QuickPicksPageViewState extends State<_QuickPicksPageView> {
         ),
       ),
     );
-    if (onContextMenu == null || !isDesktopPlatform || context.isMornye) {
+    if (onContextMenu == null || !isDesktopPlatform || context.ismorphie) {
       return row;
     }
     return DesktopContextMenuRegion(

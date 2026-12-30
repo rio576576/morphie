@@ -3,15 +3,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/screens/repo/shelf/shelf_parts.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/download_from/download_from_sheet.dart';
-import 'package:mornye/widgets/download_from/last_quality.dart';
-import 'package:mornye/widgets/download_service_picker.dart';
-import 'package:mornye/widgets/song_menu/lifted_cover.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/screens/repo/shelf/shelf_parts.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/download_from/download_from_sheet.dart';
+import 'package:morphie/widgets/download_from/last_quality.dart';
+import 'package:morphie/widgets/download_service_picker.dart';
+import 'package:morphie/widgets/song_menu/lifted_cover.dart';
 
 import 'support/shelf_fixture.dart';
 

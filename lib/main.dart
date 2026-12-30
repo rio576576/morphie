@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:mornye/services/audio_file_open_service.dart';
+import 'package:morphie/services/audio_file_open_service.dart';
 import 'package:audio_service/audio_service.dart' show AudioService;
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
@@ -11,86 +11,86 @@ import 'package:flutter/services.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/app.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/controllers/extension_auth_launcher.dart';
-import 'package:mornye/l10n/supported_locales.dart';
-import 'package:mornye/models/app_icon_variant.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/lock_screen_main.dart';
-import 'package:mornye/providers/app_icon_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/lock_player_wiring.dart';
-import 'package:mornye/providers/media_kinds_wiring.dart';
-import 'package:mornye/providers/moving_cover_wiring.dart';
-import 'package:mornye/providers/system_search_wiring.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/runtime_profile.dart';
-import 'package:mornye/services/share_intent_service.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/startup_preferences.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/track_artwork_folder.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/app_actions.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/app_orientation.dart';
-import 'package:mornye/services/activity_attachment.dart';
-import 'package:mornye/services/app_crash_service.dart';
-import 'package:mornye/services/app_icon_service.dart';
-import 'package:mornye/services/background_favorites.dart';
-import 'package:mornye/services/desktop_deep_links.dart';
-import 'package:mornye/services/desktop_diagnostics.dart';
-import 'package:mornye/services/desktop_library_watcher.dart';
-import 'package:mornye/services/frame_boost.dart';
-import 'package:mornye/services/media_kit_playback_deck.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/desktop/link_phone_playback.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/features/link_remote_playback.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_source_presence.dart';
-import 'package:mornye/services/link/together/link_together_controller.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/lock_player_service.dart';
-import 'package:mornye/services/media_library_browser.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/playback_notification.dart';
-import 'package:mornye/services/player_widget_service.dart';
-import 'package:mornye/screens/library_hit_page.dart';
-import 'package:mornye/screens/outside_page.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
-import 'package:mornye/theme/material_motion.dart' show MaterialMotionTier;
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/image_cache_utils.dart' show growDesktopImageCache;
-import 'package:mornye/utils/local_library_scan_prefs.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/page_choices.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/utils/view_display.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart'
+import 'package:morphie/app.dart';
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/controllers/extension_auth_launcher.dart';
+import 'package:morphie/l10n/supported_locales.dart';
+import 'package:morphie/models/app_icon_variant.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/lock_screen_main.dart';
+import 'package:morphie/providers/app_icon_provider.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/lock_player_wiring.dart';
+import 'package:morphie/providers/media_kinds_wiring.dart';
+import 'package:morphie/providers/moving_cover_wiring.dart';
+import 'package:morphie/providers/system_search_wiring.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/runtime_profile.dart';
+import 'package:morphie/services/share_intent_service.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/startup_preferences.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/services/track_artwork_folder.dart';
+import 'package:morphie/services/app_state_database.dart';
+import 'package:morphie/services/app_actions.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/app_orientation.dart';
+import 'package:morphie/services/activity_attachment.dart';
+import 'package:morphie/services/app_crash_service.dart';
+import 'package:morphie/services/app_icon_service.dart';
+import 'package:morphie/services/background_favorites.dart';
+import 'package:morphie/services/desktop_deep_links.dart';
+import 'package:morphie/services/desktop_diagnostics.dart';
+import 'package:morphie/services/desktop_library_watcher.dart';
+import 'package:morphie/services/frame_boost.dart';
+import 'package:morphie/services/media_kit_playback_deck.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/desktop/link_phone_playback.dart';
+import 'package:morphie/services/link/features/link_phone_features.dart';
+import 'package:morphie/services/link/features/link_remote_playback.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_source_presence.dart';
+import 'package:morphie/services/link/together/link_together_controller.dart';
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/services/lock_player_service.dart';
+import 'package:morphie/services/media_library_browser.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/playback_notification.dart';
+import 'package:morphie/services/player_widget_service.dart';
+import 'package:morphie/screens/library_hit_page.dart';
+import 'package:morphie/screens/outside_page.dart';
+import 'package:morphie/screens/now_playing_screen.dart';
+import 'package:morphie/theme/material_motion.dart' show MaterialMotionTier;
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/image_cache_utils.dart' show growDesktopImageCache;
+import 'package:morphie/utils/local_library_scan_prefs.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/page_choices.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/utils/view_display.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart'
     show desktopBindings, restoreDesktopSidebar;
-import 'package:mornye/widgets/desktop/desktop_inspector.dart'
+import 'package:morphie/widgets/desktop/desktop_inspector.dart'
     show bindDesktopFullScreenLyrics;
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart'
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart'
     show desktopMiniPlayerLyrics;
-import 'package:mornye/widgets/desktop/desktop_table_columns.dart'
+import 'package:morphie/widgets/desktop/desktop_table_columns.dart'
     show restoreDesktopSongsColumns;
-import 'package:mornye/widgets/desktop/desktop_wheel_smoother.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/widgets/desktop/desktop_wheel_smoother.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show listenDesktopWindowFullScreen, loadDesktopWindowFrame;
-import 'package:mornye/widgets/opening/app_opening.dart';
+import 'package:morphie/widgets/opening/app_opening.dart';
 
 final _log = AppLogger('Main');
 _StartupBenchmark? _startupBenchmark;
@@ -293,7 +293,7 @@ void main() {
       await orientation;
       // Usually answered by now, so the first frame has the final theme. Only
       // a Material theme with dynamic color uses the answer.
-      if (bootstrapTheme.style != AppThemeStyle.mornye &&
+      if (bootstrapTheme.style != AppThemeStyle.morphie &&
           bootstrapTheme.useDynamicColor) {
         await launchPalette;
       }
@@ -359,7 +359,7 @@ void main() {
           ],
           child: EagerInitialization(
             child: FrameBoostScrolls(
-              child: MornyeApp(
+              child: morphieApp(
                 disableOverscrollEffects:
                     runtimeProfile.disableOverscrollEffects,
               ),
@@ -575,7 +575,7 @@ Future<void> _startBackgroundPlayback() async {
     final dependencies = runtime.dependencies;
     runtime.configureBackgroundNotification(
       presentation: PlaybackNotification(
-        mornye: loadBootstrapThemeSettings(prefs).style == AppThemeStyle.mornye,
+        morphie: loadBootstrapThemeSettings(prefs).style == AppThemeStyle.morphie,
         favoriteLabel: l10n.trackOptionAddToLoved,
         unfavoriteLabel: l10n.trackOptionRemoveFromLoved,
         shuffleOnLabel: l10n.nowPlayingShuffleOn,
@@ -771,7 +771,7 @@ class _EagerInitializationState extends ConsumerState<EagerInitialization>
       if (isDesktopPlatform) {
         listenDesktopWindowFullScreen();
         bindDesktopFullScreenLyrics();
-        // Starts the Mornye Link server when the owner turned it on.
+        // Starts the morphie Link server when the owner turned it on.
         ref.read(linkDesktopHostProvider);
         // Hides a phone's songs while it is not connected.
         ref.read(linkSourcePresenceProvider);
@@ -1119,3 +1119,4 @@ class _EagerInitializationState extends ConsumerState<EagerInitialization>
     return widget.child;
   }
 }
+

@@ -11,7 +11,7 @@ use crate::{
     storage::{StorageMasterKey, decrypt, encrypt},
 };
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD as B64};
-use mornye_network::HttpRequest;
+use morphie_network::HttpRequest;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
@@ -30,7 +30,7 @@ const INVALID: &str = "invalid linked provider storage";
 
 pub(super) fn reserved(target: &str) -> bool {
     let path = target.split('?').next().unwrap_or_default().trim();
-    let Some(decoded) = mornye_network::url::unescape_path(path) else {
+    let Some(decoded) = morphie_network::url::unescape_path(path) else {
         return true;
     };
     let mut parts = decoded
@@ -107,7 +107,7 @@ fn binding(device: &Device, id: &str, record: &Record, config: &SignedSession) -
         &record.install_id,
     ))
     .expect("string tuple");
-    mornye_core::lower_hex(&Sha256::digest(fields))
+    morphie_core::lower_hex(&Sha256::digest(fields))
 }
 
 impl Link {
@@ -221,8 +221,8 @@ pub(super) fn link_message<'a>(
     nonce: &'a str,
 ) -> [&'a str; 16] {
     [
-        "MORNYE-V2-DEVICE-V1",
-        "MORNYE-DEVICE-LINK-1",
+        "morphie-V2-DEVICE-V1",
+        "morphie-DEVICE-LINK-1",
         origin,
         base,
         namespace,
@@ -380,7 +380,7 @@ impl SignedSessionClient {
                     body,
                     headers,
                     default_json: false,
-                    user_agent: format!("Mornye/{}", self.config.app_version),
+                    user_agent: format!("morphie/{}", self.config.app_version),
                 },
                 Some(Duration::from_secs(8)),
                 check,

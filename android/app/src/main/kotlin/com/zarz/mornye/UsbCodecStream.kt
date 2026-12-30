@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.media.AudioFormat
 import android.media.MediaCodec

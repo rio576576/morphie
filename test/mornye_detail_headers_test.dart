@@ -6,12 +6,12 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/morphie_artist_header.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -26,7 +26,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(
               context,
@@ -36,7 +36,7 @@ void main() {
           home: const Scaffold(
             body: CustomScrollView(
               slivers: [
-                MornyeArtistHeader(
+                morphieArtistHeader(
                   name: name,
                   logoUrl: 'https://example.invalid/large-logo.png',
                   artwork: ColoredBox(color: Colors.orange),
@@ -112,8 +112,8 @@ void main() {
       ]) {
         await tester.pumpWidget(
           MaterialApp(
-            theme: MornyeTheme.build(brightness),
-            home: MornyeArtistSurface(
+            theme: morphieTheme.build(brightness),
+            home: morphieArtistSurface(
               imageSource: cover.path,
               logoSource: logo?.path,
               child: const Text('Artist action'),
@@ -166,8 +166,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: MornyeTheme.build(Brightness.light),
-              home: MornyeArtistSurface(
+              theme: morphieTheme.build(Brightness.light),
+              home: morphieArtistSurface(
                 imageSource: cover.path,
                 neutralActions: true,
                 child: CollectionScaffold(
@@ -256,7 +256,7 @@ void main() {
       image.dispose();
       picture.dispose();
       await cover.writeAsBytes(bytes!.buffer.asUint8List());
-      // The Mornye player resolves only the source colour, never a scheme.
+      // The morphie player resolves only the source colour, never a scheme.
       return CoverPalette.resolveSourceColor(cover.path);
     });
     expect(CoverPalette.peek(cover.path, Brightness.dark), isNull);
@@ -269,8 +269,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
-          home: MornyeArtistSurface(
+          theme: morphieTheme.build(Brightness.light),
+          home: morphieArtistSurface(
             imageSource: cover.path,
             neutralActions: true,
             child: const Text('Album action'),
@@ -295,11 +295,11 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: Scaffold(
             body: CustomScrollView(
               slivers: const [
-                MornyeArtistHeader(
+                morphieArtistHeader(
                   name: 'Example Artist',
                   logoUrl: 'https://example.invalid/unavailable-logo.png',
                   artwork: ColoredBox(color: Colors.orange),
@@ -346,12 +346,12 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: Scaffold(
             body: CustomScrollView(
               controller: controller,
               slivers: const [
-                MornyeArtistHeader(
+                morphieArtistHeader(
                   name: 'Artist',
                   artwork: ColoredBox(key: artworkKey, color: Colors.orange),
                   actions: [Text('Artist action')],
@@ -413,14 +413,14 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: Scaffold(
             body: CustomScrollView(
               physics: const BouncingScrollPhysics(
                 parent: AlwaysScrollableScrollPhysics(),
               ),
               slivers: const [
-                MornyeArtistHeader(
+                morphieArtistHeader(
                   name: 'Artist',
                   artwork: ColoredBox(key: artworkKey, color: Colors.orange),
                   actions: [Text('Artist action')],
@@ -479,7 +479,7 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               child: MaterialApp(
-                theme: MornyeTheme.build(Brightness.dark),
+                theme: morphieTheme.build(Brightness.dark),
                 scrollBehavior: const MaterialScrollBehavior().copyWith(
                   physics: const BouncingScrollPhysics(
                     parent: AlwaysScrollableScrollPhysics(),
@@ -607,7 +607,7 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               child: MaterialApp(
-                theme: MornyeTheme.build(brightness),
+                theme: morphieTheme.build(brightness),
                 builder: (context, child) => MediaQuery(
                   data: MediaQuery.of(
                     context,
@@ -698,7 +698,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: CollectionScaffold(
             scrollController: controller,
             isSelectionMode: false,
@@ -761,7 +761,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             home: CollectionScaffold(
               scrollController: controller,
               isSelectionMode: false,
@@ -804,7 +804,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(
                 context,
@@ -816,7 +816,7 @@ void main() {
                 body: CustomScrollView(
                   controller: controller,
                   slivers: [
-                    ...MornyeArtistHeader(
+                    ...morphieArtistHeader(
                       name: 'An artist with a name spanning several lines',
                       showTitle: true,
                       artwork: const ColoredBox(color: Colors.orange),

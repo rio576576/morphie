@@ -8,7 +8,7 @@ class _ThemePreviewCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return ExcludeSemantics(
         child: IgnorePointer(
           child: Container(
@@ -44,7 +44,7 @@ class _ThemePreviewCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 20),
-                MornyeTabBar(
+                morphieTabBar(
                   destinations: [
                     NavigationDestination(
                       icon: const AppIcon(CupertinoIcons.house_fill),
@@ -54,10 +54,10 @@ class _ThemePreviewCard extends StatelessWidget {
                       icon: const AppIcon(CupertinoIcons.square_stack_fill),
                       label: context.l10n.navLibrary,
                     ),
-                    // The Mornye bar ends in Search; Settings is not a tab.
+                    // The morphie bar ends in Search; Settings is not a tab.
                     NavigationDestination(
                       icon: const AppIcon(CupertinoIcons.search),
-                      label: context.l10n.mornyeSearch,
+                      label: context.l10n.morphieSearch,
                     ),
                   ],
                   selectedIndex: 1,
@@ -291,7 +291,7 @@ Widget _appearancePreview(
   required Widget child,
 }) {
   if (!enabled ||
-      !usesMornyePhoneGlassSettings ||
+      !usesmorphiePhoneGlassSettings ||
       !ref.watch(lowEndDeviceProvider)) {
     return child;
   }
@@ -348,26 +348,26 @@ class _SlidingPreviewState extends State<_SlidingPreview> {
   );
 }
 
-class _MornyeGlassClaritySlider extends ConsumerWidget {
-  const _MornyeGlassClaritySlider();
+class _morphieGlassClaritySlider extends ConsumerWidget {
+  const _morphieGlassClaritySlider();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final clarity = ref.watch(
-      themeProvider.select((settings) => settings.mornyeGlassClarity),
+      themeProvider.select((settings) => settings.morphieGlassClarity),
     );
     final notifier = ref.read(themeProvider.notifier);
     final theme = Theme.of(context);
     final l10n = context.l10n;
     // Match the renderer's policy without changing the stored clarity value.
     final contrastBlocked = ref.watch(
-      mornyeGlassContrastBlockedProvider(MediaQuery.highContrastOf(context)),
+      morphieGlassContrastBlockedProvider(MediaQuery.highContrastOf(context)),
     );
-    final phoneGlassLevel = MornyeGlass.phoneChromeLevel;
+    final phoneGlassLevel = morphieGlass.phoneChromeLevel;
     final adjustable =
         !contrastBlocked &&
-        (phoneGlassLevel != null || ref.watch(mornyeBlurEnabledProvider));
-    final sample = MornyeGlassPanel(
+        (phoneGlassLevel != null || ref.watch(morphieBlurEnabledProvider));
+    final sample = morphieGlassPanel(
       radius: 22,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
@@ -405,7 +405,7 @@ class _MornyeGlassClaritySlider extends ConsumerWidget {
                   : l10n.appearanceGlassClarityBlurOff(
                       l10n.appearanceForceBlur,
                     ),
-              key: const ValueKey('mornye-glass-clarity-unavailable'),
+              key: const ValueKey('morphie-glass-clarity-unavailable'),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -439,12 +439,12 @@ class _MornyeGlassClaritySlider extends ConsumerWidget {
                     padding: const EdgeInsets.all(18),
                     child: phoneGlassLevel == null
                         ? sample
-                        : MornyeMovingGlass(
+                        : morphieMovingGlass(
                             moving: false,
                             glassLevel: phoneGlassLevel,
                             alwaysAdaptiveBlur: !ref.watch(
                               themeProvider.select(
-                                (settings) => settings.mornyeFullLiquidGlass,
+                                (settings) => settings.morphieFullLiquidGlass,
                               ),
                             ),
                             child: sample,
@@ -455,16 +455,16 @@ class _MornyeGlassClaritySlider extends ConsumerWidget {
             ),
           ),
           AppSlider(
-            key: const ValueKey('mornye-glass-clarity'),
+            key: const ValueKey('morphie-glass-clarity'),
             value: clarity,
             divisions: 20,
             label: '${(clarity * 100).round()}%',
             semanticLabel: l10n.appearanceGlassClarity,
             onChanged: adjustable
                 ? (value) =>
-                      notifier.setMornyeGlassClarity(value, persist: false)
+                      notifier.setmorphieGlassClarity(value, persist: false)
                 : null,
-            onChangeEnd: adjustable ? notifier.setMornyeGlassClarity : null,
+            onChangeEnd: adjustable ? notifier.setmorphieGlassClarity : null,
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -480,7 +480,7 @@ class _MornyeGlassClaritySlider extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               l10n.appearanceGlassClearPerformance,
-              key: const ValueKey('mornye-glass-clear-performance'),
+              key: const ValueKey('morphie-glass-clear-performance'),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -492,33 +492,33 @@ class _MornyeGlassClaritySlider extends ConsumerWidget {
   }
 }
 
-class _MornyeAccentPicker extends StatelessWidget {
-  const _MornyeAccentPicker({required this.selected, required this.onChanged});
+class _morphieAccentPicker extends StatelessWidget {
+  const _morphieAccentPicker({required this.selected, required this.onChanged});
 
-  final MornyeAccent selected;
-  final ValueChanged<MornyeAccent> onChanged;
+  final morphieAccent selected;
+  final ValueChanged<morphieAccent> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final labels = {
-      MornyeAccent.red: l10n.appearanceAccentRed,
-      MornyeAccent.orange: l10n.appearanceAccentOrange,
-      MornyeAccent.green: l10n.appearanceAccentGreen,
-      MornyeAccent.teal: l10n.appearanceAccentTeal,
-      MornyeAccent.blue: l10n.appearanceAccentBlue,
-      MornyeAccent.purple: l10n.appearanceAccentPurple,
-      MornyeAccent.pink: l10n.appearanceAccentPink,
+      morphieAccent.red: l10n.appearanceAccentRed,
+      morphieAccent.orange: l10n.appearanceAccentOrange,
+      morphieAccent.green: l10n.appearanceAccentGreen,
+      morphieAccent.teal: l10n.appearanceAccentTeal,
+      morphieAccent.blue: l10n.appearanceAccentBlue,
+      morphieAccent.purple: l10n.appearanceAccentPurple,
+      morphieAccent.pink: l10n.appearanceAccentPink,
     };
     // A desktop form's accent row: small swatches, a dot on the chosen one.
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final accent in MornyeAccent.values)
+            for (final accent in morphieAccent.values)
               _formSwatch(context, accent, labels[accent]!),
           ],
         ),
@@ -529,16 +529,16 @@ class _MornyeAccentPicker extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           const count = 7;
-          assert(MornyeAccent.values.length == count);
+          assert(morphieAccent.values.length == count);
           final width = constraints.maxWidth;
-          if (MornyeSettingsTheme.desktopList(context)) {
+          if (morphieSettingsTheme.desktopList(context)) {
             return Align(
               alignment: AlignmentDirectional.centerStart,
               child: Wrap(
                 spacing: 10,
                 runSpacing: 10,
                 children: [
-                  for (final accent in MornyeAccent.values)
+                  for (final accent in morphieAccent.values)
                     _swatch(context, accent, labels[accent]!, _desktop),
                 ],
               ),
@@ -551,7 +551,7 @@ class _MornyeAccentPicker extends StatelessWidget {
               ? _full
               : ((width - (count - 1) * 6) / count).clamp(_smallest, _full);
           final swatches = [
-            for (final accent in MornyeAccent.values)
+            for (final accent in morphieAccent.values)
               _swatch(context, accent, labels[accent]!, size),
           ];
           if (roomy || size * count > width) {
@@ -570,8 +570,8 @@ class _MornyeAccentPicker extends StatelessWidget {
   static const double _smallest = 36;
   static const double _desktop = 24;
 
-  Widget _formSwatch(BuildContext context, MornyeAccent accent, String label) {
-    final color = MornyeTheme.accentColor(accent, Theme.of(context).brightness);
+  Widget _formSwatch(BuildContext context, morphieAccent accent, String label) {
+    final color = morphieTheme.accentColor(accent, Theme.of(context).brightness);
     final chosen = selected == accent;
     return Semantics(
       button: true,
@@ -614,11 +614,11 @@ class _MornyeAccentPicker extends StatelessWidget {
 
   Widget _swatch(
     BuildContext context,
-    MornyeAccent accent,
+    morphieAccent accent,
     String label,
     double size,
   ) {
-    final color = MornyeTheme.accentColor(accent, Theme.of(context).brightness);
+    final color = morphieTheme.accentColor(accent, Theme.of(context).brightness);
     final foreground =
         ThemeData.estimateBrightnessForColor(color) == Brightness.dark
         ? Colors.white
@@ -771,7 +771,7 @@ class _ThemeModeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye) {
+    if (context.ismorphie) {
       final labels = {
         ThemeMode.system: context.l10n.appearanceThemeSystem,
         ThemeMode.light: context.l10n.appearanceThemeLight,
@@ -779,7 +779,7 @@ class _ThemeModeSelector extends StatelessWidget {
       };
       return Padding(
         padding: settingsRowPadding(context, const EdgeInsets.all(12)),
-        child: MornyeSegmentedControl(
+        child: morphieSegmentedControl(
           labels: labels.values.toList(),
           selectedIndex: labels.keys.toList().indexOf(currentMode),
           onChanged: (index) => onChanged(labels.keys.elementAt(index)),
@@ -949,13 +949,13 @@ class _HistoryViewSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    if (context.isMornye) {
+    if (context.ismorphie) {
       // A row title over the segmented control, as the page's other choices.
       final labels = {
         'list': context.l10n.appearanceHistoryViewList,
         'grid': context.l10n.appearanceHistoryViewGrid,
       };
-      if (MornyeSettingsForm.of(context)) {
+      if (morphieSettingsForm.of(context)) {
         return SettingsSearchTarget(
           label: context.l10n.appearanceHistoryView,
           child: SettingsFormChoiceRow(
@@ -981,7 +981,7 @@ class _HistoryViewSelector extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               const SizedBox(height: 12),
-              MornyeSegmentedControl(
+              morphieSegmentedControl(
                 labels: labels.values.toList(),
                 selectedIndex: currentMode == 'list' ? 0 : 1,
                 onChanged: (index) => onChanged(labels.keys.elementAt(index)),
@@ -1051,7 +1051,7 @@ class _LanguageSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // The desktop Settings form lists the languages in a pop-up.
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return SettingsChoiceItem<String>(
         icon: Icons.language,
         title: context.l10n.appearanceLanguage,

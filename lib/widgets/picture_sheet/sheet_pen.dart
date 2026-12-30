@@ -1,14 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_canvas.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_canvas.dart';
 
-export 'package:mornye/screens/onboarding/onboarding_motion.dart';
-export 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-export 'package:mornye/screens/settings/places/pictures/picture_canvas.dart';
-export 'package:mornye/screens/settings/places/pictures/picture_look.dart';
+export 'package:morphie/screens/onboarding/onboarding_motion.dart';
+export 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+export 'package:morphie/screens/settings/places/pictures/picture_canvas.dart';
+export 'package:morphie/screens/settings/places/pictures/picture_look.dart';
 
 /// Where a sheet stands, which its picture tells along with its words.
 enum SheetMoment { offer, working, failed, done }

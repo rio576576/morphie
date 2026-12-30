@@ -1,9 +1,9 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.os.ParcelFileDescriptor
-import com.mornye.backend.UsbDirectOutput
+import com.morphie.backend.UsbDirectOutput
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder

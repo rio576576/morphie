@@ -156,7 +156,7 @@ class _WordHighlightedLyricLineState
       displayOf(View.maybeOf(context))?.refreshRate,
     );
     _useSharedClock =
-        !context.isMornye &&
+        !context.ismorphie &&
         MaterialMotionScope.of(context) == MaterialMotionTier.low;
     _updateVisualEnd();
     _syncSubscriptions();
@@ -340,12 +340,12 @@ class _WordHighlightedLyricLineState
   // extra paintings of the raised words depend on the motion budget.
   bool get _canLift =>
       !MediaQuery.disableAnimationsOf(context) &&
-      (context.isMornye ||
+      (context.ismorphie ||
           MaterialMotionScope.of(context).atLeast(MaterialMotionTier.high));
 
   void _updateVisualEnd() {
     final decorativeMotion = _canLift && !ref.read(lowEndDeviceProvider);
-    final glow = context.isMornye && ref.read(mornyeLiquidGlassProvider);
+    final glow = context.ismorphie && ref.read(morphieLiquidGlassProvider);
     var end = Duration.zero;
     // A hidden pronunciation or translation can have longer timings than
     // the sung line. Only visible words need to keep the frame clock alive.
@@ -464,9 +464,9 @@ class _WordHighlightedLyricLineState
     TextAlign? textAlign,
   }) {
     final highlightedColor = widget.colorScheme.onSurface;
-    final mornye = context.isMornye;
-    final pendingColor = mornye
-        ? _mornyeLyricInk(widget.colorScheme).withValues(alpha: 0.4)
+    final morphie = context.ismorphie;
+    final pendingColor = morphie
+        ? _morphieLyricInk(widget.colorScheme).withValues(alpha: 0.4)
         : widget.colorScheme.onSurfaceVariant.withValues(alpha: 0.6);
     return _SweepingTimedLyricText(
       segments: [for (final word in words) word.text],
@@ -484,12 +484,12 @@ class _WordHighlightedLyricLineState
       highlightedColor: highlightedColor,
       semanticsLabel: text,
       // Sung words rise in both styles; the glow behind held words belongs
-      // to Mornye's look. Each risen word paints the line again on every
+      // to morphie's look. Each risen word paints the line again on every
       // frame and the glow filters it, so a low-end device skips the rise,
       // and the glow needs a device that draws filtered lyrics (like the
       // blur of the lines around the current one).
       liftEnabled: lift && _canLift && !ref.watch(lowEndDeviceProvider),
-      glowEnabled: mornye && ref.watch(mornyeLiquidGlassProvider),
+      glowEnabled: morphie && ref.watch(morphieLiquidGlassProvider),
       maxLines: widget.maxLines,
     );
   }

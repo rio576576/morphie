@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/two_finger_pinch_listener.dart';
+import 'package:morphie/widgets/two_finger_pinch_listener.dart';
 
 void main() {
   Widget buildHarness({

@@ -3,45 +3,45 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/output_tuning.dart';
-import 'package:mornye/models/playback_output.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/app_backup_provider.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_counts_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/network_offline_provider.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/providers/usb_output_provider.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_facts.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_source_names.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/scrobbling/scrobbler.dart';
-import 'package:mornye/services/spatial_audio.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_provider_names.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
-import 'package:mornye/widgets/settings_previews_files.dart';
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/models/output_tuning.dart';
+import 'package:morphie/models/playback_output.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/app_backup_provider.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_counts_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/network_offline_provider.dart';
+import 'package:morphie/providers/network_upload_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/providers/usb_output_provider.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_facts.dart';
+import 'package:morphie/services/folder_path_template.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_source_names.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/scrobbling/scrobbler.dart';
+import 'package:morphie/services/spatial_audio.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyrics_provider_names.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
+import 'package:morphie/widgets/settings_previews_files.dart';
 
 /// The newest songs, one of an album, read again when the Library changes.
 final pictureSongsProvider = FutureProvider.autoDispose<List<PictureSong>>((
@@ -436,7 +436,7 @@ final pictureFactsProvider = Provider.autoDispose<PictureFacts>((ref) {
     animationSpeed: settings.animationSpeed,
     snow: ref.watch(holidayDecorationProvider),
     fullScreenCover:
-        settings.playerCoverStyleFor(mornye: false) == 'fullscreen',
+        settings.playerCoverStyleFor(morphie: false) == 'fullscreen',
     coverSize: settings.playerCoverSize,
     coverFade: 1 - playerCoverFadeStart(.5, settings.playerCoverFade),
     movingBackground: settings.playerMovingBackground,

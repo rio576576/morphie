@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:mornye/services/linux_audio_route.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/linux_audio_route.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('AudioRoute');
 
@@ -230,7 +230,7 @@ List<int> _ints(Object? value) => value is List
       ]
     : const [];
 
-const _channel = MethodChannel('com.zarz.mornye/audio_route');
+const _channel = MethodChannel('com.zarz.morphie/audio_route');
 
 /// Reads the current route; [path] adds what the platform decoder sees for a
 /// local file. Returns null where the platform has no implementation.

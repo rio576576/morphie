@@ -1,5 +1,5 @@
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/artist_utils.dart';
 
 class CrossExtensionShareResult {
   final String extensionId;

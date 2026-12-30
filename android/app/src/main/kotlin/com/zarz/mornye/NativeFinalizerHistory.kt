@@ -1,7 +1,7 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.ContentValues
-import com.zarz.mornye.NativeFinalizationPolicy.normalizeAudioCodec
+import com.zarz.morphie.NativeFinalizationPolicy.normalizeAudioCodec
 import org.json.JSONObject
 
 internal fun NativeDownloadFinalizer.validateRequestContract(request: JSONObject) {

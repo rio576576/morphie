@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
 
 /// Whether a computer can show the holiday icon: in the Dock on macOS, on the
 /// window and taskbar on Windows, only while the app is open. Linux desktops
@@ -22,7 +22,7 @@ final desktopHolidayIconProvider = Provider<void>((ref) {
 Future<void> _show(bool holiday) async {
   try {
     await const MethodChannel(
-      'com.zarz.mornye/window',
+      'com.zarz.morphie/window',
     ).invokeMethod<void>('setHolidayIcon', holiday);
   } on MissingPluginException {
     // A runner without the icon keeps the usual one.

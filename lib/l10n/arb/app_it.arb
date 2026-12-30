@@ -130,7 +130,7 @@
       }
     }
   },
-  "mornyeGetInfo": "Informazioni",
+  "morphieGetInfo": "Informazioni",
   "autoHideLyricsControls": "Testo a schermo intero automatico",
   "@autoHideLyricsControls": {
     "description": "Playback switch that lets lyrics take more screen space after five idle seconds"
@@ -1814,7 +1814,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "Per favore, seleziona un file .mornye-ext",
+  "snackbarSelectExtFile": "Per favore, seleziona un file .morphie-ext",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -2797,7 +2797,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "Installa i file .mornye-ext per aggiungere nuovi provider",
+  "extensionsNoExtensionsSubtitle": "Installa i file .morphie-ext per aggiungere nuovi provider",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -5260,7 +5260,7 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "Cartella automatica",
-  "storageAutomaticDownloadFolder": "Usa Download/Mornye se scrivibile, altrimenti lo spazio dell'app",
+  "storageAutomaticDownloadFolder": "Usa Download/morphie se scrivibile, altrimenti lo spazio dell'app",
   "storageSafRecommended": "Scegli cartella (consigliato)",
   "storageDownloadFolderHint": "Nel selettore cartelle di Android, apri Download e seleziona Morphie. Se non esiste, creala con \"Nuova cartella\", poi tocca \"Usa questa cartella\" per concedere l'accesso.",
   "downloadFolderAccessLostTitle": "Accesso alla cartella di download perso",
@@ -8416,8 +8416,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "Cerca",
-  "mornyeContinuePlaying": "Continua la riproduzione",
+  "morphieSearch": "Cerca",
+  "morphieContinuePlaying": "Continua la riproduzione",
   "metadataCopyAll": "Copia tutti i metadati",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8430,17 +8430,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "Preferito",
-  "mornyeGoToArtist": "Vai all'artista",
+  "morphieFavorite": "Preferito",
+  "morphieGoToArtist": "Vai all'artista",
   "artistInYourLibrary": "Nella tua libreria",
   "artistOnline": "Online",
   "artistOnlineHint": "Cerca tutti gli album e le canzoni",
   "artistOnlineSavedHint": "La pagina come l’hai vista l’ultima volta",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "Aggiunto ai preferiti",
-  "@mornyeFavorited": {
+  "morphieFavorited": "Aggiunto ai preferiti",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "Miscela i brani con la regolazione del tempo di battito e del passo conservante. Usa la dissolvenza incrociata quando i battiti non possono essere abbinati.",

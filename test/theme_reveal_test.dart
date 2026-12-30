@@ -2,9 +2,9 @@ import 'package:flutter/rendering.dart' show OffsetLayer;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/theme_reveal.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/theme_reveal.dart';
 
 Future<ValueNotifier<Color>> _pump(
   WidgetTester tester, {
@@ -135,7 +135,7 @@ void main() {
   testWidgets('a missing Android surface prevents a synchronous snapshot', (
     tester,
   ) async {
-    const surface = MethodChannel('com.zarz.mornye/surface');
+    const surface = MethodChannel('com.zarz.morphie/surface');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(surface, (_) async => false);
     addTearDown(() {

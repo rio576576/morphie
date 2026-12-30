@@ -1,13 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/card_entrance.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/routes/card_entrance.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 final _navigatorKey = GlobalKey<NavigatorState>();
 const _cardKey = Key('card');
@@ -41,7 +41,7 @@ Future<void> _pumpApp(
   await tester.pumpWidget(
     MaterialApp(
       navigatorKey: _navigatorKey,
-      theme: (theme ?? MornyeTheme.build(Brightness.light)).copyWith(
+      theme: (theme ?? morphieTheme.build(Brightness.light)).copyWith(
         platform: TargetPlatform.iOS,
       ),
       builder: (context, child) => MediaQuery(
@@ -53,7 +53,7 @@ Future<void> _pumpApp(
           children: [
             Positioned.fromRect(
               rect: _card,
-              child: MornyeZoomSource(radius: 12, child: open(_cardKey)),
+              child: morphieZoomSource(radius: 12, child: open(_cardKey)),
             ),
             Positioned(
               left: 220,
@@ -138,7 +138,7 @@ void main() {
       expect(phases, [true]);
       await tester.pumpAndSettle();
       expect(phases, [true, false]);
-      final route = _pageRoute(tester) as MornyeZoomPageRoute<void>;
+      final route = _pageRoute(tester) as morphieZoomPageRoute<void>;
       route.handleStartBackGesture(progress: 0.6);
       await tester.pump();
       route.handleCancelBackGesture();
@@ -179,8 +179,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 16));
 
     final route = _pageRoute(tester);
-    expect(route, isA<MornyeZoomPageRoute<void>>());
-    expect((route as MornyeZoomPageRoute<void>).cardRadius, 12);
+    expect(route, isA<morphieZoomPageRoute<void>>());
+    expect((route as morphieZoomPageRoute<void>).cardRadius, 12);
     // The whole page, scaled to the card's width, starts over the card and
     // fades in.
     final start = route.animation!.value;
@@ -290,7 +290,7 @@ void main() {
     await _pumpApp(tester, reducedMotion: true);
     await tester.tap(find.byKey(_cardKey));
     await tester.pump();
-    expect(_pageRoute(tester), isA<MornyeZoomPageRoute<void>>());
+    expect(_pageRoute(tester), isA<morphieZoomPageRoute<void>>());
     _expectRect(_page(tester), Offset.zero & _screen, epsilon: 0);
     expect(_opacity(tester), 1);
 
@@ -421,7 +421,7 @@ void main() {
     await _pumpApp(tester);
     await tester.tap(find.byKey(_cardKey));
     await tester.pumpAndSettle();
-    final route = _pageRoute(tester) as MornyeZoomPageRoute<void>;
+    final route = _pageRoute(tester) as morphieZoomPageRoute<void>;
     route.handleStartBackGesture(progress: 0.5);
     await tester.pump();
     route.handleCancelBackGesture();
@@ -443,7 +443,7 @@ void main() {
   ) async {
     await _pumpApp(tester);
     var measurements = 0;
-    final route = MornyeZoomPageRoute<void>(
+    final route = morphieZoomPageRoute<void>(
       builder: (_) => const SizedBox.expand(key: _pageKey),
       cardBounds: () {
         measurements++;
@@ -484,7 +484,7 @@ void main() {
     expect(_page(tester).left, 0);
 
     navigator.push(
-      MornyeZoomPageRoute<void>(
+      morphieZoomPageRoute<void>(
         builder: (_) => const Scaffold(body: Text('next')),
         cardBounds: () => _card,
       ),

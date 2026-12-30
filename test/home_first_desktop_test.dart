@@ -4,18 +4,18 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/home_pin.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/providers/home_first_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/screens/home_first/desk/home_first_desk.dart';
-import 'package:mornye/screens/home_first/home_first_flow.dart';
-import 'package:mornye/screens/home_first/home_first_scope.dart';
-import 'package:mornye/screens/home_first/home_first_view.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/motion/rolling_count_text.dart';
+import 'package:morphie/models/home_pin.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/providers/home_first_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/screens/home_first/desk/home_first_desk.dart';
+import 'package:morphie/screens/home_first/home_first_flow.dart';
+import 'package:morphie/screens/home_first/home_first_scope.dart';
+import 'package:morphie/screens/home_first/home_first_view.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/motion/rolling_count_text.dart';
 
 import 'support/desk_first_home.dart';
 
@@ -66,9 +66,9 @@ void main() {
       expect(_says(_start), findsOneWidget);
     });
 
-    testWidgets('not in the Mornye style', (tester) async {
+    testWidgets('not in the morphie style', (tester) async {
       final home = DeskFirstHome(tester);
-      await home.open(mornye: true);
+      await home.open(morphie: true);
       await tester.pump(const Duration(seconds: 1));
       expect(_page, findsNothing);
     });

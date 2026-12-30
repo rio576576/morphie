@@ -4,18 +4,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -50,7 +50,7 @@ void _phone(WidgetTester tester) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -72,13 +72,13 @@ void main() {
   });
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
-  for (final mornye in [false, true]) {
-    final play = mornye ? find.text('Play') : findByTooltip('Play');
+  for (final morphie in [false, true]) {
+    final play = morphie ? find.text('Play') : findByTooltip('Play');
     for (final local in [false, true]) {
       for (final format in ['flac', 'opus']) {
-        for (final menu in [false, if (mornye) true]) {
+        for (final menu in [false, if (morphie) true]) {
           testWidgets('metadata Play carries $format file information '
-              '(Mornye=$mornye, local=$local, menu=$menu)', (tester) async {
+              '(morphie=$morphie, local=$local, menu=$menu)', (tester) async {
             _phone(tester);
             final player = _Player();
             final bitDepth = format == 'flac' ? 24 : null;
@@ -129,8 +129,8 @@ void main() {
                   musicPlayerControllerProvider.overrideWithValue(player),
                 ],
                 child: MaterialApp(
-                  theme: mornye
-                      ? MornyeTheme.build(Brightness.dark)
+                  theme: morphie
+                      ? morphieTheme.build(Brightness.dark)
                       : AppTheme.dark(),
                   localizationsDelegates:
                       AppLocalizations.localizationsDelegates,
@@ -148,7 +148,7 @@ void main() {
               await tester.pumpAndSettle();
               await tester.tap(
                 find.descendant(
-                  of: find.byType(MornyeContextMenu),
+                  of: find.byType(morphieContextMenu),
                   matching: find.text('Play'),
                 ),
               );
@@ -199,7 +199,7 @@ void main() {
 
     for (final exists in [true, false]) {
       testWidgets('metadata header holds the song actions '
-          '(Mornye=$mornye, file exists=$exists)', (tester) async {
+          '(morphie=$morphie, file exists=$exists)', (tester) async {
         _phone(tester);
         if (!exists) {
           messenger.setMockMethodCallHandler(channel, (call) async {
@@ -217,8 +217,8 @@ void main() {
               musicPlayerControllerProvider.overrideWithValue(player),
             ],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.dark(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -241,9 +241,9 @@ void main() {
         await tester.pump(const Duration(seconds: 6));
         await tester.pumpAndSettle();
 
-        // The round actions need the file. Without it Mornye keeps Play and
+        // The round actions need the file. Without it morphie keeps Play and
         // Material offers the song again in its place.
-        expect(play, mornye || exists ? findsOneWidget : findsNothing);
+        expect(play, morphie || exists ? findsOneWidget : findsNothing);
         final round = exists ? findsOneWidget : findsNothing;
         expect(findByTooltip('Edit Metadata'), round);
         expect(findByTooltip('Add to queue'), round);
@@ -263,7 +263,7 @@ void main() {
     }
 
     testWidgets('Add to queue takes the song a swipe moved to '
-        '(Mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       _phone(tester);
       final player = _Player();
       LocalLibraryItem song(String id, String title) => LocalLibraryItem(
@@ -283,8 +283,8 @@ void main() {
             musicPlayerControllerProvider.overrideWithValue(player),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -313,7 +313,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Play on a CUE sheet track plays it (Mornye=$mornye)', (
+    testWidgets('Play on a CUE sheet track plays it (morphie=$morphie)', (
       tester,
     ) async {
       _phone(tester);
@@ -325,8 +325,8 @@ void main() {
             musicPlayerControllerProvider.overrideWithValue(player),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,

@@ -1,8 +1,8 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.os.Handler
 import android.os.Looper
-import com.mornye.backend.LinkBridge
+import com.morphie.backend.LinkBridge
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
@@ -10,7 +10,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.Executors
 
 /**
- * Carries the `link*` calls and events of the phone's own Mornye Link server
+ * Carries the `link*` calls and events of the phone's own morphie Link server
  * (`LinkBridge`), used while "Share with other phones" is on. Belongs to the
  * shared engine, like Cast, so the server keeps answering while the app
  * plays without an Activity. Dart decides when it runs.
@@ -23,15 +23,15 @@ internal class LinkHostPlugin : FlutterPlugin, EventChannel.StreamHandler {
     private val mainThread = Handler(Looper.getMainLooper())
     // A slow catalog load or server start must not hold back the replies
     // other phones are waiting for.
-    private val workers = Executors.newFixedThreadPool(4) { Thread(it, "MornyeLinkHost") }
+    private val workers = Executors.newFixedThreadPool(4) { Thread(it, "morphieLinkHost") }
     private val bridge = lazy { LinkBridge() }
     @Volatile private var sink: EventChannel.EventSink? = null
     @Volatile private var pump: Thread? = null
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
-        methods = MethodChannel(binding.binaryMessenger, "com.zarz.mornye/link")
-        events = EventChannel(binding.binaryMessenger, "com.zarz.mornye/link/events")
-        hosting = EventChannel(binding.binaryMessenger, "com.zarz.mornye/link/hosting")
+        methods = MethodChannel(binding.binaryMessenger, "com.zarz.morphie/link")
+        events = EventChannel(binding.binaryMessenger, "com.zarz.morphie/link/events")
+        hosting = EventChannel(binding.binaryMessenger, "com.zarz.morphie/link/hosting")
         methods.setMethodCallHandler(::handle)
         events.setStreamHandler(this)
         val context = binding.applicationContext
@@ -88,7 +88,7 @@ internal class LinkHostPlugin : FlutterPlugin, EventChannel.StreamHandler {
                 }
                 if (event != null) mainThread.post { this.sink?.success(event) }
             }
-        }, "MornyeLinkEvents").apply {
+        }, "morphieLinkEvents").apply {
             isDaemon = true
             start()
         }

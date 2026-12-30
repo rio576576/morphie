@@ -6,36 +6,36 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/main_shell.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
-import 'package:mornye/widgets/tv_shell.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/mornye_bottom_bar.dart';
-import 'package:mornye/widgets/mini_player.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/screens/main_shell.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
+import 'package:morphie/widgets/tv_shell.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/morphie_bottom_bar.dart';
+import 'package:morphie/widgets/mini_player.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final languageTags = <Object?>[];
@@ -55,7 +55,7 @@ void main() {
   Future<ValueNotifier<Locale>> pumpShell(
     WidgetTester tester, {
     bool tv = false,
-    bool mornye = true,
+    bool morphie = true,
     bool externalPlayer = false,
     bool search = false,
     bool covers = false,
@@ -109,8 +109,8 @@ void main() {
         child: ValueListenableBuilder(
           valueListenable: locale,
           builder: (context, value, _) => MaterialApp.router(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             builder: tv
                 ? (context, child) => MediaQuery(
@@ -142,7 +142,7 @@ void main() {
   }
 
   bool collapsed(WidgetTester tester) =>
-      tester.widget<MornyeBottomBar>(find.byType(MornyeBottomBar)).collapsed;
+      tester.widget<morphieBottomBar>(find.byType(morphieBottomBar)).collapsed;
 
   testWidgets(
     'Material restores its viewport and navigation after the player',
@@ -155,7 +155,7 @@ void main() {
 
       final media = StreamController<MediaItem?>();
       addTearDown(media.close);
-      await pumpShell(tester, mornye: false, search: true, media: media.stream);
+      await pumpShell(tester, morphie: false, search: true, media: media.stream);
       tester.view.padding = const FakeViewPadding(top: 24, bottom: 24);
       tester.view.viewPadding = const FakeViewPadding(top: 24, bottom: 24);
       media.add(
@@ -232,11 +232,11 @@ void main() {
     },
   );
 
-  for (final mornye in [false, true]) {
-    testWidgets('external mode hides Home playback and mini player ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('external mode hides Home playback and mini player ($morphie)', (
       tester,
     ) async {
-      await pumpShell(tester, mornye: mornye, externalPlayer: true);
+      await pumpShell(tester, morphie: morphie, externalPlayer: true);
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('Continue Listening'), findsNothing);
       expect(find.text('Old internal song'), findsNothing);
@@ -341,7 +341,7 @@ void main() {
         }
       }
 
-      await pumpShell(tester, mornye: false, search: true, covers: covers);
+      await pumpShell(tester, morphie: false, search: true, covers: covers);
       ShellNavigationService.requestTab(ShellTab.search);
       await settle();
       final field = find.byType(EditableText).hitTestable();
@@ -360,13 +360,13 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'TV remote opens Settings and Back returns Home, Mornye: $mornye',
+      'TV remote opens Settings and Back returns Home, morphie: $morphie',
       (tester) async {
-        await pumpShell(tester, tv: true, mornye: mornye);
+        await pumpShell(tester, tv: true, morphie: morphie);
         await tester.pump(const Duration(milliseconds: 200));
-        expect(find.byType(MornyeBottomBar), findsNothing);
+        expect(find.byType(morphieBottomBar), findsNothing);
         final tvShell = tester.widget<TvShell>(find.byType(TvShell));
         for (var i = 1; i < tvShell.destinations.length; i++) {
           await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
@@ -390,8 +390,8 @@ void main() {
     );
 
     testWidgets('a remote gets back to the TV menu from every tab, '
-        'Mornye: $mornye', (tester) async {
-      await pumpShell(tester, tv: true, mornye: mornye, search: true);
+        'morphie: $morphie', (tester) async {
+      await pumpShell(tester, tv: true, morphie: morphie, search: true);
       await tester.pump(const Duration(milliseconds: 200));
       Future<void> press(LogicalKeyboardKey key) async {
         await tester.sendKeyEvent(key);

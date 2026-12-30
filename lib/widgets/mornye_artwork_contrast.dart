@@ -5,9 +5,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/mornye_player_background.dart'
-    show mornyeControlsDimAlpha;
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/morphie_player_background.dart'
+    show morphieControlsDimAlpha;
 
 // Readback uses 8-bit sRGB. Cache each channel's exact Flutter luminance
 // contribution (6 KiB total), avoiding three powers and a Color per pixel.
@@ -37,18 +37,18 @@ double artworkPixelLuminance(int red, int green, int blue) =>
 /// The lightest background the player's white labels sit on undimmed: white
 /// keeps 3.5:1 on it, enough for the title and the controls. Mid-tone covers
 /// stay as bright as they are.
-const mornyeLabelBackgroundLuminance = 0.25;
+const morphieLabelBackgroundLuminance = 0.25;
 
 /// How much of the dark layer (0 none, 1 all of it) brings a label
-/// background of [luminance] down to [mornyeLabelBackgroundLuminance]. Black
+/// background of [luminance] down to [morphieLabelBackgroundLuminance]. Black
 /// at an opacity scales the encoded pixel values, so the luminance falls by
 /// about that scale to the power 2.2. Steps of a twentieth keep a reading's
 /// noise from moving the layer.
-double mornyeDimStrength(double luminance) {
-  if (luminance <= mornyeLabelBackgroundLuminance) return 0;
+double morphieDimStrength(double luminance) {
+  if (luminance <= morphieLabelBackgroundLuminance) return 0;
   final alpha =
-      1 - math.pow(mornyeLabelBackgroundLuminance / luminance, 1 / 2.2);
-  final strength = (alpha / mornyeControlsDimAlpha).clamp(0.0, 1.0);
+      1 - math.pow(morphieLabelBackgroundLuminance / luminance, 1 / 2.2);
+  final strength = (alpha / morphieControlsDimAlpha).clamp(0.0, 1.0);
   return (strength * 20).round() / 20;
 }
 
@@ -59,8 +59,8 @@ double mornyeDimStrength(double luminance) {
 /// darkens behind the labels only as far as needed instead of turning them
 /// black. Moving artwork stays out: its frames would keep moving the layer,
 /// so it is always dimmed.
-class MornyeArtworkContrast extends StatefulWidget {
-  const MornyeArtworkContrast({
+class morphieArtworkContrast extends StatefulWidget {
+  const morphieArtworkContrast({
     super.key,
     required this.enabled,
     this.artUri,
@@ -74,24 +74,24 @@ class MornyeArtworkContrast extends StatefulWidget {
   final Map<String, GlobalKey> targets;
 
   /// Called after every reading with the strength of the dark layer white
-  /// labels need (see [mornyeDimStrength]). Keep that layer outside [child],
+  /// labels need (see [morphieDimStrength]). Keep that layer outside [child],
   /// so it does not change what the sample reads.
   final ValueChanged<double> onDim;
   final Widget child;
 
   @visibleForTesting
   static int debugReadbackCount(GlobalKey key) =>
-      (key.currentState! as _MornyeArtworkContrastState)._readbacks;
+      (key.currentState! as _morphieArtworkContrastState)._readbacks;
 
   @visibleForTesting
   static Future<ui.Image> Function(RenderRepaintBoundary, double)?
   debugReadback;
 
   @override
-  State<MornyeArtworkContrast> createState() => _MornyeArtworkContrastState();
+  State<morphieArtworkContrast> createState() => _morphieArtworkContrastState();
 }
 
-class _MornyeArtworkContrastState extends State<MornyeArtworkContrast>
+class _morphieArtworkContrastState extends State<morphieArtworkContrast>
     with WidgetsBindingObserver {
   final _background = GlobalKey();
   Timer? _timer;
@@ -146,7 +146,7 @@ class _MornyeArtworkContrastState extends State<MornyeArtworkContrast>
   void didChangeAppLifecycleState(AppLifecycleState state) => _schedule();
 
   @override
-  void didUpdateWidget(MornyeArtworkContrast oldWidget) {
+  void didUpdateWidget(morphieArtworkContrast oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.artUri != widget.artUri) _coverRevision++;
     if (oldWidget.enabled != widget.enabled) {
@@ -234,7 +234,7 @@ class _MornyeArtworkContrastState extends State<MornyeArtworkContrast>
       final scale = (48 / boundary.size.width).clamp(0.01, 1.0);
       _readbacks++;
       image =
-          await (MornyeArtworkContrast.debugReadback?.call(boundary, scale) ??
+          await (morphieArtworkContrast.debugReadback?.call(boundary, scale) ??
               boundary.toImage(pixelRatio: scale));
       if (!mounted || cover != _coverRevision) return;
       final pixels = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
@@ -281,7 +281,7 @@ class _MornyeArtworkContrastState extends State<MornyeArtworkContrast>
         lightest = math.max(lightest ?? 0, luminance / count);
       }
       // One layer covers every label, so the lightest target sets it.
-      if (lightest != null) widget.onDim(mornyeDimStrength(lightest));
+      if (lightest != null) widget.onDim(morphieDimStrength(lightest));
     } catch (_) {
       // An unreadable surface keeps the current layer.
     } finally {

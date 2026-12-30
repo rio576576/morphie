@@ -3,30 +3,30 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_provider_names.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyrics_provider_names.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopHairline;
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/lyrics_editor_sheet.dart'
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/lyrics_editor_sheet.dart'
     show canSavePlayerLyrics;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_choice_settle.dart';
-import 'package:mornye/widgets/sheet_pages.dart' show SheetFlow;
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_choice_settle.dart';
+import 'package:morphie/widgets/sheet_pages.dart' show SheetFlow;
 
 final _log = AppLogger('LyricsPicker');
 
@@ -330,7 +330,7 @@ class _LyricsProviderPickerState extends ConsumerState<LyricsProviderPicker>
   @override
   Widget build(BuildContext context) {
     final providers = _providers;
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _desktop(context, providers);
     }
     if (providers == null) {

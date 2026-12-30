@@ -3,9 +3,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/listening_rewind/rewind_covers.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/listening_rewind/rewind_covers.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
 
 const double rewindTurn = math.pi * 2;
 
@@ -29,8 +29,8 @@ class RewindStage extends ChangeNotifier {
   /// Reduced motion: springs land at once and nothing drifts.
   bool still = false;
 
-  /// Mornye keeps circles and square covers, on dark, soft pictures.
-  bool mornye = false;
+  /// morphie keeps circles and square covers, on dark, soft pictures.
+  bool morphie = false;
   bool rtl = false;
   double textScale = 1;
 
@@ -286,9 +286,9 @@ class RewindBrush {
   final Canvas canvas;
   final RewindStage stage;
 
-  /// Mornye has no shapes but the circle.
+  /// morphie has no shapes but the circle.
   SoftOutline _shape(SoftOutline shape) =>
-      stage.mornye && shape is SoftShape && shape != SoftShape.arch
+      stage.morphie && shape is SoftShape && shape != SoftShape.arch
       ? SoftShape.circle
       : shape;
 
@@ -531,7 +531,7 @@ class RewindBrush {
       );
     }
     final line = Path()..moveTo(rect.left, middle);
-    final height = stage.mornye ? 0.0 : 5.0;
+    final height = stage.morphie ? 0.0 : 5.0;
     for (var x = rect.left; x <= end; x += 1.6) {
       final ends = math.min(1, math.min((x - rect.left) / 9, (end - x) / 9));
       line.lineTo(

@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/screens/onboarding/desk/desk_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/onboarding_stage.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/screens/onboarding/steps/language_step.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/screens/onboarding/desk/desk_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/onboarding/steps/language_step.dart';
 
 /// Every language at once. Choosing one turns three gears that mesh, and
 /// the words of the page with them.

@@ -1,9 +1,9 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.media.AudioFormat
 import android.media.MediaExtractor
 import android.media.MediaFormat
-import com.zarz.mornye.UsbCodecStream.Companion.integer
+import com.zarz.morphie.UsbCodecStream.Companion.integer
 import java.io.Closeable
 import java.nio.ByteBuffer
 

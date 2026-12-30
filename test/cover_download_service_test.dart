@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/cover_download_service.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/cover_download_service.dart';
 
 void main() {
   test('detects common cover formats from file headers', () async {
@@ -49,7 +49,7 @@ void main() {
 
   test('saves a cover on this device beside downloaded covers', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(

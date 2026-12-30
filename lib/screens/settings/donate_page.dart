@@ -4,28 +4,28 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/donate_icons.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/donate_icons.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
 
 /// Fill of the donate cards. Material puts them on the settings group tier;
-/// Mornye keeps the tone it blends over its surface.
+/// morphie keeps the tone it blends over its surface.
 Color _donateCardColor(BuildContext context) {
   final theme = Theme.of(context);
   final colorScheme = theme.colorScheme;
-  if (!context.isMornye) return colorScheme.surfaceContainer;
+  if (!context.ismorphie) return colorScheme.surfaceContainer;
   final isDark = theme.brightness == Brightness.dark;
   return Color.alphaBlend(
     (isDark ? Colors.white : Colors.black).withValues(
@@ -177,7 +177,7 @@ class _DonatePageState extends State<DonatePage> {
       horizontal: context.tokens.rowPaddingH,
       vertical: context.tokens.rowPaddingV,
     );
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
@@ -258,10 +258,10 @@ class _DonatePageState extends State<DonatePage> {
     final colorScheme = Theme.of(context).colorScheme;
     final monthlyGoal = _config.monthlyGoal;
 
-    if (MornyeSettingsForm.of(context)) return _buildForm(context);
+    if (morphieSettingsForm.of(context)) return _buildForm(context);
     if (materialPhoneLayout(context)) return _buildPhone(context);
 
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
@@ -329,7 +329,7 @@ class _MonthlyDonationGoalCard extends StatelessWidget {
     // The form and a Material phone name the goal in the section header,
     // without a card.
     final phone = materialPhoneLayout(context);
-    final form = MornyeSettingsForm.of(context) || phone;
+    final form = morphieSettingsForm.of(context) || phone;
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -455,7 +455,7 @@ class _MonthlyDonationGoalCard extends StatelessWidget {
     }
     return AppContentCard(
       elevation: 0,
-      mornyeSurface: false,
+      morphieSurface: false,
       color: cardColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(padding: const EdgeInsets.all(20), child: content),
@@ -475,7 +475,7 @@ class _DonateLinksCard extends StatelessWidget {
 
     return AppContentCard(
       elevation: 0,
-      mornyeSurface: false,
+      morphieSurface: false,
       color: cardColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       clipBehavior: Clip.antiAlias,
@@ -492,8 +492,8 @@ class _DonateLinksCard extends StatelessWidget {
               ),
             ),
           ),
-          // Material groups rows by the card alone; dividers are Mornye's.
-          if (context.isMornye)
+          // Material groups rows by the card alone; dividers are morphie's.
+          if (context.ismorphie)
             Divider(
               height: 1,
               thickness: 1,
@@ -515,7 +515,7 @@ class _DonateLinksCard extends StatelessWidget {
                 method: config.methods[index],
                 colorScheme: colorScheme,
               ),
-              if (context.isMornye && index < config.methods.length - 1)
+              if (context.ismorphie && index < config.methods.length - 1)
                 Divider(
                   height: 1,
                   thickness: 1,
@@ -542,7 +542,7 @@ class _RecentSupportersCard extends StatelessWidget {
 
     return AppContentCard(
       elevation: 0,
-      mornyeSurface: false,
+      morphieSurface: false,
       color: _donateCardColor(context),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
@@ -636,7 +636,7 @@ class _DonateNoticeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppContentCard(
       elevation: 0,
-      mornyeSurface: false,
+      morphieSurface: false,
       color: colorScheme.secondaryContainer.withValues(alpha: 0.3),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
@@ -685,7 +685,7 @@ class _DonateMethodItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return SettingsFormLinkRow(
         leading: FittedBox(
           child: _methodIcon(method, colorScheme.onSurfaceVariant),
@@ -851,7 +851,7 @@ class _NoticeLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // The form lists the notes as plain lines with gray glyphs.
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 3),
         child: Row(

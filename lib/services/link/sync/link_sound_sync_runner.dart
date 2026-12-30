@@ -4,17 +4,17 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/features/link_computer_permissions.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_permissions.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_protocol.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_store.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/features/link_computer_permissions.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_permissions.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/link/sync/link_sound_sync_protocol.dart';
+import 'package:morphie/services/link/sync/link_sound_sync_store.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('LinkSoundSync');
 
@@ -127,7 +127,7 @@ abstract interface class LinkSyncCarrier {
 /// [LinkSyncCarrier.attach] gives.
 const linkSyncResendField = 'resend';
 
-/// One group of values Mornye Link keeps equal on two devices: where it is
+/// One group of values morphie Link keeps equal on two devices: where it is
 /// exchanged, the phone's switch for it and what counts as editing it.
 @immutable
 class LinkSyncGroup {

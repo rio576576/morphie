@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/batch_progress_dialog.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/batch_progress_dialog.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
 
 Future<BuildContext> _app(
   WidgetTester tester, {
   Size size = const Size(420, 900),
-  bool mornye = false,
+  bool morphie = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -21,7 +21,7 @@ Future<BuildContext> _app(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const Scaffold(),
@@ -39,15 +39,15 @@ Future<void> _move(WidgetTester tester) async {
 }
 
 void main() {
-  for (final (name, size, mornye) in [
+  for (final (name, size, morphie) in [
     ('phone', const Size(420, 900), false),
     ('tablet', const Size(1180, 820), false),
-    ('Mornye phone', const Size(420, 900), true),
+    ('morphie phone', const Size(420, 900), true),
   ]) {
     testWidgets('the first item does not push the buttons down ($name)', (
       tester,
     ) async {
-      final context = await _app(tester, size: size, mornye: mornye);
+      final context = await _app(tester, size: size, morphie: morphie);
       final start = Completer<void>();
       final end = Completer<void>();
       final run = BatchProgressDialog.run<void>(
@@ -61,7 +61,7 @@ void main() {
         },
       );
       await _move(tester);
-      final stop = mornye ? find.byType(AppDialogAction) : find.text('Stop');
+      final stop = morphie ? find.byType(AppDialogAction) : find.text('Stop');
       final before = tester.getRect(stop);
       expect(find.text('Harbor Lights'), findsNothing);
       start.complete();

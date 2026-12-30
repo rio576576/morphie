@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
 
 /// The route of a sheet that can rise off the foot of the screen and become
 /// the card of a short question.

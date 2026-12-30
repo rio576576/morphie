@@ -1,6 +1,6 @@
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_protocol.dart';
 
 /// One download in the desktop's queue (`GET downloads`,
 /// `downloads.changed`).
@@ -93,7 +93,7 @@ List<LinkDesktopDownload>? linkApplyDownloadDelta(
   return ordered.length == byId.length ? ordered : null;
 }
 
-/// [track]'s JSON without the fields it does not know. Mornye-Python reads
+/// [track]'s JSON without the fields it does not know. morphie-Python reads
 /// the shared keys (`id`, `isrc`, `genre`, `composer`, `copyright`, `upc`)
 /// as strings and refuses the whole request as "Malformed track" when one
 /// is null, so an unknown value is left out instead of sent as null.

@@ -85,7 +85,7 @@ class _HomeUnfinishedSection extends ConsumerWidget {
         ],
       );
     }
-    if (_homeMornyeDesktop(context)) {
+    if (_homemorphieDesktop(context)) {
       return _HomeSection(
         title: l10n.homeUnfinishedTitle,
         inset: inset,
@@ -149,7 +149,7 @@ class _HomeUnfinishedSection extends ConsumerWidget {
           switch (row) {
             HomeUnfinishedRow.wishlist => SettingsItem(
               icon: Icons.add_circle_outline,
-              showIconInMornye: true,
+              showIconInmorphie: true,
               title: l10n.homeUnfinishedWishlist(count),
               showDivider: index < rows.length - 1,
               onTap: () => open(
@@ -160,7 +160,7 @@ class _HomeUnfinishedSection extends ConsumerWidget {
             ),
             HomeUnfinishedRow.incompleteAlbums => SettingsItem(
               icon: Icons.rule,
-              showIconInMornye: true,
+              showIconInmorphie: true,
               title: l10n.homeUnfinishedAlbums(count),
               showDivider: index < rows.length - 1,
               trailing: AppIconButton(
@@ -173,14 +173,14 @@ class _HomeUnfinishedSection extends ConsumerWidget {
             ),
             HomeUnfinishedRow.recognized => SettingsItem(
               icon: Icons.mic,
-              showIconInMornye: true,
+              showIconInmorphie: true,
               title: l10n.homeUnfinishedRecognized(count),
               showDivider: index < rows.length - 1,
               onTap: () => _openRecognition(context),
             ),
             HomeUnfinishedRow.failedDownloads => SettingsItem(
               icon: Icons.error_outline,
-              showIconInMornye: true,
+              showIconInmorphie: true,
               title: l10n.homeUnfinishedFailed(count),
               showDivider: index < rows.length - 1,
               // As in the queue header: no retry while the queue runs.
@@ -250,9 +250,9 @@ class _HomeIncompleteAlbumsPage extends ConsumerWidget {
       libraryBrowseProvider(_homeIncompleteAlbumsRequest),
     );
     final entries = albums.value?.entries ?? const <LibraryBrowseEntry>[];
-    // A Mornye computer lists them as the Library's album grid on the window
+    // A morphie computer lists them as the Library's album grid on the window
     // background, with short gray lines for the other states.
-    final desktop = _homeMornyeDesktop(context);
+    final desktop = _homemorphieDesktop(context);
     final desktopEdge = wideListInset(context) + DesktopAlbumGrid.edge;
     Widget note(String text, {Widget? action}) => SliverFillRemaining(
       hasScrollBody: false,
@@ -376,11 +376,11 @@ class _HomeIncompleteAlbumsPage extends ConsumerWidget {
         ),
       ),
     );
-    return desktop ? page : MornyeSettingsTheme(child: page);
+    return desktop ? page : morphieSettingsTheme(child: page);
   }
 }
 
-/// An incomplete album on a Mornye computer: the Library's album tile with
+/// An incomplete album on a morphie computer: the Library's album tile with
 /// how many of its songs are kept after the artist.
 class _HomeIncompleteAlbumTile extends StatelessWidget {
   const _HomeIncompleteAlbumTile({required this.album});

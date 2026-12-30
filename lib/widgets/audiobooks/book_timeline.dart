@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/audiobooks/audiobook_models.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_view_data.dart';
+import 'package:morphie/services/audiobooks/audiobook_models.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_view_data.dart';
 
 /// A book as one stretch of time, across its files and their chapters.
 @immutable

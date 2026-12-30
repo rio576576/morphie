@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/radio/radio_genres.dart';
-import 'package:mornye/services/radio/radio_station.dart';
+import 'package:morphie/services/radio/radio_genres.dart';
+import 'package:morphie/services/radio/radio_station.dart';
 
 RadioStation _station(int index, List<String> tags, {String? host}) =>
     RadioStation(

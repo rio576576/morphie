@@ -25,36 +25,36 @@ import 'package:flutter/rendering.dart'
         SliverConstraints,
         SliverPaintOrder;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/lyrics_timeline.dart';
-import 'package:mornye/utils/synced_lyrics_scroll.dart';
-import 'package:mornye/utils/text_direction.dart';
-import 'package:mornye/utils/view_display.dart';
-import 'package:mornye/widgets/aligned_lyric_pronunciation.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/lyric_blur.dart';
-import 'package:mornye/widgets/lyric_supplement_transition.dart';
-import 'package:mornye/widgets/lyric_scroll_motion.dart';
-import 'package:mornye/widgets/lyric_gap_indicator.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart';
-import 'package:mornye/widgets/lyrics_text_scale.dart';
-import 'package:mornye/widgets/progress_wave.dart' show PlayingInView;
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/utils/lyrics_timeline.dart';
+import 'package:morphie/utils/synced_lyrics_scroll.dart';
+import 'package:morphie/utils/text_direction.dart';
+import 'package:morphie/utils/view_display.dart';
+import 'package:morphie/widgets/aligned_lyric_pronunciation.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/lyric_blur.dart';
+import 'package:morphie/widgets/lyric_supplement_transition.dart';
+import 'package:morphie/widgets/lyric_scroll_motion.dart';
+import 'package:morphie/widgets/lyric_gap_indicator.dart';
+import 'package:morphie/widgets/morphie_player_slider.dart';
+import 'package:morphie/widgets/lyrics_text_scale.dart';
+import 'package:morphie/widgets/progress_wave.dart' show PlayingInView;
+import 'package:morphie/widgets/tv_navigation.dart';
 
 part 'player_lyrics_line_style.dart';
 part 'player_lyrics_word_sweep.dart';
 
-const _mornyeLyricFontSize = 34.0;
+const _morphieLyricFontSize = 34.0;
 
 /// How long a line change eases the brightness, size and blur of the lines
 /// around it.
@@ -64,10 +64,10 @@ const _lineEmphasis = Duration(milliseconds: 420);
 /// a phone. Null keeps the text theme's size (phones and tablets).
 double? get _materialLyricFontSize => isDesktopPlatform ? 32 : null;
 double get _materialBackgroundLyricFontSize => isDesktopPlatform ? 24 : 18;
-const mornyeLyricsContentInset = 28.0 + MornyePlayerSlider.horizontalInset;
+const morphieLyricsContentInset = 28.0 + morphiePlayerSlider.horizontalInset;
 
 /// How much of the lyrics area's bottom the player's controls cover. The
-/// Mornye phone player lays lyrics out under its controls so they can grow
+/// morphie phone player lays lyrics out under its controls so they can grow
 /// when the controls hide; content that is not a scrolling lyric list keeps
 /// clear of this part.
 class LyricsCoveredBottom extends InheritedWidget {
@@ -158,9 +158,9 @@ class _LyricsMaskEdgeClipper extends CustomClipper<Rect> {
   bool shouldReclip(_LyricsMaskEdgeClipper oldClipper) => false;
 }
 
-/// Mornye's lyric ink: white over the player, the surface's own ink in a
+/// morphie's lyric ink: white over the player, the surface's own ink in a
 /// light side panel.
-Color _mornyeLyricInk(ColorScheme colorScheme) =>
+Color _morphieLyricInk(ColorScheme colorScheme) =>
     colorScheme.brightness == Brightness.light
     ? colorScheme.onSurface
     : Colors.white;
@@ -235,7 +235,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
   bool _loading = false;
   Duration _displayLead = Duration.zero;
 
-  /// Mornye eases a line change: the new line is the clear one only halfway
+  /// morphie eases a line change: the new line is the clear one only halfway
   /// through, which read as lyrics behind the song when it began on time.
   bool _easedLineChanges = false;
 
@@ -380,7 +380,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
   void _takeOverScrollMotion() {
     final target = _staggerTarget.value;
     if (!_scrollMotion.isAnimating || target.distance == 0) return;
-    if (context.isMornye || MaterialMotionScope.reduced(context)) {
+    if (context.ismorphie || MaterialMotionScope.reduced(context)) {
       _stopScrollMotion();
       return;
     }
@@ -516,11 +516,11 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
       displayOf(View.maybeOf(context))?.refreshRate,
     );
     final motion = !MediaQuery.disableAnimationsOf(context);
-    _easedLineChanges = context.isMornye && motion;
+    _easedLineChanges = context.ismorphie && motion;
     final wasAnimating = _animateRows;
     _animateRows =
         motion &&
-        (context.isMornye ||
+        (context.ismorphie ||
             MaterialMotionScope.of(context).atLeast(MaterialMotionTier.mid));
     if (wasAnimating != _animateRows &&
         _positionSubscription != null &&
@@ -749,7 +749,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
     final binding = WidgetsBinding.instance;
     if (!immediate &&
         widget.seekPreview.value != null &&
-        !context.isMornye &&
+        !context.ismorphie &&
         !MaterialMotionScope.reduced(context)) {
       binding.scheduleFrameCallback((frame) {
         if (!mounted) return;
@@ -813,7 +813,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
     if (widget.seekPreview.value != null) {
       return LyricsParser.activeIndex(_lines, position);
     }
-    if (context.isMornye) {
+    if (context.ismorphie) {
       // Read one transport snapshot: playing/loading derived providers can
       // notify separately during the same playback event.
       final playback = ref.read(playbackStateProvider).value;
@@ -978,7 +978,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
     super.dispose();
   }
 
-  void _measureMornyeLines(BuildContext context, double width) {
+  void _measuremorphieLines(BuildContext context, double width) {
     final style = _primaryLyricStyle(context);
     final scaler = MediaQuery.textScalerOf(context);
     final direction = Directionality.of(context);
@@ -1235,8 +1235,8 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
   }) async {
     // A short intro may have no countdown row. Still return to the first
     // upcoming lyric when the user scrubs back before any vocals.
-    final mornye = context.isMornye;
-    if (index < 0 && (!mornye || widget.seekPreview.value != null)) index = 0;
+    final morphie = context.ismorphie;
+    if (index < 0 && (!morphie || widget.seekPreview.value != null)) index = 0;
     if (!_visible ||
         _userScrolling ||
         index < 0 ||
@@ -1258,7 +1258,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
     // Scrubbing follows the finger quickly; playback eases between lines.
     final curve = seeking ? Curves.easeOutCubic : LyricScrollMotion.scrollCurve;
     if (duration == Duration.zero) _stopScrollMotion();
-    final extents = mornye ? _targetLineExtents : null;
+    final extents = morphie ? _targetLineExtents : null;
     final nearest = extents != null && row < extents.length
         ? (row, extents.offsetForRow(row))
         : _nearestRow(row);
@@ -1276,9 +1276,9 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
     }
 
     // A countdown that has just run out closes while the view scrolls. Aim
-    // for where the line below it comes to rest, as Mornye's extents do.
+    // for where the line below it comes to rest, as morphie's extents do.
     var closing = 0.0;
-    if (!mornye) {
+    if (!morphie) {
       final moving = row == origin
           ? const <int>[]
           : _conditionalLines.where(movesLead).toList();
@@ -1331,7 +1331,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
     final offset = _lineOffset(index);
     // Extra lines of text can put even a nearby row many viewports
     // beyond the estimate. Correct once instead of stepping through them.
-    if (offset == null && !mornye) {
+    if (offset == null && !morphie) {
       return _startAtRow(row, index, request);
     }
     if (offset != null) {
@@ -1353,22 +1353,22 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
     final loading = _visible
         ? ref.watch(playbackLoadingProvider)
         : ref.read(playbackLoadingProvider);
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final highContrast = MediaQuery.highContrastOf(context);
     final blurStrength = ref.watch(
       themeProvider.select((theme) => theme.lyricsBlur),
     );
     final blurLyrics =
-        mornye &&
+        morphie &&
         !highContrast &&
         blurStrength > 0 &&
         // Defocused lines are filtered on every frame while their focus eases.
-        ref.watch(mornyeLiquidGlassProvider);
+        ref.watch(morphieLiquidGlassProvider);
     // Keep row measurements and opacity in sync even during spring overshoot.
     final supplements = AppMotion.spatialSlow(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.standard,
+      morphie: morphieMotion.standard,
     );
     return LyricsTextScale(
       child: TweenAnimationBuilder<Offset>(
@@ -1384,7 +1384,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
           context,
           Offset(visibility.dx.clamp(0, 1), visibility.dy.clamp(0, 1)),
           loading: loading,
-          mornye: mornye,
+          morphie: morphie,
           highContrast: highContrast,
           blurStrength: blurStrength,
           blurLyrics: blurLyrics,
@@ -1397,7 +1397,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
     BuildContext context,
     Offset visibility, {
     required bool loading,
-    required bool mornye,
+    required bool morphie,
     required bool highContrast,
     required double blurStrength,
     required bool blurLyrics,
@@ -1441,7 +1441,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
       },
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final inset = mornye ? mornyeLyricsContentInset : 24.0;
+          final inset = morphie ? morphieLyricsContentInset : 24.0;
           final contentWidth = (constraints.maxWidth - inset * 2).clamp(
             0.0,
             double.infinity,
@@ -1453,10 +1453,10 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
             0.0,
             double.infinity,
           );
-          final lyricScale = mornye && layoutWidth > 0
+          final lyricScale = morphie && layoutWidth > 0
               ? contentWidth / layoutWidth
               : 1.0;
-          if (mornye) {
+          if (morphie) {
             final previousExtents = _lineExtents;
             final previousScrollAnchor =
                 previousExtents != null && _scroll.hasClients
@@ -1469,7 +1469,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
                 previousExtents?.offsetForRow(previousScrollAnchor) ?? 0;
             final previousFocusOffset =
                 previousExtents?.offsetForRow(focusAnchor) ?? 0;
-            _measureMornyeLines(context, layoutWidth);
+            _measuremorphieLines(context, layoutWidth);
             // Reuse text measurements; only interpolate row heights as the
             // supplements fade. Scrolling follows the same animation clock.
             final geometryKey = (
@@ -1537,12 +1537,12 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
             viewportDimension: constraints.maxHeight - _roomAbove,
             estimatedLineExtent: _estimatedLyricExtent,
           );
-          final topPadding = mornye ? _focusInset : _roomAbove + centerPadding;
+          final topPadding = morphie ? _focusInset : _roomAbove + centerPadding;
           // Material folds the controls out of the lyric viewport. Keep the
           // line under the finger as the centering space grows or shrinks.
           final previousPadding = _materialTopPadding;
-          _materialTopPadding = mornye ? null : topPadding;
-          if (!mornye &&
+          _materialTopPadding = morphie ? null : topPadding;
+          if (!morphie &&
               _userScrolling &&
               previousPadding != null &&
               previousPadding != topPadding &&
@@ -1551,7 +1551,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
           }
           // Leave enough trailing space for the final line to reach the same
           // upper focus position as every other line.
-          final bottomPadding = !mornye
+          final bottomPadding = !morphie
               ? centerPadding
               : _lineExtents!.isNotEmpty
               ? (constraints.maxHeight - _lineExtents!.last - topPadding).clamp(
@@ -1563,7 +1563,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
           final rowInputs = (
             visibility,
             loading,
-            mornye,
+            morphie,
             highContrast,
             blurStrength,
             blurLyrics,
@@ -1579,14 +1579,14 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
             _rowInputs = rowInputs;
             _rowsRevision++;
           }
-          final creditsHeight = mornye && widget.credits != null
+          final creditsHeight = morphie && widget.credits != null
               ? widget.credits!.heightFor(context, contentWidth)
               : null;
           // A seek can supersede the last one between frames. Keep the
           // current list (and any user drag) until the replacement layout.
           final pending = _pendingAnchor;
           _pendingAnchor = null;
-          if (!mornye &&
+          if (!morphie &&
               pending != null &&
               _canContinueScroll(
                 _displayLayout.lineOrder[pending.row],
@@ -1594,7 +1594,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
               )) {
             _materialAnchor = (key: UniqueKey(), row: pending.row);
             _lineKeys.clear();
-          } else if (!mornye &&
+          } else if (!morphie &&
               _awaitingFirstScroll &&
               _focus >= 0 &&
               _materialAnchor == null &&
@@ -1607,9 +1607,9 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
           final list = _lyricList(
             revision: _rowsRevision,
             controller: _scroll,
-            anchor: mornye ? null : _materialAnchor,
+            anchor: morphie ? null : _materialAnchor,
             height: constraints.maxHeight,
-            extents: mornye ? _lineExtents : null,
+            extents: morphie ? _lineExtents : null,
             creditsHeight: creditsHeight,
             padding: EdgeInsets.fromLTRB(
               inset,
@@ -1638,8 +1638,8 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
               final isActive = _activeLines.contains(index);
               final isPast = index < active;
 
-              final color = mornye
-                  ? _mornyeLyricInk(widget.colorScheme)
+              final color = morphie
+                  ? _morphieLyricInk(widget.colorScheme)
                   : isActive
                   ? widget.colorScheme.onSurface
                   : isPast
@@ -1696,7 +1696,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
                     initialPosition: _activeTransitionPosition,
                     seekPreview: widget.seekPreview,
                     supplementVisibility: visibility,
-                    pronunciationLayout: mornye
+                    pronunciationLayout: morphie
                         ? _pronunciationLayouts[index]
                         : null,
                     textAlign: textAlign,
@@ -1718,7 +1718,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
                   color,
                   direction: lineDirection,
                   visibility: visibility,
-                  pronunciationLayout: mornye
+                  pronunciationLayout: morphie
                       ? _pronunciationLayouts[index]
                       : null,
                   textAlign: textAlign,
@@ -1729,7 +1729,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
               // settles, keep the sweep and scale but paint the text once.
               final end = line.end;
               final quickPhrase =
-                  !mornye && end != null && end - line.time <= _lineEmphasis;
+                  !morphie && end != null && end - line.time <= _lineEmphasis;
               // An existing switcher keeps its outgoing child and its old
               // reverse duration even if the new duration is zero.
               if (_animateRows && hasSweep && !quickPhrase) {
@@ -1741,15 +1741,15 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
                   reverseDuration: Duration(milliseconds: timed ? 320 : 260),
                   switchInCurve: LyricHandOverCurve.arrival,
                   switchOutCurve: LyricHandOverCurve(
-                    timed && mornye ? 0.9 : 0.5,
+                    timed && morphie ? 0.9 : 0.5,
                   ),
-                  transitionBuilder: mornye
+                  transitionBuilder: morphie
                       ? LyricBlur.fadeTransition
                       : AnimatedSwitcher.defaultTransitionBuilder,
                   child: KeyedSubtree(key: ValueKey(timed), child: content),
                 );
               }
-              if (mornye) {
+              if (morphie) {
                 final activeLead = active < 0 ? -1 : _focus;
                 final distance = activeLead < 0
                     ? row + 1
@@ -1839,7 +1839,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
                       // The fade sits above the scroll motion, whose shape
                       // changes as focus moves, so the fade keeps its state.
                       child: AnimatedOpacity(
-                        opacity: mornye
+                        opacity: morphie
                             ? (isActive || highContrast ? 1 : 0.48)
                             : (isActive ? 1.0 : (isPast ? 0.55 : 0.85)),
                         duration: motion,
@@ -2039,7 +2039,7 @@ ScrollView _lyricList({
 }
 
 /// Flutter's varied-extent list sums every preceding height for each child
-/// on every scroll frame. Mornye already keeps those sums for auto-scroll.
+/// on every scroll frame. morphie already keeps those sums for auto-scroll.
 class _MeasuredLyricList extends ListView {
   _MeasuredLyricList({
     required super.controller,
@@ -2537,7 +2537,7 @@ class LyricsCredits extends StatelessWidget {
 
   TextStyle _style(BuildContext context) =>
       Theme.of(context).textTheme.bodyMedium!.copyWith(
-        fontSize: context.isMornye ? 17 : 14,
+        fontSize: context.ismorphie ? 17 : 14,
         fontWeight: FontWeight.w600,
         height: 1.4,
         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.48),

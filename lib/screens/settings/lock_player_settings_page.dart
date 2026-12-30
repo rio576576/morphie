@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/lock_player_service.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/lock_player_service.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
 
 /// The player over the lock screen of an Android phone or tablet, and the
 /// page a computer shows while nobody uses it.

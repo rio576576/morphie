@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/scaled_drag_proxy.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/scaled_drag_proxy.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
 
 /// Room before a form priority row's title for its number.
 const double _formNumberSlot = 28;
@@ -25,8 +25,8 @@ Widget formDragProxy(Widget child, int index, Animation<double> animation) =>
 /// How a priority list's dragged row looks: scaled on a phone, lifted in
 /// the desktop form.
 ReorderItemProxyDecorator priorityDragProxy(BuildContext context) {
-  if (MornyeSettingsForm.of(context)) return formDragProxy;
-  if (!MornyeSettingsTheme.desktopList(context)) return ScaledDragProxy.plain;
+  if (morphieSettingsForm.of(context)) return formDragProxy;
+  if (!morphieSettingsTheme.desktopList(context)) return ScaledDragProxy.plain;
   // The dragged row builds outside the page, so it takes the page's themes.
   final themes = InheritedTheme.capture(from: context, to: null);
   return (child, index, animation) =>
@@ -42,15 +42,15 @@ class SliverPriorityPadding extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MornyeSettingsTheme.desktopList(context)) {
+    if (morphieSettingsTheme.desktopList(context)) {
       return SliverPadding(
         padding: const EdgeInsets.symmetric(
-          horizontal: MornyeSettingsTheme.desktopColumnEdge,
+          horizontal: morphieSettingsTheme.desktopColumnEdge,
         ),
         sliver: sliver,
       );
     }
-    if (!MornyeSettingsForm.of(context)) {
+    if (!morphieSettingsForm.of(context)) {
       return SliverPadding(
         padding: EdgeInsets.symmetric(horizontal: 16 + wideListInset(context)),
         sliver: sliver,
@@ -99,19 +99,19 @@ class FormPriorityOffRow extends StatelessWidget {
 }
 
 /// Corners of row [first] to [last] of a priority list: Material joins the
-/// rows into one connected list, Mornye keeps separate rounded rows.
+/// rows into one connected list, morphie keeps separate rounded rows.
 BorderRadius priorityRowRadius(
   BuildContext context, {
   required bool first,
   required bool last,
-}) => context.isMornye
+}) => context.ismorphie
     ? BorderRadius.circular(16)
     : connectedRowRadius(context, first: first, last: last);
 
 /// Space under a priority list row: the connected gap between Material rows,
-/// the list's own spacing after its last row and between Mornye rows.
+/// the list's own spacing after its last row and between morphie rows.
 double priorityRowGap(BuildContext context, {required bool last}) =>
-    context.isMornye || last ? 8 : 2;
+    context.ismorphie || last ? 8 : 2;
 
 /// Shared numbered, draggable row used by provider-priority reorder lists.
 class ReorderablePriorityItem extends StatelessWidget {
@@ -217,13 +217,13 @@ class ReorderablePriorityItem extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final tokens = context.tokens;
     final trailing = this.trailing;
-    const end = Radius.circular(MornyeSettingsTheme.desktopGroupRadius);
+    const end = Radius.circular(morphieSettingsTheme.desktopGroupRadius);
     return ReorderableDragStartListener(
       index: index,
       child: MouseRegion(
         cursor: SystemMouseCursors.grab,
         child: Material(
-          color: MornyeSettingsTheme.desktopGroupColor(context),
+          color: morphieSettingsTheme.desktopGroupColor(context),
           borderRadius: BorderRadius.vertical(
             top: isFirst ? end : Radius.zero,
             bottom: isLast ? end : Radius.zero,
@@ -290,7 +290,7 @@ class ReorderablePriorityItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (form) return _formRow(context);
-    if (MornyeSettingsTheme.desktopList(context)) return _desktopRow(context);
+    if (morphieSettingsTheme.desktopList(context)) return _desktopRow(context);
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 

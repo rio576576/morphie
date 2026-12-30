@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/providers/moving_cover_wiring.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/services/lock_player_service.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/providers/moving_cover_wiring.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/services/lock_player_service.dart';
 
 /// The file of the current cover's video while the lock screen player would
 /// show it, else null.

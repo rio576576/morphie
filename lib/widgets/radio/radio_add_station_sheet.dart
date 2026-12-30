@@ -1,25 +1,25 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/app_text_field.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart'
     show desktopInfoLabelGap, desktopInfoNoteStyle, desktopInfoValueStyle;
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/metadata_text_field.dart'
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/metadata_text_field.dart'
     show MetadataTextField, metadataEditorLabelWidth;
-import 'package:mornye/widgets/motion/fold_away.dart' show foldedPart;
-import 'package:mornye/widgets/radio/radio_services.dart';
+import 'package:morphie/widgets/motion/fold_away.dart' show foldedPart;
+import 'package:morphie/widgets/radio/radio_services.dart';
 
 final _log = AppLogger('RadioView');
 
@@ -217,7 +217,7 @@ class _RadioAddStationFormState extends ConsumerState<RadioAddStationForm> {
         failure == StreamOpenFailure.unavailable;
     final busy = _checking || _saving;
     final hasLink = _link.text.trim().isNotEmpty;
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _desktop(
         context,
         probe: probe,
@@ -312,7 +312,7 @@ class _RadioAddStationFormState extends ConsumerState<RadioAddStationForm> {
     );
   }
 
-  /// Mornye on a computer: a labeled form, the check's result under the
+  /// morphie on a computer: a labeled form, the check's result under the
   /// fields, and push buttons at the bottom end.
   Widget _desktop(
     BuildContext context, {

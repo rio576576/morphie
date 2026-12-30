@@ -118,7 +118,7 @@
       }
     }
   },
-  "mornyeGetInfo": "Obtenir des infos",
+  "morphieGetInfo": "Obtenir des infos",
   "autoHideLyricsControls": "Paroles en plein écran automatique",
   "@autoHideLyricsControls": {
     "description": "Playback switch that lets lyrics take more screen space after five idle seconds"
@@ -1650,7 +1650,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "Veuillez sélectionner un fichier .mornye-ext",
+  "snackbarSelectExtFile": "Veuillez sélectionner un fichier .morphie-ext",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -2640,7 +2640,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "Installez les fichiers .mornye-ext pour ajouter de nouveaux fournisseurs",
+  "extensionsNoExtensionsSubtitle": "Installez les fichiers .morphie-ext pour ajouter de nouveaux fournisseurs",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -5103,7 +5103,7 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "Dossier automatique",
-  "storageAutomaticDownloadFolder": "Utilise « Download/Mornye » si l'espace de stockage est accessible en écriture, sinon le stockage de l'application",
+  "storageAutomaticDownloadFolder": "Utilise « Download/morphie » si l'espace de stockage est accessible en écriture, sinon le stockage de l'application",
   "storageSafRecommended": "Choisir un dossier (recommandé)",
   "storageDownloadFolderHint": "Dans le sélecteur de dossiers Android, ouvrez le dossier « Téléchargements » et sélectionnez « Morphie ». S'il n'existe pas, créez-le à l'aide de l'option « Nouveau dossier », puis appuyez sur « Utiliser ce dossier » pour autoriser l'accès.",
   "downloadFolderAccessLostTitle": "Accès au dossier de téléchargement perdu",
@@ -8259,8 +8259,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "Rechercher",
-  "mornyeContinuePlaying": "Continuer à lire",
+  "morphieSearch": "Rechercher",
+  "morphieContinuePlaying": "Continuer à lire",
   "metadataCopyAll": "Copier toutes les métadonnées",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8273,17 +8273,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "Favoris",
-  "mornyeGoToArtist": "Aller à la page de l'artiste",
+  "morphieFavorite": "Favoris",
+  "morphieGoToArtist": "Aller à la page de l'artiste",
   "artistInYourLibrary": "Dans votre bibliothèque",
   "artistOnline": "En ligne",
   "artistOnlineHint": "Rechercher tous les albums et titres",
   "artistOnlineSavedHint": "La page telle que vous l’avez vue la dernière fois",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "Ajouté aux favoris",
-  "@mornyeFavorited": {
+  "morphieFavorited": "Ajouté aux favoris",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "Mélangez des morceaux grâce à la synchronisation des rythmes et à l'ajustement du tempo tout en conservant la hauteur tonale. Utilise un fondu enchaîné lorsque les rythmes ne peuvent pas être synchronisés.",

@@ -2,19 +2,19 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/player_underlay.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/now_playing_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/player_underlay.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../test/support/fixed_settings.dart';
@@ -54,7 +54,7 @@ Widget _app(GlobalKey<NavigatorState> navigator, MaterialMotionTier tier) =>
         musicPlayerControllerProvider.overrideWithValue(
           MusicPlayerController(),
         ),
-        mornyeLiquidGlassProvider.overrideWithValue(false),
+        morphieLiquidGlassProvider.overrideWithValue(false),
         backdropBlurEnabledProvider.overrideWithValue(false),
         downloadHistoryProvider.overrideWith(_History.new),
         libraryCollectionsProvider.overrideWith(_Collections.new),
@@ -110,7 +110,7 @@ Widget _app(GlobalKey<NavigatorState> navigator, MaterialMotionTier tier) =>
 void main() {
   final binding = PerformanceTestBinding.ensureInitialized();
   const requested = String.fromEnvironment(
-    'MORNYE_MOTION_TIERS',
+    'morphie_MOTION_TIERS',
     defaultValue: 'flagship',
   );
   for (final name in requested.split(',')) {

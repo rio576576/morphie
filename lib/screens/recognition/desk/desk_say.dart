@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/recognition/desk/desk_layout.dart';
-import 'package:mornye/screens/recognition/desk/desk_words.dart';
-import 'package:mornye/screens/recognition/recognition_parts.dart';
-import 'package:mornye/screens/recognition/recognition_swaps.dart';
-import 'package:mornye/widgets/expressive_actions.dart';
+import 'package:morphie/screens/recognition/desk/desk_layout.dart';
+import 'package:morphie/screens/recognition/desk/desk_words.dart';
+import 'package:morphie/screens/recognition/recognition_parts.dart';
+import 'package:morphie/screens/recognition/recognition_swaps.dart';
+import 'package:morphie/widgets/expressive_actions.dart';
 
 /// Which key presses [action]: Space listens and stops, Enter does the rest.
 DeskKey? deskKeyOf(ExpressiveAction action) => switch (action.icon) {

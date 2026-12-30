@@ -1,16 +1,16 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/artist_concert.dart';
-import 'package:mornye/services/extension_link_resolver.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/utils/editorial_notes.dart';
-import 'package:mornye/controllers/extension_auth_launcher.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/artist_concert.dart';
+import 'package:morphie/services/extension_link_resolver.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/utils/editorial_notes.dart';
+import 'package:morphie/controllers/extension_auth_launcher.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
 
 final _log = AppLogger('TrackProvider');
 const _extensionInitRetryTimeout = Duration(seconds: 30);

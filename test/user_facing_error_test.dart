@@ -2,8 +2,8 @@ import 'dart:ui';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/user_facing_error.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/utils/user_facing_error.dart';
 
 void main() {
   test('only a 429 of its own means too many requests', () {

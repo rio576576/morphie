@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
 
 final _selecting = ValueNotifier(false);
 final _mounted = ValueNotifier(true);
@@ -55,10 +55,10 @@ class _PageState extends State<_Page> {
   Widget build(BuildContext context) => const SizedBox.expand();
 }
 
-Widget _shell({bool mornye = false}) {
+Widget _shell({bool morphie = false}) {
   final chromeKey = GlobalKey();
   return MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+    theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
     home: SelectionOverlayHost(
       bottomBarKey: chromeKey,
       child: Scaffold(
@@ -237,11 +237,11 @@ void main() {
     expect(find.byType(AnimatedSelectionBottomBar), findsNothing);
   });
 
-  testWidgets('Mornye keeps the instant exit', (tester) async {
+  testWidgets('morphie keeps the instant exit', (tester) async {
     tester.view.physicalSize = const Size(393, 851);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(_shell(mornye: true));
+    await tester.pumpWidget(_shell(morphie: true));
     _selecting.value = true;
     await tester.pumpAndSettle();
     _selecting.value = false;

@@ -10,24 +10,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/providers/lyrics_output_offset_provider.dart';
-import 'package:mornye/screens/equalizer/equalizer_line.dart';
-import 'package:mornye/screens/equalizer/headphones_sheet.dart';
-import 'package:mornye/screens/equalizer/sound_shape.dart';
-import 'package:mornye/screens/equalizer_screen.dart';
-import 'package:mornye/services/headphones/autoeq_directory.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/providers/lyrics_output_offset_provider.dart';
+import 'package:morphie/screens/equalizer/equalizer_line.dart';
+import 'package:morphie/screens/equalizer/headphones_sheet.dart';
+import 'package:morphie/screens/equalizer/sound_shape.dart';
+import 'package:morphie/screens/equalizer_screen.dart';
+import 'package:morphie/services/headphones/autoeq_directory.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _list = '''
@@ -70,7 +70,7 @@ Future<ProviderContainer> _pump(
   LyricsOutput? output = _headphones,
   bool offline = false,
   Future<void>? wait,
-  bool mornye = false,
+  bool morphie = false,
   Locale locale = const Locale('en'),
   double text = 1,
 }) async {
@@ -93,7 +93,7 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         locale: locale,
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -536,12 +536,12 @@ void main() {
     await _close(tester);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('headphones are matched, compared by source and removed '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final container = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         size: const Size(412, 2600),
       );
       await _openHeadphones(tester);
@@ -553,7 +553,7 @@ void main() {
       expect(correction.source, 'oratory1990');
       expect(_now(container).enabled, isTrue);
       expect(playbackEqualizer.value.correction, correction.filters);
-      if (!mornye) {
+      if (!morphie) {
         // First how they sound by themselves, then the correction.
         await tester.pump(const Duration(milliseconds: 600));
         expect(find.text('As they sound now'), findsOneWidget);

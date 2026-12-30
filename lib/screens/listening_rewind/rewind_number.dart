@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/listening_rewind/rewind_covers.dart';
-import 'package:mornye/screens/listening_rewind/rewind_stage.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/services/listening_rewind.dart';
+import 'package:morphie/screens/listening_rewind/rewind_covers.dart';
+import 'package:morphie/screens/listening_rewind/rewind_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/services/listening_rewind.dart';
 
 /// What tells one Rewind from another everywhere it shows: its colour and
 /// its number.
@@ -26,7 +26,7 @@ enum RewindLook {
   final Color color;
   final Color ink;
 
-  /// Mornye's page and card under a cover's soft colours.
+  /// morphie's page and card under a cover's soft colours.
   static const dark = Color(0xFF1C1C1E);
 
   static String digitsOf(ListeningRewindPeriod period, DateTime now) =>
@@ -176,9 +176,9 @@ class RewindDigit {
         blend: BlendMode.srcATop,
         width: width,
       );
-      // A digit must not melt into its page: Mornye's dark one swallows the
+      // A digit must not melt into its page: morphie's dark one swallows the
       // dark parts of a cover, Material's the ones in its own colour.
-      final tint = brush.stage.mornye
+      final tint = brush.stage.morphie
           ? const Color(0x24FFFFFF)
           : brush.stage.covers.looksLike(cover, page)
           ? empty.withValues(alpha: .62)

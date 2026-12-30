@@ -9,45 +9,45 @@ import 'package:flutter/services.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/settings/extensions_page.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/desktop_deep_links.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/music_player_service.dart'
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_search_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/screens/album_screen.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/screens/settings/extensions_page.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/desktop_deep_links.dart';
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/services/music_player_service.dart'
     show PlayableMedia, PlaybackResumePreview;
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/utils/adaptive_layout.dart'
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/utils/adaptive_layout.dart'
     show searchDesktopRecentHeight;
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/downloadable_cover.dart';
-import 'package:mornye/widgets/home_feed/feed_art.dart';
-import 'package:mornye/widgets/home_feed/feed_skeleton.dart';
-import 'package:mornye/widgets/home_feed/feed_songs.dart';
-import 'package:mornye/widgets/lazy_tab_view.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/progress_wave.dart';
-import 'package:mornye/widgets/track_collection_quick_actions.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/downloadable_cover.dart';
+import 'package:morphie/widgets/home_feed/feed_art.dart';
+import 'package:morphie/widgets/home_feed/feed_skeleton.dart';
+import 'package:morphie/widgets/home_feed/feed_songs.dart';
+import 'package:morphie/widgets/lazy_tab_view.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/progress_wave.dart';
+import 'package:morphie/widgets/track_collection_quick_actions.dart';
 
 import 'support/album_cover.dart';
 import 'support/empty_library_lyrics.dart';
@@ -57,9 +57,9 @@ import 'support/tooltip_finder.dart';
 
 void main() {
   for (final desktop in [false, true]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('Home keeps Resume without a player '
-          '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+          '(desktop: $desktop, morphie: $morphie)', (tester) async {
         debugDesktopPlatformOverride = desktop;
         addTearDown(() => debugDesktopPlatformOverride = null);
         tester.platformDispatcher.accessibilityFeaturesTestValue =
@@ -77,7 +77,7 @@ void main() {
           tester,
           _StartupExtensions(),
           _StartupExplore(),
-          mornye: mornye,
+          morphie: morphie,
           feedDisabled: true,
           resume: const (
             media: PlayableMedia(
@@ -93,11 +93,11 @@ void main() {
           recentlyPlayed: Future.value(const <HomeRepeatTrack>[]),
         );
         await tester.pumpAndSettle();
-        // Mornye waits this long for a Library that does not answer.
+        // morphie waits this long for a Library that does not answer.
         await tester.pump(const Duration(milliseconds: 400));
         await tester.pumpAndSettle();
         expect(find.text('Last session'), findsOneWidget);
-        if (mornye) {
+        if (morphie) {
           expect(find.text('Continue listening'), findsOneWidget);
           expect(find.text('Saved artist'), findsOneWidget);
           expect(
@@ -115,9 +115,9 @@ void main() {
             const Duration(seconds: 23),
           );
         }
-        // A Mornye computer labels the button instead of giving it a tooltip.
+        // A morphie computer labels the button instead of giving it a tooltip.
         await tester.tap(
-          desktop && mornye ? find.text('Play') : findByTooltip('Play'),
+          desktop && morphie ? find.text('Play') : findByTooltip('Play'),
         );
         await tester.pumpAndSettle();
         expect(controller.resumes, 1);
@@ -129,7 +129,7 @@ void main() {
   }
 
   for (final result in ['nothing played', 'load error']) {
-    testWidgets('Mornye Home holds the card until Recently Played settles '
+    testWidgets('morphie Home holds the card until Recently Played settles '
         '($result)', (tester) async {
       tester.view.physicalSize = const Size(430, 932);
       tester.view.devicePixelRatio = 1;
@@ -182,7 +182,7 @@ void main() {
       tester,
       _StartupExtensions(),
       _StartupExplore(),
-      mornye: false,
+      morphie: false,
       feedDisabled: true,
       resume: const (
         media: PlayableMedia(
@@ -222,14 +222,14 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   });
 
-  for (final (desktop, mornye) in [
+  for (final (desktop, morphie) in [
     (false, false),
     (false, true),
-    // The Mornye desktop Search shows the feed as Browse tiles instead.
+    // The morphie desktop Search shows the feed as Browse tiles instead.
     (true, false),
   ]) {
     testWidgets('Search keeps its feed layout through slow startup '
-        '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+        '(desktop: $desktop, morphie: $morphie)', (tester) async {
       debugDesktopPlatformOverride = desktop;
       addTearDown(() => debugDesktopPlatformOverride = null);
       tester.view.physicalSize = desktop
@@ -243,13 +243,13 @@ void main() {
         tester,
         extensions,
         explore,
-        mornye: mornye,
+        morphie: morphie,
         mode: HomeTabMode.search,
       );
 
       expect(find.text('Recently visited artist'), findsNothing);
       expect(find.byType(ShimmerLoading), findsOneWidget);
-      expect(find.byType(FeedSkeleton), mornye ? findsNothing : findsOneWidget);
+      expect(find.byType(FeedSkeleton), morphie ? findsNothing : findsOneWidget);
       // Artwork placeholders stay square: a card's side padding narrows
       // them, so their height must shrink with it.
       final artwork = find
@@ -258,8 +258,8 @@ void main() {
           .map((element) => element.size!)
           .where((size) => size.height > 40)
           .toList();
-      if (mornye) expect(artwork, isNotEmpty);
-      for (final size in artwork.where((_) => mornye)) {
+      if (morphie) expect(artwork, isNotEmpty);
+      for (final size in artwork.where((_) => morphie)) {
         expect(size.width, size.height);
       }
       final searchRect = tester.getRect(find.byType(TextField));
@@ -412,7 +412,7 @@ void main() {
         tester,
         _StartupExtensions(),
         explore,
-        mornye: false,
+        morphie: false,
         mode: HomeTabMode.search,
       );
       explore.update(
@@ -485,12 +485,12 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('Home shows its own sections whatever the feed does '
-        '(Mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       final extensions = _StartupExtensions();
       final explore = _StartupExplore();
-      await _pumpStartupHome(tester, extensions, explore, mornye: mornye);
+      await _pumpStartupHome(tester, extensions, explore, morphie: morphie);
       expect(find.byType(ShimmerLoading), findsNothing);
       expect(find.byType(TextField), findsNothing);
       final container = ProviderScope.containerOf(
@@ -500,7 +500,7 @@ void main() {
       expect(container.read(trackProvider.exists), isFalse);
       expect(container.read(exploreProvider.exists), isFalse);
       // Material's shortcut pills, which name themselves only to a reader.
-      expect(find.text('Equalizer'), mornye ? findsNothing : findsOneWidget);
+      expect(find.text('Equalizer'), morphie ? findsNothing : findsOneWidget);
 
       container.read(extensionProvider);
       extensions.update(
@@ -525,7 +525,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('Featured albums'), findsNothing);
       expect(find.byType(TextField), findsNothing);
-      expect(find.text('Equalizer'), mornye ? findsNothing : findsOneWidget);
+      expect(find.text('Equalizer'), morphie ? findsNothing : findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 1));
@@ -573,25 +573,25 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   });
 
-  for (final (mornye, result) in [
-    for (final mornye in [false, true])
+  for (final (morphie, result) in [
+    for (final morphie in [false, true])
       for (final result in [
         'no extensions',
         'initialization error',
         'feed error',
         'empty feed',
       ])
-        (mornye, result),
+        (morphie, result),
   ]) {
     testWidgets('Search leaves startup loading after $result '
-        '(Mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       final extensions = _StartupExtensions();
       final explore = _StartupExplore();
       await _pumpStartupHome(
         tester,
         extensions,
         explore,
-        mornye: mornye,
+        morphie: morphie,
         mode: HomeTabMode.search,
       );
       expect(find.byType(ShimmerLoading), findsOneWidget);
@@ -640,9 +640,9 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'Search with its feed disabled skips startup loading (Mornye=$mornye)',
+      'Search with its feed disabled skips startup loading (morphie=$morphie)',
       (tester) async {
         final extensions = _StartupExtensions();
         final explore = _StartupExplore();
@@ -650,7 +650,7 @@ void main() {
           tester,
           extensions,
           explore,
-          mornye: mornye,
+          morphie: morphie,
           mode: HomeTabMode.search,
           feedDisabled: true,
         );
@@ -669,8 +669,8 @@ void main() {
     );
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('recent searches on a phone (Mornye=$mornye)', (tester) async {
+  for (final morphie in [false, true]) {
+    testWidgets('recent searches on a phone (morphie=$morphie)', (tester) async {
       tester.view.physicalSize = const Size(430, 932);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -678,7 +678,7 @@ void main() {
         tester,
         _StartupExtensions(),
         _StartupExplore(),
-        mornye: mornye,
+        morphie: morphie,
         mode: HomeTabMode.search,
         feedDisabled: true,
       );
@@ -696,8 +696,8 @@ void main() {
             )
             .first,
       );
-      if (mornye) {
-        // Mornye keeps its rows as they were.
+      if (morphie) {
+        // morphie keeps its rows as they were.
         expect(heading.fontSize, theme.textTheme.titleSmall!.fontSize);
         expect(clear.color, scheme.primary);
         expect(cover.width, isNot(52));
@@ -744,7 +744,7 @@ void main() {
         tester,
         _StartupExtensions(),
         _StartupExplore(),
-        mornye: false,
+        morphie: false,
         mode: HomeTabMode.search,
         feedDisabled: true,
         recents: () => _RecentAlbum(artist),
@@ -777,7 +777,7 @@ void main() {
         tester,
         extensions,
         _StartupExplore(),
-        mornye: false,
+        morphie: false,
         mode: HomeTabMode.search,
       );
       extensions.update(const ExtensionState(isInitialized: true));
@@ -835,7 +835,7 @@ void main() {
         tester,
         extensions,
         _StartupExplore(),
-        mornye: false,
+        morphie: false,
         mode: HomeTabMode.search,
         homeVisible: homeVisible,
         pages: pages,
@@ -923,7 +923,7 @@ void main() {
               trackProvider.overrideWith(_Search.new),
             ],
             child: MaterialApp(
-              theme: MornyeTheme.build(Brightness.dark),
+              theme: morphieTheme.build(Brightness.dark),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: const HomeTab(mode: HomeTabMode.search),
@@ -961,7 +961,7 @@ void main() {
 
           expect(find.text('Download'), findsOneWidget);
           expect(find.text('Go to Album'), findsOneWidget);
-          final menu = tester.getRect(find.byType(MornyeContextMenu));
+          final menu = tester.getRect(find.byType(morphieContextMenu));
           if (anchor.bottom + 8 + menu.height > size.height - 16 &&
               anchor.top - menu.height - 8 < 16) {
             // A tall featured card can leave no room on either side. The menu
@@ -982,16 +982,16 @@ void main() {
           expect(menu.bottom, lessThanOrEqualTo(size.height - 16));
           await tester.tapAt(const Offset(5, 5));
           await tester.pumpAndSettle();
-          expect(find.byType(MornyeContextMenu), findsNothing);
+          expect(find.byType(morphieContextMenu), findsNothing);
         }
         expect(tester.takeException(), isNull);
       },
     );
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('desktop Search keeps typing after clearing the query '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       tester.view.physicalSize = const Size(1280, 800);
@@ -1002,7 +1002,7 @@ void main() {
         _StartupExtensions(),
         _StartupExplore(),
         mode: HomeTabMode.search,
-        mornye: mornye,
+        morphie: morphie,
         feedDisabled: true,
       );
       final field = find.byType(EditableText);
@@ -1026,7 +1026,7 @@ void main() {
   }
 
   for (final titleBarInContent in [true, false]) {
-    testWidgets('Mornye search toolbar supports mouse selection '
+    testWidgets('morphie search toolbar supports mouse selection '
         '(native title bar: $titleBarInContent)', (tester) async {
       debugDesktopPlatformOverride = true;
       debugDesktopTitleBarInContentOverride = titleBarInContent;
@@ -1101,7 +1101,7 @@ void main() {
             tester,
             extensions,
             explore,
-            mornye: fromSong,
+            morphie: fromSong,
             mode: HomeTabMode.search,
           );
           extensions.update(
@@ -1230,7 +1230,7 @@ void main() {
     'Home stays personal while Search keeps its feed, query and results',
     (tester) async {
       final search = _Search();
-      await _pumpSearchTabs(tester, search, mornye: true);
+      await _pumpSearchTabs(tester, search, morphie: true);
       expect(find.text('Featured albums'), findsNothing);
       expect(find.byType(TextField), findsNothing);
       expect(find.text('Recently visited artist'), findsNothing);
@@ -1284,7 +1284,7 @@ void main() {
     tester,
   ) async {
     final search = _Search(failFirst: true);
-    await _pumpSearchTabs(tester, search, mornye: true);
+    await _pumpSearchTabs(tester, search, morphie: true);
     await tester.tap(find.text('Open Search'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Example');
@@ -1328,7 +1328,7 @@ void main() {
       () => ShellNavigationService.unregisterTabSelectionHandler(search),
     );
     await _pumpSearchTabs(tester, search);
-    await links.handle(Uri.parse('mornye://search?q=Artist%20%26%20Title'));
+    await links.handle(Uri.parse('morphie://search?q=Artist%20%26%20Title'));
     await tester.pumpAndSettle();
     expect(search._requests, 0);
     await tester.tap(find.text('Open Search'));
@@ -1366,8 +1366,8 @@ void main() {
     expect(focus.hasFocus, isFalse);
     expect(rebuilds, 0);
 
-    await links.handle(Uri.parse('mornye://search?q=Older'));
-    await links.handle(Uri.parse('mornye://search?q=AB'));
+    await links.handle(Uri.parse('morphie://search?q=Older'));
+    await links.handle(Uri.parse('morphie://search?q=AB'));
     await tester.pumpAndSettle();
     expect(search._requests, 2);
     expect(search._lastQuery, 'AB');
@@ -1376,7 +1376,7 @@ void main() {
     // A request arriving while the retained page is hidden waits for it.
     await tester.tap(find.text('Open Home'));
     await tester.pumpAndSettle();
-    await links.handle(Uri.parse('mornye://search?q=Next'));
+    await links.handle(Uri.parse('morphie://search?q=Next'));
     await tester.pumpAndSettle();
     expect(search._requests, 2);
     await tester.tap(find.text('Open Search'));
@@ -1394,7 +1394,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: const Size(430, 932),
-        mornye: false,
+        morphie: false,
         settings: AppSettings(
           hasSearchedBefore: true,
           searchProvider: choice,
@@ -1430,7 +1430,7 @@ void main() {
       tester,
       extensions,
       _StartupExplore(),
-      mornye: false,
+      morphie: false,
       mode: HomeTabMode.search,
       feedDisabled: true,
     );
@@ -1474,7 +1474,7 @@ void main() {
       tester,
       extensions,
       _StartupExplore(),
-      mornye: false,
+      morphie: false,
       mode: HomeTabMode.search,
       feedDisabled: true,
     );
@@ -1533,7 +1533,7 @@ void main() {
       tester,
       extensions,
       explore,
-      mornye: false,
+      morphie: false,
       mode: HomeTabMode.search,
     );
     extensions.update(
@@ -1591,8 +1591,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('Paste with an empty clipboard says so (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Paste with an empty clipboard says so (morphie: $morphie)', (
       tester,
     ) async {
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -1606,7 +1606,7 @@ void main() {
         ),
       );
       final search = _Search();
-      await _pumpSearchTabs(tester, search, mornye: mornye);
+      await _pumpSearchTabs(tester, search, morphie: morphie);
       await tester.tap(find.text('Open Search'));
       await tester.pumpAndSettle();
       // Material shows Paste once the field has focus.
@@ -1670,7 +1670,7 @@ void main() {
           trackProvider.overrideWith(_CollectionSearch.new),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: HomeTab(mode: HomeTabMode.search)),
@@ -1741,7 +1741,7 @@ void main() {
               trackProvider.overrideWith(() => search),
             ],
             child: MaterialApp(
-              theme: MornyeTheme.build(brightness),
+              theme: morphieTheme.build(brightness),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: const HomeTab(mode: HomeTabMode.search),
@@ -1765,7 +1765,7 @@ void main() {
           find.descendant(
             of: find.ancestor(
               of: find.text('Found $itemType 0'),
-              matching: find.byType(MornyeGlassPanel),
+              matching: find.byType(morphieGlassPanel),
             ),
             matching: find.byType(BackdropFilter),
           ),
@@ -1784,7 +1784,7 @@ void main() {
           find.descendant(
             of: find.ancestor(
               of: find.text('Found $itemType 119'),
-              matching: find.byType(MornyeGlassPanel),
+              matching: find.byType(morphieGlassPanel),
             ),
             matching: find.byType(BackdropFilter),
           ),
@@ -1803,7 +1803,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: Size(grid ? 1200 : 430, 900),
-        mornye: false,
+        morphie: false,
         filters: searchFixtureAllFilters,
         results: SearchFixtureResults(count: 0, songCount: 4096),
         settings: AppSettings(
@@ -1869,7 +1869,7 @@ void main() {
           trackProvider.overrideWith(_Search.new),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const HomeTab(mode: HomeTabMode.search),
@@ -1901,7 +1901,7 @@ void main() {
       tester,
       extensions,
       explore,
-      mornye: false,
+      morphie: false,
       mode: HomeTabMode.search,
     );
     extensions.update(
@@ -1959,9 +1959,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('Quick Picks line up with the other feed sections on a '
-        'tablet (Mornye=$mornye)', (tester) async {
+        'tablet (morphie=$morphie)', (tester) async {
       // Past both styles' centering widths, so the feed takes a side inset.
       tester.view.physicalSize = const Size(1800, 1000);
       tester.view.devicePixelRatio = 1;
@@ -2000,8 +2000,8 @@ void main() {
             trackProvider.overrideWith(_Search.new),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -2019,13 +2019,13 @@ void main() {
       expect(
         tester
             .getTopLeft(
-              find.byType(mornye ? DownloadableCover : FeedCover).first,
+              find.byType(morphie ? DownloadableCover : FeedCover).first,
             )
             .dx,
-        shelf.dx - (mornye ? 0 : 8),
+        shelf.dx - (morphie ? 0 : 8),
       );
 
-      if (!mornye) {
+      if (!morphie) {
         // Material sets columns of four side by side.
         final first = tester.getTopLeft(find.text('Feed track 0'));
         final fifth = tester.getTopLeft(find.text('Feed track 4'));
@@ -2098,7 +2098,7 @@ void main() {
   testWidgets(
     'a recent opens once while file details are pending and can close early',
     (tester) async {
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final messenger = tester.binding.defaultBinaryMessenger;
       final modified = Completer<String>();
       var reads = 0;
@@ -2138,7 +2138,7 @@ void main() {
     },
   );
 
-  testWidgets('Mornye desktop Search centers the field over a row of recent '
+  testWidgets('morphie desktop Search centers the field over a row of recent '
       'cards and can search the library instead', (tester) async {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
@@ -2193,7 +2193,7 @@ void main() {
           }),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const HomeTab(mode: HomeTabMode.search),
@@ -2291,7 +2291,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye desktop Search says when its feed failed', (
+  testWidgets('morphie desktop Search says when its feed failed', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
@@ -2346,7 +2346,7 @@ void main() {
   });
 
   for (final withSearchExtension in [false, true]) {
-    testWidgets('Mornye Home without a feed still shows local playback '
+    testWidgets('morphie Home without a feed still shows local playback '
         '(search extension: $withSearchExtension)', (tester) async {
       tester.view.physicalSize = const Size(430, 932);
       tester.view.devicePixelRatio = 1;
@@ -2379,7 +2379,7 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const HomeTab(mode: HomeTabMode.browse),
@@ -2463,7 +2463,7 @@ const _feedExtension = Extension(
 Future<void> _pumpSearchTabs(
   WidgetTester tester,
   TrackNotifier search, {
-  bool mornye = false,
+  bool morphie = false,
   bool withSearchExtension = true,
 }) async {
   tester.view.physicalSize = const Size(430, 932);
@@ -2482,7 +2482,7 @@ Future<void> _pumpSearchTabs(
         trackProvider.overrideWith(() => search),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const _Tabs(),
@@ -2496,7 +2496,7 @@ Future<void> _pumpStartupHome(
   WidgetTester tester,
   _StartupExtensions extensions,
   _StartupExplore explore, {
-  bool mornye = true,
+  bool morphie = true,
   HomeTabMode mode = HomeTabMode.browse,
   ValueNotifier<HomeTabMode>? modeChanges,
   bool feedDisabled = false,
@@ -2535,7 +2535,7 @@ Future<void> _pumpStartupHome(
         }),
     ],
     child: MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+      theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: modeChanges != null

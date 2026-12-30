@@ -2,14 +2,14 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -56,14 +56,14 @@ void main() {
 
   tearDown(() => debugDesktopPlatformOverride = null);
 
-  testWidgets('Mornye fades a tall glass paddle with the pointer', (
+  testWidgets('morphie fades a tall glass paddle with the pointer', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Center(
@@ -98,11 +98,11 @@ void main() {
       inExclusiveRange(0.5, 1),
       reason: 'the effects spring is most of the way in by half its length',
     );
-    await tester.pump(MornyeMotion.effects.duration);
+    await tester.pump(morphieMotion.effects.duration);
     expect(tester.widget<Opacity>(fade).opacity, 1);
     expect(
       tester.getSize(
-        find.descendant(of: arrow, matching: find.byType(MornyeGlassPanel)),
+        find.descendant(of: arrow, matching: find.byType(morphieGlassPanel)),
       ),
       const Size(28, 52),
     );
@@ -261,7 +261,7 @@ void main() {
   });
 
   for (final size in [0.8, 1.0, 1.3]) {
-    testWidgets('Mornye keeps the forward paddle beside the glass inspector '
+    testWidgets('morphie keeps the forward paddle beside the glass inspector '
         'at Interface size $size', (tester) async {
       debugDesktopPlatformOverride = true;
       desktopInspectorPanel.value = DesktopInspectorPanel.lyrics;
@@ -269,7 +269,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             builder: (context, child) =>
@@ -299,10 +299,10 @@ void main() {
       );
       final paddle = find.descendant(
         of: findByTooltip('Scroll forward'),
-        matching: find.byType(MornyeGlassPanel),
+        matching: find.byType(morphieGlassPanel),
       );
       // 6 dp clear of the 260 dp inspector at the window's 800 px edge.
-      final right = 800 - (mornyeGlassInspectorWidth + 6) * size;
+      final right = 800 - (morphieGlassInspectorWidth + 6) * size;
       // Already on the first hover, before the shelf scrolls.
       await hover(tester);
       expect(tester.getRect(paddle).right, closeTo(right, 0.01));

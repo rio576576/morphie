@@ -1,12 +1,12 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart'
-    show MornyeKnobTrack, MornyePillThumb;
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/morphie_player_slider.dart'
+    show morphieKnobTrack, morphiePillThumb;
 
-export 'package:mornye/widgets/desktop/desktop_push_button.dart';
+export 'package:morphie/widgets/desktop/desktop_push_button.dart';
 
-// The parts of the app's own sheets for Mornye on a computer, where a sheet
+// The parts of the app's own sheets for morphie on a computer, where a sheet
 // is a small panel: bold 13 pt headings, plain rows, checkmarks for a
 // choice and push buttons at the bottom end.
 
@@ -301,11 +301,11 @@ class DesktopSlider extends StatelessWidget {
 
   static const double height = 20;
   static const Size _knob = Size(20, 14.5);
-  static final _track = MornyeKnobTrack.desktop(
+  static final _track = morphieKnobTrack.desktop(
     _knob.width / 2,
     centered: false,
   );
-  static final _centeredTrack = MornyeKnobTrack.desktop(
+  static final _centeredTrack = morphieKnobTrack.desktop(
     _knob.width / 2,
     centered: true,
   );
@@ -331,7 +331,7 @@ class DesktopSlider extends StatelessWidget {
           trackHeight: 4,
           trackGap: 0,
           trackShape: centered ? _centeredTrack : _track,
-          thumbShape: const MornyePillThumb.desktop(_knob),
+          thumbShape: const morphiePillThumb.desktop(_knob),
           overlayShape: SliderComponentShape.noOverlay,
           tickMarkShape: SliderTickMarkShape.noTickMark,
           showValueIndicator: ShowValueIndicator.never,

@@ -1,12 +1,12 @@
 import 'package:flutter/rendering.dart' show RenderClipRRect;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/navigation_pill.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/navigation_pill.dart';
 
 const _tabs = [
   NavigationDestination(icon: Icon(Icons.home), label: 'Home'),

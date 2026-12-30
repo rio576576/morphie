@@ -1,9 +1,9 @@
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/extension.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/platform_bridge.dart';
 
 class LocalTrackRedownloadResolution {
   final Track? match;

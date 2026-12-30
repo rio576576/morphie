@@ -3,33 +3,33 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_view_data.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_widgets.dart';
-import 'package:mornye/widgets/audiobooks/book_line.dart';
-import 'package:mornye/widgets/audiobooks/book_rows.dart';
-import 'package:mornye/widgets/audiobooks/book_timeline.dart';
-import 'package:mornye/widgets/collection_hero/collection_hero.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_view_data.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_widgets.dart';
+import 'package:morphie/widgets/audiobooks/book_line.dart';
+import 'package:morphie/widgets/audiobooks/book_rows.dart';
+import 'package:morphie/widgets/audiobooks/book_timeline.dart';
+import 'package:morphie/widgets/collection_hero/collection_hero.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart'
     show collectionListMargin;
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/motion/rolling_count_text.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart'
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/motion/rolling_count_text.dart';
+import 'package:morphie/widgets/playback_tempo_sheet.dart'
     show playbackSpeedLabel;
-import 'package:mornye/widgets/spoken/spoken_now.dart';
-import 'package:mornye/widgets/spoken/spoken_parts.dart';
+import 'package:morphie/widgets/spoken/spoken_now.dart';
+import 'package:morphie/widgets/spoken/spoken_parts.dart';
 
 /// Plays file [partIndex] of the book at [position], or from where its
 /// listening stopped.

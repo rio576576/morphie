@@ -2,15 +2,15 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/cover_poster.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/cover_poster.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
 /// Keeps a cover decode alive while its effect draws from it. The effect
 /// chooses when to request a decode and how to replace its previous frame.
-abstract class MornyeCoverEffectState<T extends StatefulWidget> extends State<T>
+abstract class morphieCoverEffectState<T extends StatefulWidget> extends State<T>
     with WidgetsBindingObserver {
   String? get coverSource;
   int get coverWidth => PlayerArtwork.miniCacheWidth;
@@ -157,8 +157,8 @@ abstract class MornyeCoverEffectState<T extends StatefulWidget> extends State<T>
 
 /// Keep the same opacity animation across rebuilds so an unchanged cover
 /// does not invalidate a paused painter or reattach its image listener.
-class MornyeCoverFade extends AnimationController {
-  MornyeCoverFade({required super.vsync}) : super(value: 1);
+class morphieCoverFade extends AnimationController {
+  morphieCoverFade({required super.vsync}) : super(value: 1);
 
   Curve? _curve;
   late Animation<double> _progress;

@@ -4,9 +4,9 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/motion/brand_mark.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/motion/brand_mark.dart';
 
 /// One progress value between the app's mark (0) and a page's word (1)
 /// that follows [latched]: a soft, nearly critically damped spring each

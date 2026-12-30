@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/picture_sheet/sheet_pen.dart';
+import 'package:morphie/widgets/picture_sheet/sheet_pen.dart';
 
 /// Work on many songs: each cover passes through the middle once and leaves
 /// it with a tick.

@@ -130,7 +130,7 @@
       }
     }
   },
-  "mornyeGetInfo": "取得資訊",
+  "morphieGetInfo": "取得資訊",
   "autoHideLyricsControls": "自動全螢幕歌詞",
   "@autoHideLyricsControls": {
     "description": "Playback switch that lets lyrics take more screen space after five idle seconds"
@@ -1811,7 +1811,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "請選擇 .mornye-ext 檔案",
+  "snackbarSelectExtFile": "請選擇 .morphie-ext 檔案",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -2794,7 +2794,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "安裝 .mornye-ext 檔案以新增服務提供者",
+  "extensionsNoExtensionsSubtitle": "安裝 .morphie-ext 檔案以新增服務提供者",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -5257,7 +5257,7 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "自動選擇資料夾",
-  "storageAutomaticDownloadFolder": "若可寫入，將使用 Download/Mornye；否則使用 App 儲存空間",
+  "storageAutomaticDownloadFolder": "若可寫入，將使用 Download/morphie；否則使用 App 儲存空間",
   "storageSafRecommended": "選擇資料夾（建議）",
   "storageDownloadFolderHint": "在 Android 資料夾選擇器中，開啟 Download 並選取 Morphie。若資料夾不存在，請使用「新增資料夾」建立，再點選「使用這個資料夾」授予存取權限。",
   "downloadFolderAccessLostTitle": "已失去下載資料夾的存取權限",
@@ -8413,8 +8413,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "搜尋",
-  "mornyeContinuePlaying": "繼續播放",
+  "morphieSearch": "搜尋",
+  "morphieContinuePlaying": "繼續播放",
   "metadataCopyAll": "複製所有中繼資料",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8427,17 +8427,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "加入喜愛項目",
-  "mornyeGoToArtist": "前往演唱者頁面",
+  "morphieFavorite": "加入喜愛項目",
+  "morphieGoToArtist": "前往演唱者頁面",
   "artistInYourLibrary": "在你的音樂庫中",
   "artistOnline": "線上",
   "artistOnlineHint": "查詢所有專輯和歌曲",
   "artistOnlineSavedHint": "你上次看到的頁面",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "已加入喜愛項目",
-  "@mornyeFavorited": {
+  "morphieFavorited": "已加入喜愛項目",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "依照節拍配對來混合歌曲，並調整速度而不改變音高。若無法配對節拍，則使用交叉淡化轉場。",

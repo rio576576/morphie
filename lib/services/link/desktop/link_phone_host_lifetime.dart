@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/utils/logger.dart';
 
-final _log = AppLogger('MornyeLink');
+final _log = AppLogger('morphieLink');
 
 /// The subscription owns only the hosting role of Android's Link service.
 /// It confirms foreground promotion and ends if the service goes away.
@@ -11,8 +11,8 @@ class AndroidLinkHostService {
   const AndroidLinkHostService(this.label);
 
   final String label;
-  static const _hosting = EventChannel('com.zarz.mornye/link/hosting');
-  static const _link = MethodChannel('com.zarz.mornye/link');
+  static const _hosting = EventChannel('com.zarz.morphie/link/hosting');
+  static const _link = MethodChannel('com.zarz.morphie/link');
 
   Stream<bool> start() => _hosting.receiveBroadcastStream(label).cast<bool>();
 

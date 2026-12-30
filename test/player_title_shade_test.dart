@@ -8,9 +8,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/widgets/material_player_backdrop.dart';
-import 'package:mornye/widgets/player_metadata_title.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/widgets/material_player_backdrop.dart';
+import 'package:morphie/widgets/player_metadata_title.dart';
 
 import 'support/queue_player.dart';
 

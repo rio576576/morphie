@@ -3,10 +3,10 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/services/cast_bonjour.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/cast_bonjour.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('CastOutput');
 
@@ -96,7 +96,7 @@ abstract interface class CastTransport {
 
 class MethodChannelCastTransport implements CastTransport {
   const MethodChannelCastTransport({
-    this.channel = const MethodChannel('com.zarz.mornye/cast'),
+    this.channel = const MethodChannel('com.zarz.morphie/cast'),
     this.eventStream,
   });
 
@@ -111,7 +111,7 @@ class MethodChannelCastTransport implements CastTransport {
   Stream<Object?> events() =>
       eventStream ??
       const EventChannel(
-        'com.zarz.mornye/cast/events',
+        'com.zarz.morphie/cast/events',
       ).receiveBroadcastStream();
 }
 
@@ -130,7 +130,7 @@ class DesktopCastTransport implements CastTransport {
 /// shared engine; elsewhere it lives in the Rust backend.
 class CastOutput extends ChangeNotifier {
   CastOutput({
-    MethodChannel channel = const MethodChannel('com.zarz.mornye/cast'),
+    MethodChannel channel = const MethodChannel('com.zarz.morphie/cast'),
     Stream<Object?>? events,
     CastTransport? transport,
     bool? nativePicker,

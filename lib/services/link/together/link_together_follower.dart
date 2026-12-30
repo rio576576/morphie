@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/together/link_together_deck.dart';
-import 'package:mornye/services/link/together/link_together_protocol.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/link/together/link_together_deck.dart';
+import 'package:morphie/services/link/together/link_together_protocol.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('LinkTogether');
 

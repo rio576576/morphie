@@ -1,6 +1,6 @@
 @file:OptIn(UnstableApi::class)
 
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.media.AudioFormat
@@ -245,7 +245,7 @@ internal fun media3AudioAttributes(spatialAudio: Boolean): AudioAttributes =
         .build()
 
 /**
- * One media3 player of the `com.zarz.mornye/media3_player` channel. Every
+ * One media3 player of the `com.zarz.morphie/media3_player` channel. Every
  * method runs on the plugin's playback looper, which also owns the player.
  * [emit] delivers events to Dart; [MethodChannel.Result] calls are expected
  * to reach the main thread on their own.

@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/notification_link.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/notification_link.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/logger.dart';
 
 /// What can be asked of the app without opening a page first: from its icon,
 /// Quick Settings, Siri, or the computer's Dock and taskbar.
@@ -25,7 +25,7 @@ enum AppAction {
     shuffle => l10n.nowPlayingShuffleLibrary,
     loved => l10n.appActionLoved,
     recognize => l10n.appActionRecognize,
-    search => l10n.mornyeSearch,
+    search => l10n.morphieSearch,
   };
 }
 
@@ -52,11 +52,11 @@ typedef AssistantPlay =
     );
 
 /// Carries [AppAction]s from the system to the app through
-/// `com.zarz.mornye/app_actions`. The native side keeps what it is asked
+/// `com.zarz.morphie/app_actions`. The native side keeps what it is asked
 /// before `ready` and shows the titles it is sent, in the app's language.
 class AppActionService {
   AppActionService({MethodChannel? channel})
-    : _channel = channel ?? const MethodChannel('com.zarz.mornye/app_actions');
+    : _channel = channel ?? const MethodChannel('com.zarz.morphie/app_actions');
 
   static final instance = AppActionService();
   static final _log = AppLogger('AppActions');

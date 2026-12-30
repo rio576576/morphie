@@ -6,14 +6,14 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/mini_player.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/expressive_playback_transport.dart';
+import 'package:morphie/widgets/mini_player.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _song = MediaItem(
@@ -39,7 +39,7 @@ Widget _app(
     playbackLoadingProvider.overrideWithValue(false),
     playbackPositionProvider.overrideWithValue(Duration.zero),
     activeRemotePlaybackProvider.overrideWithValue(null),
-    mornyeLiquidGlassProvider.overrideWithValue(false),
+    morphieLiquidGlassProvider.overrideWithValue(false),
     backdropBlurEnabledProvider.overrideWithValue(false),
   ],
   child: MaterialApp(

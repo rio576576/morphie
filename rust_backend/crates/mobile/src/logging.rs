@@ -1,4 +1,4 @@
-use mornye_extensions::logging::{LogBuffer as CoreLogBuffer, LogClosed};
+use morphie_extensions::logging::{LogBuffer as CoreLogBuffer, LogClosed};
 use std::sync::Arc;
 
 #[derive(Debug, thiserror::Error)]

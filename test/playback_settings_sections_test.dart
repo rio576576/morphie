@@ -2,18 +2,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/places/place_parts.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/discord_presence_settings.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/places/place_parts.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/playback_settings_page.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/discord_presence_settings.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/settings_part_page.dart';
 
@@ -32,7 +32,7 @@ const _parts = {
 Future<void> _pump(
   WidgetTester tester,
   Widget page, {
-  bool mornye = false,
+  bool morphie = false,
   AppSettings settings = const AppSettings(),
   Size size = _phone,
 }) async {
@@ -44,7 +44,7 @@ Future<void> _pump(
     ProviderScope(
       overrides: [initialSettingsProvider.overrideWithValue(settings)],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -86,7 +86,7 @@ void main() {
   final rows = {
     for (final MapEntry(key: part, value: entries) in settingsPartEntries(
       l10n,
-      SettingsSearchCatalog(l10n, androidAudio: true, mornye: false),
+      SettingsSearchCatalog(l10n, androidAudio: true, morphie: false),
     ).entries)
       if (_parts.contains(part))
         for (final entry in entries) entry.targetLabel: part,
@@ -297,7 +297,7 @@ void main() {
     expect(
       settingsPartEntries(
         l10n,
-        SettingsSearchCatalog(l10n, mornye: false),
+        SettingsSearchCatalog(l10n, morphie: false),
       )[SettingsPart.output],
       isNull,
     );
@@ -359,10 +359,10 @@ void main() {
     expect(find.text(l10n.listeningStats), findsNothing);
   });
 
-  testWidgets('Mornye keeps the single Playback page on a phone', (
+  testWidgets('morphie keeps the single Playback page on a phone', (
     tester,
   ) async {
-    await _pump(tester, const PlaybackSettingsPage(), mornye: true);
+    await _pump(tester, const PlaybackSettingsPage(), morphie: true);
     // Rows from what Material splits into separate parts.
     for (final title in [
       l10n.libraryPlaybackNormalization,
@@ -447,8 +447,8 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Mornye keeps only the moving background', (tester) async {
-      await _pump(tester, const PlaybackSettingsPage(), mornye: true);
+    testWidgets('morphie keeps only the moving background', (tester) async {
+      await _pump(tester, const PlaybackSettingsPage(), morphie: true);
       tester.view.physicalSize = const Size(1000, 12000);
       await tester.pumpAndSettle();
       for (final title in phonePlayerRows()) {

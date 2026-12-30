@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/link_pairing_code.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/link_pairing_code.dart';
 
 final _fingerprint = 'ab' * 32;
 final _secret = '0f' * 16;
@@ -43,8 +43,8 @@ void main() {
       '',
       'hello',
       'https://example.com/a/b/c/d/e',
-      'mornye://pair/${parts.skip(1).join('/')}',
-      changed(0, 'MORNYE2'),
+      'morphie://pair/${parts.skip(1).join('/')}',
+      changed(0, 'morphie2'),
       changed(1, 'AB' * 31),
       changed(1, 'XY' * 32),
       changed(2, '123456'),

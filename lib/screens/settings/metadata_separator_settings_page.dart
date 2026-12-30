@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/metadata_separators.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/metadata_separators.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_text_field.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 const _presets = ['', ', ', '; ', ' / '];
 
@@ -94,7 +94,7 @@ class MetadataSeparatorSettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final form = MornyeSettingsForm.of(context);
+    final form = morphieSettingsForm.of(context);
     final separators = ref.watch(
       settingsProvider.select((s) => s.metadataSeparators),
     );
@@ -104,7 +104,7 @@ class MetadataSeparatorSettingsPage extends ConsumerWidget {
       'composer': context.l10n.editMetadataFieldComposer,
       'genre': context.l10n.trackGenre,
     };
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [

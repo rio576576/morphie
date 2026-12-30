@@ -2,24 +2,24 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/profile_overview_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/settings/profile/profile_motion.dart';
-import 'package:mornye/screens/settings/profile/profile_pictures.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/bar_back_button.dart' show barControlStyle;
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/played_songs_actions.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/soft_cover.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/profile_overview_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/settings/profile/profile_motion.dart';
+import 'package:morphie/screens/settings/profile/profile_pictures.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/bar_back_button.dart' show barControlStyle;
+import 'package:morphie/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/played_songs_actions.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/soft_cover.dart';
 
 /// The key of the song in the player, as [profileSongKey] writes it.
 final _playingSongProvider = Provider.autoDispose<String?>(

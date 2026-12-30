@@ -259,9 +259,9 @@ class MainFlutterWindow: NSWindow, NSWindowDelegate {
 
   private var miniPlayerRestore: (frame: NSRect, minSize: NSSize)?
 
-  private static let miniPlayerOriginKey = "MornyeMiniPlayerTopLeft"
+  private static let miniPlayerOriginKey = "morphieMiniPlayerTopLeft"
 
-  private static let windowFrameKey = "MornyeWindowFrame"
+  private static let windowFrameKey = "morphieWindowFrame"
 
   /// Keeps the full window's frame for the next launch, also while the mini
   /// player or full screen shows.
@@ -287,7 +287,7 @@ class MainFlutterWindow: NSWindow, NSWindowDelegate {
   }
 
   override func awakeFromNib() {
-    let flutterViewController = MornyeFlutterViewController()
+    let flutterViewController = morphieFlutterViewController()
     self.contentViewController = flutterViewController
     self.setContentSize(NSSize(width: 1280, height: 800))
     // A phone's width, and the height of the player alone.
@@ -305,7 +305,7 @@ class MainFlutterWindow: NSWindow, NSWindowDelegate {
 
     RegisterGeneratedPlugins(registry: flutterViewController)
     FlutterMethodChannel(
-      name: "com.zarz.mornye/audio_route",
+      name: "com.zarz.morphie/audio_route",
       binaryMessenger: flutterViewController.engine.binaryMessenger
     ).setMethodCallHandler { call, reply in
       guard call.method == "read" else { return reply(FlutterMethodNotImplemented) }
@@ -511,7 +511,7 @@ class MainFlutterWindow: NSWindow, NSWindowDelegate {
   /// Window actions for the Flutter drag areas in the title bar row.
   private func registerWindowChannel(_ messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(
-      name: "com.zarz.mornye/window",
+      name: "com.zarz.morphie/window",
       binaryMessenger: messenger
     )
     channel.setMethodCallHandler { [weak self] call, result in

@@ -10,7 +10,7 @@ import 'package:sqflite/sqflite.dart';
 const longTextPieceBytes = 524288;
 
 /// The database encoding used by casts between text and BLOBs, or null
-/// for an unrecognized sample. Mornye's iOS build uses SQLITE_OMIT_UTF16,
+/// for an unrecognized sample. morphie's iOS build uses SQLITE_OMIT_UTF16,
 /// which also removes PRAGMA encoding.
 Future<String?> sqliteTextEncoding(DatabaseExecutor db) async {
   final rows = await db.rawQuery("SELECT hex(CAST('A' AS BLOB)) AS sample");

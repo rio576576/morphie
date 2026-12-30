@@ -4,55 +4,55 @@ import 'dart:io' show Platform;
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/link_pairing/link_pairing_flow.dart';
-import 'package:mornye/screens/link_pairing/link_pairing_session.dart';
-import 'package:mornye/screens/settings/dlna_section.dart';
-import 'package:mornye/screens/settings/link_computer_permissions_page.dart';
-import 'package:mornye/screens/settings/link_pairing_dialogs.dart';
-import 'package:mornye/screens/settings/link_phone_host_section.dart';
-import 'package:mornye/services/code_scanner.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/client/link_client_discovery.dart';
-import 'package:mornye/services/link/client/link_client_pairing.dart';
-import 'package:mornye/services/link/client/link_client_session.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/features/link_auto_keep.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/features/link_phone_options.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_pairing_code.dart';
-import 'package:mornye/services/link/sync/link_app_settings_sync.dart';
-import 'package:mornye/services/link/sync/link_profile_sync.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_runner.dart';
-import 'package:mornye/services/local_network_access.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/link/link_devices_hero.dart';
-import 'package:mornye/widgets/link/link_metadata_update_page.dart';
-import 'package:mornye/widgets/link/link_row_action.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
-import 'package:mornye/widgets/settings_category_row.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_part_scope.dart';
-import 'package:mornye/widgets/settings_previews.dart';
-import 'package:mornye/widgets/settings_previews_files.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/link_pairing/link_pairing_flow.dart';
+import 'package:morphie/screens/link_pairing/link_pairing_session.dart';
+import 'package:morphie/screens/settings/dlna_section.dart';
+import 'package:morphie/screens/settings/link_computer_permissions_page.dart';
+import 'package:morphie/screens/settings/link_pairing_dialogs.dart';
+import 'package:morphie/screens/settings/link_phone_host_section.dart';
+import 'package:morphie/services/code_scanner.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/client/link_client_discovery.dart';
+import 'package:morphie/services/link/client/link_client_pairing.dart';
+import 'package:morphie/services/link/client/link_client_session.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/features/link_auto_keep.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/features/link_phone_options.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_pairing_code.dart';
+import 'package:morphie/services/link/sync/link_app_settings_sync.dart';
+import 'package:morphie/services/link/sync/link_profile_sync.dart';
+import 'package:morphie/services/link/sync/link_sound_sync_runner.dart';
+import 'package:morphie/services/local_network_access.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/link/link_devices_hero.dart';
+import 'package:morphie/widgets/link/link_metadata_update_page.dart';
+import 'package:morphie/widgets/link/link_row_action.dart';
+import 'package:morphie/widgets/link/link_transfers_view.dart';
+import 'package:morphie/widgets/settings_category_row.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_part_scope.dart';
+import 'package:morphie/widgets/settings_previews.dart';
+import 'package:morphie/widgets/settings_previews_files.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
 
 /// The part of the Devices page that Material opens from it.
 enum LinkSettingsSection { sharing }
 
-/// Mornye on your computer: paired computers (or shared phones) with their
+/// morphie on your computer: paired computers (or shared phones) with their
 /// connection and the songs copied with them, what this phone shares with
 /// them, the hosts found on the network, pairing, and sharing this phone
 /// with other phones.
@@ -473,7 +473,7 @@ class _LinkSettingsPageState extends ConsumerState<LinkSettingsPage> {
     final host = publicOrigin?.host ?? Uri.parse(record.address).host;
     return SettingsItem(
       icon: record.isPhone ? Icons.phone_android : Icons.computer,
-      showIconInMornye: true,
+      showIconInmorphie: true,
       iconColor: issue != null && issue != LinkSessionIssue.unreachable
           ? scheme.error
           : connection == LinkConnectionState.connected
@@ -500,7 +500,7 @@ class _LinkSettingsPageState extends ConsumerState<LinkSettingsPage> {
     return SettingsItem(
       key: ValueKey('link-public-address-${record.serverId}'),
       icon: Icons.public,
-      showIconInMornye: true,
+      showIconInmorphie: true,
       title: l10n.linkPublicUrlTitle,
       subtitle: record.publicAddress ?? l10n.linkPublicUrlNotSet,
       onTap: _busy ? null : () => _editPublicAddress(record),
@@ -589,7 +589,7 @@ class _LinkSettingsPageState extends ConsumerState<LinkSettingsPage> {
   Widget _syncLibraryRow() => SettingsItem(
     key: const ValueKey('link-sync-library'),
     icon: Icons.sync,
-    showIconInMornye: true,
+    showIconInmorphie: true,
     title: context.l10n.linkSyncLibraryTitle,
     subtitle: context.l10n.linkSyncLibrarySubtitle,
   );
@@ -666,7 +666,7 @@ class _LinkSettingsPageState extends ConsumerState<LinkSettingsPage> {
   }) => SettingsItem(
     key: ValueKey('link-nearby-${server.serverId}'),
     icon: server.isPhone ? Icons.phone_android : Icons.computer,
-    showIconInMornye: true,
+    showIconInmorphie: true,
     title: server.name,
     subtitle: server.host,
     showDivider: showDivider,
@@ -689,7 +689,7 @@ class _LinkSettingsPageState extends ConsumerState<LinkSettingsPage> {
         SettingsItem(
           key: const ValueKey('link-nearby-none'),
           icon: Icons.wifi,
-          showIconInMornye: true,
+          showIconInmorphie: true,
           title: searching ? l10n.linkSearching : l10n.linkNoneFoundTitle,
           subtitle: l10n.linkNoneFound,
           showDivider: false,
@@ -877,7 +877,7 @@ class _LinkSettingsPageState extends ConsumerState<LinkSettingsPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final state = ref.watch(linkClientControllerProvider);
-    // Material at every size takes the grouped page; Mornye and a TV keep
+    // Material at every size takes the grouped page; morphie and a TV keep
     // the long one.
     if (materialRefreshedLayout(context)) {
       if (widget.section == null) {
@@ -892,7 +892,7 @@ class _LinkSettingsPageState extends ConsumerState<LinkSettingsPage> {
         );
       }
       final sharing = widget.section == LinkSettingsSection.sharing;
-      return MornyeSettingsTheme(
+      return morphieSettingsTheme(
         child: SettingsPageFrame(
           title: sharing ? l10n.linkPartSharing : l10n.linkPageTitle,
           slivers: [
@@ -910,7 +910,7 @@ class _LinkSettingsPageState extends ConsumerState<LinkSettingsPage> {
     final note = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [

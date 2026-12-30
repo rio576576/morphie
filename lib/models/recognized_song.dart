@@ -1,4 +1,4 @@
-import 'package:mornye/models/song_shape.dart';
+import 'package:morphie/models/song_shape.dart';
 
 /// A song the recognition service identified from the microphone.
 ///

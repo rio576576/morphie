@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:html/parser.dart' as html;
-import 'package:mornye/services/podcasts/podcast_models.dart';
+import 'package:morphie/services/podcasts/podcast_models.dart';
 import 'package:xml/xml.dart';
 
 enum PodcastFeedError {

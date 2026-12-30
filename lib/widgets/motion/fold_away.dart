@@ -1,8 +1,8 @@
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/motion/arriving_row.dart'
+import 'package:morphie/widgets/motion/arriving_row.dart'
     show moveListRows, rowRoomMotion;
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// A part a mode puts away and gives back, as the Library's banner and

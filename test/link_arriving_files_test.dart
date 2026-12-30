@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/desktop/link_arriving_files.dart';
+import 'package:morphie/services/link/desktop/link_arriving_files.dart';
 
 import 'support/async_utils.dart' show until;
 

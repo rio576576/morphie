@@ -4,29 +4,29 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/link_pairing/desk/desk_pairing_layout.dart';
-import 'package:mornye/screens/link_pairing/desk/desk_pairing_route.dart';
-import 'package:mornye/screens/link_pairing/desk/desk_pairing_scene.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/screens/onboarding/stage_clock.dart';
-import 'package:mornye/screens/settings/link_desktop_settings_page.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/link_pairing/desk/desk_pairing_layout.dart';
+import 'package:morphie/screens/link_pairing/desk/desk_pairing_route.dart';
+import 'package:morphie/screens/link_pairing/desk/desk_pairing_scene.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/onboarding/stage_clock.dart';
+import 'package:morphie/screens/settings/link_desktop_settings_page.dart'
     show linkHostAddressesProvider;
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/features/link_paired_songs.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/link/desk/desk_devices.dart';
-import 'package:mornye/widgets/link/desk/desk_pairing_qr.dart';
-import 'package:mornye/widgets/link/link_digit_shapes.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/features/link_paired_songs.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/link/desk/desk_devices.dart';
+import 'package:morphie/widgets/link/desk/desk_pairing_qr.dart';
+import 'package:morphie/widgets/link/link_digit_shapes.dart';
 
 part 'desk_pairing_parts.dart';
 
-final _log = AppLogger('MornyeLink');
+final _log = AppLogger('morphieLink');
 
 /// How a code can end before a phone used it.
 enum _Phase { opening, code, expired, attempts, cancelled, failed, connected }

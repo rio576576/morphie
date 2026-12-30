@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:mornye/models/song_shape.dart';
+import 'package:morphie/models/song_shape.dart';
 
 /// Finds the beats in what the microphone hears, as it comes in, and draws a
 /// [SongShape] with them. 16-bit mono PCM at 16 kHz.

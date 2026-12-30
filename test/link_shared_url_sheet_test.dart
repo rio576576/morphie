@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/link/link_actions.dart';
 
 import 'support/link_fakes.dart';
 
@@ -27,7 +27,7 @@ void main() {
   /// stray pop would show.
   Future<FakeLinkClient> pumpSheet(
     WidgetTester tester, {
-    bool mornye = false,
+    bool morphie = false,
     Completer<Object?>? reply,
   }) async {
     final client = FakeLinkClient(
@@ -38,8 +38,8 @@ void main() {
       ProviderScope(
         overrides: [linkPhoneClientProvider.overrideWithValue(client)],
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -74,12 +74,12 @@ void main() {
     }
   }
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
     testWidgets('$style: a shared link downloads on the computer', (
       tester,
     ) async {
-      final client = await pumpSheet(tester, mornye: mornye);
+      final client = await pumpSheet(tester, morphie: morphie);
       expect(open, findsOneWidget);
       await tester.tap(download);
       await tester.pumpAndSettle();
@@ -92,11 +92,11 @@ void main() {
     });
   }
 
-  testWidgets('Mornye: the sheet closes before the computer answers', (
+  testWidgets('morphie: the sheet closes before the computer answers', (
     tester,
   ) async {
     final reply = Completer<Object?>();
-    await pumpSheet(tester, mornye: true, reply: reply);
+    await pumpSheet(tester, morphie: true, reply: reply);
     await tester.tap(download);
     await tester.pumpAndSettle();
     expect(download, findsNothing);

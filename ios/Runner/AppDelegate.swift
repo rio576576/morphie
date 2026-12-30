@@ -7,13 +7,13 @@ import UniformTypeIdentifiers
 @objc class AppDelegate: FlutterAppDelegate {
     // Widget playback intents can launch the process before any scene exists.
     // Keep one headless-capable engine and attach that same player to the UI.
-    lazy var playerEngine = FlutterEngine(name: "mornye-player", project: nil, allowHeadlessExecution: true)
-    private let CHANNEL = "com.zarz.mornye/backend"
-    private let DOWNLOAD_PROGRESS_STREAM_CHANNEL = "com.zarz.mornye/download_progress_stream"
-    private let LIBRARY_SCAN_PROGRESS_STREAM_CHANNEL = "com.zarz.mornye/library_scan_progress_stream"
+    lazy var playerEngine = FlutterEngine(name: "morphie-player", project: nil, allowHeadlessExecution: true)
+    private let CHANNEL = "com.zarz.morphie/backend"
+    private let DOWNLOAD_PROGRESS_STREAM_CHANNEL = "com.zarz.morphie/download_progress_stream"
+    private let LIBRARY_SCAN_PROGRESS_STREAM_CHANNEL = "com.zarz.morphie/library_scan_progress_stream"
     private let LARGE_JSON_RESULT_FILE_KEY = "__json_file"
     private let LARGE_JSON_RESULT_FILE_THRESHOLD_BYTES = 256 * 1024
-    private let streamQueue = DispatchQueue(label: "com.zarz.mornye.progress_stream", qos: .utility)
+    private let streamQueue = DispatchQueue(label: "com.zarz.morphie.progress_stream", qos: .utility)
     private lazy var downloadProgressSubscription = DownloadProgressSubscription(connect: { [weak self] in
         guard let self else { throw NSError(domain: "CoreBackend", code: 1) }
         return try self.coreBackend.openDownloadProgress()
@@ -44,7 +44,7 @@ import UniformTypeIdentifiers
     private var appIconChannel: FlutterMethodChannel?
     private var pendingAudio: [[String]] = []
     private var audioOpenReady = false
-    private let audioOpenQueue = DispatchQueue(label: "com.zarz.mornye.open_audio", qos: .userInitiated)
+    private let audioOpenQueue = DispatchQueue(label: "com.zarz.morphie.open_audio", qos: .userInitiated)
 
     /// Keep imported documents readable after the sender releases its grant.
     func handleAudioOpen(url: URL) -> Bool {
@@ -152,7 +152,7 @@ import UniformTypeIdentifiers
     }
 
     private func configureAppIconChannel(_ messenger: FlutterBinaryMessenger) {
-        let channel = FlutterMethodChannel(name: "com.zarz.mornye/app_icon", binaryMessenger: messenger)
+        let channel = FlutterMethodChannel(name: "com.zarz.morphie/app_icon", binaryMessenger: messenger)
         appIconChannel = channel
         channel.setMethodCallHandler { [weak self] call, result in
             guard let self else { result(nil); return }
@@ -184,7 +184,7 @@ import UniformTypeIdentifiers
     }
 
     private func configureFlutterEngine(_ messenger: FlutterBinaryMessenger, registry: FlutterPluginRegistry) {
-        let audioChannel = FlutterMethodChannel(name: "com.zarz.mornye/open_audio", binaryMessenger: messenger)
+        let audioChannel = FlutterMethodChannel(name: "com.zarz.morphie/open_audio", binaryMessenger: messenger)
         audioOpenChannel = audioChannel
         audioChannel.setMethodCallHandler { [weak self] call, result in
             guard let self else { result(nil); return }
@@ -271,11 +271,11 @@ import UniformTypeIdentifiers
     }
 
     /// Extension return URLs:
-    /// - OAuth: mornye://callback?code=...&state=<one_time_nonce>
-    /// - Signed session: mornye://session-grant?grant=...&state=<one_time_nonce>
+    /// - OAuth: morphie://callback?code=...&state=<one_time_nonce>
+    /// - Signed session: morphie://session-grant?grant=...&state=<one_time_nonce>
     @discardableResult
     func handleExtensionOAuthRedirect(url: URL) -> Bool {
-        if url.scheme == "mornye", url.host == "player" {
+        if url.scheme == "morphie", url.host == "player" {
             Task { _ = await PlayerWidgetBridge.shared.perform("open") }
             return true
         }
@@ -293,9 +293,9 @@ import UniformTypeIdentifiers
                 }
             } catch {
                 if extensionId.isEmpty {
-                    NSLog("Mornye: Rejected invalid or expired extension callback")
+                    NSLog("morphie: Rejected invalid or expired extension callback")
                 } else {
-                    NSLog("Mornye: Extension callback failed (code \((error as NSError).code))")
+                    NSLog("morphie: Extension callback failed (code \((error as NSError).code))")
                 }
             }
         }
@@ -395,7 +395,7 @@ import UniformTypeIdentifiers
             try payload.write(to: url, atomically: true, encoding: .utf8)
             return [LARGE_JSON_RESULT_FILE_KEY: url.path]
         } catch {
-            NSLog("Mornye: failed to spill large bridge JSON result to file: \(error.localizedDescription)")
+            NSLog("morphie: failed to spill large bridge JSON result to file: \(error.localizedDescription)")
             return payload
         }
     }
@@ -538,7 +538,7 @@ import UniformTypeIdentifiers
         case "startWebAuthSession":
             let args = call.arguments as? [String: Any] ?? [:]
             let urlString = (args["url"] as? String) ?? ""
-            let callbackScheme = (args["callback_scheme"] as? String) ?? "mornye"
+            let callbackScheme = (args["callback_scheme"] as? String) ?? "morphie"
             startWebAuthSession(
                 urlString: urlString,
                 callbackScheme: callbackScheme,
@@ -579,7 +579,7 @@ import UniformTypeIdentifiers
             result(false)
             return
         }
-        let scheme = callbackScheme.isEmpty ? "mornye" : callbackScheme
+        let scheme = callbackScheme.isEmpty ? "morphie" : callbackScheme
         let session = ASWebAuthenticationSession(
             url: url,
             callbackURLScheme: scheme
@@ -587,7 +587,7 @@ import UniformTypeIdentifiers
             self?.activeWebAuthSession = nil
             guard let callbackURL = callbackURL else {
                 if let error = error {
-                    NSLog("Mornye: web auth session ended: \(error.localizedDescription)")
+                    NSLog("morphie: web auth session ended: \(error.localizedDescription)")
                 }
                 return
             }
@@ -630,7 +630,7 @@ import UniformTypeIdentifiers
     private func beginBackgroundDownloadTask() {
         if downloadBackgroundTask != .invalid { return }
         downloadBackgroundTask = UIApplication.shared.beginBackgroundTask(
-            withName: "MornyeDownloads"
+            withName: "morphieDownloads"
         ) { [weak self] in
             guard let self else { return }
             guard !self.downloadsContinue else { self.endBackgroundDownloadTask(); return }
@@ -694,7 +694,7 @@ import UniformTypeIdentifiers
 
     private func deferDownloads() {
         guard downloadsActive else { return }
-        NSLog("Mornye: background time for downloads expired")
+        NSLog("morphie: background time for downloads expired")
         // Flutter channel delivery is asynchronous and iOS may suspend
         // us immediately after this callback. Cancel live requests
         // synchronously first; Dart then persists/requeues the items.
@@ -715,9 +715,9 @@ import UniformTypeIdentifiers
     private func beginBackgroundWorkTask(kind: String) {
         guard !kind.isEmpty, backgroundWorkTasks[kind] == nil else { return }
         backgroundWorkTasks[kind] = UIApplication.shared.beginBackgroundTask(
-            withName: "Mornye-\(kind)"
+            withName: "morphie-\(kind)"
         ) { [weak self] in
-            NSLog("Mornye: \(kind) background task expired")
+            NSLog("morphie: \(kind) background task expired")
             if kind == "library_scan" {
                 try? self?.coreBackend.cancelLibraryScan()
             }
@@ -804,7 +804,7 @@ import UniformTypeIdentifiers
 
         case "releaseMemoryUnderPressure":
             try coreBackend.releaseMemoryUnderPressure()
-            NSLog("Mornye: Backend memory pressure release completed")
+            NSLog("morphie: Backend memory pressure release completed")
             return nil
 
 
@@ -884,7 +884,7 @@ import UniformTypeIdentifiers
 
         default:
             throw NSError(
-                domain: "Mornye",
+                domain: "morphie",
                 code: -1,
                 userInfo: [NSLocalizedDescriptionKey: "Method not implemented: \(call.method)"]
             )
@@ -933,7 +933,7 @@ import UniformTypeIdentifiers
 
     private func invalidArgumentsError(_ method: String) -> NSError {
         return NSError(
-            domain: "Mornye",
+            domain: "morphie",
             code: -1,
             userInfo: [NSLocalizedDescriptionKey: "Invalid arguments for \(method)"]
         )
@@ -943,7 +943,7 @@ import UniformTypeIdentifiers
     private func startAccessingIosBookmark(_ bookmarkBase64: String) throws -> [String: String] {
         guard let bookmarkData = Data(base64Encoded: bookmarkBase64) else {
             throw NSError(
-                domain: "Mornye",
+                domain: "morphie",
                 code: -1,
                 userInfo: [NSLocalizedDescriptionKey: "Invalid base64 bookmark data"]
             )
@@ -965,7 +965,7 @@ import UniformTypeIdentifiers
             )
         } catch {
             throw NSError(
-                domain: "Mornye",
+                domain: "morphie",
                 code: -1,
                 userInfo: [NSLocalizedDescriptionKey: "Failed to resolve bookmark: \(error.localizedDescription)"]
             )
@@ -973,7 +973,7 @@ import UniformTypeIdentifiers
 
         guard url.startAccessingSecurityScopedResource() else {
             throw NSError(
-                domain: "Mornye",
+                domain: "morphie",
                 code: -1,
                 userInfo: [NSLocalizedDescriptionKey: "Failed to start accessing security-scoped resource at \(url.path)"]
             )

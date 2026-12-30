@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:path_provider/path_provider.dart';
 
 final openingKeepProvider = Provider<OpeningKeep>((ref) => const OpeningKeep());

@@ -3,18 +3,18 @@ import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/mornye_library_sections.dart'
-    show MornyeLibraryHeaderControls;
-import 'package:mornye/widgets/motion/mark_title_latch.dart';
-import 'package:mornye/widgets/top_bar_frost.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/morphie_library_sections.dart'
+    show morphieLibraryHeaderControls;
+import 'package:morphie/widgets/motion/mark_title_latch.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
 
 /// [header] at rest in a window of [size] at Interface size [scale], over a
 /// root so a page has somewhere to go back to.
@@ -275,10 +275,10 @@ void main() {
       }
     });
 
-    // Its controls once cut a Mornye Library's title to 'Lib...' at 1.3.
+    // Its controls once cut a morphie Library's title to 'Lib...' at 1.3.
     for (final locale in ['en', 'id']) {
       for (final scale in [0.8, 1.0, 1.3]) {
-        testWidgets('a 360 dp Mornye Library root at $scale in $locale shows '
+        testWidgets('a 360 dp morphie Library root at $scale in $locale shows '
             'its whole title beside its controls', (tester) async {
           debugDesktopPlatformOverride = false;
           addTearDown(tester.view.reset);
@@ -290,17 +290,17 @@ void main() {
               title: title,
               titleTrailing: const SizedBox(
                 key: controls,
-                width: MornyeLibraryHeaderControls.width,
+                width: morphieLibraryHeaderControls.width,
                 height: 44,
               ),
-              titleTrailingWidth: MornyeLibraryHeaderControls.width,
+              titleTrailingWidth: morphieLibraryHeaderControls.width,
               alignToContent: true,
             ),
             size: const Size(360, 800),
             band: 24,
             scale: scale,
             pushed: false,
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
           );
           final text = find.text(title);
           expect(
@@ -325,7 +325,7 @@ void main() {
       (412.0, 1.0),
       (360.0, 1.3),
     ]) {
-      testWidgets('a ${width.round()} dp Mornye phone at $scale names a '
+      testWidgets('a ${width.round()} dp morphie phone at $scale names a '
           'paired computer\'s page whole', (tester) async {
         debugDesktopPlatformOverride = false;
         addTearDown(tester.view.reset);
@@ -339,7 +339,7 @@ void main() {
           band: 24,
           scale: scale,
           pushed: true,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
         );
         final text = find.text(title);
         expect(

@@ -176,7 +176,7 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
         ),
       _MetadataOption(
         icon: Icons.person_outline,
-        label: l10n.mornyeGoToArtist,
+        label: l10n.morphieGoToArtist,
         group: _MenuGroup.go,
         kind: MenuKind.artist,
         onTap: () =>
@@ -375,8 +375,8 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
       final l10n = sheetContext.l10n;
       final options = _menuOptions(screenContext, ref, colorScheme, l10n);
 
-      if (sheetContext.isMornye) {
-        final groups = <List<MornyeMenuAction>>[];
+      if (sheetContext.ismorphie) {
+        final groups = <List<morphieMenuAction>>[];
         for (final option in options) {
           if (option.icon == Icons.share_outlined) {
             continue;
@@ -385,8 +385,8 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
             groups.add([]);
           }
           groups.last.add(
-            MornyeMenuAction(
-              icon: mornyeIconFor(option.icon),
+            morphieMenuAction(
+              icon: morphieIconFor(option.icon),
               label: option.label,
               destructive: option.destructive,
               onPressed: () =>
@@ -394,10 +394,10 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
             ),
           );
         }
-        return MornyeContextMenu(
+        return morphieContextMenu(
           quickActions: [
             if (_fileExists) ...[
-              MornyeMenuAction(
+              morphieMenuAction(
                 icon: CupertinoIcons.play_fill,
                 label: l10n.trackMetadataPlay,
                 onPressed: () => _closeOptionsMenuAndRun(
@@ -407,7 +407,7 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
               ),
             ],
             if (!_isNetworkItem)
-              MornyeMenuAction(
+              morphieMenuAction(
                 icon: CupertinoIcons.share_solid,
                 label: l10n.trackMetadataShare,
                 onPressed: () => _closeOptionsMenuAndRun(
@@ -495,8 +495,8 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
       );
     }
 
-    if (screenContext.isMornye) {
-      showMornyeContextMenu<void>(
+    if (screenContext.ismorphie) {
+      showmorphieContextMenu<void>(
         context: screenContext,
         anchor: anchor,
         // The header's More button is a round glass button of its own.
@@ -514,7 +514,7 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
     );
   }
 
-  /// The More items as menu groups of a Mornye computer, a group per divider.
+  /// The More items as menu groups of a morphie computer, a group per divider.
   List<List<ContextMenuAction>> _desktopMenuGroups(
     BuildContext screenContext,
     WidgetRef ref,

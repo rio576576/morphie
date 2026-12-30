@@ -6,39 +6,39 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_context_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/library_mixes.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/services/suggestion_outcomes.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/home_stage/home_stage.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/home_context_provider.dart';
+import 'package:morphie/providers/home_recommendations_provider.dart';
+import 'package:morphie/providers/home_top_picks_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_row_mapper.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/library_mixes.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/music_player_runtime.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/services/suggestion_outcomes.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/home_stage/home_stage.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart'
     show databaseFactoryFfi, sqfliteFfiInit;
@@ -88,7 +88,7 @@ LinkServerRecord _record(String name, {String platform = 'macos'}) =>
 /// Home without extensions, a feed or a played song, in the situation the
 /// arguments describe.
 Widget _home({
-  required bool mornye,
+  required bool morphie,
   bool hiResOutput = false,
   List<LibraryBrowseEntry> hiResAlbums = const [],
   void Function()? onHiResRead,
@@ -157,7 +157,7 @@ Widget _home({
     playbackResumeProvider.overrideWith((ref) async => null),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+    theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: const HomeTab(mode: HomeTabMode.browse),
@@ -391,8 +391,8 @@ void main() {
     });
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('the $style Home shows Hi-Res albums while a DAC plays', (
       tester,
@@ -400,7 +400,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           hiResOutput: true,
           hiResAlbums: [_album(0), _album(1)],
         ),
@@ -418,7 +418,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           hiResAlbums: [_album(0)],
           onHiResRead: () => reads++,
         ),
@@ -435,7 +435,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           linkDevice: (
             name: 'Studio PC',
             count: 1,
@@ -458,7 +458,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           linkDevice: (name: 'Pocket', count: 3, phone: true, hosting: true),
         ),
       );
@@ -470,7 +470,7 @@ void main() {
     testWidgets('the $style Home folds the Link row away as its device '
         'leaves', (tester) async {
       Widget home({required bool linked}) => _home(
-        mornye: mornye,
+        morphie: morphie,
         genres: const ['Rock', 'Jazz'],
         // The row comes before the stage of Top Picks.
         layout: HomeLayout(
@@ -493,7 +493,7 @@ void main() {
       await _open(tester, home(linked: true));
       final row = find.byKey(const ValueKey('home-link-device'));
       final stage = find.byType(HomeStage);
-      final top = mornye ? null : tester.getTopLeft(stage).dy;
+      final top = morphie ? null : tester.getTopLeft(stage).dy;
 
       await tester.pumpWidget(home(linked: false));
       await tester.pump(const Duration(milliseconds: 16));
@@ -523,7 +523,7 @@ void main() {
     testWidgets('the $style Home has no Link row without a device', (
       tester,
     ) async {
-      await _open(tester, _home(mornye: mornye));
+      await _open(tester, _home(morphie: morphie));
       expect(tester.takeException(), isNull);
 
       expect(find.byKey(const ValueKey('home-link-device')), findsNothing);
@@ -536,7 +536,7 @@ void main() {
         await _open(
           tester,
           _home(
-            mornye: mornye,
+            morphie: morphie,
             offline: offline,
             recommended: const [
               Track(
@@ -563,7 +563,7 @@ void main() {
         final matcher = offline ? findsNothing : findsOneWidget;
         expect(find.text('Recommended for you'), matcher);
         expect(find.text('Suggested song'), matcher);
-        // Mornye shows a new release among its Top Picks as well.
+        // morphie shows a new release among its Top Picks as well.
         expect(find.text('New album'), offline ? findsNothing : findsWidgets);
       });
     }
@@ -574,7 +574,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           recommended: const [
             Track(
               id: 'first',
@@ -618,7 +618,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           recommended: [song('Daily song')],
           genres: const ['Rock', 'Jazz', 'Folk'],
           genreSongs: {

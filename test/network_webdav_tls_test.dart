@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/network_certificate.dart';
-import 'package:mornye/services/network_storage_error.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:morphie/services/network_certificate.dart';
+import 'package:morphie/services/network_storage_error.dart';
+import 'package:morphie/services/network_storage_service.dart';
 
 /// Makes the platform's own trust accept the fixture, as it would accept any
 /// certificate of a public authority. A context without roots keeps its own.

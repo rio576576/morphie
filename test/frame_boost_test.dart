@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/services/frame_boost.dart';
+import 'package:morphie/services/frame_boost.dart';
 
 class _Session implements HintSession {
   final calls = <String>[];

@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.zarz.mornye">
+    package="com.zarz.morphie">
 
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
@@ -41,7 +41,7 @@
 
     <application
         android:label="Morphie"
-        android:name=".MornyeApplication"
+        android:name=".morphieApplication"
         android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/tv_banner"
         android:allowBackup="false"
@@ -53,7 +53,7 @@
         android:localeConfig="@xml/locale_config">
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="com.zarz.mornye.MornyeCastOptionsProvider" />
+            android:value="com.zarz.morphie.morphieCastOptionsProvider" />
         <!-- Outside the stable channel Flutter turns this on by itself. It moves
              every frame to another swapchain, which misses frames at 120 Hz. -->
         <meta-data
@@ -91,7 +91,7 @@
         <!-- The app's activity; its code is MainActivity. The launcher entries
              are the aliases below it, so the person can pick the icon. -->
         <activity
-            android:name=".MornyeActivity"
+            android:name=".morphieActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:theme="@style/LaunchTheme"
@@ -170,26 +170,26 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="mornye" android:host="search" />
+                <data android:scheme="morphie" android:host="search" />
             </intent-filter>
             <!-- Extension OAuth (PKCE) redirect with host-generated one-time state. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="mornye" android:host="callback" />
+                <data android:scheme="morphie" android:host="callback" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="mornye" android:host="spotify-callback" />
+                <data android:scheme="morphie" android:host="spotify-callback" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="mornye" android:host="session-grant" />
+                <data android:scheme="morphie" android:host="session-grant" />
             </intent-filter>
         </activity>
 
@@ -197,7 +197,7 @@
              entry keeps the name home screens saved before icons could change. -->
         <activity-alias
             android:name=".MainActivity"
-            android:targetActivity=".MornyeActivity"
+            android:targetActivity=".morphieActivity"
             android:exported="true">
             <meta-data
                 android:name="io.flutter.embedding.android.NormalTheme"
@@ -210,7 +210,7 @@
         </activity-alias>
         <activity-alias
             android:name=".AppIconGreen"
-            android:targetActivity=".MornyeActivity"
+            android:targetActivity=".morphieActivity"
             android:icon="@mipmap/app_icon_green"
             android:enabled="false"
             android:exported="true">
@@ -224,7 +224,7 @@
         </activity-alias>
         <activity-alias
             android:name=".AppIconPurple"
-            android:targetActivity=".MornyeActivity"
+            android:targetActivity=".morphieActivity"
             android:icon="@mipmap/app_icon_purple"
             android:enabled="false"
             android:exported="true">
@@ -238,7 +238,7 @@
         </activity-alias>
         <activity-alias
             android:name=".AppIconBlue"
-            android:targetActivity=".MornyeActivity"
+            android:targetActivity=".morphieActivity"
             android:icon="@mipmap/app_icon_blue"
             android:enabled="false"
             android:exported="true">
@@ -252,7 +252,7 @@
         </activity-alias>
         <activity-alias
             android:name=".AppIconRed"
-            android:targetActivity=".MornyeActivity"
+            android:targetActivity=".morphieActivity"
             android:icon="@mipmap/app_icon_red"
             android:enabled="false"
             android:exported="true">
@@ -266,7 +266,7 @@
         </activity-alias>
         <activity-alias
             android:name=".AppIconOrange"
-            android:targetActivity=".MornyeActivity"
+            android:targetActivity=".morphieActivity"
             android:icon="@mipmap/app_icon_orange"
             android:enabled="false"
             android:exported="true">
@@ -280,7 +280,7 @@
         </activity-alias>
         <activity-alias
             android:name=".AppIconPink"
-            android:targetActivity=".MornyeActivity"
+            android:targetActivity=".morphieActivity"
             android:icon="@mipmap/app_icon_pink"
             android:enabled="false"
             android:exported="true">
@@ -294,7 +294,7 @@
         </activity-alias>
         <activity-alias
             android:name=".AppIconInk"
-            android:targetActivity=".MornyeActivity"
+            android:targetActivity=".morphieActivity"
             android:icon="@mipmap/app_icon_ink"
             android:enabled="false"
             android:exported="true">
@@ -308,7 +308,7 @@
         </activity-alias>
         <activity-alias
             android:name=".AppIconWhite"
-            android:targetActivity=".MornyeActivity"
+            android:targetActivity=".morphieActivity"
             android:icon="@mipmap/app_icon_white"
             android:enabled="false"
             android:exported="true">
@@ -322,7 +322,7 @@
         </activity-alias>
         <activity-alias
             android:name=".AppIconHoliday"
-            android:targetActivity=".MornyeActivity"
+            android:targetActivity=".morphieActivity"
             android:icon="@mipmap/app_icon_holiday"
             android:enabled="false"
             android:exported="true">

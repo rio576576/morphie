@@ -1,4 +1,4 @@
-name: mornye
+name: morphie
 description: Morphie, extension-driven music metadata and downloads for mobile devices
 publish_to: "none"
 version: 5.6.1+185
@@ -28,8 +28,8 @@ dependencies:
   # v11 removes legacy Android readers, breaking users who skip the v10 migration.
   # Keep the compatibility release until old encrypted installs can be migrated.
   flutter_secure_storage: 10.3.4
-  mornye_discord:
-    path: third_party/mornye_discord
+  morphie_discord:
+    path: third_party/morphie_discord
   path_provider: ^2.1.7
   # Windows known-folder lookup for the default desktop Music folder.
   path_provider_windows: ^2.3.1
@@ -59,8 +59,8 @@ dependencies:
   flutter_cache_manager: ^3.6.0
   liquid_glass_widgets: 1.32.1
   cupertino_icons: ^2.0.0
-  mornye_symbols:
-    path: third_party/mornye_symbols
+  morphie_symbols:
+    path: third_party/morphie_symbols
   volume_controller: ^3.7.1
 
   # Material Expressive 3 / Dynamic Color
@@ -202,7 +202,7 @@ flutter_launcher_icons:
     image_path: "icon_macos.png"
   windows:
     generate: true
-    image_path: "assets/brand/logo/png/mornye-badge@1x.png"
+    image_path: "assets/brand/logo/png/morphie-badge@1x.png"
     icon_size: 256
 
 flutter:
@@ -212,15 +212,15 @@ flutter:
   generate: false
 
   shaders:
-    - assets/shaders/mornye_banner_silk.frag
-    - assets/shaders/mornye_motion_glass.frag
-    - assets/shaders/mornye_selection_mask.frag
+    - assets/shaders/morphie_banner_silk.frag
+    - assets/shaders/morphie_motion_glass.frag
+    - assets/shaders/morphie_selection_mask.frag
 
   assets:
     - LICENSE
     - COPYING
     - assets/images/
-    - assets/brand/logo/png/mornye-lockup-horizontal-white@1x.png
+    - assets/brand/logo/png/morphie-lockup-horizontal-white@1x.png
     - assets/fonts/Inter-LICENSE.txt
     - assets/fonts/GoogleSansFlex-LICENSE.txt
     - assets/licenses/usb.txt

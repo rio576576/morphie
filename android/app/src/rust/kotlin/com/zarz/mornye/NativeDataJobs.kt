@@ -1,8 +1,8 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
-import com.mornye.backend.CancellationDomain
-import com.mornye.backend.CancellationRegistry
-import com.mornye.backend.RequestLease
+import com.morphie.backend.CancellationDomain
+import com.morphie.backend.CancellationRegistry
+import com.morphie.backend.RequestLease
 import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject
@@ -53,7 +53,7 @@ internal fun MainActivity.runNativeDataJobPlatform(arguments: Any?, lease: Reque
         operation != "library_scan_incremental"
     ) {
         check(!lease.isCancelled()) { "Native data job cancelled" }
-        return bridgeJsonResult(com.mornye.backend.runNativeDataJob(raw, bytes, lease))
+        return bridgeJsonResult(com.morphie.backend.runNativeDataJob(raw, bytes, lease))
     }
     val request = JSONObject(raw)
     var spilledDelta: File? = null

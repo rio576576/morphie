@@ -5,11 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/playlist_sources.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/services/library_collections_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/playlist_sources.dart';
 
 const _tree =
     'content://com.android.externalstorage.documents/tree/primary%3AMusic';

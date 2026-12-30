@@ -4,20 +4,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/settings/link_pairing_dialogs.dart';
-import 'package:mornye/screens/settings/link_settings_page.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/features/link_phone_options.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/link/link_devices_hero.dart';
-import 'package:mornye/widgets/settings_category_row.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews_files.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/settings/link_pairing_dialogs.dart';
+import 'package:morphie/screens/settings/link_settings_page.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/features/link_phone_options.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/link/link_devices_hero.dart';
+import 'package:morphie/widgets/settings_category_row.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews_files.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/link_client_fakes.dart';
@@ -44,7 +44,7 @@ Future<void> _frames(WidgetTester tester) async {
 
 Future<(LinkClientHarness, ProviderContainer)> _pump(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   Size size = _phone,
   double scale = 1,
 }) async {
@@ -57,7 +57,7 @@ Future<(LinkClientHarness, ProviderContainer)> _pump(
     ProviderScope(
       overrides: harness.overrides,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         // Interface size, as the app applies it.
@@ -245,8 +245,8 @@ void main() {
     });
   }
 
-  testWidgets('Mornye keeps the page as it was', (tester) async {
-    final (harness, container) = await _pump(tester, mornye: true);
+  testWidgets('morphie keeps the page as it was', (tester) async {
+    final (harness, container) = await _pump(tester, morphie: true);
     await _pairAndConnect(tester, harness, container);
     expect(find.text(_l10n.linkPageDescription), findsOneWidget);
     expect(find.byType(LinkDevicesPreview), findsNothing);

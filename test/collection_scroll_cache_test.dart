@@ -1,8 +1,8 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/card_entrance.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
+import 'package:morphie/routes/card_entrance.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
 
 void main() {
   testWidgets('a page gets its scroll cache back in steps once it is in', (

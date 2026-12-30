@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.Notification
 import android.app.PendingIntent
@@ -115,7 +115,7 @@ internal fun Context.mainActivityContentIntent(): PendingIntent =
     PendingIntent.getActivity(
         this,
         0,
-        Intent(this, MornyeActivity::class.java),
+        Intent(this, morphieActivity::class.java),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
@@ -133,8 +133,8 @@ internal fun Context.noticeIntent(link: String, button: String = ""): PendingInt
     PendingIntent.getActivity(
         this,
         "$link $button".hashCode(),
-        Intent("com.zarz.mornye.action.NOTICE")
-            .setClass(this, MornyeActivity::class.java)
+        Intent("com.zarz.morphie.action.NOTICE")
+            .setClass(this, morphieActivity::class.java)
             .putExtra(AppActionBridge.EXTRA_NOTICE, link)
             .putExtra(AppActionBridge.EXTRA_BUTTON, button)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),

@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/home_first/home_first_flow.dart';
-import 'package:mornye/screens/home_first/home_first_parts.dart';
-import 'package:mornye/screens/home_first/home_first_scope.dart';
-import 'package:mornye/screens/home_first/home_places.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/expressive_actions.dart';
-import 'package:mornye/widgets/motion/rolling_count_text.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/home_first/home_first_flow.dart';
+import 'package:morphie/screens/home_first/home_first_parts.dart';
+import 'package:morphie/screens/home_first/home_first_scope.dart';
+import 'package:morphie/screens/home_first/home_places.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/expressive_actions.dart';
+import 'package:morphie/widgets/motion/rolling_count_text.dart';
 
 /// The first Home of a phone or a tablet.
 class HomeFirstView extends HomeFirstWidget {

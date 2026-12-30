@@ -4,17 +4,17 @@ import 'package:flutter/gestures.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/metadata_barcode.dart';
-import 'package:mornye/widgets/metadata_text_field.dart';
-import 'package:mornye/widgets/mornye_metadata_row.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/metadata_barcode.dart';
+import 'package:morphie/widgets/metadata_text_field.dart';
+import 'package:morphie/widgets/morphie_metadata_row.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 Widget _app(ThemeData theme, Widget home) => ProviderScope(
   child: MaterialApp(
@@ -54,16 +54,16 @@ Future<void> _pumpPage(
 }
 
 void main() {
-  testWidgets('Mornye on a computer lists the facts as labeled rows on the '
+  testWidgets('morphie on a computer lists the facts as labeled rows on the '
       'window', (tester) async {
     await _pumpPage(
       tester,
       desktop: true,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: morphieTheme.build(Brightness.dark),
     );
 
     expect(find.byType(DesktopInfoSection), findsWidgets);
-    expect(find.byType(MornyeMetadataRow), findsNothing);
+    expect(find.byType(morphieMetadataRow), findsNothing);
 
     final heading = tester.widget<Text>(find.text('Metadata'));
     expect(heading.style?.fontSize, 15);
@@ -90,7 +90,7 @@ void main() {
     );
 
     // No card fill behind the rows.
-    final fill = MornyeTheme.controlFill(tester.element(label));
+    final fill = morphieTheme.controlFill(tester.element(label));
     expect(
       find.ancestor(
         of: label,
@@ -107,21 +107,21 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('Mornye on a phone keeps its stacked rows in cards', (
+  testWidgets('morphie on a phone keeps its stacked rows in cards', (
     tester,
   ) async {
     await _pumpPage(
       tester,
       desktop: false,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: morphieTheme.build(Brightness.dark),
       size: const Size(800, 1600),
     );
 
     expect(find.byType(DesktopInfoSection), findsNothing);
     expect(find.byType(DesktopInfoRow), findsNothing);
-    expect(find.byType(MornyeMetadataRow), findsWidgets);
+    expect(find.byType(morphieMetadataRow), findsWidgets);
     final label = find.text('Track name');
-    final fill = MornyeTheme.controlFill(tester.element(label));
+    final fill = morphieTheme.controlFill(tester.element(label));
     expect(
       find.ancestor(
         of: label,
@@ -182,7 +182,7 @@ void main() {
       addTearDown(() => debugDesktopPlatformOverride = null);
       final controller = TextEditingController(text: 'Night Drive');
       addTearDown(controller.dispose);
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = morphieTheme.build(Brightness.dark);
       await tester.pumpWidget(
         _app(
           theme,
@@ -290,15 +290,15 @@ void main() {
     );
     await gesture.up();
     await tester.pumpAndSettle();
-    // Mornye keeps the ink alone.
-    final mornye = await pump(MornyeTheme.build(Brightness.dark), boxed: false);
-    expect(mornye.onHighlightChanged, isNull);
+    // morphie keeps the ink alone.
+    final morphie = await pump(morphieTheme.build(Brightness.dark), boxed: false);
+    expect(morphie.onHighlightChanged, isNull);
   });
 
   testWidgets('a compact barcode shows only its plate', (tester) async {
     await tester.pumpWidget(
       _app(
-        MornyeTheme.build(Brightness.dark),
+        morphieTheme.build(Brightness.dark),
         const Scaffold(
           body: MetadataBarcode(
             value: '0123456789012',

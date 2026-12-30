@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -23,7 +23,7 @@ internal object OutsideNotices {
     /** What Dart asks for (OutsideBridge there), also while no page is open. */
     fun attach(context: Context, engine: FlutterEngine) {
         val app = context.applicationContext
-        MethodChannel(engine.dartExecutor.binaryMessenger, "com.zarz.mornye/outside").setMethodCallHandler { call, result ->
+        MethodChannel(engine.dartExecutor.binaryMessenger, "com.zarz.morphie/outside").setMethodCallHandler { call, result ->
             val values = call.arguments as? Map<*, *>
             when (call.method) {
                 "look" -> OutsideLook.save(app, values.orEmpty())
@@ -44,7 +44,7 @@ internal object OutsideNotices {
 
     /** The look every notification of the app starts from. */
     fun builder(context: Context, channel: String): NotificationCompat.Builder = NotificationCompat.Builder(context, channel)
-        .setSmallIcon(R.drawable.ic_notification_mornye)
+        .setSmallIcon(R.drawable.ic_notification_morphie)
         .setColor(OutsideArt.BRAND)
 
     /**
@@ -165,6 +165,6 @@ internal object OutsideNotices {
         "music" -> R.drawable.ic_widget_music
         "done" -> R.drawable.ic_widget_done
         "pause" -> R.drawable.ic_widget_pause
-        else -> R.drawable.ic_notification_mornye
+        else -> R.drawable.ic_notification_morphie
     }
 }

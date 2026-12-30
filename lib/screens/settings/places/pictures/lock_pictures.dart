@@ -3,15 +3,15 @@ import 'dart:ui' as ui;
 
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/models/lock_player_state.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_canvas.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_words.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/lock_player/lock_player_cover.dart';
-import 'package:mornye/widgets/lock_player/lock_player_layout.dart';
-import 'package:mornye/widgets/lock_player/lock_player_scene.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/models/lock_player_state.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_canvas.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_words.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/lock_player/lock_player_cover.dart';
+import 'package:morphie/widgets/lock_player/lock_player_layout.dart';
+import 'package:morphie/widgets/lock_player/lock_player_scene.dart';
 
 /// The looks of the lock screen player beside each other, the chosen one
 /// larger. On a computer they are the page it shows while nobody uses it.

@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/services/music_player_service.dart' show queueEndReached;
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/motion/queue_end_nudge.dart';
+import 'package:morphie/services/music_player_service.dart' show queueEndReached;
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/motion/queue_end_nudge.dart';
 
 void main() {
   final ticks = <Object?>[];

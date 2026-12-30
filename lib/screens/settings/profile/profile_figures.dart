@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/providers/profile_overview_provider.dart';
+import 'package:morphie/providers/profile_overview_provider.dart';
 
 /// The ways the ring around the picture tells about its listener.
 enum ProfileFace { day, week, month, genres, decades, sound }

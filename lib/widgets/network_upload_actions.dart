@@ -2,25 +2,25 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/network_offline_provider.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/network_storage_screen.dart';
-import 'package:mornye/services/network_library_upload.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/network_offline_actions.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/network_offline_provider.dart';
+import 'package:morphie/providers/network_upload_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/network_storage_screen.dart';
+import 'package:morphie/services/network_library_upload.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/network_offline_actions.dart'
     show NetworkProgressPrompt;
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart'
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart'
     show showPictureSheet;
-import 'package:mornye/widgets/sheet_pages.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 /// Whether "Upload to network storage" applies to [items]: some are files on
 /// this device and a saved connection accepts uploads. [connections] is the

@@ -1,22 +1,22 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart' show AdaptiveUiScaler;
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/animation_utils.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart' show AdaptiveUiScaler;
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/animation_utils.dart'
     show AnimatedSelectionCheckbox;
-import 'package:mornye/widgets/motion/selection_shift.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/motion/selection_shift.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 /// Two rows whose selection mode follows the returned flag.
 Future<ValueNotifier<bool>> _pumpRows(
   WidgetTester tester, {
   Size size = const Size(400, 800),
-  bool mornye = false,
+  bool morphie = false,
   bool reducedMotion = false,
   MaterialMotionTier tier = MaterialMotionTier.flagship,
   TextDirection direction = TextDirection.ltr,
@@ -30,7 +30,7 @@ Future<ValueNotifier<bool>> _pumpRows(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         // With an [interfaceSize] the app is laid out in a scaled window.
@@ -257,8 +257,8 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  for (final (label, mornye, tv, reduced) in [
-    ('Mornye', true, false, false),
+  for (final (label, morphie, tv, reduced) in [
+    ('morphie', true, false, false),
     ('TV', false, true, false),
     ('reduced motion', false, false, true),
   ]) {
@@ -268,7 +268,7 @@ void main() {
       final selecting = await _pumpRows(
         tester,
         size: tv ? const Size(960, 540) : const Size(400, 800),
-        mornye: mornye,
+        morphie: morphie,
         reducedMotion: reduced,
       );
       final before = _titleStart(tester, 0);

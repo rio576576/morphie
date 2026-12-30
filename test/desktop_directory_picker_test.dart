@@ -1,6 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/utils/desktop_folders.dart';
+import 'package:morphie/utils/desktop_folders.dart';
 
 class _Picker extends FilePickerPlatform {
   _Picker(this.result, {this.rejectInitialDirectory = false});
@@ -39,8 +39,8 @@ void main() {
   }
 
   test('returns the picked folder as the same plain path', () async {
-    usePicker('/Users/someone/Music/Mornye');
-    expect(await pickDesktopDirectoryPath(), '/Users/someone/Music/Mornye');
+    usePicker('/Users/someone/Music/morphie');
+    expect(await pickDesktopDirectoryPath(), '/Users/someone/Music/morphie');
   });
 
   test('keeps spaces and non-ASCII names', () async {

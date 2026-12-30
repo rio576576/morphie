@@ -8,18 +8,18 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/control_surface.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/control_surface.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart'
     show DesktopScopeCapsule;
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// A single tonal selection inside a sheet, without a second glass layer.
@@ -188,7 +188,7 @@ class AppChoiceChip extends StatelessWidget {
         ),
       );
     }
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       final icon =
           leading ?? (this.icon == null ? null : symbolIconWidget(this.icon!));
       final content = count == null && !recommended
@@ -284,8 +284,8 @@ class AppChoiceChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(24),
           color: selected
               ? scheme.primary.withValues(alpha: 0.12)
-              : MornyeTheme.controlFill(context),
-          disabledColor: MornyeTheme.controlFill(context, enabled: false),
+              : morphieTheme.controlFill(context),
+          disabledColor: morphieTheme.controlFill(context, enabled: false),
           onPressed: onSelected == null ? null : () => onSelected!(!selected),
           child: DefaultTextStyle(
             style: Theme.of(context).textTheme.bodyMedium!.copyWith(
@@ -671,7 +671,7 @@ class _RefreshedChipState extends State<_RefreshedChip>
 /// [child], as the bottom bar's pill does: one chosen fill moves from the
 /// old chip to the new one, stretching on its way, and each label crosses
 /// as it passes. Between chips on different lines of a wrap, and under
-/// reduced motion, the chips cross-fade in place as they do alone; Mornye
+/// reduced motion, the chips cross-fade in place as they do alone; morphie
 /// and TV are unchanged.
 ///
 /// Put it directly around the `Wrap` or `Row` that holds the chips, inside

@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/link/link_permission_texts.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/link/link_permission_texts.dart';
 
 /// How long the same refusal from the same phone stays quiet after it was
 /// shown, so a computer starting to play does not repeat it.

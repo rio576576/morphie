@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/files_settings_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/files_settings_page.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
 
 void main() {
-  for (final mornye in [false, true]) {
-    testWidgets('Files scrolls its last row above floating chrome ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Files scrolls its last row above floating chrome ($morphie)', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({});
@@ -28,8 +28,8 @@ void main() {
         ProviderScope(
           overrides: [settingsProvider.overrideWith(FixedSettingsNotifier.new)],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -52,7 +52,7 @@ void main() {
                 ],
               ),
             ),
-            home: const MornyeSettingsTheme(child: FilesSettingsPage()),
+            home: const morphieSettingsTheme(child: FilesSettingsPage()),
           ),
         ),
       );
@@ -80,7 +80,7 @@ void main() {
       );
       scroll.position.jumpTo(scroll.position.maxScrollExtent);
       await tester.pumpAndSettle();
-      if (mornye) {
+      if (morphie) {
         // The filters fold out at the end of the page.
         final filters = find.byWidgetPredicate(
           (widget) =>
@@ -99,7 +99,7 @@ void main() {
         (widget) =>
             widget is SettingsSwitchItem &&
             widget.title ==
-                (mornye
+                (morphie
                     ? 'Filter Contributing Artists'
                     : 'Remove Empty Folders'),
       );

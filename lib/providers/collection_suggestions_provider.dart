@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/collection_suggestions.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/services/collection_suggestions.dart';
+import 'package:morphie/services/platform_bridge.dart';
 
 /// Suggestions for the collection [key] (`playlist:<id>`, `album:<id>`...)
 /// in refresh [round], from its [tracks] (most important first). Equal by

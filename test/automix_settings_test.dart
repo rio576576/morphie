@@ -2,17 +2,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/widgets/automix_settings.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/automix_options.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/widgets/automix_settings.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 void main() {
   testWidgets(
@@ -157,9 +157,9 @@ void main() {
     expect(item().enabled, isFalse);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'effect picker follows app theme and saves selection ($mornye)',
+      'effect picker follows app theme and saves selection ($morphie)',
       (tester) async {
         SharedPreferences.setMockInitialValues({});
         tester.view.physicalSize = const Size(350, 600);
@@ -177,15 +177,15 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(
+              theme: morphie
+                  ? morphieTheme.build(
                       Brightness.dark,
-                      accent: MornyeAccent.blue,
+                      accent: morphieAccent.blue,
                     )
                   : AppTheme.light(seedColor: Colors.blue),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
-              home: const MornyeSettingsTheme(
+              home: const morphieSettingsTheme(
                 child: Scaffold(
                   body: SingleChildScrollView(child: AutoMixSettings()),
                 ),
@@ -199,12 +199,12 @@ void main() {
         expect(find.byType(AppBottomSheet), findsOneWidget);
         expect(find.byType(AppSheetOption), findsNWidgets(6));
         final context = tester.element(find.byType(AppBottomSheet));
-        expect(context.isMornye, mornye);
+        expect(context.ismorphie, morphie);
         final selected = tester
             .widgetList<AppSheetOption>(find.byType(AppSheetOption))
             .singleWhere((option) => option.selected == true);
         expect((selected.title as Text).data, 'Auto');
-        if (mornye) {
+        if (morphie) {
           expect(
             (selected.trailing! as Icon).color,
             Theme.of(context).colorScheme.primary,
@@ -219,7 +219,7 @@ void main() {
         await tester.tap(custom);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 16));
-        if (!mornye) {
+        if (!morphie) {
           // Material checks the pick before its sheet closes.
           expect(find.byType(AppBottomSheet), findsOneWidget);
           expect(

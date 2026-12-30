@@ -4,11 +4,11 @@ import 'dart:typed_data';
 
 import 'package:dart_smb2/dart_smb2.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/network_audio_analysis_input.dart';
-import 'package:mornye/services/network_library_scanner.dart';
-import 'package:mornye/services/network_playback_cache.dart';
-import 'package:mornye/services/network_smb_client.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:morphie/services/network_audio_analysis_input.dart';
+import 'package:morphie/services/network_library_scanner.dart';
+import 'package:morphie/services/network_playback_cache.dart';
+import 'package:morphie/services/network_smb_client.dart';
+import 'package:morphie/services/network_storage_service.dart';
 
 final _date = DateTime.utc(2026);
 

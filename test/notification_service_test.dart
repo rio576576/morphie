@@ -3,10 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/verification_notification.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/services/verification_notification.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -77,8 +77,8 @@ void main() {
     final initialization =
         methodCalls.firstWhere((call) => call.method == 'initialize').arguments
             as Map<Object?, Object?>;
-    expect(initialization['defaultIcon'], '@drawable/ic_notification_mornye');
-    expect(androidDetails['icon'], '@drawable/ic_notification_mornye');
+    expect(initialization['defaultIcon'], '@drawable/ic_notification_morphie');
+    expect(androidDetails['icon'], '@drawable/ic_notification_morphie');
 
     expect(
       NotificationService.verificationRequiredId,
@@ -199,7 +199,7 @@ void main() {
     )['short'];
     expect(short(12, 25), '12/25');
     expect(short(0, 1), '78%');
-    expect(service.activityLabels['waiting'], 'Buka Mornye untuk melanjutkan');
+    expect(service.activityLabels['waiting'], 'Buka morphie untuk melanjutkan');
   });
 
   test(

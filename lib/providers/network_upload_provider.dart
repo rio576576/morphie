@@ -1,16 +1,16 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/supported_locales.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/network_offline_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/batch_work.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/network_library_upload.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:morphie/l10n/supported_locales.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/network_offline_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/batch_work.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/services/network_library_upload.dart';
+import 'package:morphie/services/network_storage_service.dart';
 
 /// The saved connections that accept uploads. Invalidate it after a
 /// connection is added, edited or removed.

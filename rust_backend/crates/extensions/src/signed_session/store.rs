@@ -161,7 +161,7 @@ impl RecordStore {
             &self.config.platform,
         ))
         .expect("string tuple");
-        let slot = mornye_core::lower_hex(&Sha256::digest(binding));
+        let slot = morphie_core::lower_hex(&Sha256::digest(binding));
         self.path.set_file_name(format!("device-{slot}.enc"));
         let key = master.derive(&slot, "v2-provider-session");
         self.device = Some((install_id.to_owned(), key));

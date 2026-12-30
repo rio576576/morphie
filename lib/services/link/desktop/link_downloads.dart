@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/platform_bridge.dart';
 
 /// The tracks a shared link names, and the playlist they came from.
 typedef LinkResolvedLink = ({List<Track> tracks, String? playlistName});

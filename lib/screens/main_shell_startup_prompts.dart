@@ -209,7 +209,7 @@ extension _MainShellStartupPrompts on _MainShellState {
       (context) => openSettingsPart(
         context,
         part,
-        page: (_) => MornyeSettingsTheme(child: settingsPartPage(part)),
+        page: (_) => morphieSettingsTheme(child: settingsPartPage(part)),
       ),
     );
     return {

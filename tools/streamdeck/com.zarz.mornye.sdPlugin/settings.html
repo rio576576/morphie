@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>Mornye player control</title>
+<title>morphie player control</title>
 <style>
   body { color-scheme: dark; color: #ddd; background: #2d2d2d; font: 13px system-ui; margin: 12px; }
   label { display: block; margin: 12px 0 6px; }
@@ -26,8 +26,8 @@
   <option value="shuffle">Toggle shuffle</option>
   <option value="repeat">Cycle repeat mode</option>
 </select>
-<p>In Mornye, open Settings › Keyboard Shortcuts. Enable Local player API and copy the access token.</p>
-<label for="token">Access token for all Mornye buttons</label>
+<p>In morphie, open Settings › Keyboard Shortcuts. Enable Local player API and copy the access token.</p>
+<label for="token">Access token for all morphie buttons</label>
 <input type="password" id="token" autocomplete="off" placeholder="Paste token">
 <button id="save">Save token</button>
 <button id="forget">Forget token</button>
@@ -53,7 +53,7 @@
     document.querySelector('#save').onclick = () => {
       const token = input.value.trim();
       if (/^[A-Za-z0-9_-]{43}=$/.test(token)) save(token);
-      else status.textContent = 'Paste the complete token copied from Mornye.';
+      else status.textContent = 'Paste the complete token copied from morphie.';
     };
     document.querySelector('#forget').onclick = () => save('');
   }

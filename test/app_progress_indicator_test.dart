@@ -5,11 +5,11 @@ import 'package:flutter/semantics.dart' show SemanticsRole;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
 
 class _Progress extends ValueNotifier<double> {
   _Progress(super.value);
@@ -97,16 +97,16 @@ void main() {
     expect(next.observed, isFalse);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('animated progress keeps the flat fallback '
-        '(Mornye: $mornye, reduced motion: ${!mornye})', (tester) async {
+        '(morphie: $morphie, reduced motion: ${!morphie})', (tester) async {
       final progress = ValueNotifier<double>(0.2);
       addTearDown(progress.dispose);
       await tester.pumpWidget(
         MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
           home: MediaQuery(
-            data: MediaQueryData(disableAnimations: !mornye),
+            data: MediaQueryData(disableAnimations: !morphie),
             child: Center(
               child: AppProgressIndicator.circular(valueListenable: progress),
             ),

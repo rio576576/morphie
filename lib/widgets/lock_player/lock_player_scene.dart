@@ -2,10 +2,10 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/models/lock_player_state.dart';
-import 'package:mornye/widgets/lock_player/lock_player_cover.dart';
-import 'package:mornye/widgets/lock_player/lock_player_layout.dart';
-import 'package:mornye_symbols/symbols.dart';
+import 'package:morphie/models/lock_player_state.dart';
+import 'package:morphie/widgets/lock_player/lock_player_cover.dart';
+import 'package:morphie/widgets/lock_player/lock_player_layout.dart';
+import 'package:morphie_symbols/symbols.dart';
 
 double _mix(double a, double b, double t) => a + (b - a) * t;
 double _part(double t, double from, double to) =>

@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.SearchManager
 import android.content.BroadcastReceiver
@@ -26,7 +26,7 @@ import kotlin.time.Duration.Companion.seconds
  * buttons of progress notifications.
  */
 internal object AppActionBridge : FlutterEngine.EngineLifecycleListener {
-    const val EXTRA_ACTION = "com.zarz.mornye.extra.APP_ACTION"
+    const val EXTRA_ACTION = "com.zarz.morphie.extra.APP_ACTION"
 
     /** Ids of AppAction in Dart, in the order the icon's menu shows them. */
     val ids = listOf("shuffle", "loved", "recognize", "search")
@@ -35,8 +35,8 @@ internal object AppActionBridge : FlutterEngine.EngineLifecycleListener {
     const val PAGE_DOWNLOADS = "downloads"
 
     /** A tapped notice: a NotificationLink in Dart, and the button if it was one. */
-    const val EXTRA_NOTICE = "com.zarz.mornye.extra.NOTICE"
-    const val EXTRA_BUTTON = "com.zarz.mornye.extra.BUTTON"
+    const val EXTRA_NOTICE = "com.zarz.morphie.extra.NOTICE"
+    const val EXTRA_BUTTON = "com.zarz.morphie.extra.BUTTON"
 
     private val main = Handler(Looper.getMainLooper())
     private var engine: FlutterEngine? = null
@@ -56,7 +56,7 @@ internal object AppActionBridge : FlutterEngine.EngineLifecycleListener {
             playerReady.value = false
         }
         val app = context.applicationContext
-        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.zarz.mornye/app_actions").also {
+        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.zarz.morphie/app_actions").also {
             it.setMethodCallHandler { call, result ->
                 when (call.method) {
                     "ready" -> {
@@ -226,14 +226,14 @@ class WorkControlReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val ACTION_PAUSE = "com.zarz.mornye.action.DOWNLOADS_PAUSE"
-        const val ACTION_RESUME = "com.zarz.mornye.action.DOWNLOADS_RESUME"
-        const val ACTION_CANCEL = "com.zarz.mornye.action.DOWNLOADS_CANCEL"
-        const val ACTION_CANCEL_WORK = "com.zarz.mornye.action.CANCEL_WORK"
+        const val ACTION_PAUSE = "com.zarz.morphie.action.DOWNLOADS_PAUSE"
+        const val ACTION_RESUME = "com.zarz.morphie.action.DOWNLOADS_RESUME"
+        const val ACTION_CANCEL = "com.zarz.morphie.action.DOWNLOADS_CANCEL"
+        const val ACTION_CANCEL_WORK = "com.zarz.morphie.action.CANCEL_WORK"
         const val EXTRA_KIND = "kind"
 
         /** A button that settles a notice without opening the app. */
-        const val ACTION_NOTICE = "com.zarz.mornye.action.NOTICE_BUTTON"
+        const val ACTION_NOTICE = "com.zarz.morphie.action.NOTICE_BUTTON"
         const val EXTRA_ID = "id"
     }
 }

@@ -7,53 +7,53 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/home_pin.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_context_provider.dart';
-import 'package:mornye/providers/home_first_provider.dart';
-import 'package:mornye/providers/home_pins_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/home_unfinished_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_first/home_first_flow.dart';
-import 'package:mornye/screens/home_first/home_first_scope.dart';
-import 'package:mornye/screens/home_first/home_places.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/library_mixes.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_now_playing.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/desktop/keyboard_focus_ring.dart';
-import 'package:mornye/widgets/desktop/library_drop_target.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/home_pin.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/home_context_provider.dart';
+import 'package:morphie/providers/home_first_provider.dart';
+import 'package:morphie/providers/home_pins_provider.dart';
+import 'package:morphie/providers/home_recommendations_provider.dart';
+import 'package:morphie/providers/home_top_picks_provider.dart';
+import 'package:morphie/providers/home_unfinished_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/screens/home_first/home_first_flow.dart';
+import 'package:morphie/screens/home_first/home_first_scope.dart';
+import 'package:morphie/screens/home_first/home_places.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/library_mixes.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/user_profile_store.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart';
+import 'package:morphie/widgets/desktop/desktop_now_playing.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_shortcuts.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/desktop/keyboard_focus_ring.dart';
+import 'package:morphie/widgets/desktop/library_drop_target.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fixed_settings.dart';
@@ -135,7 +135,7 @@ class DeskFirstHome {
     bool searches = false,
     bool still = false,
     bool playerOn = true,
-    bool mornye = false,
+    bool morphie = false,
     bool desktop = true,
     ValueNotifier<bool>? visible,
     HomeFirstRun run = HomeFirstRun.none,
@@ -269,8 +269,8 @@ class DeskFirstHome {
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: mornye
-              ? MornyeTheme.build(brightness)
+          theme: morphie
+              ? morphieTheme.build(brightness)
               : brightness == Brightness.light
               ? AppTheme.light()
               : AppTheme.dark(),

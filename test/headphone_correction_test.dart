@@ -6,14 +6,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/headphone_correction.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/providers/lyrics_output_offset_provider.dart';
-import 'package:mornye/services/headphones/autoeq_directory.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/services/media_kit_audio_filters.dart';
-import 'package:mornye/services/playback_equalizer.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/models/headphone_correction.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/providers/lyrics_output_offset_provider.dart';
+import 'package:morphie/services/headphones/autoeq_directory.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/services/media_kit_audio_filters.dart';
+import 'package:morphie/services/playback_equalizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _list = '''

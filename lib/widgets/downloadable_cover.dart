@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/cover_download_service.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/cover_download_service.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
 
 /// Adds the app-wide long-press-to-save behavior to a remote cover image.
 ///

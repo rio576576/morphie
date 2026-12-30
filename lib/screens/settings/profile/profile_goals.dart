@@ -3,13 +3,13 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/settings/profile/profile_figures.dart';
-import 'package:mornye/screens/settings/profile/profile_labels.dart';
-import 'package:mornye/screens/settings/profile/profile_motion.dart';
-import 'package:mornye/screens/settings/profile_share_screen.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/settings/profile/profile_figures.dart';
+import 'package:morphie/screens/settings/profile/profile_labels.dart';
+import 'package:morphie/screens/settings/profile/profile_motion.dart';
+import 'package:morphie/screens/settings/profile_share_screen.dart'
     show profileDuration;
 
 /// Six shapes that fill up toward the next round number. A tap turns one

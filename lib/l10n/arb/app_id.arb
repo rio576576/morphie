@@ -1780,7 +1780,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "Harap pilih file .mornye-ext",
+  "snackbarSelectExtFile": "Harap pilih file .morphie-ext",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -2986,7 +2986,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "Pasang file .mornye-ext untuk menambahkan provider baru",
+  "extensionsNoExtensionsSubtitle": "Pasang file .morphie-ext untuk menambahkan provider baru",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -4565,8 +4565,8 @@
   "@playbackOffWhileExclusiveOutput": {
     "description": "Playback setting subtitle line: why AutoMix is greyed out while desktop exclusive output is on"
   },
-  "playbackNotUsedByMornyeStyle": "Tidak dipakai di gaya Morphie.",
-  "@playbackNotUsedByMornyeStyle": {
+  "playbackNotUsedBymorphieStyle": "Tidak dipakai di gaya Morphie.",
+  "@playbackNotUsedBymorphieStyle": {
     "description": "Playback setting subtitle line: why a Material-only player option is greyed out in the Morphie style"
   },
   "metadataProviderOrderInfo": "Provider ditanya sesuai urutan ini, dari atas ke bawah.",
@@ -5917,7 +5917,7 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "Folder bawaan",
-  "storageAutomaticDownloadFolder": "Menyimpan di folder Download/Mornye, atau di data aplikasi",
+  "storageAutomaticDownloadFolder": "Menyimpan di folder Download/morphie, atau di data aplikasi",
   "storageSafRecommended": "Pilih folder (Disarankan)",
   "storageDownloadFolderHint": "Begitu pemilih folder Android terbuka, buka folder Download dan pilih Morphie. Jika belum ada, buat folder baru, lalu ketuk Gunakan folder ini untuk memberi akses.",
   "downloadFolderAccessLostTitle": "Akses folder download hilang",
@@ -9997,10 +9997,10 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "Telusuri",
+  "morphieSearch": "Telusuri",
   "searchMovedHint": "Pencarian sekarang ada di sini",
   "librarySearchShowMore": "Tampilkan lebih banyak",
-  "mornyeContinuePlaying": "Lanjut Memutar",
+  "morphieContinuePlaying": "Lanjut Memutar",
   "metadataCopyAll": "Salin semua metadata",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -10013,17 +10013,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "Favorit",
-  "mornyeGoToArtist": "Ke Artis",
+  "morphieFavorite": "Favorit",
+  "morphieGoToArtist": "Ke Artis",
   "artistInYourLibrary": "Di Koleksi kamu",
   "artistOnline": "Online",
   "artistOnlineHint": "Cari semua album dan lagu",
   "artistOnlineSavedHint": "Halaman seperti terakhir kamu lihat",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "Terfavorit",
-  "@mornyeFavorited": {
+  "morphieFavorited": "Terfavorit",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "Padukan musik dengan pencocokan bit dan penyesuaian tempo. Menggunakan crossfade bila beat tidak dapat dicocokkan.",
@@ -11864,7 +11864,7 @@
   "desktopCloseHint": "Gunakan ikon di tray atau bilah menu untuk membuka kembali atau menutup Morphie.",
   "desktopCloseWhileActive": "Lanjutkan pemutaran atau unduhan",
   "desktopCloseAlways": "Selalu berjalan di latar belakang",
-  "desktopShowMornye": "Tampilkan Morphie",
+  "desktopShowmorphie": "Tampilkan Morphie",
   "desktopWindowed": "Berjendela",
   "desktopWindowFullscreen": "Layar penuh",
   "desktopWindowBorderless": "Tanpa bingkai",
@@ -13079,7 +13079,7 @@
   "extensionVerificationRequestedBy": "Diminta oleh {extension}",
   "settingsFormLabel": "{label}:",
   "trackOptionCopyLink": "Salin tautan {service}",
-  "mornyeGetInfo": "Lihat Info",
+  "morphieGetInfo": "Lihat Info",
   "gaplessPlayback": "Pemutaran tanpa jeda",
   "playbackSound": "Suara",
   "playbackLoudness": "Kenyaringan",

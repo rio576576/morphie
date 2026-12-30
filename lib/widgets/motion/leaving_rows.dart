@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/motion/arriving_row.dart' show rowRoomMotion;
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/motion/arriving_row.dart' show rowRoomMotion;
 
 /// Keeps the rows that just left a list on screen while they close up, so
 /// the rows after them slide into the room instead of jumping: the leaving

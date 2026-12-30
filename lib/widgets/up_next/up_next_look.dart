@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/settings_group.dart' show settingsGroupColor;
+import 'package:morphie/widgets/settings_group.dart' show settingsGroupColor;
 
 /// The colours of Up next, taken from the cover that plays. They move to
 /// the next song's by themselves.

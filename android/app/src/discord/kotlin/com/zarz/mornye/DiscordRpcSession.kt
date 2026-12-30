@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.os.Handler
 import android.os.Looper
@@ -99,7 +99,7 @@ internal class DiscordRpcSession(
         // across reconnects, and never run a rejected RPC on the calling thread.
         val worker = ThreadPoolExecutor(
             1, 1, 30L, TimeUnit.SECONDS, ArrayBlockingQueue(16),
-            { task -> Thread(task, "Mornye-Discord-RPC") },
+            { task -> Thread(task, "morphie-Discord-RPC") },
         ).apply { allowCoreThreadTimeOut(true) }
     }
 }

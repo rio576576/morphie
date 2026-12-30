@@ -4,18 +4,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/cross_extension_share_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/cross_extension_share_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/error_card.dart' show EmptyState;
 
 void main() {
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
 
   Future<void> pump(WidgetTester tester, {required bool desktop}) async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -41,7 +41,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(
@@ -59,7 +59,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('a Mornye computer lists services as small ruled rows', (
+  testWidgets('a morphie computer lists services as small ruled rows', (
     tester,
   ) async {
     await pump(tester, desktop: true);

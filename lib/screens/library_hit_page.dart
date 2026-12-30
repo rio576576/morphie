@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/library_artist_screen.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/outside_page.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
+import 'package:morphie/screens/downloaded_album_screen.dart';
+import 'package:morphie/screens/library_artist_screen.dart';
+import 'package:morphie/screens/library_tracks_folder_screen.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/screens/outside_page.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
 
 /// The page of an album, artist or playlist found in the Library.
 Widget libraryHitPage(LibrarySearchHit hit) => switch (hit.kind) {

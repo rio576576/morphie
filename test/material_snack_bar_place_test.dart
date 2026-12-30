@@ -1,23 +1,23 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart' show AdaptiveUiScaler;
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart'
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart' show AdaptiveUiScaler;
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart'
     show ExpressiveNavigationRail, FloatingChrome, FloatingChromeFrame;
-import 'package:mornye/widgets/mornye_chrome.dart' show MornyeGlassPanel;
-import 'package:mornye/widgets/motion/eased_place.dart';
+import 'package:morphie/widgets/morphie_chrome.dart' show morphieGlassPanel;
+import 'package:morphie/widgets/motion/eased_place.dart';
 
 /// A shell whose bottom chrome takes its room at once, as the floating mini
 /// player does when it comes and goes. A tablet's shell gives the chrome's
 /// [frame].
 Future<ValueNotifier<double>> _pumpShell(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   Size size = const Size(393, 851),
   bool reduceMotion = false,
   ({double start, double maxWidth})? frame,
@@ -43,7 +43,7 @@ Future<ValueNotifier<double>> _pumpShell(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         // With an [interfaceSize] the app is laid out in a scaled window.
         builder: (context, child) => interfaceSize == null
             ? messenger(context, child!)
@@ -231,14 +231,14 @@ void main() {
     });
   }
 
-  testWidgets('a computer keeps the Mornye message over its pane', (
+  testWidgets('a computer keeps the morphie message over its pane', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
     await _pumpShell(
       tester,
-      mornye: true,
+      morphie: true,
       size: const Size(1280, 820),
       frame: (start: 208, maxWidth: 700 + 2 * FloatingChrome.sideMargin),
     );
@@ -246,7 +246,7 @@ void main() {
       find
           .ancestor(
             of: find.text('Saved'),
-            matching: find.byType(MornyeGlassPanel),
+            matching: find.byType(morphieGlassPanel),
           )
           .first,
     );
@@ -265,14 +265,14 @@ void main() {
     expect(message.right, moreOrLessEquals(393 - FloatingChrome.sideMargin));
   });
 
-  for (final (label, mornye, tv, size) in [
-    ('Mornye phone', true, false, const Size(393, 851)),
+  for (final (label, morphie, tv, size) in [
+    ('morphie phone', true, false, const Size(393, 851)),
     ('TV', false, true, const Size(960, 540)),
   ]) {
     testWidgets('a $label message keeps the plain message', (tester) async {
       debugAndroidTvOverride = tv;
       addTearDown(() => debugAndroidTvOverride = null);
-      final chrome = await _pumpShell(tester, mornye: mornye, size: size);
+      final chrome = await _pumpShell(tester, morphie: morphie, size: size);
       expect(find.byType(EasedPlace), findsNothing);
       final before = _messageBottom(tester);
       chrome.value = 152;

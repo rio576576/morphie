@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
 
 /// Where one song is drawn and how large: as the whole player, the playing
 /// card, a row that waits or a small cover among the played ones. Any two

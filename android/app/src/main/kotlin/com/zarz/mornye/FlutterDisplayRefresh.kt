@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.Activity
 import android.hardware.display.DisplayManager
@@ -61,7 +61,7 @@ internal class FlutterDisplayRefresh(private val activity: Activity) : DisplayMa
             ViewUtils.calculateMaximumDisplayMetrics(activity, active)
             publishedRate = rate
         } catch (error: RuntimeException) {
-            Log.w("Mornye", "Could not update Flutter display metrics", error)
+            Log.w("morphie", "Could not update Flutter display metrics", error)
         }
     }
 }

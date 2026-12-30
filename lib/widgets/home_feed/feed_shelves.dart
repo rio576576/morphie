@@ -1,16 +1,16 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/home_feed/feed_art.dart';
-import 'package:mornye/widgets/home_feed/feed_host.dart';
-import 'package:mornye/widgets/home_feed/feed_plan.dart';
-import 'package:mornye/widgets/home_feed/feed_songs.dart' show feedTypeLabel;
-import 'package:mornye/widgets/home_feed/feed_tone.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/home_feed/feed_art.dart';
+import 'package:morphie/widgets/home_feed/feed_host.dart';
+import 'package:morphie/widgets/home_feed/feed_plan.dart';
+import 'package:morphie/widgets/home_feed/feed_songs.dart' show feedTypeLabel;
+import 'package:morphie/widgets/home_feed/feed_tone.dart';
 
 double _scaled(BuildContext context, double size) =>
     MediaQuery.textScalerOf(context).scale(size);

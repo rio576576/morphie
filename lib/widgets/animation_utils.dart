@@ -9,26 +9,26 @@ import 'package:flutter/rendering.dart'
         RenderAbstractViewport,
         RenderProxyBox;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/card_entrance.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_hero/album_carousel.dart';
-import 'package:mornye/widgets/collection_hero/album_row.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/repainting_shader_mask.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/routes/card_entrance.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/collection_hero/album_carousel.dart';
+import 'package:morphie/widgets/collection_hero/album_row.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/repainting_shader_mask.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 /// Wraps a child in a staggered fade-in + slide-up animation.
 ///
@@ -84,7 +84,7 @@ class StaggeredListItem extends StatelessWidget {
         : _wideAnimatedItems;
     if (!animate ||
         index >= rows ||
-        context.isMornye ||
+        context.ismorphie ||
         MediaQuery.disableAnimationsOf(context)) {
       return child;
     }
@@ -548,7 +548,7 @@ class SkeletonBox extends StatelessWidget {
 class TrackListSkeleton extends StatelessWidget {
   final int itemCount;
 
-  /// Mornye only; Material loading screens show the real header.
+  /// morphie only; Material loading screens show the real header.
   final bool showCoverHeader;
 
   /// The Material rows start below a collection header, as on a playlist
@@ -567,8 +567,8 @@ class TrackListSkeleton extends StatelessWidget {
     if (isDesktopPlatform) {
       return _DesktopTrackListSkeleton(itemCount: itemCount, showArtwork: true);
     }
-    if (context.isMornye) {
-      return _MornyeTrackSkeletonRun(
+    if (context.ismorphie) {
+      return _morphieTrackSkeletonRun(
         itemCount: itemCount,
         numbered: false,
         showCoverHeader: showCoverHeader,
@@ -755,7 +755,7 @@ class AlbumTrackListSkeleton extends StatelessWidget {
   final bool showArtistLine;
   final bool showDuration;
 
-  /// Mornye only; Material loading screens show the real header.
+  /// morphie only; Material loading screens show the real header.
   final bool showCoverHeader;
 
   const AlbumTrackListSkeleton({
@@ -772,14 +772,14 @@ class AlbumTrackListSkeleton extends StatelessWidget {
     if (isDesktopPlatform) {
       return _DesktopTrackListSkeleton(
         itemCount: itemCount,
-        albumLayout: context.isMornye,
+        albumLayout: context.ismorphie,
         showArtistLine: showArtistLine,
         showQuality: showQuality,
         showDuration: showDuration,
       );
     }
-    if (context.isMornye) {
-      return _MornyeTrackSkeletonRun(
+    if (context.ismorphie) {
+      return _morphieTrackSkeletonRun(
         itemCount: itemCount,
         numbered: true,
         showCoverHeader: showCoverHeader,
@@ -799,7 +799,7 @@ class AlbumTrackListSkeleton extends StatelessWidget {
 }
 
 /// Uses the loaded desktop table's columns and row density. The collection
-/// header is already visible above these rows, including in the Mornye style.
+/// header is already visible above these rows, including in the morphie style.
 class _DesktopTrackListSkeleton extends StatelessWidget {
   const _DesktopTrackListSkeleton({
     required this.itemCount,
@@ -994,7 +994,7 @@ class _DesktopTrackListSkeleton extends StatelessWidget {
       ),
     );
     final rows = [for (var index = 0; index < itemCount; index++) row(index)];
-    if (!context.isMornye && !albumLayout) {
+    if (!context.ismorphie && !albumLayout) {
       // A Material table's rows sit on the loaded table's surfaces, inset
       // in the pane; the surfaces themselves do not shimmer.
       final fill = settingsGroupColor(context);
@@ -1061,7 +1061,7 @@ class _DesktopTrackListSkeleton extends StatelessWidget {
   }
 }
 
-/// Mirrors Mornye's collection header: full-width square artwork and a
+/// Mirrors morphie's collection header: full-width square artwork and a
 /// compact primary action between two circular controls. Material loading
 /// screens show the real [AlbumDetailHeader] instead.
 class _CollectionHeaderSkeleton extends StatelessWidget {
@@ -1170,12 +1170,12 @@ class CollectionHeaderSkeletonRows {
   /// cover at the same height.
   static Widget title(BuildContext context) {
     // A Material phone or tablet sets the real title in headlineSmall.
-    final headline = isDesktopPlatform || context.isMornye
+    final headline = isDesktopPlatform || context.ismorphie
         ? null
         : Theme.of(context).textTheme.headlineSmall;
     final fontSize = isDesktopPlatform
-        ? (context.isMornye ? 26.0 : 28.0)
-        : (context.isMornye ? 22.0 : headline?.fontSize ?? 24.0);
+        ? (context.ismorphie ? 26.0 : 28.0)
+        : (context.ismorphie ? 22.0 : headline?.fontSize ?? 24.0);
     final size = MediaQuery.textScalerOf(context).scale(fontSize);
     return SizedBox(
       height: (size * (headline?.height ?? 1.2)).roundToDouble(),
@@ -1233,21 +1233,21 @@ class CollectionHeaderSkeletonRows {
 
   static Widget actions(BuildContext context) {
     if (isDesktopPlatform && HeroScope.placeOf(context) == null) {
-      final target = context.isMornye ? 36.0 : 40.0;
+      final target = context.ismorphie ? 36.0 : 40.0;
       return ShimmerLoading(
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          spacing: context.isMornye ? 10 : 8,
+          spacing: context.ismorphie ? 10 : 8,
           children: [
-            if (context.isMornye)
+            if (context.ismorphie)
               SkeletonBox(
                 width: target,
                 height: target,
                 borderRadius: target / 2,
               ),
             SkeletonBox(
-              width: context.isMornye ? 130 : 112,
-              height: context.isMornye ? 36 : 40,
+              width: context.ismorphie ? 130 : 112,
+              height: context.ismorphie ? 36 : 40,
               borderRadius: 20,
             ),
             SkeletonBox(
@@ -1255,7 +1255,7 @@ class CollectionHeaderSkeletonRows {
               height: target,
               borderRadius: target / 2,
             ),
-            if (!context.isMornye)
+            if (!context.ismorphie)
               SkeletonBox(
                 width: target,
                 height: target,
@@ -1343,7 +1343,7 @@ class ArtistScreenSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return ShimmerLoading(
         child: SingleChildScrollView(
           child: Column(
@@ -1432,7 +1432,7 @@ class ArtistScreenSkeleton extends StatelessWidget {
                   child: SkeletonBox(width: 110, height: 24, borderRadius: 4),
                 ),
                 for (var index = 0; index < _popularCount; index++)
-                  _MornyeTrackSkeleton(numbered: false, index: index),
+                  _morphieTrackSkeleton(numbered: false, index: index),
               ],
               const Padding(
                 padding: EdgeInsets.fromLTRB(20, 24, 20, 12),
@@ -1737,8 +1737,8 @@ class _ArtistAlbumShelfSkeleton extends StatelessWidget {
   }
 }
 
-class _MornyeTrackSkeletonRun extends StatelessWidget {
-  const _MornyeTrackSkeletonRun({
+class _morphieTrackSkeletonRun extends StatelessWidget {
+  const _morphieTrackSkeletonRun({
     required this.itemCount,
     required this.numbered,
     required this.showCoverHeader,
@@ -1754,7 +1754,7 @@ class _MornyeTrackSkeletonRun extends StatelessWidget {
       children: [
         if (showCoverHeader) _CollectionHeaderSkeleton(showSubtitle: numbered),
         for (var index = 0; index < itemCount; index++)
-          _MornyeTrackSkeleton(
+          _morphieTrackSkeleton(
             numbered: numbered,
             index: index,
             showPreview: true,
@@ -1777,8 +1777,8 @@ class _MornyeTrackSkeletonRun extends StatelessWidget {
   }
 }
 
-class _MornyeTrackSkeleton extends StatelessWidget {
-  const _MornyeTrackSkeleton({
+class _morphieTrackSkeleton extends StatelessWidget {
+  const _morphieTrackSkeleton({
     required this.numbered,
     required this.index,
     this.showPreview = false,
@@ -1946,7 +1946,7 @@ class HomeSearchSkeleton extends StatelessWidget {
         ],
         HomeSearchSkeletonLayout.overview => [
           _headerSkeleton(context, 60, first: true),
-          if (context.isMornye)
+          if (context.ismorphie)
             const _TopResultsSkeleton()
           else
             const _CoverShelfSkeleton(round: false),
@@ -1969,7 +1969,7 @@ class HomeSearchSkeleton extends StatelessWidget {
     bool wide = false,
   }) {
     // A computer's 15 pt headings, on their edge, with no trailing action.
-    if (searchMornyeDesktop(context)) {
+    if (searchmorphieDesktop(context)) {
       final edge = searchCoverEdge(context);
       return Padding(
         padding: EdgeInsetsDirectional.fromSTEB(edge, 27, edge, 17),
@@ -1981,7 +1981,7 @@ class HomeSearchSkeleton extends StatelessWidget {
         ),
       );
     }
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final inset = wideListInset(context);
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -1990,7 +1990,7 @@ class HomeSearchSkeleton extends StatelessWidget {
             constraints.maxWidth - 2 * inset >= searchCoverLayoutMinWidth;
         return Padding(
           padding:
-              (mornye
+              (morphie
                       ? const EdgeInsetsDirectional.fromSTEB(20, 16, 24, 10)
                       : EdgeInsetsDirectional.fromSTEB(
                           materialRefreshedLayout(context) ? 24 : 16,
@@ -2004,8 +2004,8 @@ class HomeSearchSkeleton extends StatelessWidget {
               height: !first
                   ? null
                   : toolsAbove
-                  ? (mornye ? 28 : 42)
-                  : (mornye ? 44 : 48),
+                  ? (morphie ? 28 : 42)
+                  : (morphie ? 44 : 48),
               child: Row(
                 children: [
                   SkeletonBox(width: width, height: 16, borderRadius: 4),
@@ -2031,11 +2031,11 @@ class HomeSearchSkeleton extends StatelessWidget {
     bool first = false,
     bool wide = false,
   }) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final colorScheme = Theme.of(context).colorScheme;
     final inset = wideListInset(context);
     // A computer's result rows sit flat on the page, in columns.
-    if (searchMornyeDesktop(context)) {
+    if (searchmorphieDesktop(context)) {
       final edge = searchCoverEdge(context);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2070,7 +2070,7 @@ class HomeSearchSkeleton extends StatelessWidget {
     final rows = List.generate(itemCount, (index) {
       return Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: mornye ? 12 : 16,
+          horizontal: morphie ? 12 : 16,
           vertical: context.tokens.trackRowPaddingV,
         ),
         child: Row(
@@ -2095,22 +2095,22 @@ class HomeSearchSkeleton extends StatelessWidget {
                 ],
               ),
             ),
-            if (!mornye)
+            if (!morphie)
               const SkeletonBox(width: 10, height: 16, borderRadius: 4),
           ],
         ),
       );
     });
-    // Material uses the result groups' own container tier; Mornye's glass
+    // Material uses the result groups' own container tier; morphie's glass
     // results keep a faint neutral wash.
-    final groupColor = mornye
+    final groupColor = morphie
         ? colorScheme.surfaceContainerHighest.withValues(alpha: 0.3)
         : colorScheme.surfaceContainer;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _headerSkeleton(context, headerWidth, first: first),
-        if (mornye)
+        if (morphie)
           Container(
             margin: EdgeInsets.symmetric(horizontal: 16 + inset),
             decoration: BoxDecoration(
@@ -2252,7 +2252,7 @@ class _CoverCellSkeleton extends StatelessWidget {
         SkeletonBox(
           width: extent,
           height: extent,
-          borderRadius: round ? extent / 2 : (context.isMornye ? 8 : 12),
+          borderRadius: round ? extent / 2 : (context.ismorphie ? 8 : 12),
         ),
         const SizedBox(height: 8),
         SkeletonBox(
@@ -2364,7 +2364,7 @@ class _CoverShelfSkeleton extends StatelessWidget {
   }
 }
 
-/// Flat search result rows on a Mornye computer while the search loads: a
+/// Flat search result rows on a morphie computer while the search loads: a
 /// 34 pt cover and two lines over a rule, in [columns].
 class _DesktopRowsSkeleton extends StatelessWidget {
   const _DesktopRowsSkeleton({required this.columns, required this.rows});
@@ -2436,7 +2436,7 @@ class _DesktopRowsSkeleton extends StatelessWidget {
   }
 }
 
-/// Mornye's mixed result preview cards while the search loads.
+/// morphie's mixed result preview cards while the search loads.
 class _TopResultsSkeleton extends StatelessWidget {
   const _TopResultsSkeleton();
 
@@ -2447,7 +2447,7 @@ class _TopResultsSkeleton extends StatelessWidget {
       context,
     ).colorScheme.onSurface.withValues(alpha: 0.08);
     // A computer's picks are flat rows, so their placeholders are too.
-    if (searchMornyeDesktop(context)) {
+    if (searchmorphieDesktop(context)) {
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: edge),
         child: LayoutBuilder(
@@ -2783,7 +2783,7 @@ class AnimatedSelectionCheckbox extends StatelessWidget {
 ///
 /// The bump is a push on a spring at rest at scale 1: it rises to about
 /// 1.15 and settles back, on Material's fast spatial spring (which dips
-/// slightly below 1 on the way) or on Mornye's fast spring (which does
+/// slightly below 1 on the way) or on morphie's fast spring (which does
 /// not). A count that grows again mid-bump pushes from the scale and speed
 /// on screen instead of starting over. Reduced motion shows the new count
 /// without one.
@@ -2806,7 +2806,7 @@ class _AnimatedBadgeState extends State<AnimatedBadge>
 
   /// The push of each style's spring, by Animation speed: a slower spring
   /// reaches the same height on a gentler push.
-  static final _pushes = <(bool mornye, double timeScale), double>{};
+  static final _pushes = <(bool morphie, double timeScale), double>{};
 
   /// The speed, in scale units a second, at which a push from rest on
   /// [spring] peaks at [AnimatedBadge.bumpHeight].
@@ -2837,11 +2837,11 @@ class _AnimatedBadgeState extends State<AnimatedBadge>
     super.didUpdateWidget(oldWidget);
     if (widget.count > _previousCount &&
         !MediaQuery.disableAnimationsOf(context)) {
-      final mornye = context.isMornye;
-      final spring = mornye
-          ? MornyeMotion.fastSpring
+      final morphie = context.ismorphie;
+      final spring = morphie
+          ? morphieMotion.fastSpring
           : MotionPace.spring(_materialSpring);
-      final push = _pushes[(mornye, MotionPace.timeScale)] ??= _pushFor(spring);
+      final push = _pushes[(morphie, MotionPace.timeScale)] ??= _pushFor(spring);
       // A badge already rising faster than a push keeps its speed.
       _controller.animateWith(
         SpringSimulation(

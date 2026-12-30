@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:morphie/services/audio_analysis_jobs.dart';
+import 'package:morphie/services/ffmpeg_support.dart';
+import 'package:morphie/services/platform_bridge.dart';
 
 /// A timeout requests cancellation. Only session completion releases the PCM.
 Future<({int id, Future<bool> completed})> startPcmWindow(

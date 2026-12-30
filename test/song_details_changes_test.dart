@@ -5,14 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/song_details/fact_run.dart';
-import 'package:mornye/widgets/song_details/song_words.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/source_metadata_events.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/song_details/fact_run.dart';
+import 'package:morphie/widgets/song_details/song_words.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _frame = Duration(milliseconds: 20);
@@ -34,7 +34,7 @@ LocalLibraryItem _song(String id, String title) => LocalLibraryItem(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -82,7 +82,7 @@ void main() {
 
   Future<void> show(
     WidgetTester tester, {
-    bool mornye = false,
+    bool morphie = false,
     Size size = const Size(412, 3200),
   }) async {
     tester.view
@@ -92,7 +92,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: TrackMetadataScreen(
@@ -177,12 +177,12 @@ void main() {
     expect(copy.hitTestable(), findsOneWidget);
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
     testWidgets('an edited song keeps its facts until they are read ($style)', (
       tester,
     ) async {
-      await show(tester, mornye: mornye);
+      await show(tester, morphie: morphie);
       await settle(tester);
 
       tags[first.filePath] = {'bpm': 120};
@@ -207,7 +207,7 @@ void main() {
     tester,
   ) async {
     slow = Completer();
-    await show(tester, mornye: true);
+    await show(tester, morphie: true);
     for (var i = 0; i < 20; i++) {
       expect(find.text('Load Lyrics'), findsNothing);
       await tester.pump(_frame);
@@ -220,7 +220,7 @@ void main() {
   testWidgets('the page that leaves still shows the song before', (
     tester,
   ) async {
-    await show(tester, mornye: true);
+    await show(tester, morphie: true);
     await settle(tester);
     await turn(tester);
     await tester.pump(_frame);

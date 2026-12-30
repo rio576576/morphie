@@ -2,7 +2,7 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/gestures.dart' show PointerExitEvent, PointerHoverEvent;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
 
 /// How near a page's end edge the pointer brings its scrollbar out.
 const double computerScrollbarReach = 24;

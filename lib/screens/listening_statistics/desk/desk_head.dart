@@ -3,21 +3,21 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/services/listening_chart.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/listening_rewind_screen.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/services/listening_chart.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart'
     show desktopShortcutLabel;
-import 'package:mornye/widgets/desktop/desktop_selection.dart'
+import 'package:morphie/widgets/desktop/desktop_selection.dart'
     show isContextMenuKey;
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/settings_group.dart' show settingsGroupColor;
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/settings_group.dart' show settingsGroupColor;
 
 const _still = AppMotionSpec(Duration.zero, Curves.linear);
 

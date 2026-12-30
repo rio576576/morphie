@@ -6,14 +6,14 @@ import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:media_kit/media_kit.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/output_tuning.dart';
-import 'package:mornye/services/media_kit_audio_filters.dart';
-import 'package:mornye/services/music_playback_deck.dart'
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/models/output_tuning.dart';
+import 'package:morphie/services/media_kit_audio_filters.dart';
+import 'package:morphie/services/music_playback_deck.dart'
     show UsbDsdUnavailable;
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('MediaKitDeck');
 
@@ -112,7 +112,7 @@ class MediaKitEngine implements MpvEngine, MpvPlaylistEngine {
       // media_kit caches streams on disk, which fails where the cache folder
       // is not writable and reports a load error. Memory is enough for audio.
       setProperty('cache-on-disk', 'no'),
-      // Mornye reads sidecar lyrics itself. A failed mpv subtitle autoload
+      // morphie reads sidecar lyrics itself. A failed mpv subtitle autoload
       // must not turn an otherwise playable song into a source error.
       setProperty('sub-auto', 'no'),
       // Music playback needs scheduling headroom rather than the shortest
@@ -796,7 +796,7 @@ class MediaKitPlaybackDeck implements PlaybackDeck, QueuedPlaybackDeck {
       // including the filter probes of _probeFilters.
       if (_isRejectedFilterValue(error)) return;
       _log.w('mpv ${error.prefix}: ${error.text}');
-      if (error.text.contains('mornye_tempo')) {
+      if (error.text.contains('morphie_tempo')) {
         // The speed a shift through scaletempo set needs that filter; play
         // the unshifted speed instead and keep this chain from returning.
         _rejectedSpec = _appliedSpec;
@@ -1414,7 +1414,7 @@ class MediaKitPlaybackDeck implements PlaybackDeck, QueuedPlaybackDeck {
   /// first deck probes once while it has no source.
   Future<void> _probeFilters() => _probe ??= () async {
     for (final name in MpvAudioFilterChain.optionalFilters) {
-      if (await _engine.setProperty('af', '@mornye_probe:lavfi-$name') < 0) {
+      if (await _engine.setProperty('af', '@morphie_probe:lavfi-$name') < 0) {
         _missingFilters.add(name);
       }
     }
@@ -1430,7 +1430,7 @@ class MediaKitPlaybackDeck implements PlaybackDeck, QueuedPlaybackDeck {
   Future<void> _probeTempoFilters() => _tempoProbe ??= () async {
     final missing = <String>{};
     for (final name in MpvTempo.optionalFilters) {
-      if (await _engine.setProperty('af', '@mornye_probe:lavfi-$name') < 0) {
+      if (await _engine.setProperty('af', '@morphie_probe:lavfi-$name') < 0) {
         missing.add(name);
       }
     }

@@ -5,15 +5,15 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/sync/link_profile_sync.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_protocol.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_runner.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_store.dart';
-import 'package:mornye/services/user_profile_store.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_host_router.dart';
+import 'package:morphie/services/link/sync/link_profile_sync.dart';
+import 'package:morphie/services/link/sync/link_sound_sync_protocol.dart';
+import 'package:morphie/services/link/sync/link_sound_sync_runner.dart';
+import 'package:morphie/services/link/sync/link_sound_sync_store.dart';
+import 'package:morphie/services/user_profile_store.dart';
 
 import 'support/link_sync_support.dart';
 

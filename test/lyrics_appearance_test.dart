@@ -2,18 +2,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/lyric_blur.dart';
-import 'package:mornye/widgets/lyrics_size_setting.dart';
-import 'package:mornye/widgets/lyrics_text_scale.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/lyric_blur.dart';
+import 'package:morphie/widgets/lyrics_size_setting.dart';
+import 'package:morphie/widgets/lyrics_text_scale.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -121,7 +121,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: LyricsBlurSetting()),
@@ -187,12 +187,12 @@ void main() {
   });
 
   for (final brightness in Brightness.values) {
-    testWidgets('Mornye lyrics take the ink of a ${brightness.name} surface', (
+    testWidgets('morphie lyrics take the ink of a ${brightness.name} surface', (
       tester,
     ) async {
       final preview = ValueNotifier<Duration?>(const Duration(seconds: 3));
       addTearDown(preview.dispose);
-      final theme = MornyeTheme.build(brightness);
+      final theme = morphieTheme.build(brightness);
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
@@ -236,7 +236,7 @@ void main() {
     addTearDown(preview.dispose);
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    final theme = MornyeTheme.build(Brightness.dark);
+    final theme = morphieTheme.build(Brightness.dark);
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
@@ -292,7 +292,7 @@ void main() {
     addTearDown(preview.dispose);
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    final theme = MornyeTheme.build(Brightness.dark);
+    final theme = morphieTheme.build(Brightness.dark);
     final song = songLyricsOffsetKey('Example Song', 'Example Artist');
     final other = songLyricsOffsetKey('Other Song', 'Example Artist');
     Widget view(String songKey) => UncontrolledProviderScope(
@@ -353,16 +353,16 @@ void main() {
   });
 
   for (final strength in [0.0, 0.5, 1.5]) {
-    testWidgets('Mornye lyrics blur nearby lines at strength $strength', (
+    testWidgets('morphie lyrics blur nearby lines at strength $strength', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({kLyricsBlurKey: strength});
       final preview = ValueNotifier<Duration?>(const Duration(seconds: 1));
       addTearDown(preview.dispose);
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = morphieTheme.build(Brightness.dark);
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [mornyeLiquidGlassProvider.overrideWithValue(true)],
+          overrides: [morphieLiquidGlassProvider.overrideWithValue(true)],
           child: MaterialApp(
             theme: theme,
             home: Scaffold(
@@ -400,11 +400,11 @@ void main() {
 
   for (final reduced in [false, true]) {
     testWidgets(
-      'Mornye subtly scales active lyrics without changing layout (reduced=$reduced)',
+      'morphie subtly scales active lyrics without changing layout (reduced=$reduced)',
       (tester) async {
         final preview = ValueNotifier<Duration?>(const Duration(seconds: 1));
         addTearDown(preview.dispose);
-        final theme = MornyeTheme.build(Brightness.dark);
+        final theme = morphieTheme.build(Brightness.dark);
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(

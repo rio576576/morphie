@@ -1,8 +1,8 @@
-import 'package:mornye/models/library_artist_grouping.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/models/library_artist_grouping.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/int_utils.dart';
+import 'package:morphie/utils/string_utils.dart';
 
 // v4 records ReplayGain availability; older rows rescan once.
 const libraryAudioMetadataScanVersion = 4;

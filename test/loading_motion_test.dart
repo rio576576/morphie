@@ -1,15 +1,15 @@
 import 'package:flutter/rendering.dart' show ShaderMaskLayer;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
 
 // Keep theme transitions out of the pending frame counts.
 final _theme = AppTheme.light();
@@ -756,15 +756,15 @@ void main() {
       expect(tester.binding.transientCallbackCount, 0);
     });
 
-    for (final (look, mornye, tv) in [
-      ('Mornye', true, false),
+    for (final (look, morphie, tv) in [
+      ('morphie', true, false),
       ('a TV', false, true),
     ]) {
       testWidgets('$look keeps the slivers as they are', (tester) async {
         debugAndroidTvOverride = tv;
         addTearDown(() => debugAndroidTvOverride = null);
         Widget app(bool loading) => MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+          theme: morphie ? morphieTheme.build(Brightness.light) : null,
           home: Scaffold(
             body: Builder(
               builder: (context) => CustomScrollView(
@@ -883,12 +883,12 @@ void main() {
       expect(tester.binding.transientCallbackCount, 0);
     });
 
-    testWidgets('Mornye skips list stagger and shows rows at once', (
+    testWidgets('morphie skips list stagger and shows rows at once', (
       tester,
     ) async {
       await tester.pumpWidget(
         MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           home: const Scaffold(
             body: StaggeredListItem(index: 2, child: Text('row')),
           ),

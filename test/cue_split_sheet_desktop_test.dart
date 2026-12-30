@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/ffmpeg_models.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/ffmpeg_models.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 final _tracks = [
   for (var i = 1; i <= 3; i++)
@@ -29,13 +29,13 @@ void main() {
   Future<int> pumpSheet(
     WidgetTester tester, {
     required bool desktop,
-    required bool mornye,
+    required bool morphie,
   }) async {
     debugDesktopPlatformOverride = desktop;
     var splits = 0;
     await tester.pumpWidget(
       MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -52,10 +52,10 @@ void main() {
     return splits;
   }
 
-  testWidgets('a Mornye computer lists plain rows over capsule buttons', (
+  testWidgets('a morphie computer lists plain rows over capsule buttons', (
     tester,
   ) async {
-    await pumpSheet(tester, desktop: true, mornye: true);
+    await pumpSheet(tester, desktop: true, morphie: true);
     expect(find.byKey(const ValueKey('cue-split-desktop')), findsOneWidget);
     expect(find.byType(CircleAvatar), findsNothing);
     expect(find.byType(ExpressiveButton), findsNothing);
@@ -81,7 +81,7 @@ void main() {
       ..physicalSize = const Size(390, 844)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await pumpSheet(tester, desktop: false, mornye: false);
+    await pumpSheet(tester, desktop: false, morphie: false);
     // Plain gray numbers in place of tinted discs, each track a group row.
     expect(find.byType(CircleAvatar), findsNothing);
     expect(find.text('1'), findsOneWidget);
@@ -94,10 +94,10 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final (desktop, mornye) in [(false, true), (true, false)]) {
-    testWidgets('desktop: $desktop, mornye: $mornye keeps the full-width '
+  for (final (desktop, morphie) in [(false, true), (true, false)]) {
+    testWidgets('desktop: $desktop, morphie: $morphie keeps the full-width '
         'button and numbered discs', (tester) async {
-      await pumpSheet(tester, desktop: desktop, mornye: mornye);
+      await pumpSheet(tester, desktop: desktop, morphie: morphie);
       expect(find.byKey(const ValueKey('cue-split-desktop')), findsNothing);
       expect(find.byType(CircleAvatar), findsNWidgets(3));
       expect(find.byType(ExpressiveButton), findsOneWidget);

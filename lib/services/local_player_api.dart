@@ -8,10 +8,10 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/link/link_cover_shrink.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/secure_storage_options.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/services/link/link_cover_shrink.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/secure_storage_options.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final localPlayerApi = LocalPlayerApi();

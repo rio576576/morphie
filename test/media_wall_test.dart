@@ -2,11 +2,11 @@ import 'dart:typed_data';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/radio/radio_genres.dart';
-import 'package:mornye/services/radio/radio_station.dart';
-import 'package:mornye/widgets/radio/media_wall.dart';
-import 'package:mornye/widgets/radio/radio_station_logo.dart';
-import 'package:mornye/widgets/radio/radio_tuner.dart';
+import 'package:morphie/services/radio/radio_genres.dart';
+import 'package:morphie/services/radio/radio_station.dart';
+import 'package:morphie/widgets/radio/media_wall.dart';
+import 'package:morphie/widgets/radio/radio_station_logo.dart';
+import 'package:morphie/widgets/radio/radio_tuner.dart';
 
 RadioStation _station(String key) => RadioStation(
   id: RadioStation.directoryIdFor(key),

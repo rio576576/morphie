@@ -3,19 +3,19 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_artists.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_choice.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_head.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_songs.dart';
-import 'package:mornye/screens/listening_statistics/listening_words.dart';
-import 'package:mornye/screens/listening_statistics/riding_cover.dart';
-import 'package:mornye/services/listening_spans.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/played_songs_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_artists.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_choice.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_head.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_songs.dart';
+import 'package:morphie/screens/listening_statistics/listening_words.dart';
+import 'package:morphie/screens/listening_statistics/riding_cover.dart';
+import 'package:morphie/services/listening_spans.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/played_songs_actions.dart';
 
 /// How a computer's page is set, by the room it has.
 enum DeskForm {

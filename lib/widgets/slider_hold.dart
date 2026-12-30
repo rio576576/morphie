@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/physics.dart' show SpringSimulation;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// Shares whether a row's slider is held with the value label above it.

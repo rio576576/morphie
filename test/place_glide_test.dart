@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/motion/place_glide.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/motion/place_glide.dart';
 
 class _Line extends StatefulWidget {
   const _Line(this.media, this.seconds);

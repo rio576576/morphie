@@ -311,7 +311,7 @@ Handles<DsdDecoder> decoders;
 Handles<FlacPcmSource> flacSources;
 }
 
-#define JNI_AUDIO(name) Java_com_zarz_mornye_NativeAudio_##name
+#define JNI_AUDIO(name) Java_com_zarz_morphie_NativeAudio_##name
 extern "C" {
 JNIEXPORT jlong JNICALL JNI_AUDIO(openOboe)(JNIEnv *env, jobject, jint rate, jint channels, jint bits, jint device,
                                            jboolean shared, jint performance, jint format, jint bursts) {

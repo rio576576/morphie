@@ -5,8 +5,8 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 
 import 'support/player_surface.dart';
 
@@ -381,7 +381,7 @@ void main() {
         0xffe91e62,
       ),
     };
-    const backend = MethodChannel('com.zarz.mornye/backend');
+    const backend = MethodChannel('com.zarz.morphie/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     var paletteJobs = 0;

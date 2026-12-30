@@ -8,19 +8,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show LiquidGlassWidgets;
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/controllers/mornye_glass_warmup.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/download_service_picker.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_glass_preparation.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
+import 'package:morphie/controllers/morphie_glass_warmup.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/download_service_picker.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_glass_preparation.dart';
+import 'package:morphie/widgets/track_detail_actions.dart';
 
 import 'performance_probe.dart';
 
@@ -111,18 +111,18 @@ void main() {
               settingsProvider.overrideWith(_Settings.new),
               extensionProvider.overrideWith(_Extensions.new),
               if (glassOverride.isNotEmpty)
-                mornyeGlassLevelProvider.overrideWithValue(
-                  MornyeGlassLevel.values.byName(glassOverride),
+                morphieGlassLevelProvider.overrideWithValue(
+                  morphieGlassLevel.values.byName(glassOverride),
                 ),
             ],
             child: MaterialApp(
-              theme: MornyeTheme.build(brightness),
+              theme: morphieTheme.build(brightness),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               builder: (_, child) => RepaintBoundary(
                 key: capture,
                 child: warmupGlass
-                    ? MornyeGlassPreparation(
+                    ? morphieGlassPreparation(
                         child: AppScaffoldMessenger(child: child!),
                       )
                     : AppScaffoldMessenger(child: child!),
@@ -156,7 +156,7 @@ void main() {
                             left: 12,
                             right: 12,
                             bottom: 24,
-                            child: MornyeTabBar(
+                            child: morphieTabBar(
                               destinations: const [
                                 NavigationDestination(
                                   icon: Icon(Icons.home),
@@ -199,12 +199,12 @@ void main() {
         await probe.wait(const Duration(milliseconds: 1500));
         if (warmupGlass &&
             (glassOverride.isEmpty || glassOverride == 'liquid')) {
-          expect(MornyeGlassWarmup.isReady, isTrue);
+          expect(morphieGlassWarmup.isReady, isTrue);
           final view = binding.platformDispatcher.views.first;
           expect(
             identical(
-              MornyeGlassWarmup.prepare(view),
-              MornyeGlassWarmup.prepare(view),
+              morphieGlassWarmup.prepare(view),
+              morphieGlassWarmup.prepare(view),
             ),
             isTrue,
             reason: 'Multiple callers must share one preparation',
@@ -213,7 +213,7 @@ void main() {
         // The package has no loaded flag. Either path awaits its shader
         // precache, so true means loaded; false means not known.
         final shadersLoadedBeforeOpen =
-            preloadGlass || MornyeGlassWarmup.isReady;
+            preloadGlass || morphieGlassWarmup.isReady;
         Future<void> open() async {
           await tester.tap(find.text('Open download'));
           await probe.wait(const Duration(milliseconds: 500));
@@ -255,7 +255,7 @@ void main() {
               'preload_glass': preloadGlass,
               'trace_first_open': traceFirstOpen,
               'warmup_glass': warmupGlass,
-              'warmup_ready': MornyeGlassWarmup.isReady,
+              'warmup_ready': morphieGlassWarmup.isReady,
               'shell_glass': shellGlass,
             },
           );
@@ -269,11 +269,11 @@ void main() {
         await probe.measure('context_menu_to_picker', () async {
           // The production flow pops the options menu and pushes the picker
           // immediately. Both glass routes overlap during their transitions.
-          showMornyeContextMenu<void>(
+          showmorphieContextMenu<void>(
             context: homeContext,
-            builder: (menuContext) => MornyeContextMenu(
+            builder: (menuContext) => morphieContextMenu(
               quickActions: [
-                MornyeMenuAction(
+                morphieMenuAction(
                   icon: Icons.download,
                   label: 'Download',
                   onPressed: () {
@@ -288,12 +288,12 @@ void main() {
           await probe.wait(const Duration(milliseconds: 300));
           await tester.tap(find.text('Download'));
           await probe.wait(const Duration(milliseconds: 500));
-          expect(find.byType(MornyeContextMenu), findsNothing);
+          expect(find.byType(morphieContextMenu), findsNothing);
           expect(find.byType(DownloadServicePicker), findsOneWidget);
           await close();
         });
         await open();
-        expect(find.byType(MornyeGlassPanel), findsOneWidget);
+        expect(find.byType(morphieGlassPanel), findsOneWidget);
         Future<void> savePose(String pose) async {
           await tester.runAsync(() async {
             final boundary = tester.renderObject<RenderRepaintBoundary>(
@@ -376,7 +376,7 @@ void main() {
         await probe.wait(const Duration(milliseconds: 500));
         expect(selection, ('quality-1', 'source-0'));
         expect(find.byType(DownloadServicePicker), findsNothing);
-        expect(find.byType(MornyeGlassPanel), findsOneWidget);
+        expect(find.byType(morphieGlassPanel), findsOneWidget);
         await savePose('queue');
         await probe.finish(
           metadata: {
@@ -387,7 +387,7 @@ void main() {
             'preload_glass': preloadGlass,
             'trace_first_open': traceFirstOpen,
             'warmup_glass': warmupGlass,
-            'warmup_ready': MornyeGlassWarmup.isReady,
+            'warmup_ready': morphieGlassWarmup.isReady,
             'shell_glass': shellGlass,
             'pose_layers': poses,
             'glass_level_override': glassOverride,

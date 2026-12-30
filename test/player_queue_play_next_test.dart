@@ -5,17 +5,17 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/player_queue_sheet.dart';
-import 'package:mornye/widgets/swipe_progress_haptic.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/remote_playback.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/morphie_player_queue.dart';
+import 'package:morphie/widgets/player_queue_sheet.dart';
+import 'package:morphie/widgets/swipe_progress_haptic.dart';
 
 class _Player extends MusicPlayerController {
   final removed = <String>[];
@@ -51,7 +51,7 @@ final _queue = [
 ];
 
 void main() {
-  const hapticsChannel = MethodChannel('com.zarz.mornye/haptics');
+  const hapticsChannel = MethodChannel('com.zarz.morphie/haptics');
   late List<double> haptics;
 
   setUp(() {
@@ -72,7 +72,7 @@ void main() {
 
   Future<_Player> pump(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     TextDirection direction = TextDirection.ltr,
     bool locked = false,
     bool swipeToQueue = true,
@@ -80,8 +80,8 @@ void main() {
     bool asSheet = false,
   }) async {
     final player = _Player();
-    final theme = mornye
-        ? MornyeTheme.build(Brightness.dark)
+    final theme = morphie
+        ? morphieTheme.build(Brightness.dark)
         : AppTheme.light();
     await tester.pumpWidget(
       ProviderScope(
@@ -118,8 +118,8 @@ void main() {
                         child: const Text('Open'),
                       ),
                     )
-                  : mornye
-                  ? MornyePlayerQueue(colorScheme: theme.colorScheme)
+                  : morphie
+                  ? morphiePlayerQueue(colorScheme: theme.colorScheme)
                   : PlayerQueueSheet(
                       colorScheme: theme.colorScheme,
                       scrollController: ScrollController(),
@@ -147,8 +147,8 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
     for (final direction in TextDirection.values) {
       // Toward the row's end: rightward left to right, leftward right to
       // left.
@@ -156,7 +156,7 @@ void main() {
 
       testWidgets('$style ${direction.name}: toward the end plays a copy '
           'next, toward the start still removes', (tester) async {
-        final player = await pump(tester, mornye: mornye, direction: direction);
+        final player = await pump(tester, morphie: morphie, direction: direction);
         final rest = tester.getTopLeft(find.text('Last'));
 
         final gesture = await tester.startGesture(
@@ -192,7 +192,7 @@ void main() {
     }
 
     testWidgets('$style: a locked queue refuses the swipe', (tester) async {
-      final player = await pump(tester, mornye: mornye, locked: true);
+      final player = await pump(tester, morphie: morphie, locked: true);
       await slowDrag(tester, 'Last', 260);
       await slowDrag(tester, 'Next', -600);
       expect(player.playedNext, isEmpty);
@@ -204,7 +204,7 @@ void main() {
       tester,
     ) async {
       final semantics = tester.ensureSemantics();
-      final player = await pump(tester, mornye: mornye);
+      final player = await pump(tester, morphie: morphie);
       final node = tester.getSemantics(find.text('Last'));
       final labels = [
         for (final id in node.getSemanticsData().customSemanticsActionIds!)
@@ -225,7 +225,7 @@ void main() {
   testWidgets('the Up Next sheet shows the confirmation over itself', (
     tester,
   ) async {
-    final player = await pump(tester, mornye: false, asSheet: true);
+    final player = await pump(tester, morphie: false, asSheet: true);
     await slowDrag(tester, 'Last', 260);
     expect(player.playedNext.map((item) => item.id), ['Last']);
     final sheet = tester.getRect(find.byType(DraggableScrollableSheet));
@@ -236,7 +236,7 @@ void main() {
   });
 
   testWidgets('the playing song does not swipe to play next', (tester) async {
-    final player = await pump(tester, mornye: false);
+    final player = await pump(tester, morphie: false);
     await slowDrag(tester, 'Current', 260);
     expect(player.playedNext, isEmpty);
   });
@@ -244,7 +244,7 @@ void main() {
   testWidgets('with Swipe songs to queue off, only removal swipes', (
     tester,
   ) async {
-    final player = await pump(tester, mornye: false, swipeToQueue: false);
+    final player = await pump(tester, morphie: false, swipeToQueue: false);
     await slowDrag(tester, 'Last', 260);
     expect(player.playedNext, isEmpty);
     await slowDrag(tester, 'Next', -600);
@@ -254,7 +254,7 @@ void main() {
   testWidgets('another device playing the queue offers no copy', (
     tester,
   ) async {
-    final player = await pump(tester, mornye: true, remote: true);
+    final player = await pump(tester, morphie: true, remote: true);
     await slowDrag(tester, 'Last', 260);
     expect(player.playedNext, isEmpty);
   });
@@ -280,7 +280,7 @@ void main() {
       tester,
     ) async {
       debugDesktopPlatformOverride = true;
-      final player = await pump(tester, mornye: false);
+      final player = await pump(tester, morphie: false);
       await rightClick(tester, 'Next');
       for (final label in [
         'Play next',
@@ -313,7 +313,7 @@ void main() {
       tester,
     ) async {
       debugDesktopPlatformOverride = true;
-      await pump(tester, mornye: false, locked: true);
+      await pump(tester, morphie: false, locked: true);
       await rightClick(tester, 'Next');
       expect(find.text('Playlist'), findsOneWidget);
       expect(find.text('Play next'), findsNothing);
@@ -323,7 +323,7 @@ void main() {
     });
 
     testWidgets('opens nothing on a tablet', (tester) async {
-      final player = await pump(tester, mornye: false);
+      final player = await pump(tester, morphie: false);
       await rightClick(tester, 'Next');
       expect(find.text('Remove from Queue'), findsNothing);
       expect(find.text('Playlist'), findsNothing);

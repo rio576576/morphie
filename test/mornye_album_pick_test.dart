@@ -6,9 +6,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/mornye_album_pick.dart';
-import 'package:mornye/widgets/opening/opening_places.dart' show OpeningCard;
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/morphie_album_pick.dart';
+import 'package:morphie/widgets/opening/opening_places.dart' show OpeningCard;
 
 const _width = 240.0;
 const _height = _width * 4 / 3;
@@ -84,7 +84,7 @@ void main() {
       MaterialApp(
         home: Align(
           alignment: Alignment.topLeft,
-          child: MornyeAlbumPick(
+          child: morphieAlbumPick(
             artUri: artUri,
             title: 'Album',
             eyebrow: 'New release',
@@ -106,7 +106,7 @@ void main() {
   double opacity(WidgetTester tester) => tester
       .widget<AnimatedOpacity>(
         find.descendant(
-          of: find.byType(MornyeAlbumPick),
+          of: find.byType(morphieAlbumPick),
           matching: find.byType(AnimatedOpacity),
         ),
       )
@@ -116,7 +116,7 @@ void main() {
   double dim(WidgetTester tester) {
     final box = tester.widget<DecoratedBox>(
       find.descendant(
-        of: find.byType(MornyeAlbumPick),
+        of: find.byType(morphieAlbumPick),
         matching: find.byType(DecoratedBox),
       ),
     );
@@ -127,17 +127,17 @@ void main() {
   group('how dark the caption\'s end is', () {
     test('a dark cover keeps the least', () {
       expect(
-        MornyeAlbumPick.captionDim(
+        morphieAlbumPick.captionDim(
           _pixels(8, 8, (_) => 20),
           width: 8,
           height: 8,
         ),
-        MornyeAlbumPick.leastDim,
+        morphieAlbumPick.leastDim,
       );
     });
 
     test('a white cover is brought down for white labels', () {
-      final dim = MornyeAlbumPick.captionDim(
+      final dim = morphieAlbumPick.captionDim(
         _pixels(8, 8, (_) => 255),
         width: 8,
         height: 8,
@@ -153,12 +153,12 @@ void main() {
 
     test('only the part under the caption counts', () {
       expect(
-        MornyeAlbumPick.captionDim(
+        morphieAlbumPick.captionDim(
           _pixels(8, 8, (y) => y < 4 ? 255 : 10),
           width: 8,
           height: 8,
         ),
-        MornyeAlbumPick.leastDim,
+        morphieAlbumPick.leastDim,
       );
     });
   });
@@ -167,7 +167,7 @@ void main() {
     await pumpPick(tester, artUri: null);
 
     expect(tester.takeException(), isNull);
-    expect(tester.getSize(find.byType(MornyeAlbumPick)), const Size(240, 320));
+    expect(tester.getSize(find.byType(morphieAlbumPick)), const Size(240, 320));
     expect(find.text('New release'), findsOneWidget);
     expect(find.text('Album'), findsOneWidget);
     expect(find.text('Artist'), findsOneWidget);
@@ -213,14 +213,14 @@ void main() {
     expect(end[1], closeTo(0x40, 6));
     expect(end[2], closeTo(0xc0, 6));
     // A dark cover is not darkened more than the least.
-    expect(dim(tester), MornyeAlbumPick.leastDim);
+    expect(dim(tester), morphieAlbumPick.leastDim);
   });
 
   testWidgets('a cover the opening waits for does not fade in', (tester) async {
     double shown() => tester
         .renderObject<RenderAnimatedOpacity>(
           find.descendant(
-            of: find.byType(MornyeAlbumPick),
+            of: find.byType(morphieAlbumPick),
             matching: find.byType(FadeTransition),
           ),
         )

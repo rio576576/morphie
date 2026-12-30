@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import java.io.File
 import java.nio.file.Files
@@ -434,13 +434,13 @@ class CoreFFmpegExecutionTest {
     fun firstExecutionSweepsOnlyOwnOrphanFilesAndPreservesOtherEntries() {
         val directory = createTempDirectory()
         try {
-            val prefix = ".mornye-ffmpeg-${BuildConfig.APPLICATION_ID}-"
+            val prefix = ".morphie-ffmpeg-${BuildConfig.APPLICATION_ID}-"
             // Earlier versions' dotted stage and the current undotted one.
             val ownOrphan = File(directory, "$prefix${UUID.randomUUID()}.flac")
                 .also { it.writeText("orphan") }
             val currentOrphan = File(directory, "${prefix.drop(1)}${UUID.randomUUID()}.partial.flac")
                 .also { it.writeText("orphan") }
-            val foreignFile = File(directory, ".mornye-ffmpeg-foreign-${UUID.randomUUID()}.flac")
+            val foreignFile = File(directory, ".morphie-ffmpeg-foreign-${UUID.randomUUID()}.flac")
                 .also { it.writeText("foreign") }
             val malformedFile = File(directory, "${prefix}not-a-uuid.flac")
                 .also { it.writeText("malformed") }

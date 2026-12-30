@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_sleep_timer.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_reading.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_kinds/player_sleep_timer.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_reading.dart';
 
 /// The flower as a slider for a screen reader, in steps of five minutes.
 class SleepFlowerSemantics extends StatelessWidget {

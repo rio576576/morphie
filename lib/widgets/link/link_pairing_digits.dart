@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show Theme;
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/widgets/link/link_digit_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/widgets/link/link_digit_shapes.dart';
 
 /// Six digits to type or to compare with another screen, each in the shape
 /// and colour it has on every device. Screen readers read them one by one.

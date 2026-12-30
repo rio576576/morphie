@@ -6,15 +6,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/services/update_download.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/update_dialog.dart';
-import 'package:mornye/widgets/update_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/update_checker.dart';
+import 'package:morphie/services/update_download.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/update_dialog.dart';
+import 'package:morphie/widgets/update_sheet.dart';
 
 import 'support/reduced_motion.dart';
 
@@ -88,12 +88,12 @@ void main() {
   /// Opens the update prompt on a computer and starts its download.
   Future<_HeldClient> startDownload(
     WidgetTester tester, {
-    bool mornye = true,
+    bool morphie = true,
     bool forced = false,
     String changelog = '- Better playback',
     VoidCallback? beforePress,
   }) async {
-    if (!mornye) reduceMotion(tester);
+    if (!morphie) reduceMotion(tester);
     addTearDown(() => UpdateDownload.instance.debugSet(null, .offer));
     tester.view
       ..devicePixelRatio = 1
@@ -105,8 +105,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -131,7 +131,7 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
       beforePress?.call();
-      await tester.tap(find.text(mornye ? 'Download & Install' : 'Download'));
+      await tester.tap(find.text(morphie ? 'Download & Install' : 'Download'));
       await tester.pump();
     }, () => client);
     await until(tester, () => client.requests > 0);
@@ -202,7 +202,7 @@ void main() {
   });
 
   testWidgets('a Material download goes on without its sheet', (tester) async {
-    final client = await startDownload(tester, mornye: false);
+    final client = await startDownload(tester, morphie: false);
     expect(find.text('Downloading 9.0.0'), findsOneWidget);
 
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
@@ -224,7 +224,7 @@ void main() {
   testWidgets('a connection that falls silent promises no time', (
     tester,
   ) async {
-    final client = await startDownload(tester, mornye: false);
+    final client = await startDownload(tester, morphie: false);
     for (var i = 0; i < 6; i++) {
       client.give(1 << 16);
       await tester.runAsync(

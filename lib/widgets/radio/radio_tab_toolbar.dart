@@ -4,25 +4,25 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/album_detail_header.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/album_detail_header.dart'
     show HeaderCircleButton;
-import 'package:mornye/widgets/app_choice_chip.dart' show AppChoiceChipGroup;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenuPress;
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/widgets/app_choice_chip.dart' show AppChoiceChipGroup;
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/desktop/compact_menu.dart' show CompactMenuPress;
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show ContextMenuAction;
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopWindowActive;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart'
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart'
     show HeaderToolbarGroup, showHeaderMenu;
-import 'package:mornye/widgets/library_view_toggle.dart' show LibraryPill;
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:morphie/widgets/library_view_toggle.dart' show LibraryPill;
+import 'package:morphie/widgets/morphie_chrome.dart';
 
 /// Set by the Radio tab on a computer. Each of its pages then leads with
 /// [radioTabHeader], whose toolbar holds the page switcher.
@@ -77,7 +77,7 @@ class RadioTabToolsSlot extends InheritedWidget {
       tools != oldWidget.tools;
 }
 
-/// The header of a Radio tab page. A Mornye computer: one pinned toolbar
+/// The header of a Radio tab page. A morphie computer: one pinned toolbar
 /// with the page switcher in the middle and [buttons], then [search], at
 /// the end, as a Library section's toolbar, over the large title. Material:
 /// the tab holds the title over its pages, and the page hands its [buttons]
@@ -88,7 +88,7 @@ List<Widget> radioTabHeader(
   List<Widget> buttons = const [],
   Widget? search,
 }) {
-  if (!context.isMornye) {
+  if (!context.ismorphie) {
     final slot = context.getInheritedWidgetOfExactType<RadioTabToolsSlot>();
     if (slot == null) return const [];
     return [
@@ -495,7 +495,7 @@ class _RadioTabToolbar extends StatelessWidget {
         ).copyWith(waitDuration: const Duration(days: 1)),
         child: IconButtonTheme(
           data: IconButtonThemeData(
-            style: MornyeToolbarDisc.style(colorScheme, active: active),
+            style: morphieToolbarDisc.style(colorScheme, active: active),
           ),
           child: CustomMultiChildLayout(
             delegate: _RadioTabToolbarLayout(
@@ -517,7 +517,7 @@ class _RadioTabToolbar extends StatelessWidget {
                 id: _Slot.switcher,
                 child: SizedBox(
                   width: switcher.wide,
-                  child: MornyeSegmentedControl(
+                  child: morphieSegmentedControl(
                     labels: scope.labels,
                     selectedIndex: scope.selected,
                     compact: true,

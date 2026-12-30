@@ -126,7 +126,7 @@ class LinuxGlobalShortcuts {
     final session = await _request('CreateSession', [
       DBusDict.stringVariant({
         'session_handle_token': DBusString(
-          'mornye${DateTime.now().microsecondsSinceEpoch}',
+          'morphie${DateTime.now().microsecondsSinceEpoch}',
         ),
       }),
     ]);

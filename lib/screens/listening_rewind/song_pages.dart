@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/listening_rewind/calendar_pages.dart';
-import 'package:mornye/screens/listening_rewind/rewind_page.dart';
+import 'package:morphie/screens/listening_rewind/calendar_pages.dart';
+import 'package:morphie/screens/listening_rewind/rewind_page.dart';
 
 /// Five songs, dropped onto a pile with the first on top.
 class SongsPage extends RewindPage with RewindHeading {
@@ -19,7 +19,7 @@ class SongsPage extends RewindPage with RewindHeading {
   @override
   Color get onColor => const Color(0xFF2A1A5E);
   Color get _quiet =>
-      stage.mornye ? const Color(0xB3FFFFFF) : const Color(0xFF6B3F7D);
+      stage.morphie ? const Color(0xB3FFFFFF) : const Color(0xFF6B3F7D);
   @override
   List<Color> get edges => const [Color(0xFFEAE1FA), Color(0xFF6B52D6)];
   // The first song has the next page.
@@ -71,7 +71,7 @@ class SongsPage extends RewindPage with RewindHeading {
     );
   }
 
-  double get _corner => stage.mornye ? .1 : .17;
+  double get _corner => stage.morphie ? .1 : .17;
 
   /// The year of dots swells until its days meet.
   @override
@@ -211,18 +211,18 @@ class TopSongPage extends RewindPage with RewindHeading {
   Color get color => _hue.at(43, chroma: 58);
   @override
   Color get onColor =>
-      stage.mornye ? const Color(0xFFFFFFFF) : _hue.at(19, chroma: 40);
+      stage.morphie ? const Color(0xFFFFFFFF) : _hue.at(19, chroma: 40);
   @override
   Color get rowInk =>
-      stage.mornye ? const Color(0xFFFFFFFF) : _hue.at(96, chroma: 8);
+      stage.morphie ? const Color(0xFFFFFFFF) : _hue.at(96, chroma: 8);
   @override
   Color get backInk => ink;
-  Color get _panel => stage.mornye
+  Color get _panel => stage.morphie
       ? Color.lerp(page, const Color(0xFFFFFFFF), .1)!
       : _hue.at(91, chroma: 16);
   Color get _ring =>
-      stage.mornye ? const Color(0x80FFFFFF) : _hue.at(72, chroma: 46);
-  Color get _tenth => stage.mornye
+      stage.morphie ? const Color(0x80FFFFFF) : _hue.at(72, chroma: 46);
+  Color get _tenth => stage.morphie
       ? const Color(0xFFFFFFFF)
       : _hue.at(74, chroma: 62, turn: 74);
   @override
@@ -389,7 +389,7 @@ class TopSongPage extends RewindPage with RewindHeading {
         ..save()
         ..rotate(j * _twist + stage.now * .05)
         ..scale(r);
-      if (stage.mornye) {
+      if (stage.morphie) {
         canvas.drawCircle(Offset.zero, 1, line);
       } else {
         canvas.drawPath(_outline(j, r, step), line);
@@ -465,7 +465,7 @@ class ReplayPage extends RewindPage with RewindHeading {
   @override
   Color get onColor => _hue.at(94, chroma: 12);
   Color get _accent => _hue.at(74, chroma: 62);
-  Color get _edge => stage.mornye
+  Color get _edge => stage.morphie
       ? const Color(0x59FFFFFF)
       : _hue.at(82, chroma: 58, turn: 150);
   @override
@@ -533,7 +533,7 @@ class ReplayPage extends RewindPage with RewindHeading {
   Path reveal(double f, RewindPage before) {
     if (before is! TopSongPage) return sunrise(f);
     final at = before.middle;
-    final shape = stage.mornye ? SoftShape.circle : SoftShape.burst;
+    final shape = stage.morphie ? SoftShape.circle : SoftShape.burst;
     return placePath(
       shape.path,
       at.dx,
@@ -608,7 +608,7 @@ class ReplayPage extends RewindPage with RewindHeading {
     final badge = (stage.wide ? 72.0 : 64.0) * come;
     brush
       ..fill(
-        stage.mornye ? const Color(0xFFFFFFFF) : onColor,
+        stage.morphie ? const Color(0xFFFFFFFF) : onColor,
         SoftShape.cookie12,
         center,
         badge * (1 + beat),
@@ -752,7 +752,7 @@ class AlbumPage extends RewindPage with RewindHeading {
         at + Offset(stage.rtl ? -x : x, 0),
         side,
         empty: _accent,
-        corner: stage.mornye ? 20 : 34,
+        corner: stage.morphie ? 20 : 34,
         lean: x * .00028 * (stage.rtl ? -1 : 1),
         opacity: opacity * seen,
         width: RewindCovers.large,

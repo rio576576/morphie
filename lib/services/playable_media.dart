@@ -1,17 +1,17 @@
 import 'package:audio_service/audio_service.dart' show MediaItem;
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/services/playback_metadata.dart';
-import 'package:mornye/services/sqlite_helpers.dart' show libraryAlbumKey;
-import 'package:mornye/utils/file_access.dart' show isContentUri;
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/ios_container_paths.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/music_player_runtime.dart';
+import 'package:morphie/services/playback_metadata.dart';
+import 'package:morphie/services/sqlite_helpers.dart' show libraryAlbumKey;
+import 'package:morphie/utils/file_access.dart' show isContentUri;
+import 'package:morphie/utils/int_utils.dart';
+import 'package:morphie/utils/ios_container_paths.dart';
+import 'package:morphie/utils/string_utils.dart';
 
 class PlayableMedia {
   final String id;

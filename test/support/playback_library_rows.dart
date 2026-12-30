@@ -1,6 +1,6 @@
-import 'package:mornye/services/history_row_mapper.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_row_mapper.dart';
+import 'package:morphie/services/history_row_mapper.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_row_mapper.dart';
 
 /// Serve the same fixture as a browser page or a full playback read.
 mixin PlaybackLibraryRows implements LibraryDatabase {

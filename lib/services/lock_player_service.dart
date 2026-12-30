@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/services/lock_player_feed.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/services/lock_player_feed.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Whether Android lets the player come over its lock screen. [maker] is true
@@ -18,7 +18,7 @@ typedef LockPlayerPermission = ({bool allowed, bool maker});
 /// when the page shows. A computer left alone reads the same [feed].
 class LockPlayerService {
   LockPlayerService({
-    MethodChannel channel = const MethodChannel('com.zarz.mornye/lock_player'),
+    MethodChannel channel = const MethodChannel('com.zarz.morphie/lock_player'),
     LockPlayerFeed? feed,
     bool? android,
     bool? desktop,

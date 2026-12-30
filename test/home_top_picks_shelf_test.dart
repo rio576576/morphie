@@ -2,29 +2,29 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/library_mixes.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/mornye_album_pick.dart';
-import 'package:mornye/widgets/mornye_mix_banner.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/home_top_picks_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/library_mixes.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/morphie_album_pick.dart';
+import 'package:morphie/widgets/morphie_mix_banner.dart';
 
 import 'support/album_cover.dart';
 import 'support/fixed_settings.dart';
@@ -74,7 +74,7 @@ LibraryBrowseEntry _album(int index) => LibraryBrowseEntry(
   trackCount: 2,
 );
 
-/// Mornye's Home with every kind of Top Pick to offer.
+/// morphie's Home with every kind of Top Pick to offer.
 Widget _home({
   String? feedCover,
   String? releaseCover,
@@ -134,7 +134,7 @@ Widget _home({
     homeTopPicksExtensionProvider.overrideWithValue('example'),
   ],
   child: MaterialApp(
-    theme: MornyeTheme.build(Brightness.dark),
+    theme: morphieTheme.build(Brightness.dark),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     builder: (context, child) => MediaQuery(
@@ -164,7 +164,7 @@ Future<void> _open(
 Finder _shelf() {
   final list = find
       .ancestor(
-        of: find.byType(MornyeMixBanner).first,
+        of: find.byType(morphieMixBanner).first,
         matching: find.byType(Scrollable),
       )
       .evaluate()
@@ -297,13 +297,13 @@ void main() {
           );
     }
 
-    expect(eyebrowOf(MornyeMixBanner, 'Rock Mix'), 'Made for You');
-    expect(eyebrowOf(MornyeAlbumPick, 'Fresh'), 'New release');
+    expect(eyebrowOf(morphieMixBanner, 'Rock Mix'), 'Made for You');
+    expect(eyebrowOf(morphieAlbumPick, 'Fresh'), 'New release');
     final shelf = _shelf();
     for (final (card, title, eyebrow) in [
-      (MornyeMixBanner, 'Feed p', 'Playlist'),
-      (MornyeAlbumPick, 'Owned 0', 'From your Library'),
-      (MornyeAlbumPick, 'Feed a', 'Album'),
+      (morphieMixBanner, 'Feed p', 'Playlist'),
+      (morphieAlbumPick, 'Owned 0', 'From your Library'),
+      (morphieAlbumPick, 'Feed a', 'Album'),
     ]) {
       await tester.scrollUntilVisible(
         find.descendant(of: shelf, matching: find.text(title)),
@@ -337,7 +337,7 @@ void main() {
           await tester.pump(const Duration(milliseconds: 400));
           final card = find.ancestor(
             of: title,
-            matching: find.byType(MornyeAlbumPick),
+            matching: find.byType(morphieAlbumPick),
           );
           await tester.tapAt(tester.getCenter(card));
         },
@@ -413,7 +413,7 @@ void main() {
 
       expect(DecorativePhase.debugClockRunning, isTrue);
       final drift = tester
-          .widget<MornyeMixBanner>(find.byType(MornyeMixBanner).first)
+          .widget<morphieMixBanner>(find.byType(morphieMixBanner).first)
           .drift!;
       final before = drift.value;
       await tester.pump(const Duration(seconds: 1));
@@ -423,7 +423,7 @@ void main() {
     testWidgets('stand still under reduced motion', (tester) async {
       await _open(tester, _home(reducedMotion: true));
 
-      expect(find.byType(MornyeMixBanner), findsWidgets);
+      expect(find.byType(morphieMixBanner), findsWidgets);
       expect(DecorativePhase.debugClockRunning, isFalse);
     });
 
@@ -434,11 +434,11 @@ void main() {
       final shelf = _shelf();
       final position = tester.state<ScrollableState>(shelf).position;
       final drift = tester
-          .widget<MornyeMixBanner>(find.byType(MornyeMixBanner).first)
+          .widget<morphieMixBanner>(find.byType(morphieMixBanner).first)
           .drift!;
       final banner = find.ancestor(
         of: find.text('Feed q'),
-        matching: find.byType(MornyeMixBanner),
+        matching: find.byType(morphieMixBanner),
       );
       await tester.scrollUntilVisible(banner, 120, scrollable: shelf);
       await tester.pump();
@@ -467,7 +467,7 @@ void main() {
       expect(DecorativePhase.debugClockRunning, isFalse);
       expect(
         tester
-            .widget<MornyeMixBanner>(find.byType(MornyeMixBanner).first)
+            .widget<morphieMixBanner>(find.byType(morphieMixBanner).first)
             .drift,
         isNull,
       );
@@ -487,8 +487,8 @@ void main() {
     ) async {
       await _open(tester, _home(banners: false));
 
-      expect(find.byType(MornyeAlbumPick), findsWidgets);
-      expect(find.byType(MornyeMixBanner), findsNothing);
+      expect(find.byType(morphieAlbumPick), findsWidgets);
+      expect(find.byType(morphieMixBanner), findsNothing);
       expect(DecorativePhase.debugClockRunning, isFalse);
     });
   });

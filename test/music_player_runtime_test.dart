@@ -8,67 +8,67 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/app_icon_service.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/autoplay_personalization.dart';
-import 'package:mornye/services/autoplay_history.dart';
-import 'package:mornye/services/autoplay_ranker.dart';
-import 'package:mornye/services/autoplay_taste.dart';
-import 'package:mornye/services/background_favorites.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/track_artwork_folder.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/models/library_collections.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/app_icon_service.dart';
+import 'package:morphie/services/app_state_database.dart';
+import 'package:morphie/services/autoplay_personalization.dart';
+import 'package:morphie/services/autoplay_history.dart';
+import 'package:morphie/services/autoplay_ranker.dart';
+import 'package:morphie/services/autoplay_taste.dart';
+import 'package:morphie/services/background_favorites.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/services/track_artwork_folder.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/services/cast_playback_deck.dart' show CastSongRefused;
-import 'package:mornye/services/exclusive_output_deck.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_mixes.dart' show LibraryMixKind;
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/link/desktop/link_player.dart';
-import 'package:mornye/services/link/features/link_desktop_remote.dart';
-import 'package:mornye/services/link/features/link_handoff.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/features/link_phone_player.dart';
-import 'package:mornye/services/link/features/link_remote_playback.dart';
-import 'package:mornye/services/link/features/link_track_refs.dart';
-import 'package:mornye/services/link/features/link_track_resolver.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/direct_usb_handover.dart';
-import 'package:mornye/services/media_library_browser.dart';
-import 'package:mornye/services/media3_playback_deck.dart'
+import 'package:morphie/services/cast_output.dart';
+import 'package:morphie/services/cast_playback_deck.dart' show CastSongRefused;
+import 'package:morphie/services/exclusive_output_deck.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_collections_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_mixes.dart' show LibraryMixKind;
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/link/desktop/link_player.dart';
+import 'package:morphie/services/link/features/link_desktop_remote.dart';
+import 'package:morphie/services/link/features/link_handoff.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/features/link_phone_player.dart';
+import 'package:morphie/services/link/features/link_remote_playback.dart';
+import 'package:morphie/services/link/features/link_track_refs.dart';
+import 'package:morphie/services/link/features/link_track_resolver.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/direct_usb_handover.dart';
+import 'package:morphie/services/media_library_browser.dart';
+import 'package:morphie/services/media3_playback_deck.dart'
     show Media3EngineDeck;
-import 'package:mornye/services/music_playback_deck.dart'
+import 'package:morphie/services/music_playback_deck.dart'
     show
         AudioplayersPlaybackDeck,
         UsbAudioStatus,
         UsbVolumeState,
         usbAudioStatus,
         usbHardwareVolume;
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/network_metadata_service.dart';
-import 'package:mornye/services/network_playback_cache.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_notification.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/services/source_deletion_events.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/services/suggestion_outcomes.dart';
-import 'package:mornye/services/usb_output.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/network_metadata_service.dart';
+import 'package:morphie/services/network_playback_cache.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_notification.dart';
+import 'package:morphie/services/remote_playback.dart';
+import 'package:morphie/services/source_deletion_events.dart';
+import 'package:morphie/services/source_metadata_events.dart';
+import 'package:morphie/services/suggestion_outcomes.dart';
+import 'package:morphie/services/usb_output.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart'
     show databaseFactoryFfi, sqfliteFfiInit;
@@ -1915,7 +1915,7 @@ void main() {
   });
 
   test('Android volume buttons and slider use the active DAC range', () async {
-    const channel = MethodChannel('com.zarz.mornye/usb_pcm');
+    const channel = MethodChannel('com.zarz.morphie/usb_pcm');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     final levels = <double>[];
@@ -2282,7 +2282,7 @@ void main() {
       const lyrics = '[00:01.00]Found online';
       final edits = <String>[];
       final deck = _QueuedDeck();
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {
@@ -2820,7 +2820,7 @@ void main() {
     await handler.setQueueAndPlay([_track]);
     addTearDown(AppIconService.debugReset);
     AppIconService();
-    const channel = MethodChannel('com.zarz.mornye/app_icon');
+    const channel = MethodChannel('com.zarz.morphie/app_icon');
     await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .handlePlatformMessage(
           channel.name,
@@ -3736,7 +3736,7 @@ void main() {
     });
 
     group('with the USB output on', () {
-      const usb = MethodChannel('com.zarz.mornye/usb_pcm');
+      const usb = MethodChannel('com.zarz.morphie/usb_pcm');
       const settings = AppSettings(pauseOnMute: false, usbBitPerfect: true);
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -4552,7 +4552,7 @@ void main() {
       usbBitPerfect: true,
       usbDirect: true,
     );
-    const usb = MethodChannel('com.zarz.mornye/usb_pcm');
+    const usb = MethodChannel('com.zarz.morphie/usb_pcm');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     final calls = <String>[];
@@ -5798,7 +5798,7 @@ void main() {
       final cached = await File(
         '${directory.path}/copy.flac',
       ).writeAsString('audio');
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
@@ -5843,7 +5843,7 @@ void main() {
       var document = plain;
       final copyTags = <String, String>{};
       final copies = <File>[];
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {
@@ -5969,7 +5969,7 @@ void main() {
       ).writeAsString('new');
       final copying = Completer<void>();
       final release = Completer<String>();
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       var copies = 0;
@@ -6720,14 +6720,14 @@ void main() {
       expect(secondDecks.single.outputOptions!.values, everyElement(isTrue));
       final toggled = <String>[];
       first.configureNotification(
-        presentation: const PlaybackNotification(mornye: true),
+        presentation: const PlaybackNotification(morphie: true),
         toggleFavorite: (item) async {
           toggled.add('first:${item.id}');
           return true;
         },
       );
       second.configureNotification(
-        presentation: const PlaybackNotification(mornye: true),
+        presentation: const PlaybackNotification(morphie: true),
         toggleFavorite: (item) async {
           toggled.add('second:${item.id}');
           return false;

@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show connectedRowRadius, materialRefreshedLayout, settingsGroupColor;
 
 /// A reorderable list's `onReorderStart` in the refreshed Material look:

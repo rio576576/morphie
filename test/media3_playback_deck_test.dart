@@ -3,15 +3,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/output_tuning.dart';
-import 'package:mornye/services/media3_playback_deck.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/models/output_tuning.dart';
+import 'package:morphie/services/media3_playback_deck.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/utils/logger.dart';
 
-const _channel = MethodChannel('com.zarz.mornye/media3_player');
+const _channel = MethodChannel('com.zarz.morphie/media3_player');
 
 TestDefaultBinaryMessenger get _messenger =>
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -57,7 +57,7 @@ class _Native {
     switch (call.method) {
       case 'create':
         _messenger.setMockStreamHandler(
-          EventChannel('com.zarz.mornye/media3_player/events/$id'),
+          EventChannel('com.zarz.morphie/media3_player/events/$id'),
           MockStreamHandler.inline(
             onListen: (_, sink) => sinks[id] = sink,
             onCancel: (_) => cancelled.add(id),

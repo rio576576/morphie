@@ -5,37 +5,37 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/transcript_provider.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/spoken_transcript.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/transcript_provider.dart';
+import 'package:morphie/services/lyrics_ai_client.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/services/spoken_transcript.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopCheckRow;
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSheetChoiceRow;
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mornye_player_actions_sheet.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_chapters_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_widgets.dart';
-import 'package:mornye/widgets/player_kinds/player_sleep_timer.dart';
-import 'package:mornye/widgets/player_kinds/player_transcript.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/morphie_player_actions_sheet.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
+import 'package:morphie/widgets/playback_tempo_sheet.dart';
+import 'package:morphie/widgets/player_kinds/player_chapters_sheet.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_widgets.dart';
+import 'package:morphie/widgets/player_kinds/player_sleep_timer.dart';
+import 'package:morphie/widgets/player_kinds/player_transcript.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
+import 'package:morphie/widgets/player_playback_controls.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/menu_flow.dart' show backButton, openSurfaces;
@@ -181,8 +181,8 @@ const _chapters = [
   MediaChapter(title: '', start: Duration(seconds: 120)),
 ];
 
-ThemeData _theme(bool mornye) =>
-    mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light();
+ThemeData _theme(bool morphie) =>
+    morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light();
 
 const _settings = AppSettings(skipBackSeconds: 15, skipForwardSeconds: 45);
 
@@ -190,7 +190,7 @@ const _settings = AppSettings(skipBackSeconds: 15, skipForwardSeconds: 45);
 /// given directly.
 Future<ProviderContainer> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required MediaItem item,
   required _Player player,
   required Widget child,
@@ -237,7 +237,7 @@ Future<ProviderContainer> _pump(
       sleepTimerAvailableProvider.overrideWithValue(sleepTimer),
       playerStationProvider.overrideWith((ref, id) => null),
       playerStationFavoriteProvider.overrideWith((ref, id) => false),
-      mornyeLiquidGlassProvider.overrideWithValue(false),
+      morphieLiquidGlassProvider.overrideWithValue(false),
       backdropBlurEnabledProvider.overrideWithValue(false),
     ],
   );
@@ -246,7 +246,7 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: _theme(mornye),
+        theme: _theme(morphie),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -319,8 +319,8 @@ Widget _opener(Future<void> Function(BuildContext context) open) => Builder(
 );
 
 void main() {
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets(
       '$style: audiobook transcript seeks and keeps chapters accessible',
@@ -330,7 +330,7 @@ void main() {
         addTearDown(preview.dispose);
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           item: _bookPart,
           player: player,
           chapters: _chapters,
@@ -357,16 +357,16 @@ void main() {
         await tester.tap(options);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 40));
-        // Material eases the fill as the menu opens; Mornye swaps it.
+        // Material eases the fill as the menu opens; morphie swaps it.
         expect(
           fill(),
-          mornye
+          morphie
               ? moreOrLessEquals(0.85, epsilon: 0.01)
               : allOf(greaterThan(0.17), lessThan(0.84)),
         );
         await tester.pumpAndSettle();
         expect(fill(), moreOrLessEquals(0.85, epsilon: 0.01));
-        if (!mornye) {
+        if (!morphie) {
           // Each action is a page of the menu, with the way back to it.
           for (final (row, page) in [
             ('Text Size and Timing', 'Subtitle timing'),
@@ -396,7 +396,7 @@ void main() {
       addTearDown(preview.dispose);
       final container = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _episode,
         player: _Player(),
         settle: true,
@@ -415,7 +415,7 @@ void main() {
       await tap(find.byKey(const ValueKey('lyrics-language-ar')));
       expect(find.textContaining('Provider charges may apply'), findsOneWidget);
       expect(openSurfaces(), 1);
-      if (!mornye) {
+      if (!morphie) {
         // Back from the question is the list, and from there the menu.
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
@@ -442,7 +442,7 @@ void main() {
         addTearDown(preview.dispose);
         final container = await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           item: _episode,
           player: _Player(),
           settle: true,
@@ -466,7 +466,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _song,
         player: player,
         child: _controls(_song),
@@ -488,7 +488,7 @@ void main() {
       final player = _Player(itemEnd: false);
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _station,
         player: player,
         child: _controls(_station),
@@ -507,12 +507,12 @@ void main() {
 
     for (final item in [_song, _station, _episode]) {
       testWidgets('$style: ${item.title} '
-          '${mornye ? 'does not say' : 'says'} the sleep timer paused it', (
+          '${morphie ? 'does not say' : 'says'} the sleep timer paused it', (
         tester,
       ) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           item: item,
           player: _Player(),
           pausedBySleep: true,
@@ -520,7 +520,7 @@ void main() {
         );
         expect(
           find.text(_l10n(tester).nowPlayingSleepTimerPaused),
-          mornye ? findsNothing : findsOneWidget,
+          morphie ? findsNothing : findsOneWidget,
         );
         // Talk keeps its speed in reach.
         expect(
@@ -534,7 +534,7 @@ void main() {
     testWidgets('$style: a station line shows what is on air', (tester) async {
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _station,
         player: _Player(itemEnd: false),
         child: PlayerKindSubtitle(item: _station),
@@ -552,7 +552,7 @@ void main() {
       );
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: quiet,
         player: _Player(itemEnd: false),
         child: PlayerKindSubtitle(item: quiet),
@@ -564,7 +564,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _episode,
         player: player,
         child: _controls(_episode),
@@ -579,7 +579,7 @@ void main() {
       await tester.tap(findByTooltip(l10n.playerNextEpisode));
       expect(player.calls, ['back', 'forward', 'previous', 'next']);
       expect(findByTooltip(l10n.nowPlayingNextTrack), findsNothing);
-      if (!mornye) {
+      if (!morphie) {
         // Hours count for a long episode.
         expect(find.text('1:30:00'), findsOneWidget);
         expect(find.text('1:30'), findsOneWidget);
@@ -592,7 +592,7 @@ void main() {
     ) async {
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _bookPart,
         player: _Player(),
         chapters: _chapters,
@@ -608,7 +608,7 @@ void main() {
     ) async {
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _episode,
         player: _Player(),
         child: const PlayerChapterLine(color: Colors.grey),
@@ -620,7 +620,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _episode,
         player: player,
         chapters: _chapters,
@@ -640,7 +640,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 16));
       expect(player.calls, ['chapter:2']);
-      if (!mornye) {
+      if (!morphie) {
         // The check moves to the chapter tapped before the sheet closes.
         expect(find.text(l10n.playerChapters), findsOneWidget);
         expect(
@@ -660,20 +660,20 @@ void main() {
     });
 
     testWidgets('$style: a computer lists chapters as small rows only in '
-        'Mornye', (tester) async {
+        'morphie', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _episode,
         player: player,
         chapters: _chapters,
         child: const PlayerChaptersList(),
       );
       final rows = find.byType(DesktopSheetChoiceRow);
-      if (!mornye) {
+      if (!morphie) {
         expect(rows, findsNothing);
         expect(find.byType(SettingsItem), findsNWidgets(_chapters.length));
         return;
@@ -699,7 +699,7 @@ void main() {
       final player = _Player();
       final container = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _episode,
         player: player,
         child: _opener(showPlaybackTempoSheet),
@@ -725,7 +725,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _bookPart,
         player: player,
         collectionSpeed: 1.25,
@@ -752,7 +752,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _episode,
         player: player,
         settings: _settings.copyWith(playbackSpeed: 1.25),
@@ -776,7 +776,7 @@ void main() {
       final player = _Player();
       final container = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _song,
         player: player,
         settings: _settings.copyWith(
@@ -807,7 +807,7 @@ void main() {
       final player = _Player();
       final container = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _song,
         player: player,
         songTempo: const SongTempo(speed: 1.5, keepPitch: false, pitch: 2),
@@ -842,7 +842,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _song,
         player: player,
         songTempo: const SongTempo(),
@@ -878,7 +878,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _song,
         player: player,
         child: _opener(showPlaybackTempoSheet),
@@ -886,10 +886,10 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
       final remember = find.byKey(_rememberKey);
-      // Mornye's small panel uses a checkbox; Material keeps its switch row.
+      // morphie's small panel uses a checkbox; Material keeps its switch row.
       expect(
         tester.widget(remember),
-        mornye ? isA<DesktopCheckRow>() : isA<SettingsSwitchItem>(),
+        morphie ? isA<DesktopCheckRow>() : isA<SettingsSwitchItem>(),
       );
       await tester.tap(remember);
       await tester.pumpAndSettle();
@@ -902,7 +902,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _song,
         player: player,
         settings: _settings.copyWith(playbackSpeed: 1.5),
@@ -924,7 +924,7 @@ void main() {
       final player = _Player();
       final container = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _song,
         player: player,
         child: _opener(showPlaybackTempoSheet),
@@ -971,7 +971,7 @@ void main() {
         final player = _Player(itemEnd: itemEnd);
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           item: item,
           player: player,
           child: _opener(
@@ -990,7 +990,7 @@ void main() {
         for (final minutes in [15, 30, 45, 60]) {
           expect(
             find.text(
-              mornye
+              morphie
                   ? l10n.nowPlayingSleepTimerMinutes(minutes)
                   : l10n.nowPlayingSleepTimerShortMinutes(minutes),
             ),
@@ -1019,12 +1019,12 @@ void main() {
 
     for (final wide in [false, true]) {
       testWidgets('$style: a picked sleep length '
-          '${mornye ? 'closes the sheet at once' : 'is marked before it closes'}'
+          '${morphie ? 'closes the sheet at once' : 'is marked before it closes'}'
           '${wide ? ' on a tablet' : ''}', (tester) async {
         final player = _Player();
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           item: _song,
           player: player,
           child: _opener(
@@ -1042,14 +1042,14 @@ void main() {
         await tester.tap(find.text('Open'));
         await tester.pumpAndSettle();
         final l10n = _l10n(tester);
-        final length = mornye
+        final length = morphie
             ? l10n.nowPlayingSleepTimerMinutes(30)
             : l10n.nowPlayingSleepTimerShortMinutes(30);
         await tester.tap(find.text(length));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 16));
         expect(player.calls, ['sleep:30']);
-        if (!mornye) {
+        if (!morphie) {
           await tester.pump(const Duration(milliseconds: 900));
           expect(find.text(length), findsOneWidget);
           await tester.pump(const Duration(milliseconds: 400));
@@ -1064,7 +1064,7 @@ void main() {
       final player = _Player(mode: SleepTimerMode.endOfChapter);
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _episode,
         player: player,
         chapters: _chapters,
@@ -1081,7 +1081,7 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
       final l10n = _l10n(tester);
-      if (mornye) {
+      if (morphie) {
         expect(find.text(l10n.playerSleepEndOfChapterActive), findsOneWidget);
       } else {
         expect(find.text(l10n.playerSleepEndOfChapterSet), findsOneWidget);
@@ -1092,7 +1092,7 @@ void main() {
       }
       await tester.tap(
         find.text(
-          mornye
+          morphie
               ? l10n.nowPlayingSleepTimerOff
               : l10n.nowPlayingSleepTimerTurnOff,
         ),
@@ -1110,7 +1110,7 @@ void main() {
       final player = _Player(itemEnd: false);
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _station,
         player: player,
         settle: true,
@@ -1137,7 +1137,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _episode,
         player: player,
         settle: true,
@@ -1159,7 +1159,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         item: _song,
         player: player,
         settle: true,
@@ -1180,12 +1180,12 @@ void main() {
         'has no sleep timer', (tester) async {
       await _pump(
         tester,
-        mornye: true,
+        morphie: true,
         item: item,
         player: _Player(),
         sleepTimer: false,
         child: SingleChildScrollView(
-          child: MornyePlayerActionsSheet(mediaItem: item),
+          child: morphiePlayerActionsSheet(mediaItem: item),
         ),
       );
       final l10n = _l10n(tester);
@@ -1201,7 +1201,7 @@ void main() {
     late String shown;
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       item: _song,
       player: player,
       child: MediaQuery(
@@ -1220,7 +1220,7 @@ void main() {
   testWidgets('a key opens the book from its author line', (tester) async {
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       item: _bookPart,
       player: _Player(),
       child: const PlayerKindSubtitle(item: _bookPart),
@@ -1233,16 +1233,16 @@ void main() {
     expect(find.text(_l10n(tester).playerBookUnavailable), findsOneWidget);
   });
 
-  testWidgets('the Mornye menu of a station has no song or speed entries', (
+  testWidgets('the morphie menu of a station has no song or speed entries', (
     tester,
   ) async {
     await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       item: _station,
       player: _Player(itemEnd: false),
       child: const SingleChildScrollView(
-        child: MornyePlayerActionsSheet(mediaItem: _station),
+        child: morphiePlayerActionsSheet(mediaItem: _station),
       ),
     );
     final l10n = _l10n(tester);
@@ -1254,16 +1254,16 @@ void main() {
     expect(find.text(l10n.nowPlayingDetails), findsNothing);
   });
 
-  testWidgets('the Mornye menu of a book offers a bookmark and the book', (
+  testWidgets('the morphie menu of a book offers a bookmark and the book', (
     tester,
   ) async {
     await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       item: _bookPart,
       player: _Player(),
       child: const SingleChildScrollView(
-        child: MornyePlayerActionsSheet(mediaItem: _bookPart),
+        child: morphiePlayerActionsSheet(mediaItem: _bookPart),
       ),
     );
     final l10n = _l10n(tester);
@@ -1279,7 +1279,7 @@ void main() {
     late WidgetRef captured;
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       item: _bookPart,
       player: _Player(),
       child: Consumer(
@@ -1306,7 +1306,7 @@ void main() {
     );
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       item: _bookPart,
       player: _Player(),
       queue: const [_bookPart, second],

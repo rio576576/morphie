@@ -5,18 +5,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/device_folder.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/device_transfer_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/device_folder.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/device_transfer_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Card extends DeviceFolder {
@@ -44,7 +44,7 @@ Future<void> _open(
         initialSettingsProvider.overrideWithValue(const AppSettings()),
       ],
       child: MaterialApp(
-        theme: desktop ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: desktop ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const Scaffold(body: Text('Library')),
@@ -88,7 +88,7 @@ void main() {
       addTearDown(() => root.delete(recursive: true));
       final source = File('${root.path}/song.mp3');
       await tester.runAsync(() => source.writeAsString('song'));
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final messenger = tester.binding.defaultBinaryMessenger;
       final writes = <String>[];
       messenger.setMockMethodCallHandler(channel, (call) async {

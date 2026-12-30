@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/automix_status.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/automix_status.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 class AutoMixStatusBadge extends StatelessWidget {

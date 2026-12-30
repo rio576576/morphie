@@ -5,13 +5,13 @@ import 'dart:typed_data';
 import 'package:ffmpeg_kit_flutter_new_audio/ffmpeg_kit_config.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/pcm_analysis.dart';
-import 'package:mornye/services/song_features.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/file_access.dart' show isContentUri;
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/audio_analysis_jobs.dart';
+import 'package:morphie/services/ffmpeg_support.dart';
+import 'package:morphie/services/pcm_analysis.dart';
+import 'package:morphie/services/song_features.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/file_access.dart' show isContentUri;
+import 'package:morphie/utils/logger.dart';
 
 class SongAnalysisResult {
   const SongAnalysisResult.described(Float32List this.features) : retry = false;

@@ -45,7 +45,7 @@ extension _QueueTabFilterWidgets on _QueueTabState {
   /// Ctrl or Cmd with the mouse wheel sizes a cover grid on a Material
   /// computer, as a pinch does.
   ValueChanged<double>? _libraryGridWheel(BuildContext context) =>
-      isDesktopPlatform && !context.isMornye ? _handleLibraryGridWheel : null;
+      isDesktopPlatform && !context.ismorphie ? _handleLibraryGridWheel : null;
 
   /// The count at the start, action buttons at the end, always on one line;
   /// on narrow widths the buttons scale down instead of truncating the count.
@@ -79,7 +79,7 @@ extension _QueueTabFilterWidgets on _QueueTabState {
               // computer keeps the room, so the rows stay under the pointer.
               child: toolsShown == null
                   ? tools
-                  : context.isMornye
+                  : context.ismorphie
                   ? RoomSwitcher(
                       fillsWidth: false,
                       child: toolsShown ? tools : null,
@@ -276,12 +276,12 @@ extension _QueueTabFilterWidgets on _QueueTabState {
 
     final leadCount = activeDownloadIds.length + pinned.length;
     // The tab-root Library keeps Songs to songs: collections live on the
-    // Playlists page. Section pages opened from Mornye keep them inline.
+    // Playlists page. Section pages opened from morphie keep them inline.
     final rootLibrary = widget.librarySection == null;
-    // A Mornye computer's Songs table is songs alone as well: its
+    // A morphie computer's Songs table is songs alone as well: its
     // collections lead All Playlists.
     final desktopSections =
-        context.isMornye && isDesktopPlatform && !rootLibrary;
+        context.ismorphie && isDesktopPlatform && !rootLibrary;
     final collectionEntries =
         filterMode == 'all' && !rootLibrary && !desktopSections
         ? [
@@ -296,7 +296,7 @@ extension _QueueTabFilterWidgets on _QueueTabState {
         ? _specialCollectionEntries(collectionState)
         : const <_CollectionEntry>[];
     // Material lists group rows under pinned sections.
-    final sectioned = rootLibrary && !context.isMornye;
+    final sectioned = rootLibrary && !context.ismorphie;
     // The striped table keeps its tools in the toolbar.
     final songsTable = _songsTableLayout(context, filterMode);
     final stripedTable =
@@ -435,7 +435,7 @@ extension _QueueTabFilterWidgets on _QueueTabState {
       }
       // Sectioned lists and desktop tables keep the active downloads as
       // their own run.
-      final runLength = isDesktopPlatform || (rootLibrary && !context.isMornye)
+      final runLength = isDesktopPlatform || (rootLibrary && !context.ismorphie)
           ? leadCount
           : leadCount + filteredUnifiedItems.length;
       return TrackCardSegment.at(
@@ -581,17 +581,17 @@ extension _QueueTabFilterWidgets on _QueueTabState {
         context,
         context.l10n.queueTrackCount(totalTrackCount),
         [
-          // Material keeps Shuffle with the page's tools; Mornye shows its
+          // Material keeps Shuffle with the page's tools; morphie shows its
           // capsule above this row. Material folds them while songs are
           // picked.
           if (rootLibrary && toolsUp)
             ..._buildLibraryTools(
               context,
               viewMode: historyViewMode,
-              onShuffle: showShuffle && !context.isMornye ? shuffleSongs : null,
+              onShuffle: showShuffle && !context.ismorphie ? shuffleSongs : null,
             )
           else if (toolsUp) ...[
-            if (showShuffle && !context.isMornye)
+            if (showShuffle && !context.ismorphie)
               _buildLibraryShuffleButton(context, onPressed: shuffleSongs),
             _buildFilterButton(context),
           ],
@@ -714,7 +714,7 @@ extension _QueueTabFilterWidgets on _QueueTabState {
         if (rootLibrary &&
             filterMode == 'all' &&
             _searchQuery.isEmpty &&
-            !context.isMornye &&
+            !context.ismorphie &&
             (!_isSelectionMode || materialRefreshedLayout(context)) &&
             listeningStatisticsEnabled)
           SliverToBoxAdapter(
@@ -735,7 +735,7 @@ extension _QueueTabFilterWidgets on _QueueTabState {
             sliver: SliverMainAxisGroup(
               slivers: [
                 // Closes its room while songs are picked, so they slide.
-                if (counted && context.isMornye)
+                if (counted && context.ismorphie)
                   SliverToBoxAdapter(
                     child: RoomSwitcher(
                       child: showShuffle
@@ -1300,7 +1300,7 @@ extension _QueueTabFilterWidgets on _QueueTabState {
         icon = Icons.history;
     }
 
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return EmptyState(
         icon: icon,
         title: message,
@@ -1317,7 +1317,7 @@ extension _QueueTabFilterWidgets on _QueueTabState {
                 onPressed: () =>
                     ShellNavigationService.requestTab(ShellTab.search),
                 icon: const Icon(Icons.search),
-                child: Text(context.l10n.mornyeSearch),
+                child: Text(context.l10n.morphieSearch),
               ),
       );
     }
@@ -1352,7 +1352,7 @@ extension _QueueTabFilterWidgets on _QueueTabState {
                 onPressed: () =>
                     ShellNavigationService.requestTab(ShellTab.search),
                 icon: const Icon(Icons.search),
-                child: Text(context.l10n.mornyeSearch),
+                child: Text(context.l10n.morphieSearch),
               ),
       );
     }

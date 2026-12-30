@@ -1,17 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/l10n/supported_locales.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/services/batch_work.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/network_offline_saver.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:morphie/l10n/supported_locales.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/services/batch_work.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/services/network_offline_saver.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/utils/file_access.dart';
 
 final networkOfflineProvider =
     NotifierProvider<NetworkOfflineNotifier, LinkOfflineProgress?>(

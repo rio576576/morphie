@@ -9,7 +9,7 @@
 * Updated the mobile libraries to FFmpeg 9.1.
 * Kept callbacks and logs available for sessions that outlive the native history.
 * Added privacy manifests to the iOS frameworks.
-* See [Mornye patches](MORNYE_PATCHES.md) for the local integration.
+* See [morphie patches](morphie_PATCHES.md) for the local integration.
 
 ## 3.0.0
 

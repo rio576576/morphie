@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
-import 'package:mornye/services/backup_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/backup_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('AutoBackup');
 
@@ -19,7 +19,7 @@ const autoBackupDaily = 'daily';
 const autoBackupWeekly = 'weekly';
 
 final _autoBackupName = RegExp(
-  r'^Mornye-auto-\d{4}-\d{2}-\d{2}-\d{4}\.' +
+  r'^morphie-auto-\d{4}-\d{2}-\d{2}-\d{4}\.' +
       BackupService.fileExtension +
       r'$',
 );
@@ -27,9 +27,9 @@ final _autoBackupName = RegExp(
 String _two(int value) => value.toString().padLeft(2, '0');
 
 /// The file name of an automatic backup made at [time], such as
-/// `Mornye-auto-2026-12-09-0815.sflb`. Names sort in time order.
+/// `morphie-auto-2026-12-09-0815.sflb`. Names sort in time order.
 String autoBackupFileName(DateTime time) =>
-    'Mornye-auto-${time.year.toString().padLeft(4, '0')}-${_two(time.month)}-'
+    'morphie-auto-${time.year.toString().padLeft(4, '0')}-${_two(time.month)}-'
     '${_two(time.day)}-${_two(time.hour)}${_two(time.minute)}.'
     '${BackupService.fileExtension}';
 

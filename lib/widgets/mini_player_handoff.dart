@@ -4,9 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialPhoneLayout;
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialPhoneLayout;
 
 /// Where the floating mini player's cover sits in the root overlay, null
 /// while it is not shown, and the corner it is drawn with.

@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/models/song_shape.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/music_recognition.dart';
-import 'package:mornye/services/music_recognition_library.dart';
-import 'package:mornye/services/song_beats.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/models/song_shape.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/music_recognition.dart';
+import 'package:morphie/services/music_recognition_library.dart';
+import 'package:morphie/services/song_beats.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _log = AppLogger('MusicRecognition');

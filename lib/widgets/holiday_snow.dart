@@ -5,12 +5,12 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
 
 /// A light snowfall behind the pages in the winter holiday season, on
 /// Material phones and tablets. It settles once the screen is left alone.
@@ -23,7 +23,7 @@ class HolidaySnow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final falling =
         ref.watch(holidayDecorationProvider) &&
-        !context.isMornye &&
+        !context.ismorphie &&
         !isDesktopPlatform &&
         !isAndroidTv &&
         !MediaQuery.disableAnimationsOf(context);

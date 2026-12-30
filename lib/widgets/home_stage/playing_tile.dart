@@ -1,16 +1,16 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/collection_hero/hero_shapes.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/progress_wave.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/collection_hero/hero_shapes.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/progress_wave.dart';
 
 /// Takes a tile from its resting look to that of the song on air, in the
 /// colours of its cover.

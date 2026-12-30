@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/screens/recognition/desk/desk_layout.dart';
-import 'package:mornye/screens/recognition/desk/desk_words.dart';
-import 'package:mornye/screens/recognition/recognition_offers.dart';
-import 'package:mornye/screens/recognition/recognition_parts.dart';
-import 'package:mornye/screens/recognition/recognition_song.dart';
-import 'package:mornye/screens/recognition/recognition_stage.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/screens/recognition/desk/desk_layout.dart';
+import 'package:morphie/screens/recognition/desk/desk_words.dart';
+import 'package:morphie/screens/recognition/recognition_offers.dart';
+import 'package:morphie/screens/recognition/recognition_parts.dart';
+import 'package:morphie/screens/recognition/recognition_song.dart';
+import 'package:morphie/screens/recognition/recognition_stage.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
 
 /// The words and buttons of an identified song beside its large cover.
 class DeskSongInfo extends StatelessWidget {

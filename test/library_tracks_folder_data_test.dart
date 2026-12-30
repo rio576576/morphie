@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/library_tracks_folder_data.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
+import 'package:morphie/controllers/library_tracks_folder_data.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
 
 import 'support/counting_list.dart';
 

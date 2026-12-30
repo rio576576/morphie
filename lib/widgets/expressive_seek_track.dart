@@ -4,15 +4,15 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/components/sliders/components/m3e_slider_track_painter.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopSoftwareRenderingFor;
-import 'package:mornye/widgets/motion/repaint_on_change.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/motion/repaint_on_change.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/slider_hold.dart' show springHold;
+import 'package:morphie/widgets/slider_hold.dart' show springHold;
 
 /// Expressive track motion around the native slider's seeking and accessibility.
 class ExpressiveSeekTrack extends StatefulWidget {

@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Checkbox row for Material dialogs and sheets. Expressive builds use the
 /// M3E checkbox; reduced motion falls back to the static Material tile.
-/// Mornye call sites keep their own check-circle rows.
+/// morphie call sites keep their own check-circle rows.
 class AppCheckboxListTile extends StatelessWidget {
   const AppCheckboxListTile({
     super.key,

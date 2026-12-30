@@ -15,7 +15,7 @@
 namespace {
 
 // Per user session, so two signed-in users each get their own instance.
-constexpr wchar_t kSingleInstanceMutex[] = L"Local\\com.zarz.mornye.instance";
+constexpr wchar_t kSingleInstanceMutex[] = L"Local\\com.zarz.morphie.instance";
 
 HWND FindInstanceWindow() {
   HWND window = nullptr;
@@ -63,9 +63,9 @@ void ForwardAudioToInstance() {
   ::SetForegroundWindow(window);
 }
 
-constexpr wchar_t kUrlSchemeKey[] = L"Software\\Classes\\mornye";
+constexpr wchar_t kUrlSchemeKey[] = L"Software\\Classes\\morphie";
 constexpr wchar_t kUrlCommandKey[] =
-    L"Software\\Classes\\mornye\\shell\\open\\command";
+    L"Software\\Classes\\morphie\\shell\\open\\command";
 
 void SetUserRegistryString(const wchar_t* key, const wchar_t* name,
                            const std::wstring& value) {
@@ -73,7 +73,7 @@ void SetUserRegistryString(const wchar_t* key, const wchar_t* name,
                     static_cast<DWORD>((value.size() + 1) * sizeof(wchar_t)));
 }
 
-// The installer registers mornye://, but a portable copy has no installer,
+// The installer registers morphie://, but a portable copy has no installer,
 // so the browser could not hand an extension callback back to it. Points
 // the per-user handler at this executable unless it already does.
 void RegisterUrlScheme() {
@@ -93,7 +93,7 @@ void RegisterUrlScheme() {
   }
   SetUserRegistryString(kUrlSchemeKey, nullptr, L"URL:Morphie Protocol");
   SetUserRegistryString(kUrlSchemeKey, L"URL Protocol", L"");
-  SetUserRegistryString(L"Software\\Classes\\mornye\\DefaultIcon", nullptr,
+  SetUserRegistryString(L"Software\\Classes\\morphie\\DefaultIcon", nullptr,
                         executable + L",0");
   SetUserRegistryString(kUrlCommandKey, nullptr, command);
 }
@@ -120,11 +120,11 @@ bool DefaultAdapterIsAmd() {
 }
 
 // AMD's Direct3D 11 driver crashes under Impeller, so AMD adapters draw
-// with Skia. MORNYE_IMPELLER=1 or 0 overrides the choice.
+// with Skia. morphie_IMPELLER=1 or 0 overrides the choice.
 flutter::ImpellerSwitch ChosenImpellerSwitch() {
   wchar_t forced[8];
   const DWORD length =
-      ::GetEnvironmentVariableW(L"MORNYE_IMPELLER", forced, 8);
+      ::GetEnvironmentVariableW(L"morphie_IMPELLER", forced, 8);
   if (length == 1 && forced[0] == L'1') {
     return flutter::ImpellerSwitch::Enabled;
   }
@@ -149,9 +149,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   }
   const auto action = AppActionArgument(arguments);
 
-  // Single instance. A second launch (for example a mornye:// callback from
+  // Single instance. A second launch (for example a morphie:// callback from
   // the browser: the installer and RegisterUrlScheme register
-  // `"mornye.exe" "%1"` under HKCU\Software\Classes\mornye) hands its URL
+  // `"morphie.exe" "%1"` under HKCU\Software\Classes\morphie) hands its URL
   // to the running window with WM_COPYDATA, raises that window and exits.
   // The installer closes the app before it replaces files, so a
   // /RELAUNCH=1 start finds no instance.

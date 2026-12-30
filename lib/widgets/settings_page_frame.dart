@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_part_scope.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_part_scope.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
 
 /// A Settings page's [slivers]: under a header of their own, or as they are
 /// inside a place ([SettingsPartScope]).

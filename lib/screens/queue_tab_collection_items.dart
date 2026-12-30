@@ -487,14 +487,14 @@ extension _QueueTabCollectionItemWidgets on _QueueTabState {
           width: 56,
           height: 56,
           decoration: BoxDecoration(
-            color: context.isMornye
+            color: context.ismorphie
                 ? iconBgColor ?? colorScheme.surfaceContainerHighest
                 : colorScheme.secondaryContainer,
             borderRadius: BorderRadius.circular(8),
           ),
           child: AppIcon(
             icon ?? Icons.folder,
-            color: context.isMornye
+            color: context.ismorphie
                 ? Colors.white
                 : colorScheme.onSecondaryContainer,
             size: 28,
@@ -503,7 +503,7 @@ extension _QueueTabCollectionItemWidgets on _QueueTabState {
 
     final card = AppContentCard(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      mornyeSurface: false,
+      morphieSurface: false,
       onTap: onTap,
       onLongPress: onLongPress,
       child: Padding(
@@ -629,14 +629,14 @@ extension _QueueTabCollectionItemWidgets on _QueueTabState {
             : null) ??
         Container(
           decoration: BoxDecoration(
-            color: context.isMornye
+            color: context.ismorphie
                 ? iconBgColor ?? colorScheme.surfaceContainerHighest
                 : colorScheme.secondaryContainer,
             borderRadius: BorderRadius.circular(8),
           ),
           child: AppIcon(
             icon ?? Icons.folder,
-            color: context.isMornye
+            color: context.ismorphie
                 ? Colors.white
                 : colorScheme.onSecondaryContainer,
             size: 40,
@@ -704,7 +704,7 @@ extension _QueueTabCollectionItemWidgets on _QueueTabState {
     _PocketBuilder? pocket,
   }) {
     // A computer captions the tile as the album grid: two 13 pt lines.
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     final dark = colorScheme.brightness == Brightness.dark;
     if (materialRefreshedLayout(context)) {
       return _materialCollectionCell(
@@ -743,7 +743,7 @@ extension _QueueTabCollectionItemWidgets on _QueueTabState {
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              // Mornye's small body text is the secondary colour.
+              // morphie's small body text is the secondary colour.
               style: desktop
                   ? TextStyle(
                       fontSize: 13,
@@ -801,7 +801,7 @@ extension _QueueTabCollectionItemWidgets on _QueueTabState {
       onLongPress: onLongPress,
       // It gives under a press, as Home's shelf tiles do, and its page grows
       // out of it.
-      child: MornyeZoomSource(
+      child: morphieZoomSource(
         radius: radius,
         child: RowActionHost(
           child: ExpressivePressable.builder(

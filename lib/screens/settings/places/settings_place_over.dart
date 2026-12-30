@@ -207,7 +207,7 @@ class _AsidePage extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              MornyeSettingsTheme(
+              morphieSettingsTheme(
                 child: PageColumn(
                   active: true,
                   child: Builder(

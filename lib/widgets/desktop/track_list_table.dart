@@ -3,23 +3,23 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/catalog_track_selection.dart';
-import 'package:mornye/controllers/track_history_snapshot.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_hero/collection_collage.dart'
+import 'package:morphie/controllers/catalog_track_selection.dart';
+import 'package:morphie/controllers/track_history_snapshot.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/collection_hero/collection_collage.dart'
     show collageTrackKey;
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/song_drag.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/preview_button.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/track_collection_quick_actions.dart';
-import 'package:mornye/widgets/track_list_tile.dart';
-import 'package:mornye/widgets/track_artwork_thumbnail.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/song_drag.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/preview_button.dart';
+import 'package:morphie/widgets/track_card.dart';
+import 'package:morphie/widgets/track_collection_quick_actions.dart';
+import 'package:morphie/widgets/track_list_tile.dart';
+import 'package:morphie/widgets/track_artwork_thumbnail.dart';
 
 /// The desktop song table for album, playlist and folder [Track] lists, in
 /// place of

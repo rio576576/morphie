@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/utils/cover_art_utils.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 
 /// The width or height, in pixels, of the largest copy of the web cover
 /// [url] in memory, with its picture. Null without one.

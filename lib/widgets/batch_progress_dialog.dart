@@ -2,16 +2,16 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/batch_work.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
-import 'package:mornye/widgets/picture_sheet/songs_picture.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart' show SheetFlow, SheetPageScope;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/batch_work.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/widgets/picture_sheet/songs_picture.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart' show SheetFlow, SheetPageScope;
 
 class _BatchProgress {
   final int current;
@@ -49,7 +49,7 @@ class MinimizedBatchList extends StatelessWidget {
               SettingsItem(
                 key: ObjectKey(work),
                 icon: job.icon,
-                showIconInMornye: true,
+                showIconInmorphie: true,
                 title: work.title,
                 footer: _BatchRowProgress(
                   progress: job.progress.value,
@@ -70,7 +70,7 @@ double? _fraction(int current, int total) =>
     total > 0 && current > 1 ? (current - 1) / total : null;
 
 /// The thin bar of each style: wavy in a Material dialog, flat in a row as
-/// other progress rows are, a capsule in Mornye.
+/// other progress rows are, a capsule in morphie.
 Widget _bar(
   BuildContext context,
   double? value, {
@@ -78,7 +78,7 @@ Widget _bar(
   bool wavy = true,
 }) {
   final colorScheme = Theme.of(context).colorScheme;
-  if (context.isMornye) {
+  if (context.ismorphie) {
     return AppProgressIndicator.linear(
       value: value,
       trackColor: colorScheme.onSurface.withValues(alpha: 0.1),
@@ -127,7 +127,7 @@ class _BatchRowProgress extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style:
-              (context.isMornye
+              (context.ismorphie
                       ? theme.textTheme.bodySmall
                       : theme.textTheme.bodyMedium)
                   ?.copyWith(
@@ -289,7 +289,7 @@ class _BatchProgressDialogState extends State<BatchProgressDialog> {
     final detail = item.isEmpty ? ' ' : item;
     final progress = _fraction(current, widget.total);
     // Running on is the expected choice, so it takes the confirm emphasis:
-    // the end of a Material dialog, first in a Mornye alert.
+    // the end of a Material dialog, first in a morphie alert.
     final actions = [
       AppDialogAction(
         onPressed: widget.onCancel,
@@ -303,7 +303,7 @@ class _BatchProgressDialogState extends State<BatchProgressDialog> {
         ),
     ];
 
-    if (context.isMornye) {
+    if (context.ismorphie) {
       // An alert, on a phone and a computer: the title, a thin bar, then the
       // count and the current item in gray.
       final gray = isDesktopPlatform

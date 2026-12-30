@@ -1,17 +1,17 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.util.Base64
 import android.util.Log
-import com.zarz.mornye.SafDownloadHandler.mimeTypeForExt
-import com.zarz.mornye.SafDownloadHandler.normalizeExt
-import com.zarz.mornye.NativeFinalizationPolicy.applyQualityVariantFilenameLabel
-import com.zarz.mornye.NativeFinalizationPolicy.artistTagValue
-import com.zarz.mornye.NativeFinalizationPolicy.metadataTagValue
-import com.zarz.mornye.NativeFinalizationPolicy.formatIndexTag
-import com.zarz.mornye.NativeFinalizationPolicy.logicalOutputFileName
-import com.zarz.mornye.NativeFinalizationPolicy.removeQualityVariantStagingLabel
-import com.zarz.mornye.NativeFinalizationPolicy.resolveQualityVariantFilename
+import com.zarz.morphie.SafDownloadHandler.mimeTypeForExt
+import com.zarz.morphie.SafDownloadHandler.normalizeExt
+import com.zarz.morphie.NativeFinalizationPolicy.applyQualityVariantFilenameLabel
+import com.zarz.morphie.NativeFinalizationPolicy.artistTagValue
+import com.zarz.morphie.NativeFinalizationPolicy.metadataTagValue
+import com.zarz.morphie.NativeFinalizationPolicy.formatIndexTag
+import com.zarz.morphie.NativeFinalizationPolicy.logicalOutputFileName
+import com.zarz.morphie.NativeFinalizationPolicy.removeQualityVariantStagingLabel
+import com.zarz.morphie.NativeFinalizationPolicy.resolveQualityVariantFilename
 import org.json.JSONObject
 import java.io.File
 import java.io.RandomAccessFile

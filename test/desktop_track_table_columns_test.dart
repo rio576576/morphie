@@ -2,13 +2,13 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_table_columns.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_table_columns.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
 
 const _columns = [
   TrackTableColumn.title,
@@ -23,7 +23,7 @@ const _columns = [
 Future<void> _pump(
   WidgetTester tester, {
   required double width,
-  bool mornye = false,
+  bool morphie = false,
   DesktopTableWidths? widths,
 }) async {
   tester.view.physicalSize = Size(width, 600);
@@ -32,7 +32,7 @@ Future<void> _pump(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -145,9 +145,9 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a page built again keeps the rows that draw the same '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
       tester.view.physicalSize = const Size(1100, 600);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -168,8 +168,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -228,7 +228,7 @@ void main() {
       await tester.pump();
       expect(clicked, ['1', '0', '2', '3']);
 
-      if (!mornye) {
+      if (!morphie) {
         rebuild(() => width = 420);
         await tester.pump();
         expect(_shown(tester), isNot(_columns));
@@ -247,13 +247,13 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye table keeps every column', (tester) async {
-    await _pump(tester, width: 704, mornye: true);
+  testWidgets('a morphie table keeps every column', (tester) async {
+    await _pump(tester, width: 704, morphie: true);
     expect(_shown(tester), _columns);
     await _pump(
       tester,
       width: 704,
-      mornye: true,
+      morphie: true,
       widths: DesktopTableWidths('example-widths'),
     );
     expect(_shown(tester), _columns);

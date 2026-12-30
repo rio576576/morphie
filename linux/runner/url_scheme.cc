@@ -5,10 +5,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-static const char kSchemeType[] = "x-scheme-handler/mornye";
+static const char kSchemeType[] = "x-scheme-handler/morphie";
 static const char kHandlerName[] = "Morphie";
 // GIO names the entry it writes userapp-<name>-XXXXXX.desktop.
-static const char kEntryPrefix[] = "userapp-Mornye-";
+static const char kEntryPrefix[] = "userapp-morphie-";
 static const char kEntrySuffix[] = ".desktop";
 static const size_t kEntryRandomLength = 6;
 
@@ -79,7 +79,7 @@ void register_url_scheme() {
   if (self_path == nullptr) return;
   g_autofree gchar* self_real = realpath(self_path, nullptr);
 
-  g_autoptr(GAppInfo) handler = g_app_info_get_default_for_uri_scheme("mornye");
+  g_autoptr(GAppInfo) handler = g_app_info_get_default_for_uri_scheme("morphie");
   const gboolean registered =
       handler != nullptr &&
       starts_program(g_app_info_get_commandline(handler), self_real);
@@ -103,7 +103,7 @@ void register_url_scheme() {
   if (removed > 0) g_app_info_reset_type_associations(kSchemeType);
   if (handler == nullptr ||
       !g_app_info_set_as_default_for_type(handler, kSchemeType, &error)) {
-    g_warning("Could not register the mornye:// handler: %s",
+    g_warning("Could not register the morphie:// handler: %s",
               error != nullptr ? error->message : "unknown error");
   }
 }

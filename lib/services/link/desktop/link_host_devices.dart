@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:morphie/services/link/link_protocol.dart';
 
 /// `kind` of a device the built-in host lists (`connect.devices`). Phones
 /// from 5.5.1 on draw `window` as a computer.

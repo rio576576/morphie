@@ -1,7 +1,7 @@
 import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
 
 /// Moves the pill of a floating navigation bar between its places: the edge
 /// it runs towards springs ahead of the other one. The bar tells it where

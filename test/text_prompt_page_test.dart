@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
-import 'package:mornye/widgets/text_prompt_page.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_text_field.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/text_prompt_page.dart';
 
 import 'support/menu_flow.dart';
 
@@ -186,12 +186,12 @@ void main() {
     expect(names, ['Tidewater']);
   });
 
-  testWidgets('Mornye keeps its dialog', (tester) async {
+  testWidgets('morphie keeps its dialog', (tester) async {
     await openMenuFlow(
       tester,
       rows: (context, _) => rows(context),
       choose: 'Rename',
-      mornye: true,
+      morphie: true,
     );
     expect(find.byType(AppAlertDialog), findsOneWidget);
   });

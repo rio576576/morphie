@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/lastfm/lastfm_service.dart';
-import 'package:mornye/widgets/account_logo.dart';
-import 'package:mornye/widgets/scrobble_settings.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/lastfm/lastfm_service.dart';
+import 'package:morphie/widgets/account_logo.dart';
+import 'package:morphie/widgets/scrobble_settings.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// A Last.fm-compatible service, signed in through its approval page.
 class LastfmSettings extends StatefulWidget {

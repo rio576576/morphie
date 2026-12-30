@@ -1,25 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/motion/selection_shift.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/row_player.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/motion/selection_shift.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/row_player.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
-export 'package:mornye/widgets/settings_group.dart'
+export 'package:morphie/widgets/settings_group.dart'
     show materialPhoneLayout, materialRefreshedLayout, materialWideLayout;
 
 /// How a [TrackCard] paints its container.
@@ -28,7 +28,7 @@ enum TrackCardStyle {
   /// song lists of the Material style.
   filled,
 
-  /// Transparent container: Mornye song lists and rows inside a surface
+  /// Transparent container: morphie song lists and rows inside a surface
   /// that is already filled.
   flat,
 }
@@ -65,21 +65,21 @@ const double materialRowCoverRadius = 10;
 /// Corner radius of a grid tile's cover on a Material phone.
 const double materialTileCoverRadius = 16;
 
-/// Whether an album's song row leaves [artist] out: Mornye names the
+/// Whether an album's song row leaves [artist] out: morphie names the
 /// album's own artist once, in the header, and keeps such rows to one line.
 bool albumRowOmitsArtist(
   BuildContext context,
   String artist,
   String? albumArtist,
 ) =>
-    context.isMornye &&
+    context.ismorphie &&
     albumArtist != null &&
     artist.trim().toLowerCase() == albumArtist.trim().toLowerCase();
 
-/// Space between a Material collection header and the rows under it. Mornye's
+/// Space between a Material collection header and the rows under it. morphie's
 /// plain header needs none.
 double collectionRunTopGap(BuildContext context) =>
-    context.isMornye ? 0 : context.tokens.gapMd;
+    context.ismorphie ? 0 : context.tokens.gapMd;
 
 /// Start inset of a title set above a Material run of rows: a step inside
 /// the run's edge, where the Library's date and letter headers sit.
@@ -117,7 +117,7 @@ class TrackCardSegment extends InheritedWidget {
   final bool last;
 
   static TrackCardSegment? _of(BuildContext context) {
-    if (context.isMornye) return null;
+    if (context.ismorphie) return null;
     return context.dependOnInheritedWidgetOfExactType<TrackCardSegment>();
   }
 
@@ -232,7 +232,7 @@ class TrackCard extends StatelessWidget {
   /// The row is the player's current track. The Material style fills it with
   /// `primaryContainer` of the track's artwork scheme ([PlayerArtworkTheme]),
   /// rounds its ends into a pill and shows a [NowPlayingIndicator] before
-  /// [trailing]. Mornye keeps the row plain and shows the title in its
+  /// [trailing]. morphie keeps the row plain and shows the title in its
   /// accent.
   final bool isCurrent;
 
@@ -244,7 +244,7 @@ class TrackCard extends StatelessWidget {
   final bool leadingArtwork;
 
   /// The width of a [leading] that is not a list cover, such as a track
-  /// number. The Mornye separator then starts under the title.
+  /// number. The morphie separator then starts under the title.
   final double? leadingWidth;
 
   /// A sideways swipe that plays the song next or adds it to the queue
@@ -264,9 +264,9 @@ class TrackCard extends StatelessWidget {
       TrackCardSegment.marginOf(context) ??
       EdgeInsets.symmetric(horizontal: tokens.gapLg, vertical: tokens.gapXs);
 
-  /// Mornye and computers keep the flat row they always had.
+  /// morphie and computers keep the flat row they always had.
   static bool _classicFlat(BuildContext context) =>
-      context.isMornye || isDesktopPlatform;
+      context.ismorphie || isDesktopPlatform;
 
   /// Flat Material rows keep their content on the 16dp page margin, so the
   /// current or selected fill reaches 12dp past it on either side.
@@ -344,7 +344,7 @@ class TrackCard extends StatelessWidget {
       );
       final cover = leadingSize ?? tokens.coverList;
       final button = tokens.minTouchTarget;
-      final divider = context.isMornye
+      final divider = context.ismorphie
           ? DividerTheme.of(context).space ?? 16
           : 0.0;
       return Padding(
@@ -376,7 +376,7 @@ class TrackCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye) return _buildCard(context);
+    if (context.ismorphie) return _buildCard(context);
     // A selected current row keeps the app's selection fill, so a
     // selection reads as one colour.
     return CurrentTrackArtworkTheme(
@@ -389,9 +389,9 @@ class TrackCard extends StatelessWidget {
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final material = !context.isMornye;
+    final material = !context.ismorphie;
     final current = material && isCurrent;
-    // A page tinted by its cover sets Mornye's accent to white, the colour
+    // A page tinted by its cover sets morphie's accent to white, the colour
     // of every title, so the bars mark the current track there.
     final bars =
         current ||
@@ -401,7 +401,7 @@ class TrackCard extends StatelessWidget {
         (filled ? TrackCardSegment.radiusOf(context) : null) ??
         tokens.borderRadiusCover;
     // The two styles carry their own outer margin so no call site has to
-    // repeat it: flat rows sit tight inside a Mornye list and keep their
+    // repeat it: flat rows sit tight inside a morphie list and keep their
     // content on the page margin in Material, filled cards get the Material
     // list margin.
     final cardMargin =
@@ -409,7 +409,7 @@ class TrackCard extends StatelessWidget {
         (filled
             ? _filledMargin(context, tokens)
             : _flatMargin(context, tokens));
-    // A Mornye row of one line is as tall as its trailing control.
+    // A morphie row of one line is as tall as its trailing control.
     final singleLine = !material && subtitle == null;
     final contentPadding = _contentPadding(
       context,
@@ -432,7 +432,7 @@ class TrackCard extends StatelessWidget {
     } else if (current) {
       cardColor = colorScheme.primaryContainer;
       contentColor = colorScheme.onPrimaryContainer;
-    } else if (context.isMornye) {
+    } else if (context.ismorphie) {
       cardColor = Colors.transparent;
       contentColor = null;
     } else if (style == TrackCardStyle.flat) {
@@ -506,7 +506,7 @@ class TrackCard extends StatelessWidget {
       title,
       theme.textTheme,
       current: current,
-      // Mornye marks the current track with its accent.
+      // morphie marks the current track with its accent.
       color: isCurrent && !material ? colorScheme.primary : contentColor,
     );
 
@@ -517,7 +517,7 @@ class TrackCard extends StatelessWidget {
             size: 24,
           )
         : null;
-    // Mornye rows never fill with a content colour and keep their ambient
+    // morphie rows never fill with a content colour and keep their ambient
     // theme.
     final rowEnd = trailing == null || isSelectionMode
         ? null
@@ -527,7 +527,7 @@ class TrackCard extends StatelessWidget {
 
     final card = AppContentCard(
       elevation: 0,
-      mornyeSurface: false,
+      morphieSurface: false,
       expressiveSurface: false,
       margin: cardMargin,
       color: cardColor,
@@ -919,7 +919,7 @@ class TrackGridCard extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  // Mornye's small body text is the secondary colour.
+                  // morphie's small body text is the secondary colour.
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.w500,
                     color: colorScheme.onSurface,
@@ -971,16 +971,16 @@ class TrackGridPlayButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final colorScheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
 
     // The button's own overlay fills the whole hit box, beside the circle, so
-    // the circle shows the state itself. Mornye has no hover fill.
+    // the circle shows the state itself. morphie has no hover fill.
     Color circleColor(Set<WidgetState> states) {
       final double layer =
           states.contains(WidgetState.pressed) ||
               states.contains(WidgetState.focused)
           ? 0.10
-          : states.contains(WidgetState.hovered) && !mornye
+          : states.contains(WidgetState.hovered) && !morphie
           ? 0.08
           : 0;
       return Color.alphaBlend(

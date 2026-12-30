@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/automix_analyzer.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/ffmpeg_desktop.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/song_feature_analyzer.dart';
-import 'package:mornye/services/song_features.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/services/automix_analyzer.dart';
+import 'package:morphie/services/backend/rust_ffi_backend.dart';
+import 'package:morphie/services/ffmpeg_desktop.dart';
+import 'package:morphie/services/ffmpeg_models.dart';
+import 'package:morphie/services/song_feature_analyzer.dart';
+import 'package:morphie/services/song_features.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 class _Decoder extends DesktopFFmpegRunner {
   final windows = <(String, String)>[];

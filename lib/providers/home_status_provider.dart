@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// When a session of the app last saw Home.

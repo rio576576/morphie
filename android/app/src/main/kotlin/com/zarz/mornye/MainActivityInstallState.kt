@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import org.json.JSONObject
 import java.io.File
@@ -34,7 +34,7 @@ internal fun MainActivity.ensureInstallMarker(): Map<String, Any> {
             true
         } catch (e: Exception) {
             android.util.Log.w(
-                "Mornye",
+                "morphie",
                 "Failed to create installation marker: ${e.message}"
             )
             false
@@ -81,7 +81,7 @@ internal fun MainActivity.prepareRuntimeState(extensionDataDir: String): String 
             contentResolver,
             android.provider.Settings.Secure.ANDROID_ID,
         )?.trim().orEmpty()
-        val domain = "com.zarz.mornye/runtime/v1:"
+        val domain = "com.zarz.morphie/runtime/v1:"
         val source = if (androidID.isNotEmpty()) {
             domain + androidID
         } else {

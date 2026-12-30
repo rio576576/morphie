@@ -367,8 +367,8 @@
   "appearanceFullLiquidGlass": "完整液态玻璃",
   "appearanceFullLiquidGlassSubtitle": "在支持的渲染器上，折射导航栏和迷你播放器后方的背景。",
   "appearanceGlassOutlines": "玻璃描边",
-  "appearanceGlassOutlinesSubtitle": "在Mornye玻璃周围显示装饰边缘。关闭后保留模糊和折射效果。",
-  "appearanceGlassClaritySubtitle": "调整Mornye菜单和导航的透明度。文字对比度保持不变。",
+  "appearanceGlassOutlinesSubtitle": "在morphie玻璃周围显示装饰边缘。关闭后保留模糊和折射效果。",
+  "appearanceGlassClaritySubtitle": "调整morphie菜单和导航的透明度。文字对比度保持不变。",
   "appearanceGlassTinted": "着色",
   "appearanceGlassClear": "清晰",
   "appearanceGlassClearPerformance": "非常清晰的玻璃可能消耗更多电量，在旧设备上可能不够流畅。降低清晰度以提升性能。",
@@ -1652,7 +1652,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "请选择 .mornye-ext 文件",
+  "snackbarSelectExtFile": "请选择 .morphie-ext 文件",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -2642,7 +2642,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "安装 .mornye-ext 文件以添加新的提供商",
+  "extensionsNoExtensionsSubtitle": "安装 .morphie-ext 文件以添加新的提供商",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -5135,7 +5135,7 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "自动文件夹",
-  "storageAutomaticDownloadFolder": "可写时使用 Download/Mornye，否则使用应用存储",
+  "storageAutomaticDownloadFolder": "可写时使用 Download/morphie，否则使用应用存储",
   "storageSafRecommended": "选择文件夹（推荐）",
   "storageDownloadFolderHint": "在 Android 文件夹选择器中，打开 Download 并选择 Morphie。如果它不存在，请使用“新建文件夹”创建它，然后点按“使用此文件夹”授予访问权限。",
   "downloadFolderAccessLostTitle": "下载文件夹访问丢失",
@@ -8286,8 +8286,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "搜索",
-  "mornyeContinuePlaying": "继续播放",
+  "morphieSearch": "搜索",
+  "morphieContinuePlaying": "继续播放",
   "metadataCopyAll": "复制所有元数据",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8300,17 +8300,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "收藏",
-  "mornyeGoToArtist": "前往艺术家",
+  "morphieFavorite": "收藏",
+  "morphieGoToArtist": "前往艺术家",
   "artistInYourLibrary": "在你的乐库中",
   "artistOnline": "在线",
   "artistOnlineHint": "查找所有专辑和歌曲",
   "artistOnlineSavedHint": "你上次看到的页面",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "已收藏",
-  "@mornyeFavorited": {
+  "morphieFavorited": "已收藏",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "通过节拍匹配和保持音高的速度调整混合歌曲。使用交叉淡入淡出、回声、低通和音高效果。",
@@ -12728,8 +12728,8 @@
   "@playbackOffWhileExclusiveOutput": {
     "description": "Playback setting subtitle line: why AutoMix is greyed out while desktop exclusive output is on"
   },
-  "playbackNotUsedByMornyeStyle": "Morphie 风格不使用此选项。",
-  "@playbackNotUsedByMornyeStyle": {
+  "playbackNotUsedBymorphieStyle": "Morphie 风格不使用此选项。",
+  "@playbackNotUsedBymorphieStyle": {
     "description": "Playback setting subtitle line: why a Material-only player option is greyed out in the Morphie style"
   },
   "metadataProviderOrderInfo": "将按此顺序从上到下询问各提供商。",
@@ -14770,7 +14770,7 @@
   "@librarySearchShowMore": {
     "description": "Tooltip of the button under a filtered Library search list that loads the next page of results"
   },
-  "mornyeGetInfo": "获取信息",
+  "morphieGetInfo": "获取信息",
   "autoHideLyricsControls": "自动全屏歌词",
   "@autoHideLyricsControls": {
     "description": "Playback switch that lets lyrics take more screen space after five idle seconds"

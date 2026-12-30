@@ -2,11 +2,11 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/theme/material_symbols.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/settings_previews.dart';
-import 'package:mornye/widgets/settings_previews_window.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/theme/material_symbols.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/settings_previews.dart';
+import 'package:morphie/widgets/settings_previews_window.dart';
 
 /// A phone's colours and, on a computer, the surrounding window.
 typedef _Ink = ({

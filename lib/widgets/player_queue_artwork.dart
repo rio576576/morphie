@@ -1,12 +1,12 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/local_library_artwork_builder.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/track_artwork_thumbnail.dart';
-import 'package:mornye/services/media_kind.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/local_library_artwork_builder.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/track_artwork_thumbnail.dart';
+import 'package:morphie/services/media_kind.dart';
 
 /// Queue entries may not have artwork yet, as for files a phone sent through
 /// Link. Recover only visible rows through the shared bounded cover cache.

@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/system_search_index.dart';
+import 'package:morphie/services/system_search_index.dart';
 
 SystemSearchEntry _entry(String id, {String? title, String? cover}) => (
   id: id,
@@ -17,7 +17,7 @@ SystemSearchEntry _entry(String id, {String? title, String? cover}) => (
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/spotlight');
+  const channel = MethodChannel('com.zarz.morphie/spotlight');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late Directory folder;

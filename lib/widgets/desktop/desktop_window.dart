@@ -6,9 +6,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart' show RenderMouseRegion;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// Overrides [desktopTitleBarInContent] in tests.
 bool? debugDesktopTitleBarInContentOverride;
@@ -115,9 +115,9 @@ double get desktopWindowButtonsRoom {
 }
 
 /// Height of the window buttons: the page's own top row, which is Material's
-/// toolbar or Mornye's.
-double desktopWindowButtonHeight({required bool mornye}) =>
-    mornye ? desktopTitleBarHeight : 56;
+/// toolbar or morphie's.
+double desktopWindowButtonHeight({required bool morphie}) =>
+    morphie ? desktopTitleBarHeight : 56;
 
 /// Height of the title bar row at the top of the window content. The
 /// traffic lights sit centered in it, so the sidebar starts below it. Keep
@@ -132,7 +132,7 @@ const double desktopWindowControlsWidth = 78;
 /// size, so the row does too.
 double desktopTitleBarHeightFor(BuildContext context) =>
     (desktopOwnTitleBarFor(context)
-        ? desktopWindowButtonHeight(mornye: context.isMornye)
+        ? desktopWindowButtonHeight(morphie: context.ismorphie)
         : desktopTitleBarHeight) /
     AdaptiveUiScale.of(context);
 
@@ -140,7 +140,7 @@ double desktopTitleBarHeightFor(BuildContext context) =>
 double desktopWindowControlsWidthFor(BuildContext context) =>
     desktopWindowControlsWidth / AdaptiveUiScale.of(context);
 
-const _windowChannel = MethodChannel('com.zarz.mornye/window');
+const _windowChannel = MethodChannel('com.zarz.morphie/window');
 
 void Function(int)? onDesktopHotKey;
 Future<void> Function(String)? onDesktopTrayAction;
@@ -477,7 +477,7 @@ Future<bool> openDesktopMiniPlayerWindow(Size size) async {
 /// Returns the window from the mini player to its full size and place.
 Future<void> closeDesktopMiniPlayerWindow() => _invokeWindow('closeMiniPlayer');
 
-/// Whether the app is the active one. Like a native window's, Mornye's
+/// Whether the app is the active one. Like a native window's, morphie's
 /// desktop chrome dims while another app is in front.
 ValueListenable<bool> get desktopWindowActive {
   _windowActivity ??= AppLifecycleListener(

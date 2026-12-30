@@ -1,14 +1,14 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/isrc_utils.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/mornye_player_details_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/isrc_utils.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/morphie_player_details_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 Future<void> showPlayerDetailsSheet(
   BuildContext context,
@@ -29,7 +29,7 @@ Future<void> showPlayerDetailsSheet(
           mediaItem: mediaItem,
         ),
       );
-  if (!context.isMornye) {
+  if (!context.ismorphie) {
     // The shared sheet supplies the handle, shape and header on phones, and
     // opens as a desktop dialog.
     final item = mediaItem;
@@ -44,12 +44,12 @@ Future<void> showPlayerDetailsSheet(
       builder: (context, scrollController) => details(scrollController),
     );
   }
-  // The Mornye details draw their own glass, handle and header.
+  // The morphie details draw their own glass, handle and header.
   return showAppModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useRootNavigator: true,
-    mornyeGlass: false,
+    morphieGlass: false,
     // As tall as its rows; the desktop dialog brings its own cap.
     builder: (context) => AppScrollableSheet(
       initialSize: isDesktopPlatform ? 1 : 0.75,
@@ -125,8 +125,8 @@ class _MetadataList extends StatelessWidget {
     ];
     final rows = [for (final (_, rows) in sections) ...rows];
 
-    if (context.isMornye) {
-      return MornyePlayerDetailsSheet(
+    if (context.ismorphie) {
+      return morphiePlayerDetailsSheet(
         rows: rows,
         scrollController: scrollController,
         mediaItem: mediaItem,

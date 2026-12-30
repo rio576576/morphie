@@ -1,26 +1,26 @@
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart' show pushPage;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/audiobooks/audiobooks_screen.dart';
-import 'package:mornye/screens/podcasts/podcasts_screen.dart';
-import 'package:mornye/screens/radio_tab.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/podcasts/podcast_folder.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/file_access.dart' show isContentUri;
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
+import 'package:morphie/controllers/clickable_metadata.dart' show pushPage;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/audiobooks/audiobooks_screen.dart';
+import 'package:morphie/screens/podcasts/podcasts_screen.dart';
+import 'package:morphie/screens/radio_tab.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/podcasts/podcast_folder.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_folders.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/file_access.dart' show isContentUri;
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
 
 /// Whether this platform can save episodes to a folder the listener picks.
 bool get podcastFolderSupported =>
@@ -104,7 +104,7 @@ class PodcastsSettingsPage extends ConsumerWidget {
     RadioTabPage page,
     WidgetBuilder builder,
   ) {
-    if (MornyeSettingsForm.of(context) &&
+    if (morphieSettingsForm.of(context) &&
         ref.read(settingsProvider).showsRadioTab) {
       radioTabPage.value = page;
       if (ShellNavigationService.requestTab(ShellTab.radio)) {
@@ -138,7 +138,7 @@ class PodcastsSettingsPage extends ConsumerWidget {
                 // In Material the tab takes the place of Settings.
                 subtitle:
                     shellSettingsIsTab(
-                      mornye: context.isMornye,
+                      morphie: context.ismorphie,
                       showRadio: false,
                     )
                     ? l10n.settingsRadioTabMovesSettings

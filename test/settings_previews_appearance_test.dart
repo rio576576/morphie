@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews.dart';
-import 'package:mornye/widgets/settings_previews_appearance.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews.dart';
+import 'package:morphie/widgets/settings_previews_appearance.dart';
 
 import 'support/preview_ink.dart';
 
@@ -34,7 +34,7 @@ Future<void> _pump(
 
 List<HomeSection> _order({bool radio = false}) => [
   for (final section in const HomeLayout().sections)
-    if (section.availableIn(mornye: false, radio: radio)) section,
+    if (section.availableIn(morphie: false, radio: radio)) section,
 ];
 
 void main() {

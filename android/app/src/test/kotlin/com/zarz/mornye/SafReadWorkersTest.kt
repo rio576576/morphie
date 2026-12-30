@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import java.io.IOException
 import java.util.concurrent.CountDownLatch

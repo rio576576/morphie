@@ -7,38 +7,38 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/link_pairing/desk/desk_pairing_route.dart';
-import 'package:mornye/screens/settings/desk/desk_device_permissions.dart';
-import 'package:mornye/screens/settings/places/place_facts.dart';
-import 'package:mornye/screens/settings/places/place_geometry.dart';
-import 'package:mornye/screens/settings/places/place_keys.dart';
-import 'package:mornye/screens/settings/places/place_motion.dart';
-import 'package:mornye/screens/settings/places/place_parts.dart';
-import 'package:mornye/screens/settings/places/place_pull.dart';
-import 'package:mornye/screens/settings/places/place_tabs.dart';
-import 'package:mornye/screens/settings/places/place_tile.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/places/settings_place_aside.dart';
-import 'package:mornye/screens/settings/places/settings_place_route.dart';
-import 'package:mornye/screens/settings/places/settings_place_search.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/status_icons.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/link/desk/desk_devices_picture.dart';
-import 'package:mornye/widgets/motion/grown_page_route.dart';
-import 'package:mornye/widgets/motion/material_motion_route.dart';
-import 'package:mornye/widgets/repainting_slide_transition.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_part_scope.dart';
-import 'package:mornye/widgets/transition_tap_guard.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/link_pairing/desk/desk_pairing_route.dart';
+import 'package:morphie/screens/settings/desk/desk_device_permissions.dart';
+import 'package:morphie/screens/settings/places/place_facts.dart';
+import 'package:morphie/screens/settings/places/place_geometry.dart';
+import 'package:morphie/screens/settings/places/place_keys.dart';
+import 'package:morphie/screens/settings/places/place_motion.dart';
+import 'package:morphie/screens/settings/places/place_parts.dart';
+import 'package:morphie/screens/settings/places/place_pull.dart';
+import 'package:morphie/screens/settings/places/place_tabs.dart';
+import 'package:morphie/screens/settings/places/place_tile.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/places/settings_place_aside.dart';
+import 'package:morphie/screens/settings/places/settings_place_route.dart';
+import 'package:morphie/screens/settings/places/settings_place_search.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/status_icons.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/link/desk/desk_devices_picture.dart';
+import 'package:morphie/widgets/motion/grown_page_route.dart';
+import 'package:morphie/widgets/motion/material_motion_route.dart';
+import 'package:morphie/widgets/repainting_slide_transition.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_part_scope.dart';
+import 'package:morphie/widgets/transition_tap_guard.dart';
 
 part 'settings_place_upright.dart';
 part 'settings_place_beside.dart';
@@ -680,7 +680,7 @@ class _SettingsPlacePageState extends ConsumerState<SettingsPlacePage>
     entrance: _entrance,
     named: part.title(context.l10n),
     groups: _beside == true ? null : _groups,
-    child: MornyeSettingsTheme(
+    child: morphieSettingsTheme(
       child: PageColumn(active: true, child: settingsPartSliver(part)),
     ),
   );

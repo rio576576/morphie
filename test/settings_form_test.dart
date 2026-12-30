@@ -4,27 +4,27 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart' show AppChoice;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart' show AppChoice;
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/desktop/compact_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSlider;
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/settings_choice_item.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/slider_value_header.dart';
 
 void main() {
   setUp(() => debugDesktopPlatformOverride = true);
@@ -43,10 +43,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(brightness),
+          theme: morphieTheme.build(brightness),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(body: form ? MornyeSettingsForm(child: body) : body),
+          home: Scaffold(body: form ? morphieSettingsForm(child: body) : body),
         ),
       ),
     );
@@ -73,7 +73,7 @@ void main() {
               ),
               SettingsItem(title: 'A choice', selected: true, onTap: () {}),
               SettingsItem(title: 'A page', onTap: () => tapped++),
-              MornyeSegmentedControl(
+              morphieSegmentedControl(
                 labels: const ['One', 'Two'],
                 selectedIndex: 0,
                 onChanged: (index) => picked = index,
@@ -707,7 +707,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(MornyeSettingsForm.of(dialog), isFalse);
+    expect(morphieSettingsForm.of(dialog), isFalse);
     expect(
       dialog.tokens.rowPaddingH,
       outside.extension<AppTokens>()!.rowPaddingH,
@@ -847,7 +847,7 @@ void main() {
       tester.getTopLeft(find.text('About')).dx,
       greaterThan(settingsFormColumn(1200).controls),
     );
-    expect(find.byType(MornyeGlassPanel), findsNothing);
+    expect(find.byType(morphieGlassPanel), findsNothing);
     expect(
       tester.widget<Text>(find.text('What this page does')).style?.fontSize,
       SettingsFormMetrics.noteSize,

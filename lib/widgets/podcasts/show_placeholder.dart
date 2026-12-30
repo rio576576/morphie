@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/collection_hero/collection_hero.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/collection_hero/collection_hero.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/podcasts/podcast_common.dart';
 
 /// A show's page while its feed loads: the cover, the texts and the episodes
 /// in the places they will take, so nothing moves as they arrive.

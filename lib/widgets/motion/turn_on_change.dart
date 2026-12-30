@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// Turns [child] once round when [value] changes, to say a mode such as

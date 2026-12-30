@@ -5,11 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/hires_check_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/hires_check_card.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -38,7 +38,7 @@ const _limitedResult = <String, dynamic>{
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   var calls = 0;
 
   setUpAll(() async {
@@ -72,7 +72,7 @@ void main() {
 
   Future<void> openCard(
     WidgetTester tester, {
-    bool mornye = true,
+    bool morphie = true,
     Brightness brightness = Brightness.light,
     double textScale = 1,
     String path = '/music/track.flac',
@@ -83,8 +83,8 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
-        theme: mornye
-            ? MornyeTheme.build(brightness)
+        theme: morphie
+            ? morphieTheme.build(brightness)
             : brightness == Brightness.light
             ? AppTheme.light()
             : AppTheme.dark(),
@@ -109,24 +109,24 @@ void main() {
     await tester.pump();
   }
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     for (final brightness in Brightness.values) {
-      final name = '${mornye ? 'mornye' : 'material'}-${brightness.name}';
+      final name = '${morphie ? 'morphie' : 'material'}-${brightness.name}';
       testWidgets('centered action and neutral bandwidth result ($name)', (
         tester,
       ) async {
-        await openCard(tester, mornye: mornye, brightness: brightness);
+        await openCard(tester, morphie: morphie, brightness: brightness);
         await tester.pumpAndSettle();
         final button = find.ancestor(
           of: find.text('Check'),
-          matching: mornye
+          matching: morphie
               ? find.byType(CupertinoButton)
               : find.byType(ExpressiveButton),
         );
         expect(button, findsOneWidget);
         expect(tester.getSize(button).width, greaterThan(300));
         expect(tester.getCenter(button).dx, closeTo(195, 1));
-        expect(find.byType(M3ECard), mornye ? findsNothing : findsOneWidget);
+        expect(find.byType(M3ECard), morphie ? findsNothing : findsOneWidget);
         // The card grows to its report rather than jumping.
         expect(
           find.ancestor(of: button, matching: find.byType(AnimatedSize)),
@@ -158,7 +158,7 @@ void main() {
   testWidgets('reduced motion shows the Material report at once', (
     tester,
   ) async {
-    await openCard(tester, mornye: false, reduceMotion: true);
+    await openCard(tester, morphie: false, reduceMotion: true);
     expect(find.byType(AnimatedSize), findsNothing);
     await tester.tap(find.text('Check'));
     await tester.pumpAndSettle();
@@ -166,9 +166,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [true, false]) {
-    testWidgets('large text stays readable ($mornye)', (tester) async {
-      await openCard(tester, mornye: mornye, textScale: 2);
+  for (final morphie in [true, false]) {
+    testWidgets('large text stays readable ($morphie)', (tester) async {
+      await openCard(tester, morphie: morphie, textScale: 2);
       await tester.tap(find.text('Check'));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(

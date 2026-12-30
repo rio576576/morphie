@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/radio/radio_common.dart';
-import 'package:mornye/widgets/radio/radio_station_tile.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/widgets/radio/radio_common.dart';
+import 'package:morphie/widgets/radio/radio_station_tile.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// The directory stations matching [query] as a sliver, a page of

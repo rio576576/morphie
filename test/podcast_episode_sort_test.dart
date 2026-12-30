@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/podcast_episode_sort_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_show_screen.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
+import 'package:morphie/providers/podcast_episode_sort_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/screens/podcasts/podcast_show_screen.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _show = PodcastShow(

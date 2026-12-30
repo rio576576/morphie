@@ -1,14 +1,14 @@
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/track_collection_quick_actions.dart';
-import 'package:mornye/widgets/track_list_tile.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/widgets/desktop/track_list_table.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/track_collection_quick_actions.dart';
+import 'package:morphie/widgets/track_list_tile.dart';
 
 import 'support/search_results_fixture.dart';
 
@@ -83,7 +83,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: wide ? const Size(1180, 1800) : const Size(420, 1400),
-        mornye: true,
+        morphie: true,
         settings: const AppSettings(
           searchProvider: 'example',
           hasSearchedBefore: true,
@@ -131,7 +131,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: const Size(1280, 1400),
-        mornye: true,
+        morphie: true,
         desktop: true,
         history: () => history,
         overrides: [playbackProvider.overrideWith(() => playback)],
@@ -167,7 +167,7 @@ void main() {
     await pumpSearchFixture(
       tester,
       size: const Size(1280, 800),
-      mornye: true,
+      morphie: true,
       desktop: true,
       filters: searchFixtureAllFilters,
       results: SearchFixtureResults(count: 0, songCount: 4096),
@@ -217,7 +217,7 @@ void main() {
 
   Future<_Playback> pump(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     AppSettings settings = const AppSettings(
       searchProvider: 'example',
       hasSearchedBefore: true,
@@ -229,7 +229,7 @@ void main() {
     await pumpSearchFixture(
       tester,
       size: const Size(420, 1400),
-      mornye: mornye,
+      morphie: morphie,
       settings: settings,
       history: _History.new,
       downloadedIds: const {'track-0'},
@@ -238,13 +238,13 @@ void main() {
     return playback;
   }
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: a tap on a song the person has plays it', (
       tester,
     ) async {
-      final playback = await pump(tester, mornye: mornye);
+      final playback = await pump(tester, morphie: morphie);
 
       await tester.tap(find.text('Found track 0'));
       await tester.pumpAndSettle();
@@ -264,7 +264,7 @@ void main() {
   ) async {
     final playback = await pump(
       tester,
-      mornye: false,
+      morphie: false,
       settings: const AppSettings(
         searchProvider: 'example',
         hasSearchedBefore: true,

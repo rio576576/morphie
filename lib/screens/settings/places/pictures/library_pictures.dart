@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_canvas.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_facts.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_canvas.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_facts.dart';
 
 /// Folders, servers, other devices and spoken audio.
 class LibraryPictures {

@@ -6,18 +6,18 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/song_sound_check.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/audio_analysis_models.dart';
-import 'package:mornye/services/audio_analysis_runner.dart';
-import 'package:mornye/services/hires_check_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/song_details/fact_tile.dart';
-import 'package:mornye/widgets/song_details/song_sound.dart';
-import 'package:mornye/widgets/song_details/song_verdict.dart';
-import 'package:mornye/widgets/song_details/song_words.dart';
-import 'package:mornye/widgets/song_details/sound_picture.dart';
+import 'package:morphie/controllers/song_sound_check.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/audio_analysis_models.dart';
+import 'package:morphie/services/audio_analysis_runner.dart';
+import 'package:morphie/services/hires_check_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/song_details/fact_tile.dart';
+import 'package:morphie/widgets/song_details/song_sound.dart';
+import 'package:morphie/widgets/song_details/song_verdict.dart';
+import 'package:morphie/widgets/song_details/song_words.dart';
+import 'package:morphie/widgets/song_details/sound_picture.dart';
 
 AudioAnalysisData _data({double? cutoff}) => AudioAnalysisData(
   filePath: '/music/song.flac',

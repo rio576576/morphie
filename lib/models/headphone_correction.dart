@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/equalizer_settings.dart';
+import 'package:morphie/models/equalizer_settings.dart';
 
 /// Most outputs that keep a [HeadphoneCorrection]; past it the one chosen
 /// longest ago goes.

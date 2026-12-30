@@ -3,46 +3,46 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/listening_statistics_screen.dart';
-import 'package:mornye/screens/weekly_releases_screen.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart' show SkeletonBox;
-import 'package:mornye/widgets/desktop/desktop_album_grid.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/radio/radio_common.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/screens/listening_statistics_screen.dart';
+import 'package:morphie/screens/weekly_releases_screen.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart' show SkeletonBox;
+import 'package:morphie/widgets/desktop/desktop_album_grid.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/radio/radio_common.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/fixed_settings.dart';
 
 void main() {
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     Widget app(Widget page) => MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+      theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: page,
     );
     // In Material only a TV still has this page.
     void onTv() {
-      if (mornye) return;
+      if (morphie) return;
       debugAndroidTvOverride = true;
       addTearDown(() => debugAndroidTvOverride = null);
     }
 
     testWidgets(
-      'listening recap shows totals and supports annual view ($mornye)',
+      'listening recap shows totals and supports annual view ($morphie)',
       (tester) async {
         onTv();
         final requested = <({int days, int year})>[];
@@ -103,7 +103,7 @@ void main() {
     );
 
     testWidgets(
-      'a period with no listening shows no empty top lists ($mornye)',
+      'a period with no listening shows no empty top lists ($morphie)',
       (tester) async {
         onTv();
         await tester.pumpWidget(
@@ -129,7 +129,7 @@ void main() {
     );
 
     testWidgets(
-      'a period with no listening says when recording is off ($mornye)',
+      'a period with no listening says when recording is off ($morphie)',
       (tester) async {
         onTv();
         await tester.pumpWidget(
@@ -158,7 +158,7 @@ void main() {
     );
 
     testWidgets(
-      'listening recap shows network covers and none for broken ones ($mornye)',
+      'listening recap shows network covers and none for broken ones ($morphie)',
       (tester) async {
         onTv();
         const cover = 'network://nas/Album/cover.jpg';
@@ -221,7 +221,7 @@ void main() {
     );
 
     testWidgets(
-      'new releases supports week/month and explains incomplete providers ($mornye)',
+      'new releases supports week/month and explains incomplete providers ($morphie)',
       (tester) async {
         final now = DateTime.now();
         await tester.pumpWidget(
@@ -259,7 +259,7 @@ void main() {
     );
 
     testWidgets(
-      'new releases without favorite artists says how to add one ($mornye)',
+      'new releases without favorite artists says how to add one ($morphie)',
       (tester) async {
         await tester.pumpWidget(
           ProviderScope(
@@ -280,7 +280,7 @@ void main() {
       },
     );
 
-    testWidgets('new releases stay on the page through a refresh ($mornye)', (
+    testWidgets('new releases stay on the page through a refresh ($morphie)', (
       tester,
     ) async {
       var fail = false;
@@ -306,7 +306,7 @@ void main() {
       );
       await tester.pump();
       // A load this short shows no mark in the Material style.
-      if (!mornye) {
+      if (!morphie) {
         await tester.pump(const Duration(milliseconds: 50));
         expect(
           tester
@@ -367,7 +367,7 @@ void main() {
     expect(find.text('Retry'), findsOneWidget);
   });
 
-  testWidgets('a Mornye phone starts the loading headings where the figures '
+  testWidgets('a morphie phone starts the loading headings where the figures '
       'put them', (tester) async {
     tester.view.physicalSize = const Size(393, 851);
     tester.view.devicePixelRatio = 1;
@@ -382,7 +382,7 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const ListeningStatisticsScreen(),
@@ -476,7 +476,7 @@ void main() {
 void _desktopReleaseTests() {
   Future<void> pump(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     required FutureOr<WeeklyReleaseFeed> Function() feed,
     int days = 30,
   }) async {
@@ -493,7 +493,7 @@ void _desktopReleaseTests() {
           weeklyReleasesProvider.overrideWith((ref, refresh) async => feed()),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: WeeklyReleasesScreen(days: days),
@@ -522,7 +522,7 @@ void _desktopReleaseTests() {
   testWidgets('desktop releases are Library album tiles grouped by week', (
     tester,
   ) async {
-    await pump(tester, mornye: true, feed: feed);
+    await pump(tester, morphie: true, feed: feed);
     expect(find.byType(ListTile), findsNothing);
     expect(find.byType(DesktopAlbumTile), findsNWidgets(4));
     // Three different weeks, each under its own 15 pt heading.
@@ -543,7 +543,7 @@ void _desktopReleaseTests() {
   testWidgets('desktop releases keep the week and month switch', (
     tester,
   ) async {
-    await pump(tester, mornye: true, feed: feed, days: 7);
+    await pump(tester, morphie: true, feed: feed, days: 7);
     expect(find.text('Release a'), findsOneWidget);
     expect(find.text('Release d'), findsNothing);
     await tester.tap(find.text('30 days'));
@@ -554,14 +554,14 @@ void _desktopReleaseTests() {
   testWidgets('desktop releases say a failure in a gray line with Retry', (
     tester,
   ) async {
-    await pump(tester, mornye: true, feed: () => throw StateError('offline'));
+    await pump(tester, morphie: true, feed: () => throw StateError('offline'));
     expect(find.byType(ErrorCard), findsNothing);
     expect(find.text('Could not check new releases.'), findsOneWidget);
     expect(find.text('Retry'), findsOneWidget);
   });
 
   testWidgets('Material on a computer keeps the release list', (tester) async {
-    await pump(tester, mornye: false, feed: feed);
+    await pump(tester, morphie: false, feed: feed);
     expect(find.byType(DesktopAlbumTile), findsNothing);
     expect(find.byType(ListTile), findsWidgets);
   });

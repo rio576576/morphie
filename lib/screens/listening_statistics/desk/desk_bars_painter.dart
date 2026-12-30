@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/listening_statistics/bar_stage.dart'
+import 'package:morphie/screens/listening_statistics/bar_stage.dart'
     show BarPlace;
-import 'package:mornye/screens/listening_statistics/desk/desk_bar_labels.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_bars_scene.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/services/listening_chart.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_bar_labels.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_bars_scene.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/services/listening_chart.dart';
 
 /// The colours of the wide chart on its page.
 @immutable

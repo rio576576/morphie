@@ -42,7 +42,7 @@ struct SoftCookie: Shape {
 }
 
 /// The app's mark, the sign of its icon.
-struct MornyeMark: Shape {
+struct morphieMark: Shape {
     func path(in rect: CGRect) -> Path {
         let scale = min(rect.width, rect.height) / 60
         var lines = Path()
@@ -150,7 +150,7 @@ struct CoverPlayerView: View {
             CoverPlayerContent(entry: entry, family: family, size: bounds.size, bare: bare)
         }
         .containerBackground(for: .widget) { CoverPlayerBackground(entry: entry, family: family) }
-        .widgetURL(URL(string: "mornye://player"))
+        .widgetURL(URL(string: "morphie://player"))
     }
 }
 
@@ -220,7 +220,7 @@ private struct CoverBackdrop: View {
             LinearGradient(colors: [entry.palette.accent.opacity(0.55), entry.palette.tonal], startPoint: .topLeading, endPoint: .bottomTrailing)
                 .overlay {
                     GeometryReader { bounds in
-                        MornyeMark().fill(entry.palette.text.opacity(0.85))
+                        morphieMark().fill(entry.palette.text.opacity(0.85))
                             .frame(width: bounds.size.height * 0.4, height: bounds.size.height * 0.4)
                             .position(x: bounds.size.width / 2, y: bounds.size.height * 0.32)
                     }
@@ -280,7 +280,7 @@ struct CoverPlayerContent: View {
                 if songs > 1 { nextCover(1, side * 0.68).opacity(0.6).offset(x: side * 0.594) }
                 if songs > 0 { nextCover(0, side * 0.84).opacity(0.9).offset(x: side * 0.304) }
                 CoverTile(image: entry.artworkImage, side: side, cut: entry.cut, fill: palette.tonal, corner: side * 0.138) {
-                    MornyeMark().fill(text.opacity(0.85)).padding(side * 0.26)
+                    morphieMark().fill(text.opacity(0.85)).padding(side * 0.26)
                 }
                 .shadow(color: .black.opacity(mode == .accented ? 0 : 0.35), radius: 8, x: 4)
             }
@@ -344,7 +344,7 @@ struct CoverPlayerContent: View {
         let isMedium = family == .systemMedium, isLarge = family == .systemLarge
         let side = isMedium ? size.height - 32 : size.height * (isLarge ? 0.5 : 0.42)
         let cover = CoverTile(image: nil, side: side, cut: entry.cut, fill: palette.tonal) {
-            MornyeMark().fill(bare ? .white : palette.accent).padding(side * 0.24)
+            morphieMark().fill(bare ? .white : palette.accent).padding(side * 0.24)
         }
         let words = VStack(alignment: isLarge ? .center : .leading, spacing: 3) {
             Text("Morphie Player").font(.system(size: family == .systemSmall ? 15 : 18, weight: .semibold)).foregroundStyle(text)

@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/expressive_seek_track.dart';
-import 'package:mornye/widgets/motion/place_glide.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/expressive_seek_track.dart';
+import 'package:morphie/widgets/motion/place_glide.dart';
+import 'package:morphie/widgets/morphie_player_slider.dart';
 
 /// Keep position reports inside the slider, below the bar's layout, theme
 /// and any opening animation. A hidden player reads once until it returns.
@@ -126,7 +126,7 @@ class PlaybackSeekSlider extends StatefulWidget {
   /// [position]; without it the handle is there at once.
   final PlaceGlide? place;
 
-  /// Mornye only: a hairline track with no side inset, for the desktop
+  /// morphie only: a hairline track with no side inset, for the desktop
   /// player capsule.
   final bool hairline;
 
@@ -235,7 +235,7 @@ class _PlaybackSeekSliderState extends State<PlaybackSeekSlider> {
     final durationMs = widget.duration.inMilliseconds;
     final enabled = durationMs > 0;
     final maxMs = enabled ? durationMs.toDouble() : 1.0;
-    if (context.isMornye) {
+    if (context.ismorphie) {
       final currentMs = (_previewMs ?? widget.position.inMilliseconds)
           .clamp(0, maxMs)
           .toDouble();
@@ -261,7 +261,7 @@ class _PlaybackSeekSliderState extends State<PlaybackSeekSlider> {
             : null,
         child: IgnorePointer(
           ignoring: !enabled,
-          child: MornyePlayerSlider(
+          child: morphiePlayerSlider(
             activeColor:
                 SliderTheme.of(context).activeTrackColor ?? Colors.white,
             inactiveColor:
@@ -272,7 +272,7 @@ class _PlaybackSeekSliderState extends State<PlaybackSeekSlider> {
             height: widget.hairline ? 10 : 44,
             inset: widget.hairline || widget.edgeAligned
                 ? 0
-                : MornyePlayerSlider.horizontalInset,
+                : morphiePlayerSlider.horizontalInset,
             onChangeStart: _start,
             onChanged: _preview,
             onChangeEnd: _commit,

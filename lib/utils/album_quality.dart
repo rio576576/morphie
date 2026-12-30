@@ -1,9 +1,9 @@
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/audio_quality_badge_policy.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/audio_quality_badge_policy.dart';
+import 'package:morphie/utils/string_utils.dart';
 
 typedef AlbumHeaderDetails = ({
   int minutes,

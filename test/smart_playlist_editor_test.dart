@@ -2,24 +2,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/smart_playlist.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/smart_playlist_provider.dart';
-import 'package:mornye/screens/smart_playlist_editor_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/smart_playlist_labels.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/create_playlist_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/settings_form_choice.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/smart_playlist.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/smart_playlist_provider.dart';
+import 'package:morphie/screens/smart_playlist_editor_screen.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/smart_playlist_labels.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/create_playlist_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/settings_form_choice.dart'
     show SettingsFormPopUp;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/smart_rule_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/smart_rule_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -145,7 +145,7 @@ void main() {
         .load();
   });
 
-  Widget app(_Backend? backend, Widget home, {bool mornye = false}) =>
+  Widget app(_Backend? backend, Widget home, {bool morphie = false}) =>
       ProviderScope(
         overrides: [
           settingsProvider.overrideWith(_Settings.new),
@@ -153,7 +153,7 @@ void main() {
           smartPlaylistBackendProvider.overrideWithValue(backend),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+          theme: morphie ? morphieTheme.build(Brightness.light) : ThemeData(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: home,
@@ -165,13 +165,13 @@ void main() {
     WidgetTester tester,
     _Backend backend, {
     SmartPlaylist? playlist,
-    bool mornye = false,
+    bool morphie = false,
   }) async {
     final results = <SmartPlaylist?>[];
     await tester.pumpWidget(
       app(
         backend,
-        mornye: mornye,
+        morphie: morphie,
         Builder(
           builder: (context) => Scaffold(
             body: TextButton(
@@ -301,12 +301,12 @@ void main() {
     );
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('rules are added, counted and saved (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('rules are added, counted and saved (morphie: $morphie)', (
       tester,
     ) async {
       final backend = _Backend();
-      final results = await openEditor(tester, backend, mornye: mornye);
+      final results = await openEditor(tester, backend, morphie: morphie);
 
       expect(find.text('New smart playlist'), findsOneWidget);
       expect(find.text('Add a rule to choose the songs'), findsOneWidget);
@@ -377,7 +377,7 @@ void main() {
     });
   }
 
-  testWidgets('Mornye on a computer edits a rule in a form', (tester) async {
+  testWidgets('morphie on a computer edits a rule in a form', (tester) async {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
     tester.view.physicalSize = const Size(1280, 800);
@@ -399,7 +399,7 @@ void main() {
     }
 
     final backend = _Backend();
-    await openEditor(tester, backend, mornye: true);
+    await openEditor(tester, backend, morphie: true);
     await addRule(tester);
     expect(find.byKey(const ValueKey('smart-rule-desktop')), findsOneWidget);
     expect(find.byType(AppChoiceChip), findsNothing);

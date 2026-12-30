@@ -4,38 +4,38 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart'
     show MissingPluginException, PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/extension_link_resolver.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/podcasts/podcast_database.dart';
-import 'package:mornye/services/podcasts/podcast_directory.dart';
-import 'package:mornye/services/podcasts/podcast_downloads.dart';
-import 'package:mornye/services/podcasts/podcast_feed_parser.dart';
-import 'package:mornye/services/podcasts/podcast_models.dart';
-import 'package:mornye/services/podcasts/podcast_opml.dart';
-import 'package:mornye/services/podcasts/podcast_refresher.dart';
-import 'package:mornye/services/podcasts/podcast_repository.dart';
-import 'package:mornye/services/spoken_playables.dart';
-import 'package:mornye/utils/file_access.dart' show fileExists;
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/extension_link_resolver.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/podcasts/podcast_database.dart';
+import 'package:morphie/services/podcasts/podcast_directory.dart';
+import 'package:morphie/services/podcasts/podcast_downloads.dart';
+import 'package:morphie/services/podcasts/podcast_feed_parser.dart';
+import 'package:morphie/services/podcasts/podcast_models.dart';
+import 'package:morphie/services/podcasts/podcast_opml.dart';
+import 'package:morphie/services/podcasts/podcast_refresher.dart';
+import 'package:morphie/services/podcasts/podcast_repository.dart';
+import 'package:morphie/services/spoken_playables.dart';
+import 'package:morphie/utils/file_access.dart' show fileExists;
+import 'package:morphie/utils/logger.dart';
 
-export 'package:mornye/services/podcasts/podcast_database.dart'
+export 'package:morphie/services/podcasts/podcast_database.dart'
     show PodcastEpisodeRecord;
-export 'package:mornye/services/podcasts/podcast_directory.dart'
+export 'package:morphie/services/podcasts/podcast_directory.dart'
     show PodcastSearchResult, PodcastDirectoryException, PodcastDirectoryError;
-export 'package:mornye/services/podcasts/podcast_downloads.dart'
+export 'package:morphie/services/podcasts/podcast_downloads.dart'
     show PodcastDownloadState, PodcastDownloadPhase, PodcastDownloadFailure;
-export 'package:mornye/services/podcasts/podcast_feed_parser.dart'
+export 'package:morphie/services/podcasts/podcast_feed_parser.dart'
     show PodcastFeedException, PodcastFeedError;
-export 'package:mornye/services/podcasts/podcast_models.dart';
-export 'package:mornye/services/podcasts/podcast_repository.dart'
+export 'package:morphie/services/podcasts/podcast_models.dart';
+export 'package:morphie/services/podcasts/podcast_repository.dart'
     show PodcastNewEpisode, PodcastRefreshResult;
-export 'package:mornye/services/spoken_playables.dart' show episodePlayable;
+export 'package:morphie/services/spoken_playables.dart' show episodePlayable;
 
 final _log = AppLogger('Podcasts');
 

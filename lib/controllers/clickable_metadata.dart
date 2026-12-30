@@ -2,31 +2,31 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_artist_songs_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/screens/library_artist_screen.dart';
-import 'package:mornye/services/artist_snapshot_store.dart';
-import 'package:mornye/services/connectivity_monitor.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/extension_collection_screens.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_artist_songs_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/screens/artist_screen.dart';
+import 'package:morphie/screens/library_artist_screen.dart';
+import 'package:morphie/services/artist_snapshot_store.dart';
+import 'package:morphie/services/connectivity_monitor.dart';
+import 'package:morphie/screens/album_screen.dart';
+import 'package:morphie/screens/extension_collection_screens.dart'
     show ExtensionArtistScreen, ExtensionAlbumScreen;
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/tv_focus_traversal.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/artist_utils.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/tv_focus_traversal.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
 
 final _log = AppLogger('ClickableMetadata');
 
@@ -160,7 +160,7 @@ Future<void> navigateToArtistCredits(
       : await showAppBottomSheet<_ArtistTapTarget>(
           context: context,
           useRootNavigator: true,
-          title: context.l10n.mornyeGoToArtist,
+          title: context.l10n.morphieGoToArtist,
           maxHeightFactor: 0.6,
           builder: (context) => ListView(
             shrinkWrap: true,

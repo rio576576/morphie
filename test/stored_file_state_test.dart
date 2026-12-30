@@ -5,8 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/utils/file_access.dart';
 
 import 'support/android_storage.dart';
 import 'support/inspection_history.dart';
@@ -25,7 +25,7 @@ DownloadHistoryItem _download(String id, String path) => DownloadHistoryItem(
 /// filesystem root.
 String _unpluggedPath(String name) => p.join(
   p.rootPrefix(Directory.systemTemp.path),
-  'mornye-unplugged-$pid',
+  'morphie-unplugged-$pid',
   'Album',
   name,
 );
@@ -182,7 +182,7 @@ void main() {
   }
 
   test('a song in a picked folder is removed only when it is gone', () async {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     final asked = <String>[];

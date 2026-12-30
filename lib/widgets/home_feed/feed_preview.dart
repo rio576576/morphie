@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/preview_player_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/preview_button.dart' show SongPreview;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/preview_player_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/preview_button.dart' show SongPreview;
 
 /// Says on a picture that a press lets the song be heard. A ring runs around
 /// it as far as the preview has come.

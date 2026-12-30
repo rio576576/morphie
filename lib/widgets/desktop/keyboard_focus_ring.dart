@@ -2,13 +2,13 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/desktop/clear_of_bars.dart';
-import 'package:mornye/widgets/skip_autofocus.dart' show insideInvisibleCopy;
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/desktop/clear_of_bars.dart';
+import 'package:morphie/widgets/skip_autofocus.dart' show insideInvisibleCopy;
 
 /// The Material 3 focus indicator on a computer: a 3 dp ring in the
 /// secondary color, 2 dp outside the focused control's shape, while the
-/// keyboard moves focus. Mornye draws its own; text fields show their own.
+/// keyboard moves focus. morphie draws its own; text fields show their own.
 class KeyboardFocusRing extends StatefulWidget {
   const KeyboardFocusRing({super.key, required this.child});
 
@@ -171,7 +171,7 @@ class _KeyboardFocusRingState extends State<KeyboardFocusRing> {
 
   @override
   Widget build(BuildContext context) {
-    _material = !context.isMornye;
+    _material = !context.ismorphie;
     final target = _material ? _target : null;
     return Stack(
       fit: StackFit.passthrough,

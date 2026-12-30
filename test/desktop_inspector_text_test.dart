@@ -3,13 +3,13 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart'
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart'
     show DesktopSidebar;
 
 double _contrast(Color a, Color b) {
@@ -32,7 +32,7 @@ void main() {
     for (final tint in [null, _artistTint]) {
       final name =
           '${brightness.name}${tint == null ? '' : ' under an artist tint'}';
-      testWidgets('Mornye: the side pane\'s note reads on its fill ($name)', (
+      testWidgets('morphie: the side pane\'s note reads on its fill ($name)', (
         tester,
       ) async {
         tester.view.physicalSize = const Size(1000, 640);
@@ -47,7 +47,7 @@ void main() {
               ),
             ],
             child: MaterialApp(
-              theme: MornyeTheme.build(brightness),
+              theme: morphieTheme.build(brightness),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: const Scaffold(

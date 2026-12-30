@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 /** Keeps one pending refresh while the publisher runs outside the state lock. */
 internal class CoalescingWorkRefresh(

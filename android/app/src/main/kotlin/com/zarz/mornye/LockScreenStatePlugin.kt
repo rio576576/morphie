@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.KeyguardManager
 import android.content.BroadcastReceiver
@@ -58,10 +58,10 @@ class LockScreenStatePlugin : FlutterPlugin {
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
-        lockScreenChannel = EventChannel(binding.binaryMessenger, "com.zarz.mornye/lock_screen")
+        lockScreenChannel = EventChannel(binding.binaryMessenger, "com.zarz.morphie/lock_screen")
         lockScreenChannel.setStreamHandler(lockScreenHandler)
         screenInteractiveChannel =
-            EventChannel(binding.binaryMessenger, "com.zarz.mornye/screen_interactive")
+            EventChannel(binding.binaryMessenger, "com.zarz.morphie/screen_interactive")
         screenInteractiveChannel.setStreamHandler(screenInteractiveHandler)
     }
 

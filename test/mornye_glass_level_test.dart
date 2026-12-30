@@ -10,20 +10,20 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
         GlassBackdropGroup,
         GlassBodyMode,
         LiquidGlassSettings;
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/extension_repo_card.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_glass_preparation.dart';
-import 'package:mornye/widgets/mornye_liquid_backdrop.dart';
-import 'package:mornye/widgets/mornye_selection_pill.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/extension_repo_card.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_glass_preparation.dart';
+import 'package:morphie/widgets/morphie_liquid_backdrop.dart';
+import 'package:morphie/widgets/morphie_selection_pill.dart';
 
 class _Settings extends SettingsNotifier {
   @override
@@ -35,7 +35,7 @@ class _Settings extends SettingsNotifier {
   }
 }
 
-MornyeGlassLevel _levelFor({
+morphieGlassLevel _levelFor({
   required bool lowEnd,
   required bool blur,
   required bool liquidCapable,
@@ -49,30 +49,30 @@ MornyeGlassLevel _levelFor({
     ],
   );
   addTearDown(container.dispose);
-  return container.read(mornyeGlassLevelProvider);
+  return container.read(morphieGlassLevelProvider);
 }
 
 void main() {
   const content = SizedBox(width: 80, height: 40);
   for (final (name, widget) in [
-    ('glass preparation', const MornyeGlassPreparation(child: content)),
-    ('warmup panel', const MornyeGlassPanel.overlay(child: content)),
+    ('glass preparation', const morphieGlassPreparation(child: content)),
+    ('warmup panel', const morphieGlassPanel.overlay(child: content)),
   ]) {
     testWidgets('$name respects motion settings without a View', (
       tester,
     ) async {
-      MornyeGlass.debugShaderFilterSupport = true;
-      addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+      morphieGlass.debugShaderFilterSupport = true;
+      addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
       addTearDown(
         tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
       );
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            mornyeGlassLevelProvider.overrideWithValue(MornyeGlassLevel.liquid),
+            morphieGlassLevelProvider.overrideWithValue(morphieGlassLevel.liquid),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             home: LookupBoundary(child: widget),
           ),
         ),
@@ -80,7 +80,7 @@ void main() {
       expect(tester.takeException(), isNull);
       final context = tester.element(find.byWidget(content));
       expect(View.maybeOf(context), isNull);
-      if (widget is MornyeGlassPanel) {
+      if (widget is morphieGlassPanel) {
         expect(find.byType(AdaptiveGlass), findsOneWidget);
       }
       for (final (disableAnimations, reduceMotion) in [
@@ -124,20 +124,20 @@ void main() {
                 deviceSupportsBackdropBlurProvider.overrideWithValue(true),
               ],
               child: MaterialApp(
-                theme: MornyeTheme.build(brightness, glassClarity: 1),
+                theme: morphieTheme.build(brightness, glassClarity: 1),
                 home: Scaffold(
                   body: Column(
                     children: [
-                      const MornyeGlass.navigation(
+                      const morphieGlass.navigation(
                         blurEnabled: true,
                         child: SizedBox(width: 200, height: 50),
                       ),
-                      MornyeSegmentedControl(
+                      morphieSegmentedControl(
                         labels: const ['One', 'Two'],
                         selectedIndex: 0,
                         onChanged: (_) {},
                       ),
-                      MornyeTabBar(
+                      morphieTabBar(
                         destinations: const [
                           NavigationDestination(
                             icon: Icon(Icons.home),
@@ -158,7 +158,7 @@ void main() {
               ),
             ),
           );
-          final context = tester.element(find.byType(MornyeTabBar));
+          final context = tester.element(find.byType(morphieTabBar));
           final container = ProviderScope.containerOf(context);
           // Turn the override on and off while the system request stays on.
           for (final forceBlur in [false, true, false]) {
@@ -170,8 +170,8 @@ void main() {
               find.byType(BackdropFilter),
               findsNWidgets(forceBlur ? 3 : 0),
             );
-            final pills = tester.widgetList<MornyeSelectionPill>(
-              find.byType(MornyeSelectionPill),
+            final pills = tester.widgetList<morphieSelectionPill>(
+              find.byType(morphieSelectionPill),
             );
             expect(
               pills.every((pill) => pill.contrastBlocked == !forceBlur),
@@ -181,12 +181,12 @@ void main() {
             expect(MediaQuery.highContrastOf(context), isTrue);
             expect(MediaQuery.disableAnimationsOf(context), reduceMotion);
             expect(
-              MornyeTabBar.usesLiquidGlass(
+              morphieTabBar.usesLiquidGlass(
                 context,
                 blurEnabled: true,
                 liquidGlass: true,
                 contrastBlocked: container.read(
-                  mornyeGlassContrastBlockedProvider(true),
+                  morphieGlassContrastBlockedProvider(true),
                 ),
               ),
               forceBlur && !reduceMotion,
@@ -203,55 +203,55 @@ void main() {
     }
   }
 
-  test('runtime tiers map to Mornye glass levels', () {
+  test('runtime tiers map to morphie glass levels', () {
     // Low tier: arm32-only or low-RAM Android.
     expect(
       _levelFor(lowEnd: true, blur: false, liquidCapable: false),
-      MornyeGlassLevel.flat,
+      morphieGlassLevel.flat,
     );
     // Standard Android: frosted blur without shader passes.
     expect(
       _levelFor(lowEnd: false, blur: false, liquidCapable: false),
-      MornyeGlassLevel.frosted,
+      morphieGlassLevel.frosted,
     );
     // iOS runs the standard tier but keeps the full material.
     expect(
       _levelFor(lowEnd: false, blur: false, liquidCapable: true),
-      MornyeGlassLevel.liquid,
+      morphieGlassLevel.liquid,
     );
     // High-tier Android.
     expect(
       _levelFor(lowEnd: false, blur: true, liquidCapable: true),
-      MornyeGlassLevel.liquid,
+      morphieGlassLevel.liquid,
     );
     // "Always use blur effects" restores the full material on any tier.
     for (final lowEnd in [true, false]) {
       expect(
         _levelFor(lowEnd: lowEnd, blur: true, liquidCapable: false),
-        MornyeGlassLevel.liquid,
+        morphieGlassLevel.liquid,
       );
     }
   });
 
   test('a phone prepares the lens only for glass that is not flat', () {
-    bool prepares(MornyeGlassLevel level, {bool full = false}) {
+    bool prepares(morphieGlassLevel level, {bool full = false}) {
       final container = ProviderContainer(
         overrides: [
-          mornyeGlassLevelProvider.overrideWithValue(level),
+          morphieGlassLevelProvider.overrideWithValue(level),
           initialThemeSettingsProvider.overrideWithValue(
-            ThemeSettings(mornyeFullLiquidGlass: full),
+            ThemeSettings(morphieFullLiquidGlass: full),
           ),
         ],
       );
       addTearDown(container.dispose);
-      return container.read(mornyeDrawsLensProvider);
+      return container.read(morphieDrawsLensProvider);
     }
 
-    expect(prepares(MornyeGlassLevel.liquid), isTrue);
+    expect(prepares(morphieGlassLevel.liquid), isTrue);
     // Its bar is a lens.
-    expect(prepares(MornyeGlassLevel.frosted), usesMornyePhoneGlassSettings);
-    expect(prepares(MornyeGlassLevel.flat), isFalse);
-    expect(prepares(MornyeGlassLevel.flat, full: true), isTrue);
+    expect(prepares(morphieGlassLevel.frosted), usesmorphiePhoneGlassSettings);
+    expect(prepares(morphieGlassLevel.flat), isFalse);
+    expect(prepares(morphieGlassLevel.flat, full: true), isTrue);
   });
 
   testWidgets('frosted level keeps blur but drops every shader surface', (
@@ -264,22 +264,22 @@ void main() {
           backdropBlurEnabledProvider.overrideWithValue(false),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: Scaffold(
             body: Column(
               children: [
-                const MornyeGlass.navigation(
+                const morphieGlass.navigation(
                   blurEnabled: true,
                   child: SizedBox(width: 200, height: 50),
                 ),
-                MornyeSegmentedControl(
+                morphieSegmentedControl(
                   labels: const ['One', 'Two'],
                   selectedIndex: 0,
                   onChanged: (_) {},
                 ),
                 AppSwitch(value: true, onChanged: (_) {}),
                 Consumer(
-                  builder: (context, ref, _) => MornyeTabBar(
+                  builder: (context, ref, _) => morphieTabBar(
                     destinations: const [
                       NavigationDestination(
                         icon: Icon(Icons.home),
@@ -292,8 +292,8 @@ void main() {
                     ],
                     selectedIndex: 0,
                     onSelected: (_) {},
-                    blurEnabled: ref.watch(mornyeBlurEnabledProvider),
-                    liquidGlass: ref.watch(mornyeLiquidGlassProvider),
+                    blurEnabled: ref.watch(morphieBlurEnabledProvider),
+                    liquidGlass: ref.watch(morphieLiquidGlassProvider),
                   ),
                 ),
               ],
@@ -304,7 +304,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.byType(MornyeSelectionPill), findsNWidgets(2));
+    expect(find.byType(morphieSelectionPill), findsNWidgets(2));
     expect(find.byType(ImageFiltered), findsNothing);
     // The frosted material still samples the page behind it.
     expect(find.byType(BackdropFilter), findsWidgets);
@@ -320,13 +320,13 @@ void main() {
         ProviderScope(
           key: UniqueKey(),
           overrides: [
-            mornyeGlassLevelProvider.overrideWithValue(
-              liquid ? MornyeGlassLevel.liquid : MornyeGlassLevel.frosted,
+            morphieGlassLevelProvider.overrideWithValue(
+              liquid ? morphieGlassLevel.liquid : morphieGlassLevel.frosted,
             ),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.light, glassClarity: clarity),
-            home: const MornyeGlass.navigation(
+            theme: morphieTheme.build(Brightness.light, glassClarity: clarity),
+            home: const morphieGlass.navigation(
               blurEnabled: true,
               child: SizedBox(width: 200, height: 50),
             ),
@@ -350,7 +350,7 @@ void main() {
       ui.ImageFilter.blur(sigmaX: 16, sigmaY: 16),
     );
     expect(
-      await filterFor(kDefaultMornyeGlassClarity, true),
+      await filterFor(kDefaultmorphieGlassClarity, true),
       ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6),
     );
     expect(
@@ -368,19 +368,19 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark, glassClarity: clarity),
+            theme: morphieTheme.build(Brightness.dark, glassClarity: clarity),
             home: Scaffold(
               body: Builder(
                 builder: (builderContext) {
                   context = builderContext;
                   return Column(
                     children: [
-                      MornyeSegmentedControl(
+                      morphieSegmentedControl(
                         labels: const ['One', 'Two'],
                         selectedIndex: 0,
                         onChanged: (_) {},
                       ),
-                      MornyeTabBar(
+                      morphieTabBar(
                         destinations: const [
                           NavigationDestination(
                             icon: Icon(Icons.home),
@@ -408,7 +408,7 @@ void main() {
       final liquid = clarity > 0;
       // Overlays aligned with the bar share this decision.
       expect(
-        MornyeTabBar.usesLiquidGlass(
+        morphieTabBar.usesLiquidGlass(
           context,
           blurEnabled: true,
           liquidGlass: true,
@@ -417,7 +417,7 @@ void main() {
         liquid,
       );
       // Every tier draws just one copy of each label and a painted pill.
-      expect(find.byType(MornyeSelectionPill), findsNWidgets(2));
+      expect(find.byType(morphieSelectionPill), findsNWidgets(2));
       expect(find.byType(BackdropFilter), findsNWidgets(liquid ? 2 : 0));
       expect(find.text('Two'), findsOneWidget);
       expect(find.text('Library'), findsOneWidget);
@@ -442,16 +442,16 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: Scaffold(
             body: Column(
               children: [
-                const MornyeGlass.navigation(
+                const morphieGlass.navigation(
                   key: ValueKey('sampled'),
                   blurEnabled: true,
                   child: SizedBox(width: 200, height: 40),
                 ),
-                const MornyeGlass.navigation(
+                const morphieGlass.navigation(
                   key: ValueKey('plain-page'),
                   blurEnabled: true,
                   samplesBackdrop: false,
@@ -460,11 +460,11 @@ void main() {
                 const ExtensionRepoCard(
                   child: SizedBox(width: 200, height: 40),
                 ),
-                const MornyeGlassPanel.overlay(
+                const morphieGlassPanel.overlay(
                   samplesBackdrop: false,
                   child: SizedBox(width: 200, height: 40),
                 ),
-                MornyeSegmentedControl(
+                morphieSegmentedControl(
                   labels: const ['One', 'Two'],
                   selectedIndex: 0,
                   onChanged: (_) {},
@@ -490,8 +490,8 @@ void main() {
     );
     for (final type in [
       ExtensionRepoCard,
-      MornyeGlassPanel,
-      MornyeSegmentedControl,
+      morphieGlassPanel,
+      morphieSegmentedControl,
     ]) {
       expect(
         find.descendant(
@@ -513,11 +513,11 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: Scaffold(
             body: Column(
               children: [
-                const MornyeGlass.navigation(
+                const morphieGlass.navigation(
                   blurEnabled: true,
                   child: SizedBox(width: 200, height: 50),
                 ),
@@ -550,8 +550,8 @@ void main() {
 
     Future<List<bool>> pumpSwitch(
       WidgetTester tester, {
-      MornyeGlassLevel level = MornyeGlassLevel.liquid,
-      double clarity = kDefaultMornyeGlassClarity,
+      morphieGlassLevel level = morphieGlassLevel.liquid,
+      double clarity = kDefaultmorphieGlassClarity,
       bool highContrast = false,
       bool reduceMotion = false,
       bool enabled = true,
@@ -563,10 +563,10 @@ void main() {
         ProviderScope(
           overrides: [
             settingsProvider.overrideWith(_Settings.new),
-            mornyeGlassLevelProvider.overrideWithValue(level),
+            morphieGlassLevelProvider.overrideWithValue(level),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.light, glassClarity: clarity),
+            theme: morphieTheme.build(Brightness.light, glassClarity: clarity),
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(context).copyWith(
                 highContrast: highContrast,
@@ -604,8 +604,8 @@ void main() {
     }
 
     testWidgets('appears only while a finger holds the thumb', (tester) async {
-      MornyeGlass.debugShaderFilterSupport = true;
-      addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+      morphieGlass.debugShaderFilterSupport = true;
+      addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
       final changes = await pumpSwitch(tester);
       expect(lens, findsNothing);
       expect(find.byType(BackdropFilter), findsNothing);
@@ -637,8 +637,8 @@ void main() {
     });
 
     testWidgets('follows a drag and toggles once on release', (tester) async {
-      MornyeGlass.debugShaderFilterSupport = true;
-      addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+      morphieGlass.debugShaderFilterSupport = true;
+      addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
       final changes = await pumpSwitch(tester);
       final center = tester.getCenter(find.byType(AppSwitch));
       final gesture = await tester.startGesture(center);
@@ -668,8 +668,8 @@ void main() {
     });
 
     testWidgets('drops when a scroll takes the finger', (tester) async {
-      MornyeGlass.debugShaderFilterSupport = true;
-      addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+      morphieGlass.debugShaderFilterSupport = true;
+      addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
       final changes = await pumpSwitch(tester);
       final gesture = await tester.startGesture(
         tester.getCenter(find.byType(AppSwitch)),
@@ -692,21 +692,21 @@ void main() {
 
     for (final (name, setup) in <(String, Map<String, Object>)>[
       ('no shader filters', {'shaders': false}),
-      ('frosted level', {'level': MornyeGlassLevel.frosted}),
-      ('flat level', {'level': MornyeGlassLevel.flat}),
+      ('frosted level', {'level': morphieGlassLevel.frosted}),
+      ('flat level', {'level': morphieGlassLevel.flat}),
       ('clarity at the lens threshold', {'clarity': 0.2}),
       ('high contrast', {'highContrast': true}),
       ('reduced motion', {'reduceMotion': true}),
       ('disabled', {'enabled': false}),
     ]) {
       testWidgets('stays a plain thumb when held: $name', (tester) async {
-        MornyeGlass.debugShaderFilterSupport =
+        morphieGlass.debugShaderFilterSupport =
             setup['shaders'] as bool? ?? true;
-        addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+        addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
         await pumpSwitch(
           tester,
-          level: setup['level'] as MornyeGlassLevel? ?? MornyeGlassLevel.liquid,
-          clarity: setup['clarity'] as double? ?? kDefaultMornyeGlassClarity,
+          level: setup['level'] as morphieGlassLevel? ?? morphieGlassLevel.liquid,
+          clarity: setup['clarity'] as double? ?? kDefaultmorphieGlassClarity,
           highContrast: setup['highContrast'] as bool? ?? false,
           reduceMotion: setup['reduceMotion'] as bool? ?? false,
           enabled: setup['enabled'] as bool? ?? true,
@@ -735,8 +735,8 @@ void main() {
     }
 
     testWidgets('measures the window under an interface scale', (tester) async {
-      MornyeGlass.debugShaderFilterSupport = true;
-      addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+      morphieGlass.debugShaderFilterSupport = true;
+      addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
       tester.view.devicePixelRatio = 2;
       tester.view.physicalSize = const Size(800, 1600);
       addTearDown(tester.view.resetPhysicalSize);
@@ -778,8 +778,8 @@ void main() {
     testWidgets(
       'the default clarity is the iOS 27 material (${brightness.name})',
       (tester) async {
-        MornyeGlass.debugShaderFilterSupport = true;
-        addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+        morphieGlass.debugShaderFilterSupport = true;
+        addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
         Future<LiquidGlassSettings> lensAt(
           double clarity, {
           Color? tintColor,
@@ -787,15 +787,15 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               overrides: [
-                mornyeGlassLevelProvider.overrideWithValue(
-                  MornyeGlassLevel.liquid,
+                morphieGlassLevelProvider.overrideWithValue(
+                  morphieGlassLevel.liquid,
                 ),
               ],
               child: MaterialApp(
-                theme: MornyeTheme.build(brightness, glassClarity: clarity),
+                theme: morphieTheme.build(brightness, glassClarity: clarity),
                 home: Scaffold(
                   body: Center(
-                    child: MornyeGlass.navigation(
+                    child: morphieGlass.navigation(
                       blurEnabled: true,
                       tintColor: tintColor,
                       child: const SizedBox(width: 80, height: 40),
@@ -812,15 +812,15 @@ void main() {
               .settings;
         }
 
-        // Mornye's labels on dark glass stay white, so its dark glass pulls
+        // morphie's labels on dark glass stay white, so its dark glass pulls
         // a bright backdrop down further. Nothing else leaves the preset.
         final material = brightness == Brightness.dark
             ? LiquidGlassSettings.ios27Dark.copyWith(bodyShade: 0.55)
             : LiquidGlassSettings.ios27Light;
-        expect(MornyeLiquidBackdrop.material(brightness), material);
+        expect(morphieLiquidBackdrop.material(brightness), material);
         // Only the shadow differs: the app draws the material's own.
         expect(
-          await lensAt(kDefaultMornyeGlassClarity),
+          await lensAt(kDefaultmorphieGlassClarity),
           material.copyWith(shadow: const []),
         );
 
@@ -849,12 +849,12 @@ void main() {
         // A neutral tint is only density, which the material sets itself. A
         // colored one is a meaning, such as a state, and stays.
         final neutral = await lensAt(
-          kDefaultMornyeGlassClarity,
+          kDefaultmorphieGlassClarity,
           tintColor: Colors.black,
         );
         expect(neutral.glassColor, material.glassColor);
         final colored = await lensAt(
-          kDefaultMornyeGlassClarity,
+          kDefaultmorphieGlassClarity,
           tintColor: const Color(0xffff3b30),
         );
         expect(colored.bodyMode, GlassBodyMode.clear);
@@ -869,9 +869,9 @@ void main() {
   testWidgets('lenses share a backdrop read only inside one group', (
     tester,
   ) async {
-    MornyeGlass.debugShaderFilterSupport = true;
-    addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
-    Widget glass(String key, {Widget? child}) => MornyeGlass.navigation(
+    morphieGlass.debugShaderFilterSupport = true;
+    addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
+    Widget glass(String key, {Widget? child}) => morphieGlass.navigation(
       key: ValueKey(key),
       blurEnabled: true,
       child: child ?? const SizedBox(width: 80, height: 40),
@@ -879,18 +879,18 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          mornyeGlassLevelProvider.overrideWithValue(MornyeGlassLevel.liquid),
+          morphieGlassLevelProvider.overrideWithValue(morphieGlassLevel.liquid),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: Scaffold(
             body: Column(
               children: [
                 // Overlapping standalone glass must not share a backdrop.
                 Stack(children: [glass('back'), glass('front')]),
                 glass('outer', child: glass('inner')),
-                MornyeGlassPanel.overlay(child: const SizedBox(height: 40)),
-                MornyeSegmentedControl(
+                morphieGlassPanel.overlay(child: const SizedBox(height: 40)),
+                morphieSegmentedControl(
                   labels: const ['One', 'Two'],
                   selectedIndex: 0,
                   onChanged: (_) {},
@@ -931,8 +931,8 @@ void main() {
   testWidgets('a lens under an interface scale measures the window', (
     tester,
   ) async {
-    MornyeGlass.debugShaderFilterSupport = true;
-    addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+    morphieGlass.debugShaderFilterSupport = true;
+    addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
     tester.view.devicePixelRatio = 2;
     tester.view.physicalSize = const Size(800, 1600);
     addTearDown(tester.view.resetPhysicalSize);
@@ -942,14 +942,14 @@ void main() {
     Future<void> pumpAt(double scale) => tester.pumpWidget(
       ProviderScope(
         overrides: [
-          mornyeGlassLevelProvider.overrideWithValue(MornyeGlassLevel.liquid),
+          morphieGlassLevelProvider.overrideWithValue(morphieGlassLevel.liquid),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           builder: (context, child) =>
               AdaptiveUiScaler(userScale: scale, child: child!),
           home: Scaffold(
-            body: MornyeGlass.navigation(
+            body: morphieGlass.navigation(
               blurEnabled: true,
               child: Builder(
                 builder: (context) {
@@ -998,8 +998,8 @@ void main() {
 
   testWidgets('a lens under an interface scale keeps its build on a '
       'keyboard inset change', (tester) async {
-    MornyeGlass.debugShaderFilterSupport = true;
-    addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+    morphieGlass.debugShaderFilterSupport = true;
+    addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
     tester.view.devicePixelRatio = 2;
     tester.view.physicalSize = const Size(800, 1600);
     addTearDown(tester.view.resetPhysicalSize);
@@ -1010,15 +1010,15 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          mornyeGlassLevelProvider.overrideWithValue(MornyeGlassLevel.liquid),
+          morphieGlassLevelProvider.overrideWithValue(morphieGlassLevel.liquid),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           builder: (context, child) =>
               AdaptiveUiScaler(userScale: 0.9, child: child!),
           home: Scaffold(
             resizeToAvoidBottomInset: false,
-            body: MornyeGlass.navigation(
+            body: morphieGlass.navigation(
               blurEnabled: true,
               child: Builder(
                 builder: (context) {
@@ -1050,15 +1050,15 @@ void main() {
   });
 
   testWidgets('a sheet blurs its backdrop and mounts no lens', (tester) async {
-    MornyeGlass.debugShaderFilterSupport = true;
-    addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+    morphieGlass.debugShaderFilterSupport = true;
+    addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          mornyeGlassLevelProvider.overrideWithValue(MornyeGlassLevel.liquid),
+          morphieGlassLevelProvider.overrideWithValue(morphieGlassLevel.liquid),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: Scaffold(
             body: Builder(
               builder: (context) => TextButton(
@@ -1076,7 +1076,7 @@ void main() {
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
 
-    final sheet = find.byType(MornyeGlassPanel);
+    final sheet = find.byType(morphieGlassPanel);
     expect(sheet, findsOneWidget);
     // The lens costs by the pixel, and a sheet can cover the screen.
     expect(

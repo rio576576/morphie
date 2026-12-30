@@ -1,6 +1,6 @@
 # Both runners install a private copy. Clean it each time so assets from a
 # previous build cannot survive, then keep the Flutter index in sync.
-function(mornye_install_flutter_assets)
+function(morphie_install_flutter_assets)
   # Read the same SDK path that flutter_assemble uses, local to this function.
   include("${FLUTTER_MANAGED_DIR}/ephemeral/generated_config.cmake")
   file(TO_CMAKE_PATH "${FLUTTER_ROOT}" sdk)

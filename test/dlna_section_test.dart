@@ -2,22 +2,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/settings/dlna_section.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/settings/dlna_section.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 void main() {
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
     testWidgets(
       '$style explains access before sharing and handles missing Wi-Fi',
       (tester) async {
         tester.view.physicalSize = const Size(360, 740);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
-        const channel = MethodChannel('com.zarz.mornye/dlna');
+        const channel = MethodChannel('com.zarz.morphie/dlna');
         final messenger = tester.binding.defaultBinaryMessenger;
         final calls = <String>[];
         messenger.setMockMethodCallHandler(channel, (call) async {
@@ -31,8 +31,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.light)
                   : AppTheme.light(),
               locale: locale,
               localizationsDelegates: appLocalizationsDelegates,

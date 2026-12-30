@@ -1,7 +1,7 @@
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/audio_conversion_utils.dart';
 
 class ConversionLibraryService {
   const ConversionLibraryService._();

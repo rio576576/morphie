@@ -2,34 +2,34 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/home_unfinished_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/podcasts/podcasts_screen.dart';
-import 'package:mornye/screens/radio/radio_screen.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/home_recommendations_provider.dart';
+import 'package:morphie/providers/home_top_picks_provider.dart';
+import 'package:morphie/providers/home_unfinished_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/screens/podcasts/podcasts_screen.dart';
+import 'package:morphie/screens/radio/radio_screen.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -160,7 +160,7 @@ class _Radio extends RadioNotifier {
 }
 
 Widget _home({
-  required bool mornye,
+  required bool morphie,
   required _Played played,
   bool withData = true,
   bool player = true,
@@ -220,7 +220,7 @@ Widget _home({
     audiobookActionsProvider.overrideWith((ref) => _Books(played)),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+    theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: const HomeTab(mode: HomeTabMode.browse),
@@ -245,12 +245,12 @@ Future<void> _tap(WidgetTester tester, String text) async {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('the three shelves show their items ($style)', (tester) async {
       final played = _Played();
-      await _open(tester, _home(mornye: mornye, played: played));
+      await _open(tester, _home(morphie: morphie, played: played));
       expect(tester.takeException(), isNull);
 
       expect(find.text('Pick up where you left off'), findsOneWidget);
@@ -282,7 +282,7 @@ void main() {
       tester,
     ) async {
       final played = _Played();
-      await _open(tester, _home(mornye: mornye, played: played));
+      await _open(tester, _home(morphie: morphie, played: played));
       await _tap(tester, 'New episodes');
       await tester.pumpAndSettle();
       expect(find.byType(PodcastsScreen), findsOneWidget);
@@ -299,14 +299,14 @@ void main() {
     ) async {
       await _open(
         tester,
-        _home(mornye: mornye, played: _Played(), withData: false),
+        _home(morphie: morphie, played: _Played(), withData: false),
       );
       expect(tester.takeException(), isNull);
       expect(find.text('Pick up where you left off'), findsNothing);
       expect(find.text('New episodes'), findsNothing);
       expect(find.text('Your stations'), findsNothing);
       expect(
-        find.text(mornye ? _nothingYet : 'Your music starts here'),
+        find.text(morphie ? _nothingYet : 'Your music starts here'),
         findsOneWidget,
       );
     });
@@ -314,7 +314,7 @@ void main() {
     testWidgets('they do not make a Home without songs look full ($style)', (
       tester,
     ) async {
-      await _open(tester, _home(mornye: mornye, played: _Played()));
+      await _open(tester, _home(morphie: morphie, played: _Played()));
       expect(find.text('Your stations'), findsOneWidget);
       expect(find.text(_nothingYet), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -325,7 +325,7 @@ void main() {
     ) async {
       await _open(
         tester,
-        _home(mornye: mornye, played: _Played(), player: false),
+        _home(morphie: morphie, played: _Played(), player: false),
       );
       expect(find.text('Pick up where you left off'), findsNothing);
       expect(find.text('New episodes'), findsNothing);
@@ -338,7 +338,7 @@ void main() {
     ) async {
       await _open(
         tester,
-        _home(mornye: mornye, played: _Played(), radio: false),
+        _home(morphie: morphie, played: _Played(), radio: false),
       );
       expect(find.text('Pick up where you left off'), findsNothing);
       expect(find.text('New episodes'), findsNothing);
@@ -350,7 +350,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           played: _Played(),
           layout: const HomeLayout().withVisible(HomeSection.stations, false),
         ),
@@ -373,10 +373,10 @@ void main() {
       HomeSection.stations,
     ]) {
       expect(const HomeLayout().shows(section), isTrue);
-      for (final mornye in [false, true]) {
-        expect(section.availableIn(mornye: mornye), isTrue);
-        expect(section.availableIn(mornye: mornye, player: false), isFalse);
-        expect(section.availableIn(mornye: mornye, radio: false), isFalse);
+      for (final morphie in [false, true]) {
+        expect(section.availableIn(morphie: morphie), isTrue);
+        expect(section.availableIn(morphie: morphie, player: false), isFalse);
+        expect(section.availableIn(morphie: morphie, radio: false), isFalse);
       }
     }
   });

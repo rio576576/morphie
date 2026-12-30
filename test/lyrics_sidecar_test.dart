@@ -4,13 +4,13 @@ import 'dart:io';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/services/lyrics_sidecar.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyric_supplement_tags.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/services/lyrics_sidecar.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/services/source_metadata_events.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyric_supplement_tags.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 
 String _encoded(String text) => base64.encode(utf8.encode(text));
 

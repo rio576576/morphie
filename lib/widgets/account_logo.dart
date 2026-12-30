@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
+import 'package:morphie/theme/app_tokens.dart';
 
 /// The services a person can connect, each with its own mark. The outlines
 /// are the services' published artwork; see `assets/licenses/logos.txt`.

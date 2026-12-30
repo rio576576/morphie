@@ -6,17 +6,17 @@ import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_bar_labels.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_bars_painter.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_bars_scene.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_choice.dart';
-import 'package:mornye/screens/listening_statistics/listening_words.dart';
-import 'package:mornye/screens/listening_statistics/riding_cover.dart';
-import 'package:mornye/services/listening_spans.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_bar_labels.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_bars_painter.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_bars_scene.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_choice.dart';
+import 'package:morphie/screens/listening_statistics/listening_words.dart';
+import 'package:morphie/screens/listening_statistics/riding_cover.dart';
+import 'package:morphie/services/listening_spans.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
 
 /// The wide chart of the listening statistics on a computer. The pointer
 /// previews a bar, a click keeps it, a drag joins bars to a span whose ends

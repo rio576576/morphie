@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/sheet_pages.dart' show SheetPageScope;
+import 'package:morphie/widgets/sheet_pages.dart' show SheetPageScope;
 
 /// Whether the sheet [context] is in is open, and the page it is on is the
 /// one on show. What closes a sheet a moment after a choice asks first: the
@@ -15,7 +15,7 @@ bool sheetPageOnShow(BuildContext context) {
 
 /// Lets a choice in a sheet show before the sheet closes. In the Material
 /// style at any size [settleThen] waits for the chosen row's mark to settle
-/// on the effects spring, so the selection is seen moving; in Mornye, on a
+/// on the effects spring, so the selection is seen moving; in morphie, on a
 /// television and with reduced motion it runs at once. Taps while it waits
 /// are ignored.
 mixin SheetChoiceSettle<T extends StatefulWidget> on State<T>, TickerProvider {

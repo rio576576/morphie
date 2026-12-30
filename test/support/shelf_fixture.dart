@@ -2,13 +2,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fixed_settings.dart';
@@ -260,7 +260,7 @@ Future<(ShelfRepo, ShelfInstalled)> pumpShelf(
   Size size = shelfPhone,
   bool computer = false,
   bool dark = true,
-  bool mornye = false,
+  bool morphie = false,
   bool still = true,
   double text = 1,
   double ratio = 1,
@@ -285,10 +285,10 @@ Future<(ShelfRepo, ShelfInstalled)> pumpShelf(
   }
   SharedPreferences.setMockInitialValues({});
   const paths = MethodChannel('plugins.flutter.io/path_provider');
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.zarz.morphie/backend');
   final messenger = tester.binding.defaultBinaryMessenger;
   messenger
-    ..setMockMethodCallHandler(paths, (_) async => '/tmp/mornye-test')
+    ..setMockMethodCallHandler(paths, (_) async => '/tmp/morphie-test')
     ..setMockMethodCallHandler(
       backend,
       (call) async => call.method == 'getExtensionSettings' ? '{}' : null,
@@ -330,8 +330,8 @@ Future<(ShelfRepo, ShelfInstalled)> pumpShelf(
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         locale: locale,
-        theme: mornye
-            ? MornyeTheme.build(dark ? Brightness.dark : Brightness.light)
+        theme: morphie
+            ? morphieTheme.build(dark ? Brightness.dark : Brightness.light)
             : (dark ? AppTheme.dark() : AppTheme.light()),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

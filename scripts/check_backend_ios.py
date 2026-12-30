@@ -25,7 +25,7 @@ VALID_ARCHES = {"arm64", "x86_64"}
 PLATFORM_NAMES = {"ios": "IOS", "ios-simulator": "IOSSIMULATOR"}
 GO_SECTIONS = ("__gopclntab", "__go_buildinfo")
 GO_SYMBOLS = ("_GobackendSetAppVersion", "_crosscall2")
-RUST_SYMBOL = "_uniffi_mornye_mobile_"
+RUST_SYMBOL = "_uniffi_morphie_mobile_"
 IOS_DEPLOYMENT_TARGET = "15.0"
 
 
@@ -198,8 +198,8 @@ def audit(app: Path, backend: str, archs: Sequence[str], platform: str, release:
         if "Gobackend.framework" in parts and backend == "rust":
             raise AuditError("Rust app contains Gobackend.framework: " + relative.as_posix())
         rust_framework_path |= any(
-            part == "MornyeBackend" or part.startswith("MornyeBackend.")
-            or part == "MornyeBackendFFI" or part.startswith("MornyeBackendFFI.")
+            part == "morphieBackend" or part.startswith("morphieBackend.")
+            or part == "morphieBackendFFI" or part.startswith("morphieBackendFFI.")
             for part in parts
         )
         if release and path.name in {"kernel_blob.bin", "Runner.debug.dylib"}:

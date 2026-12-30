@@ -45,7 +45,7 @@ constexpr UINT kTrayCardPatienceMs = 400;
 constexpr int kTrayCardCommand = 100;
 const UINT kTaskbarCreated = RegisterWindowMessageW(L"TaskbarCreated");
 
-constexpr wchar_t kSettingsKey[] = L"Software\\Mornye";
+constexpr wchar_t kSettingsKey[] = L"Software\\morphie";
 constexpr wchar_t kPlacementValue[] = L"WindowPlacement";
 
 // The window as kept between launches, in physical pixels.
@@ -107,13 +107,13 @@ const wchar_t* RunningScreenReader() {
   return found;
 }
 
-// Appends a line to mornye-accessibility.log in the temp folder, so a crash
+// Appends a line to morphie-accessibility.log in the temp folder, so a crash
 // report can say what the gate decided and why.
 void LogAccessibility(const std::wstring& text) {
   wchar_t path[MAX_PATH];
   const DWORD length = ::GetTempPathW(MAX_PATH, path);
   if (length == 0 || length > MAX_PATH - 32) return;
-  ::wcscat_s(path, L"mornye-accessibility.log");
+  ::wcscat_s(path, L"morphie-accessibility.log");
   const HANDLE file =
       ::CreateFileW(path, FILE_APPEND_DATA, FILE_SHARE_READ, nullptr,
                     OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
@@ -133,7 +133,7 @@ void LogAccessibility(const std::wstring& text) {
   ::CloseHandle(file);
 }
 
-// MORNYE_ACCESSIBILITY=1 or 0 overrides the check.
+// morphie_ACCESSIBILITY=1 or 0 overrides the check.
 bool AccessibilityWanted() {
   static ULONGLONG checked_at = 0;
   static bool wanted = false;
@@ -145,11 +145,11 @@ bool AccessibilityWanted() {
   checked_at = now;
   wchar_t forced[8];
   const DWORD length =
-      ::GetEnvironmentVariableW(L"MORNYE_ACCESSIBILITY", forced, 8);
+      ::GetEnvironmentVariableW(L"morphie_ACCESSIBILITY", forced, 8);
   std::wstring reason;
   if (length == 1 && (forced[0] == L'1' || forced[0] == L'0')) {
     wanted = forced[0] == L'1';
-    reason = wanted ? L"MORNYE_ACCESSIBILITY=1" : L"MORNYE_ACCESSIBILITY=0";
+    reason = wanted ? L"morphie_ACCESSIBILITY=1" : L"morphie_ACCESSIBILITY=0";
   } else {
     const wchar_t* reader = RunningScreenReader();
     wanted = reader != nullptr;
@@ -368,7 +368,7 @@ bool FlutterWindow::OnCreate() {
       flutter_controller_->engine()->messenger());
   audio_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          flutter_controller_->engine()->messenger(), "com.zarz.mornye/open_audio",
+          flutter_controller_->engine()->messenger(), "com.zarz.morphie/open_audio",
           &flutter::StandardMethodCodec::GetInstance());
   audio_channel_->SetMethodCallHandler(
       [this](const auto& call, auto result) {
@@ -382,7 +382,7 @@ bool FlutterWindow::OnCreate() {
       });
   window_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          flutter_controller_->engine()->messenger(), "com.zarz.mornye/window",
+          flutter_controller_->engine()->messenger(), "com.zarz.morphie/window",
           &flutter::StandardMethodCodec::GetInstance());
   window_channel_->SetMethodCallHandler(
       [this](const flutter::MethodCall<flutter::EncodableValue>& call,
@@ -390,7 +390,7 @@ bool FlutterWindow::OnCreate() {
                  result) { HandleWindowCall(call, std::move(result)); });
   taskbar_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          flutter_controller_->engine()->messenger(), "com.zarz.mornye/taskbar",
+          flutter_controller_->engine()->messenger(), "com.zarz.morphie/taskbar",
           &flutter::StandardMethodCodec::GetInstance());
   taskbar_controls_ = std::make_unique<TaskbarControls>(
       GetHandle(), [this](const char* action) {
@@ -420,7 +420,7 @@ bool FlutterWindow::OnCreate() {
   app_action_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
           flutter_controller_->engine()->messenger(),
-          "com.zarz.mornye/app_actions",
+          "com.zarz.morphie/app_actions",
           &flutter::StandardMethodCodec::GetInstance());
   app_action_channel_->SetMethodCallHandler(
       [this](const auto& call, auto result) {

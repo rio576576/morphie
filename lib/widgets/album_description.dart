@@ -1,24 +1,24 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:html/dom.dart' as dom;
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/editorial_notes.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/editorial_notes.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopHairline, DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSheetButtons;
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show connectedRowRadius, materialRefreshedLayout, settingsGroupColor;
-import 'package:mornye/utils/adaptive_layout.dart'
+import 'package:morphie/utils/adaptive_layout.dart'
     show PageColumn, desktopReadingMaxWidth, wideListInset;
 
 /// Opens [text] in the Material reading sheet, for a page that shows its
@@ -93,7 +93,7 @@ class AlbumDescription extends StatefulWidget {
   final String title;
   final String description;
 
-  /// Mornye on a computer: up to three lines in the header over its
+  /// morphie on a computer: up to three lines in the header over its
   /// actions, the last fading out before a MORE label, as in the reference.
   final bool inHeader;
 
@@ -181,7 +181,7 @@ class _AlbumDescriptionState extends State<AlbumDescription> {
       useRootNavigator: true,
       builder: (context) {
         final theme = Theme.of(context);
-        if (context.isMornye && isDesktopPlatform) {
+        if (context.ismorphie && isDesktopPlatform) {
           return _desktopPanel(context, text);
         }
         if (materialRefreshedLayout(context)) {
@@ -203,7 +203,7 @@ class _AlbumDescriptionState extends State<AlbumDescription> {
                     children: [
                       HeaderCircleButton(
                         buttonSize: 48,
-                        icon: context.isMornye
+                        icon: context.ismorphie
                             ? CupertinoIcons.xmark
                             : Icons.close,
                         tooltip: MaterialLocalizations.of(
@@ -233,7 +233,7 @@ class _AlbumDescriptionState extends State<AlbumDescription> {
                       child: Text.rich(
                         text,
                         style: theme.textTheme.bodyLarge?.copyWith(
-                          fontSize: context.isMornye ? 18 : 16,
+                          fontSize: context.ismorphie ? 18 : 16,
                           height: 1.45,
                           color: theme.colorScheme.onSurface,
                         ),
@@ -585,7 +585,7 @@ class _AlbumDescriptionState extends State<AlbumDescription> {
     if (materialRefreshedLayout(context)) {
       return _boxPreview(context, text, more);
     }
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     final previewStyle = desktop
         ? theme.textTheme.bodyMedium?.copyWith(
             fontSize: 13,
@@ -593,7 +593,7 @@ class _AlbumDescriptionState extends State<AlbumDescription> {
             color: theme.colorScheme.onSurfaceVariant,
           )
         : theme.textTheme.bodyLarge?.copyWith(
-            fontSize: context.isMornye ? 17 : 16,
+            fontSize: context.ismorphie ? 17 : 16,
             height: 1.4,
             color: theme.colorScheme.onSurfaceVariant,
           );
@@ -640,7 +640,7 @@ class _AlbumDescriptionState extends State<AlbumDescription> {
                       if (hasMore) ...[
                         const SizedBox(width: 8),
                         Text(
-                          context.isMornye ? more.toUpperCase() : more,
+                          context.ismorphie ? more.toUpperCase() : more,
                           style: theme.textTheme.labelLarge?.copyWith(
                             fontWeight: FontWeight.w600,
                             color: theme.colorScheme.onSurface,

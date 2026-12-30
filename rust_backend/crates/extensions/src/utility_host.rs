@@ -1,1 +1,1 @@
-pub(crate) use mornye_network::random_user_agent;
+pub(crate) use morphie_network::random_user_agent;

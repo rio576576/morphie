@@ -5,24 +5,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/re_enrich_undo.dart';
-import 'package:mornye/services/re_enrich_undo_store.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/re_enrich_review_sheet.dart';
+import 'package:morphie/controllers/local_track_batch_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/batch_metadata_re_enrich.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/metadata_cover_resources.dart';
+import 'package:morphie/services/metadata_persistence_service.dart';
+import 'package:morphie/services/re_enrich_undo.dart';
+import 'package:morphie/services/re_enrich_undo_store.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/re_enrich_review_sheet.dart';
 
 import 'support/re_enrich_settings.dart';
 
@@ -62,11 +62,11 @@ MetadataCoverPreview _cover(String name, int size) => MetadataCoverPreview(
   details: (width: size, height: size, bytes: 1),
 );
 
-Widget _host({required bool mornye, required Widget Function() child}) =>
+Widget _host({required bool morphie, required Widget Function() child}) =>
     ProviderScope(
       overrides: [settingsProvider.overrideWith(ReEnrichTestSettings.new)],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: Builder(builder: (_) => child())),
@@ -74,7 +74,7 @@ Widget _host({required bool mornye, required Widget Function() child}) =>
     );
 
 void main() {
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     Future<Future<List<BatchReEnrichPreview>?> Function()> open(
       WidgetTester tester, {
       Size size = const Size(400, 900),
@@ -86,7 +86,7 @@ void main() {
       Future<List<BatchReEnrichPreview>?>? result;
       await tester.pumpWidget(
         _host(
-          mornye: mornye,
+          morphie: morphie,
           child: () => Builder(
             builder: (context) => TextButton(
               onPressed: () => result = showReEnrichReviewSheet(
@@ -114,7 +114,7 @@ void main() {
         tester.widgetList<Image>(find.byType(Image)).toList();
 
     testWidgets('a smaller cover starts off and Apply keeps the rest '
-        '($mornye)', (tester) async {
+        '($morphie)', (tester) async {
       final result = await open(
         tester,
         loadCovers: (_) async => ReEnrichReviewCovers(
@@ -154,7 +154,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a larger cover starts on ($mornye)', (tester) async {
+    testWidgets('a larger cover starts on ($morphie)', (tester) async {
       await open(
         tester,
         loadCovers: (_) async => ReEnrichReviewCovers(
@@ -180,7 +180,7 @@ void main() {
       expect(tester.widget<AppActionButton>(apply).onPressed, isNotNull);
     });
 
-    testWidgets('Cancel returns nothing to write ($mornye)', (tester) async {
+    testWidgets('Cancel returns nothing to write ($morphie)', (tester) async {
       final result = await open(tester);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
@@ -188,15 +188,15 @@ void main() {
     });
 
     testWidgets('a change row hands its press to its box on a Material '
-        'phone ($mornye)', (tester) async {
+        'phone ($morphie)', (tester) async {
       await open(tester);
       final row = tester.widget<InkWell>(
         find
             .ancestor(of: find.text('Album'), matching: find.byType(InkWell))
             .first,
       );
-      // Mornye has no connected box to give.
-      expect(row.onHighlightChanged, mornye ? isNull : isNotNull);
+      // morphie has no connected box to give.
+      expect(row.onHighlightChanged, morphie ? isNull : isNotNull);
       final change = find.text('Original Album');
       final gesture = await tester.startGesture(tester.getCenter(change));
       await tester.pump(kPressTimeout);
@@ -207,14 +207,14 @@ void main() {
       }
       final drawn = tester.getRect(change).width;
       final laidOut = tester.renderObject<RenderBox>(change).size.width;
-      expect(drawn / laidOut, mornye ? 1 : lessThan(1));
+      expect(drawn / laidOut, morphie ? 1 : lessThan(1));
       await gesture.up();
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });
 
     testWidgets('a phone stacks the current value above the new one '
-        '($mornye)', (tester) async {
+        '($morphie)', (tester) async {
       await open(tester);
       final current = tester.getRect(find.text('Original Album'));
       final proposed = tester.getRect(find.text('Greatest Hits Collection'));
@@ -222,7 +222,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a desktop dialog shows them side by side ($mornye)', (
+    testWidgets('a desktop dialog shows them side by side ($morphie)', (
       tester,
     ) async {
       debugDesktopPlatformOverride = true;
@@ -238,7 +238,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a computer panel picks changes with checkboxes ($mornye)', (
+    testWidgets('a computer panel picks changes with checkboxes ($morphie)', (
       tester,
     ) async {
       debugDesktopPlatformOverride = true;
@@ -257,7 +257,7 @@ void main() {
         ))
           row.value,
       ];
-      if (!mornye) {
+      if (!morphie) {
         // The Material dialog keeps its switches and cards.
         expect(find.byType(DesktopCheckRow), findsNothing);
         expect(switches(tester), [true, true, false, true]);
@@ -317,13 +317,13 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('one song: cancelling the review writes nothing ($mornye)', (
+    testWidgets('one song: cancelling the review writes nothing ($morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(400, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final requests = <Map<String, dynamic>>[];
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
         call,
@@ -364,7 +364,7 @@ void main() {
       Future<void>? action;
       await tester.pumpWidget(
         _host(
-          mornye: mornye,
+          morphie: morphie,
           child: () => Consumer(
             builder: (context, ref, _) => TextButton(
               onPressed: () => action = reEnrichLocalTracks(
@@ -394,7 +394,7 @@ void main() {
       expect(find.byType(AppSwitch), findsWidgets);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
-      if (!mornye) {
+      if (!morphie) {
         // In one sheet it leads back to the results, and to the fields.
         expect(find.text('Song x').hitTestable(), findsOneWidget);
         await tester.binding.handlePopRoute();
@@ -413,13 +413,13 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a batch result undoes every song it changed ($mornye)', (
+    testWidgets('a batch result undoes every song it changed ($morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(400, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final writes = <String>[];
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
         call,
@@ -466,7 +466,7 @@ void main() {
       );
       await tester.pumpWidget(
         _host(
-          mornye: mornye,
+          morphie: morphie,
           child: () => Consumer(
             builder: (context, ref, _) => TextButton(
               onPressed: () => action = reEnrichLocalTracks(
@@ -506,7 +506,7 @@ void main() {
       );
       expect(restores.first.metadata, {'genre': 'Rock'});
       expect(store.states, isEmpty);
-      if (mornye) {
+      if (morphie) {
         await tester.tap(find.text('OK'));
       } else {
         // The sheet closes with a message at the bottom.

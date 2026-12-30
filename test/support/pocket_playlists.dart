@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/playlist_sources_provider.dart';
-import 'package:mornye/services/playlist_sources.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/playlist_sources_provider.dart';
+import 'package:morphie/services/playlist_sources.dart';
 
 Track pocketSong(int index) => Track(
   id: 'song-$index',

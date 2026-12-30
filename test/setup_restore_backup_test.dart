@@ -5,17 +5,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/app_backup_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/screens/setup_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/app_backup_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/screens/setup_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_folders.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/backup_file_picker.dart';
@@ -59,7 +59,7 @@ void main() {
     messenger.setMockMethodCallHandler(_permissions, null);
   });
 
-  for (final (mornye, desktop) in [
+  for (final (morphie, desktop) in [
     (true, true),
     (false, true),
     (true, false),
@@ -67,7 +67,7 @@ void main() {
   ]) {
     testWidgets(
       'setup restores a backup and goes on '
-      '(${mornye ? 'Mornye' : 'Material'} '
+      '(${morphie ? 'morphie' : 'Material'} '
       '${desktop ? 'computer' : 'phone'})',
       (tester) async {
         debugDesktopPlatformOverride = desktop;
@@ -80,8 +80,8 @@ void main() {
           ProviderScope(
             overrides: [settingsProvider.overrideWith(_Settings.new)],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.light(),
               locale: const Locale('en'),
               localizationsDelegates: AppLocalizations.localizationsDelegates,

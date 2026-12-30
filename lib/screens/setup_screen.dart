@@ -3,45 +3,45 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/backup_restore_flow.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/backup_restore_flow.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 import 'package:go_router/go_router.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/local_network_access.dart';
-import 'package:mornye/services/saf_migration_prompt_store.dart';
-import 'package:mornye/services/setup_progress_store.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_flow.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/constants/language_choices.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/widgets/scroll_edge_fade.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/local_network_access.dart';
+import 'package:morphie/services/saf_migration_prompt_store.dart';
+import 'package:morphie/services/setup_progress_store.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_flow.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/constants/language_choices.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/desktop_folders.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/widgets/scroll_edge_fade.dart';
+import 'package:morphie/utils/logger.dart';
 
 part 'setup_steps.dart';
 
@@ -120,7 +120,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
     };
   }
 
-  /// Android 17 asks for Nearby devices before LAN access, which Mornye Link
+  /// Android 17 asks for Nearby devices before LAN access, which morphie Link
   /// and network storage need. Earlier releases allow it without asking.
   bool get _asksNearby =>
       _platform == TargetPlatform.android &&
@@ -823,7 +823,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
       return p.join(appDir.path, desktopOutputFolderName);
     }
     if (_platform == TargetPlatform.android) {
-      final downloadDir = Directory('/storage/emulated/0/Download/Mornye');
+      final downloadDir = Directory('/storage/emulated/0/Download/morphie');
       try {
         if (!await downloadDir.exists()) {
           await downloadDir.create(recursive: true);

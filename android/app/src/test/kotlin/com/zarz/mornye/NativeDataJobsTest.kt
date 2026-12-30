@@ -1,7 +1,7 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
-import com.mornye.backend.NativeDataJobException
-import com.mornye.backend.RequestLease
+import com.morphie.backend.NativeDataJobException
+import com.morphie.backend.RequestLease
 import java.io.File
 import java.nio.file.Files
 import java.util.UUID
@@ -19,19 +19,19 @@ import org.junit.BeforeClass
 import org.junit.Test
 
 /** Exercises the actual generated Kotlin ABI against the host Rust library.
- * Set MORNYE_NATIVE_HOST_LIBRARY to the host dylib/so and optionally
- * MORNYE_JNA_HOST_DIRECTORY to desktop JNA's native dispatch directory.
+ * Set morphie_NATIVE_HOST_LIBRARY to the host dylib/so and optionally
+ * morphie_JNA_HOST_DIRECTORY to desktop JNA's native dispatch directory.
  * Ordinary Android-only checkouts skip these host ABI tests.
  */
 class NativeDataJobsTest {
     companion object {
         @BeforeClass @JvmStatic
         fun configureHostLibrary() {
-            val library = System.getenv("MORNYE_NATIVE_HOST_LIBRARY")
+            val library = System.getenv("morphie_NATIVE_HOST_LIBRARY")
             assumeTrue("Build the Rust host library for ABI tests", !library.isNullOrBlank())
             require(File(library!!).isFile) { "Native host library does not exist" }
-            System.setProperty("uniffi.component.mornye_mobile.libraryOverride", library)
-            System.getenv("MORNYE_JNA_HOST_DIRECTORY")?.let {
+            System.setProperty("uniffi.component.morphie_mobile.libraryOverride", library)
+            System.getenv("morphie_JNA_HOST_DIRECTORY")?.let {
                 System.setProperty("jna.boot.library.path", it)
             }
         }

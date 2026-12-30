@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.ActivityOptions
 import android.app.PendingIntent
@@ -256,12 +256,12 @@ class PlayerWidgetProvider : AppWidgetProvider() {
     }
 
     companion object {
-        const val ACTION = "com.zarz.mornye.PLAYER_WIDGET_ACTION"
+        const val ACTION = "com.zarz.morphie.PLAYER_WIDGET_ACTION"
         const val COMMAND = "player_widget_command"
         private const val DISABLED_ALPHA = 0.38f
         // One thread renders every widget update, so an older frame never lands last.
         internal val widgetExecutor = Executors.newSingleThreadExecutor { runnable ->
-            Thread(runnable, "MornyePlayerWidget").apply { isDaemon = true }
+            Thread(runnable, "morphiePlayerWidget").apply { isDaemon = true }
         }
         fun preferences(context: Context) = context.getSharedPreferences("player_widget", Context.MODE_PRIVATE)
 
@@ -270,7 +270,7 @@ class PlayerWidgetProvider : AppWidgetProvider() {
 
         fun launchIntent(context: Context, command: String): PendingIntent = PendingIntent.getActivity(
             context, 8100 + command.hashCode(),
-            Intent(context, MornyeActivity::class.java).apply {
+            Intent(context, morphieActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
                 putExtra(COMMAND, command)
             },
@@ -883,7 +883,7 @@ object PlayerWidgetBridge : FlutterEngine.EngineLifecycleListener {
             ready = false
         }
         val app = context.applicationContext
-        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.zarz.mornye/player_widget").also { bridge ->
+        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.zarz.morphie/player_widget").also { bridge ->
             bridge.setMethodCallHandler { call, result ->
                 when (call.method) {
                     "ready" -> {

@@ -7,11 +7,11 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/mornye_cover_effect.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/utils/cover_art_utils.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/morphie_cover_effect.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
 import 'support/animated_cover.dart';
 
@@ -32,7 +32,7 @@ class _Backdrop extends StatefulWidget {
   State<_Backdrop> createState() => _BackdropState();
 }
 
-class _BackdropState extends MornyeCoverEffectState<_Backdrop> {
+class _BackdropState extends morphieCoverEffectState<_Backdrop> {
   @override
   String get coverSource => widget.url;
 

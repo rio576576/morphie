@@ -2,21 +2,21 @@ import 'package:flutter/gestures.dart' show TapGestureRecognizer;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/services/media_chapters.dart';
-import 'package:mornye/services/podcasts/podcast_chapters.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/editorial_notes.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/services/media_chapters.dart';
+import 'package:morphie/services/podcasts/podcast_chapters.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/editorial_notes.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_media_row.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/podcasts/podcast_common.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// The chapters of an episode: its chapters file, else its inline ones.
@@ -71,7 +71,7 @@ class PodcastEpisodeDetails extends ConsumerWidget {
         ),
     ];
     final list = chapters.value ?? const <MediaChapter>[];
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _desktop(context, ref, chapters, list);
     }
     final loading = chapters.isLoading && !chapters.hasValue;
@@ -160,7 +160,7 @@ class PodcastEpisodeDetails extends ConsumerWidget {
     );
   }
 
-  /// A Mornye computer's details on the sheet's background: facts as label
+  /// A morphie computer's details on the sheet's background: facts as label
   /// and gray value over hairlines, chapters as an album's numbered list,
   /// 15 pt headings and 13 pt notes.
   Widget _desktop(
@@ -338,7 +338,7 @@ class PodcastNotesText extends StatefulWidget {
 
   final String notes;
 
-  /// 13 pt body text, as a Mornye computer's.
+  /// 13 pt body text, as a morphie computer's.
   final bool compact;
 
   @override

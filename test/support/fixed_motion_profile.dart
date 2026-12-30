@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
-import 'package:mornye/providers/profile_overview_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/services/user_profile_store.dart';
+import 'package:morphie/providers/profile_overview_provider.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/services/user_profile_store.dart';
 
 /// Same Settings card on each visit without opening a listening database.
 final List<Override> fixedMotionProfile = [

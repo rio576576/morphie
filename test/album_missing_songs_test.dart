@@ -2,23 +2,23 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind, kSecondaryButton;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/album_gap_fill_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/services/album_completeness.dart';
-import 'package:mornye/services/album_gap_fill.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_gap_fill_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/album_gap_fill_provider.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/downloaded_album_screen.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/screens/morphie_library_screen.dart';
+import 'package:morphie/services/album_completeness.dart';
+import 'package:morphie/services/album_gap_fill.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_gap_fill_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -31,7 +31,7 @@ const _gap = AlbumGap(
   slots: {(1, 1), (1, 2)},
 );
 
-Widget _app(Widget home, {required bool mornye, AlbumGap? gap = _gap}) {
+Widget _app(Widget home, {required bool morphie, AlbumGap? gap = _gap}) {
   final searched = <AlbumGap>[];
   return ProviderScope(
     overrides: [
@@ -103,7 +103,7 @@ Widget _app(Widget home, {required bool mornye, AlbumGap? gap = _gap}) {
       ),
     ],
     child: MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+      theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: home,
@@ -140,7 +140,7 @@ void main() {
     );
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final local in [false, true]) {
       final page = local
           ? _localAlbum()
@@ -149,11 +149,11 @@ void main() {
               artistName: 'Artist',
             );
       testWidgets('an incomplete album offers its missing songs '
-          '(mornye: $mornye, scanned: $local)', (tester) async {
+          '(morphie: $morphie, scanned: $local)', (tester) async {
         tester.view.physicalSize = const Size(430, 1400);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
-        await tester.pumpWidget(_app(page, mornye: mornye));
+        await tester.pumpWidget(_app(page, morphie: morphie));
         await tester.pumpAndSettle();
         expect(find.text('3 songs are missing'), findsOneWidget);
 
@@ -172,11 +172,11 @@ void main() {
       });
 
       testWidgets('a complete album says nothing about missing songs '
-          '(mornye: $mornye, scanned: $local)', (tester) async {
+          '(morphie: $morphie, scanned: $local)', (tester) async {
         tester.view.physicalSize = const Size(430, 1400);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
-        await tester.pumpWidget(_app(page, mornye: mornye, gap: null));
+        await tester.pumpWidget(_app(page, morphie: morphie, gap: null));
         await tester.pumpAndSettle();
         expect(find.byType(AlbumGapFillButton), findsNothing);
         await tester.tap(findByTooltip('Show menu').first);
@@ -199,12 +199,12 @@ void main() {
       await tester.pumpWidget(
         _app(
           Scaffold(
-            body: MornyeLibraryScreen(
-              page: MornyeLibraryPage.albums,
+            body: morphieLibraryScreen(
+              page: morphieLibraryPage.albums,
               onOpenSection: (_) {},
             ),
           ),
-          mornye: true,
+          morphie: true,
         ),
       );
       await tester.pumpAndSettle();

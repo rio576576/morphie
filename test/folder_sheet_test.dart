@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/utils/saf_download_tree.dart';
-import 'package:mornye/widgets/folder_sheet.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/utils/saf_download_tree.dart';
+import 'package:morphie/widgets/folder_sheet.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
 
 import 'support/pump_frames.dart';
 import 'support/reduced_motion.dart';
@@ -132,7 +132,7 @@ void main() {
         onLetChoose: () => chosen++,
       ),
     );
-    await tester.tap(find.text('Let Mornye choose'));
+    await tester.tap(find.text('Let morphie choose'));
     await tester.pump(FolderSheet.farewell);
     await tester.pumpAndSettle();
     expect(chosen, 1);
@@ -141,7 +141,7 @@ void main() {
 
   testWidgets('a folder to choose once more can wait', (tester) async {
     await show(tester, FolderSheet(lost: false, onChoose: () async => null));
-    expect(find.text('Let Mornye choose'), findsNothing);
+    expect(find.text('Let morphie choose'), findsNothing);
     await tester.tap(find.text('Later'));
     await tester.pumpAndSettle();
     expect(find.byType(FolderSheet), findsNothing);
@@ -186,19 +186,19 @@ void main() {
 
   test('a folder is named without its storage', () {
     expect(
-      downloadFolderName('/storage/emulated/0/Music/Mornye'),
-      'Music/Mornye',
+      downloadFolderName('/storage/emulated/0/Music/morphie'),
+      'Music/morphie',
     );
     expect(downloadFolderName('/storage/1A2B-3C4D/Music/'), 'Music');
     expect(downloadFolderName('/storage/emulated/0'), '');
-    expect(downloadFolderName('Mornye'), 'Mornye');
+    expect(downloadFolderName('morphie'), 'morphie');
     expect(downloadFolderName(''), '');
     expect(
       downloadFolderName(
         'content://com.android.externalstorage.documents/tree/'
-        'primary%3AMusic%2FMornye',
+        'primary%3AMusic%2Fmorphie',
       ),
-      'Music/Mornye',
+      'Music/morphie',
     );
   });
 }

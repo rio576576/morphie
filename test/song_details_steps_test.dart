@@ -6,16 +6,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/screens/track_metadata_edit_sheet.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/batch_convert_sheet.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/screens/track_metadata_edit_sheet.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/batch_convert_sheet.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/song_menu.dart';
@@ -27,7 +27,7 @@ class _Extensions extends ExtensionNotifier {
 
 /// The steps of a song's actions in the sheet of its More menu.
 void main() {
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   const path = 'content://library/document/song.flac';
   final messenger =

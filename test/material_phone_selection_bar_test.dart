@@ -4,29 +4,29 @@ import 'package:flutter/services.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/selection_buttons_page.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/selection_buttons_page.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart'
     show FloatingChromeSurface;
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_selection_line.dart';
-import 'package:mornye/widgets/destructive_selection_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/library_selection_playback_actions.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/settings_group.dart' show SettingsDimmed;
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_selection_line.dart';
+import 'package:morphie/widgets/destructive_selection_button.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/widgets/library_selection_playback_actions.dart';
+import 'package:morphie/widgets/library_track_selection_bar.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/settings_group.dart' show SettingsDimmed;
 
 import 'support/tooltip_finder.dart';
 
@@ -60,7 +60,7 @@ void _phone(WidgetTester tester, {double width = 393}) {
 
 Widget _app(
   Widget bar, {
-  bool mornye = false,
+  bool morphie = false,
   double textScale = 1,
   GlobalKey? chromeKey,
   AppSettings? settings,
@@ -74,8 +74,8 @@ Widget _app(
     if (settings != null) initialSettingsProvider.overrideWithValue(settings),
   ],
   child: MaterialApp(
-    theme: mornye
-        ? MornyeTheme.build(Brightness.dark)
+    theme: morphie
+        ? morphieTheme.build(Brightness.dark)
         : AppTheme.light(fontFamily: fontFamily),
     locale: locale,
     // The app's own list carries Material's strings in every language.
@@ -822,17 +822,17 @@ void main() {
       }
     });
 
-    for (final (look, desktop, mornye) in [
+    for (final (look, desktop, morphie) in [
       ('a wide tablet', false, false),
-      ('the Mornye computer', true, true),
+      ('the morphie computer', true, true),
     ]) {
       testWidgets('$look keeps its bar', (tester) async {
         computer(tester);
         debugDesktopPlatformOverride = desktop;
-        await tester.pumpWidget(_app(_libraryBar(), mornye: mornye));
+        await tester.pumpWidget(_app(_libraryBar(), morphie: morphie));
         await tester.pumpAndSettle();
         expect(find.byType(DesktopSelectionLine), findsNothing);
-        if (mornye) {
+        if (morphie) {
           expect(find.text('Delete 3 songs'), findsOneWidget);
         } else {
           expect(find.byType(FloatingChromeSurface), findsOneWidget);
@@ -843,9 +843,9 @@ void main() {
     }
   });
 
-  testWidgets('Mornye keeps its panel', (tester) async {
+  testWidgets('morphie keeps its panel', (tester) async {
     _phone(tester);
-    await tester.pumpWidget(_app(_libraryBar(), mornye: true));
+    await tester.pumpWidget(_app(_libraryBar(), morphie: true));
     await tester.pumpAndSettle();
     expect(find.text('Edit Metadata'), findsOneWidget);
     expect(find.text('Delete 3 songs'), findsOneWidget);

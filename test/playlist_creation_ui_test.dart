@@ -3,12 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/create_playlist_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/create_playlist_sheet.dart';
 
 class _Settings extends SettingsNotifier {
   @override
@@ -32,14 +32,14 @@ class _Collections extends LibraryCollectionsNotifier {
   }
 }
 
-Widget _app(Widget home, _Collections collections, {required bool mornye}) =>
+Widget _app(Widget home, _Collections collections, {required bool morphie}) =>
     ProviderScope(
       overrides: [
         settingsProvider.overrideWith(_Settings.new),
         libraryCollectionsProvider.overrideWith(() => collections),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : ThemeData(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -55,8 +55,8 @@ void main() {
         .load();
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('create playlist offers three sources (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('create playlist offers three sources (morphie: $morphie)', (
       tester,
     ) async {
       final collections = _Collections();
@@ -71,13 +71,13 @@ void main() {
             ),
           ),
           collections,
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       await tester.tap(find.text('create'));
       await tester.pumpAndSettle();
       for (final source
-          in mornye
+          in morphie
               ? [
                   find.text('Empty playlist'),
                   find.text('From a folder'),
@@ -90,7 +90,7 @@ void main() {
         expect(source, findsOneWidget);
       }
 
-      if (mornye) {
+      if (morphie) {
         await tester.tap(find.text('Empty playlist'));
         await tester.pumpAndSettle();
       }
@@ -100,7 +100,7 @@ void main() {
       expect(collections.createdNames, ['Evening']);
     });
 
-    testWidgets('a playlist that cannot be saved says so (Mornye: $mornye)', (
+    testWidgets('a playlist that cannot be saved says so (morphie: $morphie)', (
       tester,
     ) async {
       final collections = _Collections(failCreate: true);
@@ -115,12 +115,12 @@ void main() {
             ),
           ),
           collections,
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       await tester.tap(find.text('create'));
       await tester.pumpAndSettle();
-      if (mornye) {
+      if (morphie) {
         await tester.tap(find.text('Empty playlist'));
         await tester.pumpAndSettle();
       }

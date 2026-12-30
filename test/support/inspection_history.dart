@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/services/history_database.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/services/history_database.dart';
 
 /// Mirrors the projection and conditional writes used by cleanup.
 class InspectionHistory extends Fake implements HistoryDatabase {

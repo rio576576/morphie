@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:morphie/utils/artist_utils.dart';
 
 void main() {
   test('keeps group names inside artist lists and primary tags', () {
@@ -183,7 +183,7 @@ void main() {
       );
       expect(
         quoted(
-          'android/app/src/main/kotlin/com/zarz/mornye/'
+          'android/app/src/main/kotlin/com/zarz/morphie/'
               'NativeFinalizationPolicy.kt',
           'val artistGroupNames',
         ),

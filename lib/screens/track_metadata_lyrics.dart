@@ -96,7 +96,7 @@ extension _TrackMetadataLyricsAndSaving on _TrackMetadataScreenState {
                       context,
                       AppIconButton(
                         icon: Icon(
-                          context.isMornye
+                          context.ismorphie
                               ? CupertinoIcons.doc_on_doc
                               : Icons.copy,
                           size: 20,

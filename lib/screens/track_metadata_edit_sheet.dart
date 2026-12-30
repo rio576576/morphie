@@ -5,47 +5,47 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/extension_auth_launcher.dart';
-import 'package:mornye/controllers/metadata_editor_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/cover_image_picker.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/services/metadata_autofill_service.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/controllers/extension_auth_launcher.dart';
+import 'package:morphie/controllers/metadata_editor_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/player_motion_artwork_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/batch_metadata_re_enrich.dart';
+import 'package:morphie/services/cover_image_picker.dart';
+import 'package:morphie/services/metadata_cover_resources.dart';
+import 'package:morphie/services/metadata_autofill_service.dart';
+import 'package:morphie/services/metadata_persistence_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/utils/artist_utils.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopCheckRow;
-import 'package:mornye/widgets/discard_changes_dialog.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_form.dart' show SettingsFormPushButton;
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/discard_changes_dialog.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/settings_form.dart' show SettingsFormPushButton;
+import 'package:morphie/widgets/settings_group.dart'
     show SettingsGroup, materialPhoneLayout, materialRefreshedLayout;
-import 'package:mornye/widgets/lyrics_provider_picker.dart';
-import 'package:mornye/widgets/metadata_editor_fields.dart';
-import 'package:mornye/widgets/metadata_text_field.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/re_enrich_candidate_sheet.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/lyrics_provider_picker.dart';
+import 'package:morphie/widgets/metadata_editor_fields.dart';
+import 'package:morphie/widgets/metadata_text_field.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/re_enrich_candidate_sheet.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 
 part 'track_metadata_edit_autofill.dart';
 part 'track_metadata_edit_cover.dart';
@@ -212,7 +212,7 @@ class _EditMetadataSheetState extends State<EditMetadataSheet> {
                     trailing: isSelected(items[index])
                         ? Icon(
                             (checkInSheetTheme ? sheetContext : context)
-                                    .isMornye
+                                    .ismorphie
                                 ? CupertinoIcons.checkmark
                                 : Icons.check_rounded,
                           )
@@ -220,7 +220,7 @@ class _EditMetadataSheetState extends State<EditMetadataSheet> {
                     onTap: () => SheetFlow.answer(sheetContext, items[index]),
                   ),
                   // Material rows are set apart by their gaps.
-                  if (sheetContext.isMornye && index != items.length - 1)
+                  if (sheetContext.ismorphie && index != items.length - 1)
                     Divider(
                       height: 1,
                       indent: 60,
@@ -248,7 +248,7 @@ class _EditMetadataSheetState extends State<EditMetadataSheet> {
       useRootNavigator: true,
       isScrollControlled: true,
       // A phone takes the shared handle and title spacing of app sheets.
-      showDragHandle: !context.isMornye && !materialPhoneLayout(context),
+      showDragHandle: !context.ismorphie && !materialPhoneLayout(context),
       builder: (sheetContext) {
         final phone = materialPhoneLayout(sheetContext);
 
@@ -263,7 +263,7 @@ class _EditMetadataSheetState extends State<EditMetadataSheet> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // The glass carries the handle that Material's sheet draws.
-                if (sheetContext.isMornye || phone) const AppSheetHandle(),
+                if (sheetContext.ismorphie || phone) const AppSheetHandle(),
                 Padding(
                   padding: EdgeInsets.fromLTRB(24, phone ? 16 : 0, 24, 16),
                   child: Text(
@@ -603,7 +603,7 @@ class _EditMetadataSheetState extends State<EditMetadataSheet> {
               ),
             ],
             // Each group of the info layout opens with its own hairline.
-            if (context.isMornye && !info)
+            if (context.ismorphie && !info)
               Divider(
                 height: 1,
                 color: cs.outlineVariant.withValues(alpha: 0.5),

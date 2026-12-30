@@ -1,10 +1,10 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/player_queue_dismissible.dart';
-import 'package:mornye/widgets/player_track_crossfade.dart';
-import 'package:mornye/widgets/player_track_swipe.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/player_queue_dismissible.dart';
+import 'package:morphie/widgets/player_track_crossfade.dart';
+import 'package:morphie/widgets/player_track_swipe.dart';
 
 void main() {
   final queue = [
@@ -337,7 +337,7 @@ void main() {
     Future<void> pumpQueue(WidgetTester tester, List<int> selected) =>
         tester.pumpWidget(
           MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             home: Scaffold(
               body: Center(
                 child: SizedBox(
@@ -431,13 +431,13 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('mini player titles flung away keep moving before they '
-          'return (Mornye: $mornye)', (tester) async {
+          'return (morphie: $morphie)', (tester) async {
         final releases = <double>[];
         await tester.pumpWidget(
           MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+            theme: morphie ? morphieTheme.build(Brightness.dark) : null,
             home: Scaffold(
               body: Center(
                 child: SizedBox(
@@ -476,8 +476,8 @@ void main() {
   });
 
   group('a skipping follow swipe', () {
-    Widget app(MediaItem current, {required bool mornye}) => MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+    Widget app(MediaItem current, {required bool morphie}) => MaterialApp(
+      theme: morphie ? morphieTheme.build(Brightness.dark) : null,
       home: Scaffold(
         body: Center(
           child: SizedBox(
@@ -501,12 +501,12 @@ void main() {
 
     Future<double> pumpAndFling(
       WidgetTester tester, {
-      bool mornye = false,
+      bool morphie = false,
     }) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(app(queue[0], mornye: mornye));
+      await tester.pumpWidget(app(queue[0], morphie: morphie));
       final rest = tester.getTopLeft(find.text('Song 0')).dx;
       await tester.fling(find.text('Song 0'), const Offset(-60, 0), 1500);
       await tester.pump();
@@ -581,7 +581,7 @@ void main() {
       expect(last, greaterThanOrEqualTo(released - 32.5));
       final out = last;
 
-      await tester.pumpWidget(app(queue[1], mornye: false));
+      await tester.pumpWidget(app(queue[1], morphie: false));
       await tester.pump(const Duration(milliseconds: 16));
       expect(tester.getTopLeft(find.text('Song 0')).dx, lessThanOrEqualTo(out));
       // The new title comes in on its own, not from the old one's place.
@@ -604,8 +604,8 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('returns a Mornye title to rest at once', (tester) async {
-      final rest = await pumpAndFling(tester, mornye: true);
+    testWidgets('returns a morphie title to rest at once', (tester) async {
+      final rest = await pumpAndFling(tester, morphie: true);
       await tester.pump(const Duration(milliseconds: 200));
       final back = tester.getTopLeft(find.text('Song 0')).dx;
       await tester.pump(const Duration(milliseconds: 100));

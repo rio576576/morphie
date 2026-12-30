@@ -1,13 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations_en.dart';
-import 'package:mornye/services/app_actions.dart';
-import 'package:mornye/services/notification_link.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:morphie/l10n/app_localizations_en.dart';
+import 'package:morphie/services/app_actions.dart';
+import 'package:morphie/services/notification_link.dart';
+import 'package:morphie/services/platform_bridge.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/app_actions');
+  const channel = MethodChannel('com.zarz.morphie/app_actions');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late List<MethodCall> sent;
@@ -169,7 +169,7 @@ void main() {
     );
     expect(songs, [('Song', 'Artist', const Duration(seconds: 61))]);
 
-    const backend = MethodChannel('com.zarz.mornye/backend');
+    const backend = MethodChannel('com.zarz.morphie/backend');
     messenger.setMockMethodCallHandler(backend, (_) async => true);
     addTearDown(() => messenger.setMockMethodCallHandler(backend, null));
     var stopped = 0;

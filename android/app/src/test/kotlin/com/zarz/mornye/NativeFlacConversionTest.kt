@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import java.io.File
 import java.nio.file.Files
@@ -104,9 +104,9 @@ class NativeFlacConversionTest {
 
     @Test
     fun hostFlacInMp4RemuxAndFallbackPreserveDecodedPcmAndArtwork() {
-        val ffmpeg = System.getenv("MORNYE_TEST_FFMPEG").orEmpty()
+        val ffmpeg = System.getenv("morphie_TEST_FFMPEG").orEmpty()
         assumeTrue(
-            "Set MORNYE_TEST_FFMPEG for host media fixtures",
+            "Set morphie_TEST_FFMPEG for host media fixtures",
             File(ffmpeg).isFile && File(ffmpeg).canExecute(),
         )
         fun execute(arguments: Array<String>): Pair<Boolean, String> {

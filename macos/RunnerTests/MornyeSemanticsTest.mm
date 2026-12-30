@@ -1,5 +1,5 @@
-#import "MornyeFlutterViewController.h"
-#include "MornyeSemantics.h"
+#import "morphieFlutterViewController.h"
+#include "morphieSemantics.h"
 
 #include <cassert>
 
@@ -40,7 +40,7 @@ int main() {
     assert([FlutterViewController instancesRespondToSelector:@selector(updateSemantics:)]);
     assert([FlutterViewController instancesRespondToSelector:@selector(notifySemanticsEnabledChanged)]);
     TestEngine* engine = [[TestEngine alloc] initWithName:@"semantics-test" project:nil];
-    auto* controller = [[MornyeFlutterViewController alloc] initWithEngine:engine
+    auto* controller = [[morphieFlutterViewController alloc] initWithEngine:engine
                                                                    nibName:nil
                                                                     bundle:nil];
     engine.semanticsEnabled = YES;

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/picture_sheet/sheet_pen.dart';
+import 'package:morphie/widgets/picture_sheet/sheet_pen.dart';
 
 /// The download folder: a dotted line where a [lost] one should stand, or a
 /// lock on one that asks to be chosen again. Once it is back, the covers that

@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import androidx.documentfile.provider.DocumentFile
 import org.json.JSONArray
@@ -14,7 +14,7 @@ import java.util.Locale
 internal fun MainActivity.extractCueAudioFileName(cueTempPath: String): String? = try {
     File(cueTempPath).bufferedReader().use(::extractCueAudioFileName)
 } catch (e: Exception) {
-    android.util.Log.w("Mornye", "Failed to extract audio filename from CUE: ${e.message}")
+    android.util.Log.w("morphie", "Failed to extract audio filename from CUE: ${e.message}")
     null
 }
 

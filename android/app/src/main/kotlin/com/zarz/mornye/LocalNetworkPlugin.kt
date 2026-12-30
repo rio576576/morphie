@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.Manifest
 import android.content.Context
@@ -29,9 +29,9 @@ class LocalNetworkPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCal
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
-        channel = MethodChannel(binding.binaryMessenger, "com.zarz.mornye/local_network")
+        channel = MethodChannel(binding.binaryMessenger, "com.zarz.morphie/local_network")
         channel.setMethodCallHandler(this)
-        tethering = EventChannel(binding.binaryMessenger, "com.zarz.mornye/link_tethering")
+        tethering = EventChannel(binding.binaryMessenger, "com.zarz.morphie/link_tethering")
         tethering.setStreamHandler(object : EventChannel.StreamHandler {
             override fun onListen(arguments: Any?, events: EventChannel.EventSink) {
                 stopWatcher()

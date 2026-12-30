@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.net.Uri
@@ -85,7 +85,7 @@ internal fun Context.transferToTree(
                 return@withSafNameLock "same"
             }
             if (!(name.endsWith(".m3u8") || name.endsWith(".m3u")) || playlistHeader == null ||
-                !playlistHeader.startsWith("#EXTM3U\n#MORNYE:") ||
+                !playlistHeader.startsWith("#EXTM3U\n#morphie:") ||
                 contentResolver.openInputStream(existing.uri)?.use {
                     val expected = playlistHeader.toByteArray()
                     val bytes = ByteArray(expected.size)
@@ -113,7 +113,7 @@ private fun Context.publishTransfer(
         else -> SafDownloadHandler.mimeTypeForExt(extension)
     }
     val id = UUID.randomUUID()
-    val staged = checkNotNull(parent.createFile(mime, ".mornye-$id.$extension"))
+    val staged = checkNotNull(parent.createFile(mime, ".morphie-$id.$extension"))
     var published = false
     var moved = false
     try {
@@ -124,7 +124,7 @@ private fun Context.publishTransfer(
             (output as? FileOutputStream)?.fd?.sync()
         }
         if (previous != null) {
-            check(previous.renameTo(".mornye-$id.previous.$extension"))
+            check(previous.renameTo(".morphie-$id.previous.$extension"))
             moved = true
         }
         check(staged.renameTo(name) && staged.name == name)

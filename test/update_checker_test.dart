@@ -9,13 +9,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/update_dialog.dart';
-import 'package:mornye/widgets/update_sheet.dart';
+import 'package:morphie/services/update_checker.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/update_dialog.dart';
+import 'package:morphie/widgets/update_sheet.dart';
 
 import 'support/reduced_motion.dart';
 
@@ -25,13 +25,13 @@ Map<String, Object?> release(String version) => {
   'draft': false,
   'body': '- Release notes',
   'published_at': '2026-09-26T06:32:33Z',
-  'html_url': 'https://github.com/mornyeapp/Mornye/releases/tag/v$version',
+  'html_url': 'https://github.com/morphieapp/morphie/releases/tag/v$version',
   'assets': [
     for (final abi in ['arm32', 'arm64'])
       {
-        'name': 'Mornye-v$version-$abi.apk',
+        'name': 'morphie-v$version-$abi.apk',
         'browser_download_url':
-            'https://example.test/Mornye-v$version-$abi.apk',
+            'https://example.test/morphie-v$version-$abi.apk',
         'digest': 'sha256:${List.filled(64, 'a').join()}',
         'size': 104000000,
       },
@@ -111,14 +111,14 @@ void main() {
     });
   }
 
-  test('discovers Mornye release assets after the app rename', () async {
+  test('discovers morphie release assets after the app rename', () async {
     final renamedRelease = release('5.2.1')
       ..['assets'] = [
         for (final abi in ['arm32', 'arm64'])
           {
-            'name': 'Mornye-5.2.1-$abi.apk',
+            'name': 'morphie-5.2.1-$abi.apk',
             'browser_download_url':
-                'https://example.test/Mornye-5.2.1-$abi.apk',
+                'https://example.test/morphie-5.2.1-$abi.apk',
             'digest': 'sha256:${List.filled(64, 'a').join()}',
           },
       ];
@@ -133,7 +133,7 @@ void main() {
     final update = await checker.checkForUpdate();
     expect(
       update?.apkDownloadUrl,
-      'https://example.test/Mornye-5.2.1-arm64.apk',
+      'https://example.test/morphie-5.2.1-arm64.apk',
     );
     expect(update?.apkSha256, List.filled(64, 'a').join());
   });
@@ -378,16 +378,16 @@ void main() {
     expect(await checker.checkForUpdate(), isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'freshly discovered release opens the update dialog ($mornye)',
+      'freshly discovered release opens the update dialog ($morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(390, 844);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
-        if (!mornye) reduceMotion(tester);
-        final prompt = find.byType(mornye ? UpdateDialog : UpdateSheet);
+        if (!morphie) reduceMotion(tester);
+        final prompt = find.byType(morphie ? UpdateDialog : UpdateSheet);
         final checker = UpdateChecker(
           installedVersion: '5.0.0',
           isAndroid: true,
@@ -400,7 +400,7 @@ void main() {
           ProviderScope(
             overrides: [lowEndDeviceProvider.overrideWithValue(false)],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+              theme: morphie ? morphieTheme.build(Brightness.dark) : null,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
@@ -436,7 +436,7 @@ void main() {
         expect(find.textContaining('5.0.5'), findsWidgets);
         expect(find.textContaining('Release notes'), findsOneWidget);
         expect(
-          find.text(mornye ? 'Download & Install' : 'Download').hitTestable(),
+          find.text(morphie ? 'Download & Install' : 'Download').hitTestable(),
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);
@@ -505,7 +505,7 @@ void main() {
   testWidgets('written notes show whole, without the folded commit list', (
     tester,
   ) async {
-    // The Mornye dialog has the notes as one text; a Material sheet has them
+    // The morphie dialog has the notes as one text; a Material sheet has them
     // on a page of its own.
     tester.view.physicalSize = const Size(800, 1280);
     tester.view.devicePixelRatio = 1;
@@ -519,7 +519,7 @@ void main() {
       ProviderScope(
         overrides: [lowEndDeviceProvider.overrideWithValue(false)],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(

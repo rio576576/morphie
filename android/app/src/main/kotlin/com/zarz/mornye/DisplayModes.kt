@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 /** A display mode, apart from the framework's class so that unit tests can make one. */
 internal data class DisplayModeOption(

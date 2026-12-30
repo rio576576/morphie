@@ -1,7 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_icons.dart';
+import 'package:morphie/theme/morphie_icons.dart';
 
 void main() {
   test('repeated lookups return the first glyph for each icon', () {
@@ -31,16 +31,16 @@ void main() {
     };
     for (final pass in [1, 2]) {
       for (final MapEntry(key: icon, value: glyph) in expected.entries) {
-        expect(mornyeIconFor(icon), glyph, reason: 'pass $pass: $icon');
+        expect(morphieIconFor(icon), glyph, reason: 'pass $pass: $icon');
       }
     }
     expect(
-      mornyeIconFor(Icons.podcasts),
-      isNot(mornyeIconFor(Icons.mic_none)),
+      morphieIconFor(Icons.podcasts),
+      isNot(morphieIconFor(Icons.mic_none)),
       reason: 'Artists show the microphone',
     );
-    final back = mornyeIconFor(Icons.arrow_back);
-    expect(mornyeIconFor(Icons.arrow_back), same(back));
+    final back = morphieIconFor(Icons.arrow_back);
+    expect(morphieIconFor(Icons.arrow_back), same(back));
     expect(back.matchTextDirection, isTrue);
   });
 }

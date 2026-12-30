@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/library_track_selection_bar.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
 
-Widget _app(bool mornye, Widget child) => ProviderScope(
+Widget _app(bool morphie, Widget child) => ProviderScope(
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+    theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
@@ -23,13 +23,13 @@ Widget _app(bool mornye, Widget child) => ProviderScope(
 );
 
 void main() {
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final (width, columns, itemWidth) in [
       (360.0, 2, 176.0),
       (960.0, 3, 944 / 3),
       (1280.0, 4, 314.0),
     ]) {
-      testWidgets('selection grid geometry ($mornye, $columns columns)', (
+      testWidgets('selection grid geometry ($morphie, $columns columns)', (
         tester,
       ) async {
         tester.view.physicalSize = Size(width, 800);
@@ -38,7 +38,7 @@ void main() {
         var tapped = -1;
         await tester.pumpWidget(
           _app(
-            mornye,
+            morphie,
             Builder(
               builder: (context) => SelectionActionGrid(
                 children: [
@@ -75,12 +75,12 @@ void main() {
       });
     }
 
-    testWidgets('selection grid retains conditional actions ($mornye)', (
+    testWidgets('selection grid retains conditional actions ($morphie)', (
       tester,
     ) async {
       // Material shows the panel only on a TV; elsewhere it has the
       // floating bar.
-      if (!mornye) {
+      if (!morphie) {
         debugAndroidTvOverride = true;
         addTearDown(() => debugAndroidTvOverride = null);
       }
@@ -96,7 +96,7 @@ void main() {
         converted = false;
         await tester.pumpWidget(
           _app(
-            mornye,
+            morphie,
             LibraryTrackSelectionBar(
               selectedCount: selectedCount,
               allSelected: false,
@@ -141,7 +141,7 @@ void main() {
     });
 
     // A Material computer has the floating bar, with Delete under More.
-    if (mornye) {
+    if (morphie) {
       testWidgets('desktop delete leads the Remove RG row', (tester) async {
         debugDesktopPlatformOverride = true;
         addTearDown(() => debugDesktopPlatformOverride = null);
@@ -151,7 +151,7 @@ void main() {
         var deleted = false;
         await tester.pumpWidget(
           _app(
-            mornye,
+            morphie,
             Align(
               alignment: Alignment.bottomCenter,
               child: LibraryTrackSelectionBar(
@@ -192,8 +192,8 @@ void main() {
       });
     }
 
-    testWidgets('a computer selection bar is small capsules only in Mornye '
-        '($mornye)', (tester) async {
+    testWidgets('a computer selection bar is small capsules only in morphie '
+        '($morphie)', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       tester.view.physicalSize = const Size(1280, 800);
@@ -203,7 +203,7 @@ void main() {
       var toggled = false;
       await tester.pumpWidget(
         _app(
-          mornye,
+          morphie,
           Align(
             alignment: Alignment.bottomCenter,
             child: LibraryTrackSelectionBar(
@@ -222,7 +222,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       final capsules = find.byType(DesktopPushButton);
-      if (!mornye) {
+      if (!morphie) {
         expect(capsules, findsNothing);
         expect(find.byType(DesktopGlyphButton), findsNothing);
         return;

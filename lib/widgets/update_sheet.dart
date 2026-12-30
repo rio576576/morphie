@@ -3,20 +3,20 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/release_notes.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/services/update_download.dart';
-import 'package:mornye/services/version_memory.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/picture_sheet/catch_up_picture.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
-import 'package:mornye/widgets/picture_sheet/version_picture.dart';
-import 'package:mornye/widgets/release_notes_page.dart';
-import 'package:mornye/widgets/transition_tap_guard.dart';
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/release_notes.dart';
+import 'package:morphie/services/update_checker.dart';
+import 'package:morphie/services/update_download.dart';
+import 'package:morphie/services/version_memory.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/picture_sheet/catch_up_picture.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/widgets/picture_sheet/version_picture.dart';
+import 'package:morphie/widgets/release_notes_page.dart';
+import 'package:morphie/widgets/transition_tap_guard.dart';
 
 /// A new version in the Material style: what it brings, its download and
 /// what comes after, in one sheet. The download goes on without it.

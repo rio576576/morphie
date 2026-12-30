@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/metadata_editor_controller.dart';
+import 'package:morphie/controllers/metadata_editor_controller.dart';
 
 void main() {
   test('partial save keeps only selected autofill, edits and clears', () {

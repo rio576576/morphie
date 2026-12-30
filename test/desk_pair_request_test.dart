@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/link/desk/desk_pair_request.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/link/desk/desk_pair_request.dart';
 
 import 'support/desk_devices_shell.dart';
 
@@ -23,7 +23,7 @@ void main() {
     Size size = const Size(1280, 800),
     bool still = false,
     bool rtl = false,
-    bool mornye = false,
+    bool morphie = false,
     Locale? locale,
     double textScale = 1,
     bool asPlace = true,
@@ -35,7 +35,7 @@ void main() {
       still: still,
       rtl: rtl,
       locale: locale,
-      mornye: mornye,
+      morphie: morphie,
       textScale: textScale,
       island: textScale < 1.3,
       devices: [mia],
@@ -232,8 +232,8 @@ void main() {
     await shell.leave();
   });
 
-  testWidgets('the Mornye style keeps its own dialog', (tester) async {
-    final shell = await ask(tester, mornye: true, asPlace: false);
+  testWidgets('the morphie style keeps its own dialog', (tester) async {
+    final shell = await ask(tester, morphie: true, asPlace: false);
     expect(find.byType(DeskPairRequest), findsNothing);
     expect(find.textContaining('Hall phone'), findsWidgets);
     await shell.leave();

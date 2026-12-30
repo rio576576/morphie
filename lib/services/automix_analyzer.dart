@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/automix_analysis.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/pcm_analysis.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/automix_options.dart';
+import 'package:morphie/services/audio_analysis_jobs.dart';
+import 'package:morphie/services/automix_analysis.dart';
+import 'package:morphie/services/ffmpeg_support.dart';
+import 'package:morphie/services/pcm_analysis.dart';
+import 'package:morphie/utils/logger.dart';
 
 /// Only short head/tail windows are decoded. Summaries are bounded in memory;
 /// raw PCM is deleted immediately and is never added to the user's library.

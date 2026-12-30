@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/network_stream_quality.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/network_stream_quality.dart';
 
 import 'support/subsonic_fixture.dart';
 

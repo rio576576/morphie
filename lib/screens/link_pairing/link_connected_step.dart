@@ -3,15 +3,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/home_first/home_places.dart';
-import 'package:mornye/screens/link_pairing/link_code_step.dart';
-import 'package:mornye/screens/link_pairing/link_pairing_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_stage.dart';
-import 'package:mornye/screens/onboarding/stage_step.dart';
-import 'package:mornye/services/link/features/link_paired_songs.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/link/link_digit_shapes.dart';
+import 'package:morphie/screens/home_first/home_places.dart';
+import 'package:morphie/screens/link_pairing/link_code_step.dart';
+import 'package:morphie/screens/link_pairing/link_pairing_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_stage.dart';
+import 'package:morphie/screens/onboarding/stage_step.dart';
+import 'package:morphie/services/link/features/link_paired_songs.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/link/link_digit_shapes.dart';
 
 /// The shapes of the code open as places for the covers of the other
 /// device, which fly in as its songs join the Library.

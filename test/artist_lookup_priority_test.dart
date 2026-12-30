@@ -4,15 +4,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_artist_songs_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/screens/extension_collection_screens.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_artist_songs_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/artist_screen.dart';
+import 'package:morphie/screens/extension_collection_screens.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -67,7 +67,7 @@ Future<List<String>> _open(
   List<String>? filters,
 }) async {
   final asked = <String>[];
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(backend, (call) async {

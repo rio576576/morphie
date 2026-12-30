@@ -2,12 +2,12 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/synced_lyrics_scroll.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/synced_lyrics_scroll.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
 
 const _dotCount = 3;
 const _diameter = 10.0;
@@ -79,7 +79,7 @@ class _LyricGapIndicatorState extends ConsumerState<LyricGapIndicator>
     final pulses =
         widget.position == null &&
         !MediaQuery.disableAnimationsOf(context) &&
-        (context.isMornye ||
+        (context.ismorphie ||
             MaterialMotionScope.of(context).atLeast(MaterialMotionTier.mid));
     final playing = visible
         ? ref.watch(playbackPlayingProvider)

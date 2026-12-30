@@ -1,8 +1,8 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/widgets/collection_hero/hero_shapes.dart';
-import 'package:mornye/widgets/collection_hero/hero_sliver.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/widgets/collection_hero/hero_shapes.dart';
+import 'package:morphie/widgets/collection_hero/hero_sliver.dart';
 
 /// A cover on its way between a list row and a page's wide header. It flies
 /// above the page, so it is cut around the header's buttons: they show

@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_flow.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/screens/onboarding/stage_step.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_flow.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/onboarding/stage_step.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_onboarding_setup.dart';
@@ -16,7 +16,7 @@ import 'support/pump_frames.dart';
 
 /// What a screen reader hears first on each step.
 const _titles = {
-  OnboardingPage.welcome: 'Welcome to Mornye',
+  OnboardingPage.welcome: 'Welcome to morphie',
   OnboardingPage.language: 'Choose your language',
   OnboardingPage.permissions: 'Three quick permissions',
   OnboardingPage.folder: 'Give your music a home',
@@ -50,7 +50,7 @@ void main() {
     double textScale = 1,
     bool still = false,
     bool reader = false,
-    bool mornye = false,
+    bool morphie = false,
     MaterialMotionTier tier = MaterialMotionTier.flagship,
     ValueNotifier<bool>? visible,
   }) async {
@@ -60,8 +60,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -138,7 +138,7 @@ void main() {
     }
     expect(_step(OnboardingPage.ready), findsOneWidget);
     expect(done, 0);
-    await tap(tester, find.text('Open Mornye'));
+    await tap(tester, find.text('Open morphie'));
     expect(done, 1);
     expect(setup.remembered.last, OnboardingPage.ready);
     // The picture above the app is gone again.
@@ -187,7 +187,7 @@ void main() {
     final setup = FakeOnboardingSetup(backupRestored: true)..folder = 'Music';
     await open(tester, setup: setup, page: OnboardingPage.folder);
     expect(find.text('Next'), findsNothing);
-    await tap(tester, find.text('Open Mornye'));
+    await tap(tester, find.text('Open morphie'));
     expect(setup.saves, 1);
     expect(done, 1);
     await tester.pumpWidget(const SizedBox());

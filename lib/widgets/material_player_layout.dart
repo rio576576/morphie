@@ -3,36 +3,36 @@ import 'dart:math' as math;
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/routes/player_morph.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_compact_bar.dart';
-import 'package:mornye/widgets/player_fitted_pane.dart';
-import 'package:mornye/widgets/player_gesture_regions.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_widgets.dart';
-import 'package:mornye/widgets/player_lyric_preview.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
-import 'package:mornye/widgets/player_lyrics_controls.dart';
-import 'package:mornye/widgets/player_metadata_title.dart';
-import 'package:mornye/widgets/playback_source_label.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
-import 'package:mornye/widgets/player_title_shade.dart';
-import 'package:mornye/widgets/player_track_crossfade.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
-import 'package:mornye/widgets/top_bar_frost.dart';
-import 'package:mornye/widgets/up_next/up_next_stage.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/routes/player_morph.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/player_compact_bar.dart';
+import 'package:morphie/widgets/player_fitted_pane.dart';
+import 'package:morphie/widgets/player_gesture_regions.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_widgets.dart';
+import 'package:morphie/widgets/player_lyric_preview.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
+import 'package:morphie/widgets/player_lyrics_controls.dart';
+import 'package:morphie/widgets/player_metadata_title.dart';
+import 'package:morphie/widgets/playback_source_label.dart';
+import 'package:morphie/widgets/player_playback_controls.dart';
+import 'package:morphie/widgets/player_title_shade.dart';
+import 'package:morphie/widgets/player_track_crossfade.dart';
+import 'package:morphie/widgets/player_volume_control.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
+import 'package:morphie/widgets/up_next/up_next_stage.dart';
 
 /// Shortest side of a window that is a phone, held either way.
 const double _phoneShortestSide = 600;
@@ -49,9 +49,9 @@ const double _fullColumnMinHeight = 350;
 
 /// Whether this is a phone in the Material style, held either way: its
 /// player keeps the volume row off until chosen. Tablets, computers and the
-/// Mornye style keep theirs.
+/// morphie style keep theirs.
 bool materialPhone(BuildContext context) =>
-    !context.isMornye &&
+    !context.ismorphie &&
     !isDesktopPlatform &&
     MediaQuery.sizeOf(context).shortestSide < _phoneShortestSide;
 

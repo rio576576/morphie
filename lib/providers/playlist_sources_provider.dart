@@ -1,9 +1,9 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/playlist_sources.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/playlist_sources.dart';
 
 final playlistSourcesProvider = Provider((_) => const PlaylistSources());
 

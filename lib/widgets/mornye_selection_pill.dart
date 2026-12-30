@@ -6,11 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassBackdropGroup;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_liquid_backdrop.dart';
-import 'package:mornye/widgets/repainting_shader_mask.dart';
-import 'package:mornye/widgets/repainting_slide_transition.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_liquid_backdrop.dart';
+import 'package:morphie/widgets/repainting_shader_mask.dart';
+import 'package:morphie/widgets/repainting_slide_transition.dart';
 
 Future<ui.FragmentProgram>? _selectionMaskProgram;
 ui.FragmentProgram? _loadedSelectionMaskProgram;
@@ -31,8 +31,8 @@ bool? debugSelectionLensSupported;
 
 /// Selection that lifts over the fixed-size foreground while held.
 /// Its optional lens refracts both the bar's backdrop and its icons.
-class MornyeSelectionPill extends StatefulWidget {
-  const MornyeSelectionPill({
+class morphieSelectionPill extends StatefulWidget {
+  const morphieSelectionPill({
     super.key,
     required this.labels,
     required this.selectedIndex,
@@ -78,10 +78,10 @@ class MornyeSelectionPill extends StatefulWidget {
   interactionBuilder;
 
   @override
-  State<MornyeSelectionPill> createState() => _MornyeSelectionPillState();
+  State<morphieSelectionPill> createState() => _morphieSelectionPillState();
 }
 
-class _MornyeSelectionPillState extends State<MornyeSelectionPill>
+class _morphieSelectionPillState extends State<morphieSelectionPill>
     with TickerProviderStateMixin {
   int? _dragIndex;
   bool _dragCancelled = false;
@@ -145,7 +145,7 @@ class _MornyeSelectionPillState extends State<MornyeSelectionPill>
   void _animatePress(double target) {
     _press.animateWith(
       SpringSimulation(
-        MornyeMotion.fastSpring,
+        morphieMotion.fastSpring,
         _press.value,
         target,
         _press.velocity,
@@ -209,7 +209,7 @@ class _MornyeSelectionPillState extends State<MornyeSelectionPill>
     _landed = false;
     _slide.animateWith(
       SpringSimulation(
-        MornyeMotion.carrySpring,
+        morphieMotion.carrySpring,
         _slide.value,
         target,
         velocity ?? _slide.velocity,
@@ -244,12 +244,12 @@ class _MornyeSelectionPillState extends State<MornyeSelectionPill>
       final program =
           _loadedSelectionMaskProgram ??
           await (_selectionMaskProgram ??= ui.FragmentProgram.fromAsset(
-            'assets/shaders/mornye_selection_mask.frag',
+            'assets/shaders/morphie_selection_mask.frag',
           ));
       _loadedSelectionMaskProgram = program;
       if (mounted) setState(() => _maskProgram = program);
     } catch (error) {
-      debugPrint('Mornye selection mask unavailable: $error');
+      debugPrint('morphie selection mask unavailable: $error');
     }
   }
 
@@ -268,7 +268,7 @@ class _MornyeSelectionPillState extends State<MornyeSelectionPill>
   }
 
   @override
-  void didUpdateWidget(MornyeSelectionPill oldWidget) {
+  void didUpdateWidget(morphieSelectionPill oldWidget) {
     super.didUpdateWidget(oldWidget);
     _items = null;
     if (oldWidget.selectionColor == null && widget.selectionColor != null) {
@@ -343,7 +343,7 @@ class _MornyeSelectionPillState extends State<MornyeSelectionPill>
         (value) => Offset(direction * (value + 1) * (count - 1) / 2, 0),
       ),
     );
-    final outlines = MornyeTheme.glassOutlinesOf(context);
+    final outlines = morphieTheme.glassOutlinesOf(context);
     final isDark = scheme.brightness == Brightness.dark;
     final resting =
         widget.restingFill ??
@@ -548,7 +548,7 @@ class _MornyeSelectionPillState extends State<MornyeSelectionPill>
       widget.selectionColor == null && index == selected,
     );
     return widget.maskItemForeground
-        ? MornyeSelectionForeground(child: child)
+        ? morphieSelectionForeground(child: child)
         : child;
   }
 
@@ -587,7 +587,7 @@ class _MornyeSelectionPillState extends State<MornyeSelectionPill>
             // The held lens lies over its bar's glass and reads it.
             child: GlassBackdropGroup(
               enabled: false,
-              child: MornyeLiquidBackdrop(
+              child: morphieLiquidBackdrop(
                 borderRadius: BorderRadius.circular(_pillRadius),
                 interaction: true,
                 progress: progress,
@@ -607,17 +607,17 @@ class _MornyeSelectionPillState extends State<MornyeSelectionPill>
 
 /// Paint only icons and labels with the sliding selection color. Badge fills
 /// and counters can remain outside this widget and retain their own contrast.
-class MornyeSelectionForeground extends StatefulWidget {
-  const MornyeSelectionForeground({super.key, required this.child});
+class morphieSelectionForeground extends StatefulWidget {
+  const morphieSelectionForeground({super.key, required this.child});
 
   final Widget child;
 
   @override
-  State<MornyeSelectionForeground> createState() =>
-      _MornyeSelectionForegroundState();
+  State<morphieSelectionForeground> createState() =>
+      _morphieSelectionForegroundState();
 }
 
-class _MornyeSelectionForegroundState extends State<MornyeSelectionForeground> {
+class _morphieSelectionForegroundState extends State<morphieSelectionForeground> {
   ui.FragmentProgram? _program;
   ui.FragmentShader? _shader;
 

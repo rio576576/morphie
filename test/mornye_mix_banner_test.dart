@@ -3,13 +3,13 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/mornye_mix_banner.dart';
+import 'package:morphie/widgets/morphie_mix_banner.dart';
 
 Widget _banner({ValueNotifier<double>? drift}) => MaterialApp(
   home: Align(
     alignment: Alignment.topLeft,
-    child: MornyeMixBanner(
-      seed: mornyeBannerSeed('genre/rock'),
+    child: morphieMixBanner(
+      seed: morphieBannerSeed('genre/rock'),
       title: 'Rock Mix',
       eyebrow: 'Made for You',
       subtitle: 'Two artists',
@@ -23,7 +23,7 @@ Widget _banner({ValueNotifier<double>? drift}) => MaterialApp(
 /// field.
 (RenderObject, RenderObject) _layers(WidgetTester tester) {
   final boundaries = find.descendant(
-    of: find.byType(MornyeMixBanner),
+    of: find.byType(morphieMixBanner),
     matching: find.byType(RepaintBoundary),
   );
   return (
@@ -114,7 +114,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(tester.binding.hasScheduledFrame, isFalse);
     expect(find.text('Rock Mix'), findsOneWidget);
-    expect(tester.getSize(find.byType(MornyeMixBanner)), const Size(240, 320));
+    expect(tester.getSize(find.byType(morphieMixBanner)), const Size(240, 320));
   });
 
   testWidgets('a resized field matches one painted at its new size', (
@@ -127,7 +127,7 @@ void main() {
         size: size,
         child: const RepaintBoundary(
           key: capture,
-          child: MornyeBannerField(seed: 7),
+          child: morphieBannerField(seed: 7),
         ),
       ),
     );

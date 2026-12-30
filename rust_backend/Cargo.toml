@@ -20,16 +20,16 @@ publish = false
 
 [workspace.dependencies]
 image = { version = "=0.25.10", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
-mornye-core = { path = "crates/core" }
-mornye-extensions = { path = "crates/extensions" }
-mornye-network = { path = "crates/network" }
-mornye-providers = { path = "crates/providers" }
-mornye-cast = { path = "crates/cast" }
+morphie-core = { path = "crates/core" }
+morphie-extensions = { path = "crates/extensions" }
+morphie-network = { path = "crates/network" }
+morphie-providers = { path = "crates/providers" }
+morphie-cast = { path = "crates/cast" }
 base64 = "0.23"
 sha2 = "0.11"
 md-5 = "0.11"
 hmac = "0.13"
-# Mornye Link pairing. 0.4 is the newest release of spake2 that is not a
+# morphie Link pairing. 0.4 is the newest release of spake2 that is not a
 # preview; it brings its own older sha2 and hkdf.
 spake2 = "=0.4.0"
 hkdf = "0.13"
@@ -87,14 +87,14 @@ libc = "=0.2.192"
 windows-sys = "0.101"
 # Desktop library folder watching (crates/desktop).
 notify = "=9.0.1"
-# Mornye Link server (crates/link): HTTPS, WebSocket, mDNS, certificates.
-mornye-link = { path = "crates/link" }
+# morphie Link server (crates/link): HTTPS, WebSocket, mDNS, certificates.
+morphie-link = { path = "crates/link" }
 hyper = { version = "=1.13.1", features = ["server", "http1"] }
 tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring", "tls12"] }
 tokio-tungstenite = { version = "=0.30.0", default-features = false, features = ["handshake"] }
 mdns-sd = "=0.23.1"
 rcgen = { version = "=0.14.12", default-features = false, features = ["crypto", "ring", "pem"] }
-# Interface discovery and dual-stack listeners for Cast and Mornye Link.
+# Interface discovery and dual-stack listeners for Cast and morphie Link.
 if-addrs = "=0.16.0"
 socket2 = "0.6"
 
@@ -108,10 +108,10 @@ codegen-units = 1
 
 # Audio and image work is CPU bound and keeps the speed level: the Direct USB
 # resampler runs six times slower at "s". Costs about 0.4 MB on Android.
-[profile.release.package.mornye-mobile]
+[profile.release.package.morphie-mobile]
 opt-level = 3
 
-[profile.release.package.mornye-core]
+[profile.release.package.morphie-core]
 opt-level = 3
 
 [profile.release.package.claxon]

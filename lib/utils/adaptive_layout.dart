@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/scaled_drag_proxy.dart';
-import 'package:mornye/widgets/settings_form.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/scaled_drag_proxy.dart';
+import 'package:morphie/widgets/settings_form.dart';
 
 /// Keeps touch-first tablets on the bottom navigation used by phones. A rail
 /// is reserved for genuinely desktop-width windows; the old 600dp threshold
@@ -13,7 +13,7 @@ import 'package:mornye/widgets/settings_form.dart';
 const double navigationRailBreakpoint = 1440;
 
 /// Material's expanded window class. Landscape tablets switch the Material
-/// theme to a navigation rail and Mornye to compact, centered chrome; portrait
+/// theme to a navigation rail and morphie to compact, centered chrome; portrait
 /// tablets stay below it.
 const double expandedLayoutBreakpoint = 840;
 const double defaultWideContentMaxWidth = 840;
@@ -269,17 +269,17 @@ class PageColumn extends InheritedWidget {
 
 /// Horizontal inset that centers full-width list content on a very wide
 /// window; zero on phones and on most tablets, whose pages fill the screen.
-/// Mornye pages run across the whole content pane and center only past
+/// morphie pages run across the whole content pane and center only past
 /// [desktopContentMaxWidth]. Material pages center past
 /// [desktopMaterialContentMaxWidth], so long lists keep a reading width
 /// instead of stretching across a wide window; a computer's
-/// [WideContentPage] runs to [desktopContentMaxWidth]. In the Mornye desktop
+/// [WideContentPage] runs to [desktopContentMaxWidth]. In the morphie desktop
 /// Settings form, content starts at the form column's edge.
 double wideListInset(BuildContext context, {double? contentMaxWidth}) {
   if (PageColumn.placed(context)) return 0;
   // Width only, so a height change does not rebuild the caller.
   final width = MediaQuery.widthOf(context);
-  if (contentMaxWidth == null && MornyeSettingsForm.of(context)) {
+  if (contentMaxWidth == null && morphieSettingsForm.of(context)) {
     final inset = settingsFormColumn(width).left + SettingsFormMetrics.edge;
     return inset > 16 ? inset - 16 : 0;
   }
@@ -287,7 +287,7 @@ double wideListInset(BuildContext context, {double? contentMaxWidth}) {
     width,
     contentMaxWidth:
         contentMaxWidth ??
-        (context.isMornye || _onWideContentPage(context)
+        (context.ismorphie || _onWideContentPage(context)
             ? desktopContentMaxWidth
             : desktopMaterialContentMaxWidth),
   );
@@ -295,7 +295,7 @@ double wideListInset(BuildContext context, {double? contentMaxWidth}) {
 
 /// A page whose content sits in columns, grids or tables. On a computer its
 /// Material content runs to [desktopContentMaxWidth] before centering, as
-/// Mornye's does; other Material pages keep a reading width.
+/// morphie's does; other Material pages keep a reading width.
 abstract interface class WideContentPage {}
 
 /// Whether [context] is in a [WideContentPage] on a computer.
@@ -313,19 +313,19 @@ bool _onWideContentPage(BuildContext context) {
 /// The Home tab's extra side inset. Material desktop runs Home across the
 /// whole pane, as M3 panes do, with the 24dp margin of expanded and larger
 /// windows (the 16dp phone edge plus 8), so its cover shelves reach the
-/// edge; elsewhere Home centers with [wideListInset]. Mornye desktop adds 10
+/// edge; elsewhere Home centers with [wideListInset]. morphie desktop adds 10
 /// for the reference app's 34pt page margin.
 double homeContentInset(BuildContext context) => isDesktopPlatform
-    ? (context.isMornye ? wideListInset(context) + 10 : 8)
+    ? (context.ismorphie ? wideListInset(context) + 10 : 8)
     : wideListInset(context);
 
-/// A Mornye page's side margin: the reference phone's 20 pt on a phone or
+/// A morphie page's side margin: the reference phone's 20 pt on a phone or
 /// tablet. A computer keeps its own 24.
-double mornyePageMargin() => isDesktopPlatform ? 24 : 20;
+double morphiePageMargin() => isDesktopPlatform ? 24 : 20;
 
 /// Where the parts of Search start, from its field to the feed's shelves.
 double searchSectionEdge(BuildContext context) =>
-    (context.isMornye && !isDesktopPlatform ? mornyePageMargin() : 16) +
+    (context.ismorphie && !isDesktopPlatform ? morphiePageMargin() : 16) +
     homeContentInset(context);
 
 const double desktopContentMaxWidth = 1600;
@@ -379,22 +379,22 @@ const double searchCoverMinExtent = 160;
 const double searchCoverShelfExtent = 176;
 const double searchCoverGap = 16;
 
-/// The height of a Mornye Top Results card.
+/// The height of a morphie Top Results card.
 const double searchTopResultHeight = 80;
 
-/// The height of a Recently Searched tile on a Mornye computer, as the
+/// The height of a Recently Searched tile on a morphie computer, as the
 /// reference app sets its sideways row.
 const double searchDesktopRecentHeight = 70;
 
-/// Mornye Top Results cards across a pane [width] wide.
+/// morphie Top Results cards across a pane [width] wide.
 int searchTopResultColumns(double width) => width >= 840 ? 3 : 2;
 
-/// Whether Search takes the Mornye computer layout: Home's shelf measures,
+/// Whether Search takes the morphie computer layout: Home's shelf measures,
 /// flat rows and 15 pt headings.
-bool searchMornyeDesktop(BuildContext context) =>
-    context.isMornye && isDesktopPlatform;
+bool searchmorphieDesktop(BuildContext context) =>
+    context.ismorphie && isDesktopPlatform;
 
-/// A flat result row on a Mornye computer, as an Up Next row measures.
+/// A flat result row on a morphie computer, as an Up Next row measures.
 const double searchDesktopRowHeight = 48;
 
 /// The space between columns of flat result rows, as desktop row grids set.
@@ -406,21 +406,21 @@ int searchDesktopRowColumns(double width) => width >= 840
     ? 2
     : 1;
 
-/// The space between covers of a search shelf: Home's 20 pt on a Mornye
+/// The space between covers of a search shelf: Home's 20 pt on a morphie
 /// computer.
 double searchShelfGap(BuildContext context) =>
-    searchMornyeDesktop(context) ? 20 : searchCoverGap;
+    searchmorphieDesktop(context) ? 20 : searchCoverGap;
 
-/// The cover side of a search shelf in a pane [paneWidth] wide. Mornye sizes
+/// The cover side of a search shelf in a pane [paneWidth] wide. morphie sizes
 /// covers to the pane with the next one peeking: a little over
-/// four albums or five artists. A Mornye computer takes Home's 204 pt
+/// four albums or five artists. A morphie computer takes Home's 204 pt
 /// covers, with five artists in the room of four albums.
 double searchShelfExtentFor(
   BuildContext context,
   double paneWidth, {
   required bool round,
 }) {
-  if (!context.isMornye) return searchCoverShelfExtent;
+  if (!context.ismorphie) return searchCoverShelfExtent;
   if (isDesktopPlatform) return round ? 160 : 204;
   final content = paneWidth - 2 * searchCoverEdge(context);
   final perPane = round ? 5.2 : 4.17;
@@ -445,7 +445,7 @@ double searchCoverGridExtent(double width) {
 double searchCoverTextHeight(BuildContext context) {
   final textTheme = Theme.of(context).textTheme;
   // Home's cover captions: two 12 pt lines on 15 pt, 7 pt under the cover.
-  if (searchMornyeDesktop(context)) {
+  if (searchmorphieDesktop(context)) {
     return 7 + 2 * MediaQuery.textScalerOf(context).scale(15) + 4;
   }
   // The cover gap, both lines with the gap between them, and slack for
@@ -460,9 +460,9 @@ double searchCoverTextHeight(BuildContext context) {
 /// The side margin of search result grids and shelves: the section titles'
 /// inset, so covers line up under them.
 double searchCoverEdge(BuildContext context) =>
-    (searchMornyeDesktop(context)
+    (searchmorphieDesktop(context)
         ? 24
-        : context.isMornye
+        : context.ismorphie
         ? 20
         : 16) +
     homeContentInset(context);

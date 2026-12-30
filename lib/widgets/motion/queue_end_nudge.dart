@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/services/music_player_service.dart' show queueEndReached;
-import 'package:mornye/theme/app_motion.dart' show MotionPace;
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/services/music_player_service.dart' show queueEndReached;
+import 'package:morphie/theme/app_motion.dart' show MotionPace;
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// Pushes [child], the Next glyph, against an end it cannot pass and lets it

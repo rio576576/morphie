@@ -4,14 +4,14 @@ import 'package:flutter/gestures.dart'
     show PointerDeviceKind, kLongPressTimeout, kPressTimeout;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
 
 const _box = ValueKey('box');
 
@@ -22,7 +22,7 @@ void main() {
   Future<List<String>> pump(
     WidgetTester tester, {
     Size view = const Size(400, 800),
-    bool mornye = false,
+    bool morphie = false,
     bool reducedMotion = false,
     bool tapBounce = true,
     ShapeBorder? pressedShape,
@@ -33,7 +33,7 @@ void main() {
     final taps = <String>[];
     await tester.pumpWidget(
       MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         home: Builder(
           builder: (context) => MediaQuery(
             data: MediaQuery.of(
@@ -257,16 +257,16 @@ void main() {
     expect(corner(tester), greaterThan(40));
   });
 
-  testWidgets('reduced motion and Mornye keep the ink alone', (tester) async {
-    for (final (name, mornye, reduced, view) in [
+  testWidgets('reduced motion and morphie keep the ink alone', (tester) async {
+    for (final (name, morphie, reduced, view) in [
       ('reduced motion', false, true, const Size(400, 800)),
       ('reduced motion tablet', false, true, const Size(800, 1200)),
-      ('Mornye', true, false, const Size(400, 800)),
-      ('Mornye tablet', true, false, const Size(800, 1200)),
+      ('morphie', true, false, const Size(400, 800)),
+      ('morphie tablet', true, false, const Size(800, 1200)),
     ]) {
       final taps = await pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         reducedMotion: reduced,
         view: view,
       );
@@ -309,10 +309,10 @@ void main() {
   });
 
   testWidgets('a phone pressable gives in the Material look at any size and '
-      'is the bare surface in Mornye', (tester) async {
-    for (final (name, mornye, view, phone) in [
+      'is the bare surface in morphie', (tester) async {
+    for (final (name, morphie, view, phone) in [
       ('phone', false, const Size(400, 800), true),
-      ('Mornye', true, const Size(400, 800), false),
+      ('morphie', true, const Size(400, 800), false),
       ('tablet', false, const Size(800, 1200), true),
     ]) {
       tester.view.physicalSize = view;
@@ -321,8 +321,8 @@ void main() {
       ValueChanged<bool>? handed;
       await tester.pumpWidget(
         MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           home: Scaffold(
             body: Center(
@@ -768,7 +768,7 @@ void main() {
                   Center(
                     child: ExpressivePressable.builder(
                       tapBounce: false,
-                      builder: (_, highlight) => MornyeZoomSource(
+                      builder: (_, highlight) => morphieZoomSource(
                         child: InkWell(
                           onTap: () => taps++,
                           onHighlightChanged: highlight,

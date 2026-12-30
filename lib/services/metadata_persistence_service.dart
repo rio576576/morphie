@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/services/network_file_editor.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:morphie/services/ffmpeg_metadata.dart';
+import 'package:morphie/services/metadata_cover_resources.dart';
+import 'package:morphie/services/network_file_editor.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/source_metadata_events.dart';
+import 'package:morphie/utils/artist_utils.dart';
 
 enum MetadataSaveFailure {
   backend,

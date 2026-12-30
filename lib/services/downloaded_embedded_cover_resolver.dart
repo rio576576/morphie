@@ -6,12 +6,12 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/list_cover_copy.dart';
-import 'package:mornye/services/native_file_hash.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:morphie/services/list_cover_copy.dart';
+import 'package:morphie/services/native_file_hash.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/file_access.dart';
 
-export 'package:mornye/services/list_cover_copy.dart' show listCoverSize;
+export 'package:morphie/services/list_cover_copy.dart' show listCoverSize;
 
 class _EmbeddedCoverCacheEntry {
   /// The song's own full size file; null while only [listPath] is known.

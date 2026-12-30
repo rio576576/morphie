@@ -1,7 +1,7 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 /**
- * Pure parts of the media3 player channel (`com.zarz.mornye/media3_player`):
+ * Pure parts of the media3 player channel (`com.zarz.morphie/media3_player`):
  * source classification, error payloads, transport state and the playlist
  * bookkeeping. Kept free of Android and media3 types for JVM tests.
  */

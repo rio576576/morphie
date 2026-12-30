@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/windows_media_playback_deck.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/windows_media_playback_deck.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _log = AppLogger('WindowsDolbyLoudness');
@@ -72,7 +72,7 @@ class WindowsDolbyLoudness {
   /// or the decoders' level until Windows has measured it. Null for a song
   /// that does not play through Windows' Dolby decoders at the Dolby
   /// loudness level: not a Dolby song, the Windows engine off, or no decoder
-  /// for its format whose level Mornye sets. Null at once for a file that
+  /// for its format whose level morphie sets. Null at once for a file that
   /// cannot be Dolby.
   FutureOr<double?> playedLoudness(String path) {
     if (!playbackWindowsDolbyEngine.value ||
@@ -86,7 +86,7 @@ class WindowsDolbyLoudness {
   Future<double?> _playedLoudness(String path) async {
     final codec = await _codec(path);
     if (codec == null) return null;
-    // Without Mornye's level for its format the decoder plays at a level
+    // Without morphie's level for its format the decoder plays at a level
     // nothing here knows, so the song's tags decide, as before.
     final support = await (_supportAsked ??= _askSupport());
     if (support == null || !support.levelled(codec)) return null;

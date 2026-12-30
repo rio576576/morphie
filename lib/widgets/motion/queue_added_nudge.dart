@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/music_player_provider.dart'
+import 'package:morphie/providers/music_player_provider.dart'
     show queueAddedByHand;
-import 'package:mornye/theme/app_motion.dart' show MotionPace;
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/repainting_scale_transition.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/theme/app_motion.dart' show MotionPace;
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/repainting_scale_transition.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// Lifts [child], the mini player's whole cover with its clip and corners,

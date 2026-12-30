@@ -4,35 +4,35 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/link/features/link_library_lookup.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/link/features/link_library_lookup.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart'
     show LinkOfflineProgress;
-import 'package:mornye/providers/deleted_library_files.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/utils/file_access.dart' show deleteFile, fileExists;
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/providers/network_offline_provider.dart';
-import 'package:mornye/services/network_offline_saver.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/link/link_library_actions.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
-import 'package:mornye/widgets/picture_sheet/songs_picture.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/providers/deleted_library_files.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/utils/file_access.dart' show deleteFile, fileExists;
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/providers/network_offline_provider.dart';
+import 'package:morphie/services/network_offline_saver.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/link/link_library_actions.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/widgets/picture_sheet/songs_picture.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/services/link/link_library_jobs.dart';
+import 'package:morphie/services/link/link_library_jobs.dart';
 
-export 'package:mornye/services/network_offline_saver.dart'
+export 'package:morphie/services/network_offline_saver.dart'
     show canSaveNetworkOfflineSource;
 
 String offlineDeviceFilterLabel(BuildContext context) =>

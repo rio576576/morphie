@@ -4,17 +4,17 @@ import 'dart:io';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/client/link_client_pairing.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/link/link_pairing_digits.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialPhoneLayout;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/link/client/link_client_pairing.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/app_text_field.dart';
+import 'package:morphie/widgets/link/link_pairing_digits.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialPhoneLayout;
 
 /// The theme's field is filled in the dialog's own colour with no border, so
 /// on a Material phone these fields draw the app's outlined field instead.
@@ -378,7 +378,7 @@ class _LinkPinDialogState extends State<LinkPinDialog> {
       letterSpacing: 8,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
-    final field = context.isMornye
+    final field = context.ismorphie
         ? CupertinoTextField(
             key: LinkPinDialog.fieldKey,
             controller: _pin,
@@ -508,7 +508,7 @@ class _LinkPublicUrlDialogState extends State<LinkPublicUrlDialog> {
   }
 
   Widget _field() {
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return CupertinoTextField(
         key: LinkPublicUrlDialog.fieldKey,
         autofocus: true,
@@ -632,7 +632,7 @@ class _LinkManualAddDialogState extends State<LinkManualAddDialog> {
     String? hint,
     bool last = false,
   }) {
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return CupertinoTextField(
         key: key,
         controller: controller,

@@ -1,10 +1,10 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import java.nio.ByteBuffer
 
 /** All calls are serialized on the owning playback worker. */
 internal object NativeAudio {
-    init { System.loadLibrary("mornye_audio") }
+    init { System.loadLibrary("morphie_audio") }
     /** [performance] and [format] are Oboe's own numbers, see [OutputTuning]. */
     external fun openOboe(rate: Int, channels: Int, bits: Int, device: Int, shared: Boolean, performance: Int, format: Int, bursts: Int): Long
     external fun writeOboe(handle: Long, data: ByteBuffer, offset: Int, count: Int): Int

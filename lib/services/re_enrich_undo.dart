@@ -1,14 +1,14 @@
 import 'dart:io';
 
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/lyrics_sidecar.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/re_enrich_undo_store.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/batch_metadata_re_enrich.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/lyrics_sidecar.dart';
+import 'package:morphie/services/metadata_persistence_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/re_enrich_undo_store.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:path/path.dart' as p;
 
 final _log = AppLogger('ReEnrichUndo');

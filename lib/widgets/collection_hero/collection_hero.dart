@@ -2,18 +2,18 @@ import 'dart:math' as math;
 
 import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/status_icons.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart';
-import 'package:mornye/widgets/collection_hero/hero_sliver.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/status_icons.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart';
+import 'package:morphie/widgets/collection_hero/hero_sliver.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
 
-export 'package:mornye/widgets/collection_hero/hero_scope.dart'
+export 'package:morphie/widgets/collection_hero/hero_scope.dart'
     show
         CollectionForm,
         CollectionSliver,
@@ -25,7 +25,7 @@ export 'package:mornye/widgets/collection_hero/hero_scope.dart'
         collectionListInset,
         collectionSongsTopGap,
         wideCollection;
-export 'package:mornye/widgets/collection_hero/hero_sliver.dart'
+export 'package:morphie/widgets/collection_hero/hero_sliver.dart'
     show HeroPictureKind;
 
 /// The header of a Material collection page: a large cover with the page's

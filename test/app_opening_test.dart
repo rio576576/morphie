@@ -8,21 +8,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/app_icon_variant.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/home_stage/cover_kick.dart';
-import 'package:mornye/widgets/home_stage/page_fold.dart';
-import 'package:mornye/widgets/motion/mark_title_latch.dart';
-import 'package:mornye/widgets/opening/app_opening.dart';
-import 'package:mornye/widgets/opening/opening_beat.dart';
-import 'package:mornye/widgets/opening/opening_keep.dart';
-import 'package:mornye/widgets/opening/opening_places.dart';
+import 'package:morphie/models/app_icon_variant.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/home_stage/cover_kick.dart';
+import 'package:morphie/widgets/home_stage/page_fold.dart';
+import 'package:morphie/widgets/motion/mark_title_latch.dart';
+import 'package:morphie/widgets/opening/app_opening.dart';
+import 'package:morphie/widgets/opening/opening_beat.dart';
+import 'package:morphie/widgets/opening/opening_keep.dart';
+import 'package:morphie/widgets/opening/opening_places.dart';
 import 'package:xml/xml.dart';
 
 import 'support/fixed_settings.dart';
@@ -131,7 +131,7 @@ Future<void> _open(
   Widget home, {
   AppIconVariant? icon = AppIconVariant.brand,
   AppSettings settings = _done,
-  bool mornye = false,
+  bool morphie = false,
   bool lowEnd = false,
   MaterialMotionTier tier = MaterialMotionTier.flagship,
   bool still = false,
@@ -153,7 +153,7 @@ Future<void> _open(
         settingsProvider.overrideWith(() => FixedSettingsNotifier(settings)),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(
             context,
@@ -241,7 +241,7 @@ void main() {
       await _open(
         tester,
         const _Home(hasMusic: false),
-        mornye: true,
+        morphie: true,
         shown: shown.future,
       );
       await _pass(tester, 400);
@@ -661,7 +661,7 @@ void main() {
     });
   }
 
-  group('the Mornye style', () {
+  group('the morphie style', () {
     const field = AppIconVariant.brand;
     const red = Color(0xFFFF0000);
     // The cover on either side of the icon in the middle.
@@ -679,7 +679,7 @@ void main() {
       await _open(
         tester,
         _Home(covers: 9, image: image, onTap: () => taps++),
-        mornye: true,
+        morphie: true,
         keep: keep,
       );
       await _pass(tester, 100);
@@ -711,7 +711,7 @@ void main() {
     ) async {
       final image = await _picture(tester);
       final keep = _Keep(List.filled(6, image));
-      await _open(tester, const _Home(covers: 9), mornye: true, keep: keep);
+      await _open(tester, const _Home(covers: 9), morphie: true, keep: keep);
       await _pass(tester, 700);
       for (final at in beside) {
         expect((await _colorAt(tester, at)).r, greaterThan(.8), reason: '$at');
@@ -724,7 +724,7 @@ void main() {
     testWidgets('the page grows out of the icon without covers', (
       tester,
     ) async {
-      await _open(tester, const _Home(hasMusic: false), mornye: true);
+      await _open(tester, const _Home(hasMusic: false), morphie: true);
       var width = 0.0;
       var least = double.infinity;
       for (var frame = 0; frame < 300; frame++) {
@@ -744,7 +744,7 @@ void main() {
     });
 
     testWidgets('a wide page fills the window it grows in', (tester) async {
-      await _open(tester, const _Home(hasMusic: false), mornye: true);
+      await _open(tester, const _Home(hasMusic: false), morphie: true);
       tester.view.physicalSize = const Size(800, 400);
       await tester.pump();
       final down = [for (var y = 200.0; y < 400; y += 4) Offset(390, y)];
@@ -763,7 +763,7 @@ void main() {
     ) async {
       final image = await _picture(tester);
       final keep = _Keep(List.filled(4, image));
-      await _open(tester, const _Home(), mornye: true, keep: keep);
+      await _open(tester, const _Home(), morphie: true, keep: keep);
       await _pass(tester, 500);
       // Under the mark, on the icon.
       const tile = Offset(200, 464);
@@ -781,7 +781,7 @@ void main() {
       await _open(
         tester,
         const _Home(hasMusic: false),
-        mornye: true,
+        morphie: true,
         tier: MaterialMotionTier.mid,
       );
       for (var frame = 0; frame < 60; frame++) {
@@ -844,13 +844,13 @@ void main() {
       );
       final keep = _Keep();
       // One of the three has no picture yet, then another may still change.
-      await _open(tester, home(loaded: false), mornye: true, keep: keep);
+      await _open(tester, home(loaded: false), morphie: true, keep: keep);
       await _pass(tester, 300);
       expect((await _colorAt(tester, beside.first)).r, lessThan(.5));
-      await _open(tester, home(settled: false), mornye: true, keep: keep);
+      await _open(tester, home(settled: false), morphie: true, keep: keep);
       await _pass(tester, 200);
       expect((await _colorAt(tester, beside.first)).r, lessThan(.5));
-      await _open(tester, home(), mornye: true, keep: keep);
+      await _open(tester, home(), morphie: true, keep: keep);
       await _pass(tester, 850);
       // Landed, still drawn by the opening.
       expect(find.byKey(_field), findsOneWidget);
@@ -881,11 +881,11 @@ void main() {
           ),
         );
         await tester.pumpWidget(const SizedBox());
-        await _open(tester, late(), mornye: true, keep: keep);
+        await _open(tester, late(), morphie: true, keep: keep);
         expect(OpeningCard.awaited, isTrue);
         await _pass(tester, 1200);
         expect(OpeningCard.awaited, isFalse);
-        await _open(tester, late(loaded: comes), mornye: true, keep: keep);
+        await _open(tester, late(loaded: comes), morphie: true, keep: keep);
         expect(await _frames(tester) * 16, lessThan(850));
         expect(keep.saved, [saved]);
       }
@@ -894,7 +894,7 @@ void main() {
     testWidgets('another style during launch releases the page', (
       tester,
     ) async {
-      await _open(tester, const _Home(covers: 9), mornye: true);
+      await _open(tester, const _Home(covers: 9), morphie: true);
       await _pass(tester, 200);
       expect(find.byKey(_field), findsOneWidget);
       await _open(tester, const _Home(covers: 9));
@@ -980,7 +980,7 @@ void main() {
         },
     };
     final chosen = File(
-      'android/app/src/main/kotlin/com/zarz/mornye/OpeningTheme.kt',
+      'android/app/src/main/kotlin/com/zarz/morphie/OpeningTheme.kt',
     ).readAsStringSync();
     String hex(Color color) =>
         '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}'

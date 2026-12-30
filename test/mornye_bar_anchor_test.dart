@@ -1,10 +1,10 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/widgets/mornye_bar_anchor.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/widgets/morphie_bar_anchor.dart';
 
 final _navigator = GlobalKey<NavigatorState>();
 const _leaving = Key('leaving');
@@ -18,7 +18,7 @@ Widget _page({required Key button, required Rect rest}) => Stack(
   children: [
     Positioned.fromRect(
       rect: rest,
-      child: MornyeBarAnchor(
+      child: morphieBarAnchor(
         child: SizedBox.expand(
           key: button,
           child: const ColoredBox(color: Colors.red),
@@ -66,9 +66,9 @@ bool _hits(WidgetTester tester, Key button, Rect rest) {
 }
 
 void main() {
-  testWidgets('a Mornye page slides under its bar buttons, which cross-fade '
+  testWidgets('a morphie page slides under its bar buttons, which cross-fade '
       'in place', (tester) async {
-    await _pump(tester, MornyeTheme.build(Brightness.light));
+    await _pump(tester, morphieTheme.build(Brightness.light));
     final route = ModalRoute.of(
       tester.element(find.byKey(_arriving, skipOffstage: false)),
     )!;

@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/desk/desk_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/onboarding_stage.dart';
-import 'package:mornye/screens/onboarding/steps/welcome_step.dart';
+import 'package:morphie/screens/onboarding/desk/desk_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_stage.dart';
+import 'package:morphie/screens/onboarding/steps/welcome_step.dart';
 
 /// The app's mark in a square of twelve covers and shapes. They turn one at
 /// a time, and each one the mouse passes.

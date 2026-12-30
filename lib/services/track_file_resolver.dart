@@ -1,9 +1,9 @@
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/download_file_recovery.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/download_file_recovery.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/utils/file_access.dart';
 
 typedef _FileMatches = List<Map<String, dynamic>?>;
 

@@ -1,25 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/usb_output_provider.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/slider_hold.dart' show SliderHoldScope;
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/usb_output_provider.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/slider_hold.dart' show SliderHoldScope;
+import 'package:morphie/widgets/slider_value_header.dart';
 
 /// Slider steps of one decibel from -12 to +12.
 const _divisions = 24;
@@ -61,7 +61,7 @@ Future<void> showPlaybackGainSheet(BuildContext context) =>
         maxHeightFactor: 0.85,
         child: SingleChildScrollView(
           padding: EdgeInsets.only(
-            bottom: context.isMornye && isDesktopPlatform ? 0 : 16,
+            bottom: context.ismorphie && isDesktopPlatform ? 0 : 16,
           ),
           child: const PlaybackGainControls(),
         ),
@@ -155,7 +155,7 @@ class _PlaybackGainControlsState extends ConsumerState<PlaybackGainControls> {
         ? (value) => _save(value, own: own != null)
         : null;
 
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       final style = TextStyle(
         fontSize: 11,
         height: 14 / 11,

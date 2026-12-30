@@ -2,17 +2,17 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart'
     show mix, segment, smooth;
-import 'package:mornye/theme/cover_palette.dart' show CoverPalette;
-import 'package:mornye/widgets/home_feed/feed_art.dart';
-import 'package:mornye/widgets/home_feed/feed_host.dart';
-import 'package:mornye/widgets/home_feed/feed_plan.dart';
-import 'package:mornye/widgets/home_feed/feed_tone.dart';
-import 'package:mornye/widgets/home_stage/home_stage.dart';
-import 'package:mornye/widgets/home_stage/stage_layout.dart';
+import 'package:morphie/theme/cover_palette.dart' show CoverPalette;
+import 'package:morphie/widgets/home_feed/feed_art.dart';
+import 'package:morphie/widgets/home_feed/feed_host.dart';
+import 'package:morphie/widgets/home_feed/feed_plan.dart';
+import 'package:morphie/widgets/home_feed/feed_tone.dart';
+import 'package:morphie/widgets/home_stage/home_stage.dart';
+import 'package:morphie/widgets/home_stage/stage_layout.dart';
 
 /// The large pictures a page opens with, on the stage Home uses. Each goes on
 /// in its own colour where it ends, with its words on it.

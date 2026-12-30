@@ -1,7 +1,7 @@
 import 'package:path/path.dart' as p;
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/saf_lyrics_writes.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:morphie/services/metadata_persistence_service.dart';
+import 'package:morphie/services/saf_lyrics_writes.dart';
+import 'package:morphie/utils/artist_utils.dart';
 
 final safPlayerLyrics = SafLyricsWrites(_writePlayerLyrics);
 

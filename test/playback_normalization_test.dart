@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/playback_normalization.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/playback_normalization.dart';
 
 void main() {
   test('a known played loudness decides instead of the tags', () async {

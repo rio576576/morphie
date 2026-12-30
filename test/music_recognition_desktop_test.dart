@@ -4,16 +4,16 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/screens/recognition/desk/desk_cell.dart';
-import 'package:mornye/screens/recognition/desk/desk_view.dart';
-import 'package:mornye/screens/recognition/desk/desk_words.dart';
-import 'package:mornye/screens/recognition/recognition_flow.dart';
-import 'package:mornye/services/music_recognition.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/page_ground.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/screens/recognition/desk/desk_cell.dart';
+import 'package:morphie/screens/recognition/desk/desk_view.dart';
+import 'package:morphie/screens/recognition/desk/desk_words.dart';
+import 'package:morphie/screens/recognition/recognition_flow.dart';
+import 'package:morphie/services/music_recognition.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart';
+import 'package:morphie/widgets/page_ground.dart';
 
 import 'music_recognition_test.dart' show FakeLibrary, miss;
 import 'support/recognition_window.dart';
@@ -101,7 +101,7 @@ void main() {
     });
 
     testWidgets('the other style keeps its page', (tester) async {
-      final window = await RecognitionWindow.pump(tester, mornye: true);
+      final window = await RecognitionWindow.pump(tester, morphie: true);
       await window.open(listens: false);
       expect(find.byType(RecognitionDesk), findsNothing);
     });

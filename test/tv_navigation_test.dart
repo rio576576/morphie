@@ -3,21 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_level_slider.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
-import 'package:mornye/widgets/tv_shell.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/morphie_level_slider.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
+import 'package:morphie/widgets/tv_shell.dart';
 
 class _Controller implements MusicPlayerController {
   final calls = <String>[];
@@ -58,7 +58,7 @@ void main() {
   Future<void> pumpTv(
     WidgetTester tester,
     Widget child, {
-    bool mornye = false,
+    bool morphie = false,
     bool productionMetrics = false,
   }) async {
     tester.view.physicalSize = const Size(960, 540);
@@ -76,7 +76,7 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
@@ -290,9 +290,9 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final text in ['', 'abc']) {
-      testWidgets('arrows leave a text field, Mornye: $mornye "$text"', (
+      testWidgets('arrows leave a text field, morphie: $morphie "$text"', (
         tester,
       ) async {
         final controller = TextEditingController(text: text);
@@ -329,7 +329,7 @@ void main() {
               button('down'),
             ],
           ),
-          mornye: mornye,
+          morphie: morphie,
         );
         String? focused() => FocusManager.instance.primaryFocus?.debugLabel;
         for (final (arrow, name, caret) in [
@@ -585,8 +585,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('TV shell keeps destinations reachable, Mornye: $mornye', (
+  for (final morphie in [false, true]) {
+    testWidgets('TV shell keeps destinations reachable, morphie: $morphie', (
       tester,
     ) async {
       int? selected;
@@ -609,7 +609,7 @@ void main() {
           onSelected: (value) => selected = value,
           child: const Center(child: Text('Content')),
         ),
-        mornye: mornye,
+        morphie: morphie,
         productionMetrics: true,
       );
       await key(tester, LogicalKeyboardKey.arrowDown);
@@ -621,7 +621,7 @@ void main() {
     });
 
     testWidgets(
-      'shared cards, settings and actions accept OK, Mornye: $mornye',
+      'shared cards, settings and actions accept OK, morphie: $morphie',
       (tester) async {
         final calls = <String>[];
         await pumpTv(
@@ -643,7 +643,7 @@ void main() {
               ),
             ],
           ),
-          mornye: mornye,
+          morphie: morphie,
         );
         for (var i = 0; i < 3; i++) {
           if (i != 0) await key(tester, LogicalKeyboardKey.arrowDown);
@@ -655,7 +655,7 @@ void main() {
       },
     );
 
-    testWidgets('seek can be adjusted and left with Down, Mornye: $mornye', (
+    testWidgets('seek can be adjusted and left with Down, morphie: $morphie', (
       tester,
     ) async {
       Duration? seek;
@@ -672,7 +672,7 @@ void main() {
             TextButton(onPressed: () => below++, child: const Text('Next')),
           ],
         ),
-        mornye: mornye,
+        morphie: morphie,
       );
       await key(tester, LogicalKeyboardKey.arrowRight);
       expect(seek, greaterThan(const Duration(seconds: 10)));
@@ -683,7 +683,7 @@ void main() {
     });
   }
 
-  testWidgets('Mornye level slider adjusts by remote and releases focus', (
+  testWidgets('morphie level slider adjusts by remote and releases focus', (
     tester,
   ) async {
     var value = 0.5;
@@ -692,11 +692,11 @@ void main() {
       tester,
       Column(
         children: [
-          MornyeLevelSlider(value: value, onChanged: (next) => value = next),
+          morphieLevelSlider(value: value, onChanged: (next) => value = next),
           TextButton(onPressed: () => below++, child: const Text('Next')),
         ],
       ),
-      mornye: true,
+      morphie: true,
     );
     await key(tester, LogicalKeyboardKey.arrowRight);
     expect(value, 0.51);

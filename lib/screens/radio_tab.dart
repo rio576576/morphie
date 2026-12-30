@@ -1,44 +1,44 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_widgets.dart';
-import 'package:mornye/widgets/audiobooks/audiobooks_view.dart';
-import 'package:mornye/widgets/holiday_snow.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/podcasts/podcasts_view.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/radio/radio_tab_toolbar.dart';
-import 'package:mornye/widgets/radio/radio_view.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_widgets.dart';
+import 'package:morphie/widgets/audiobooks/audiobooks_view.dart';
+import 'package:morphie/widgets/holiday_snow.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/podcasts/podcasts_view.dart';
+import 'package:morphie/widgets/profile_avatar.dart';
+import 'package:morphie/widgets/radio/radio_tab_toolbar.dart';
+import 'package:morphie/widgets/radio/radio_view.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/shared_axis_page_switch.dart';
+import 'package:morphie/widgets/shared_axis_page_switch.dart';
 
 /// The pages of the Radio tab, in the order its switcher lists them.
 enum RadioTabPage { stations, podcasts, audiobooks }
 
 /// The glyph of [page]'s kind, wherever an item of it has no art. Artists
-/// already take the microphone in Mornye.
-IconData radioTabPageIcon(RadioTabPage page, {required bool mornye}) =>
+/// already take the microphone in morphie.
+IconData radioTabPageIcon(RadioTabPage page, {required bool morphie}) =>
     switch (page) {
       RadioTabPage.stations =>
-        mornye
+        morphie
             ? CupertinoIcons.dot_radiowaves_left_right
             : Icons.radio_outlined,
       RadioTabPage.podcasts =>
-        mornye ? CupertinoIcons.antenna_radiowaves_left_right : Icons.podcasts,
-      RadioTabPage.audiobooks => audiobookIcon(mornye: mornye),
+        morphie ? CupertinoIcons.antenna_radiowaves_left_right : Icons.podcasts,
+      RadioTabPage.audiobooks => audiobookIcon(morphie: morphie),
     };
 
 /// The page the Radio tab shows. A link that opens a show sets it first.
 final radioTabPage = ValueNotifier<RadioTabPage>(RadioTabPage.stations);
 
 /// Live radio, podcasts and audiobooks under one destination. Material
-/// switches them with pills (a television with primary tabs), Mornye with a
+/// switches them with pills (a television with primary tabs), morphie with a
 /// segmented control; a sideways swipe works on phones and tablets.
 class RadioTab extends StatefulWidget implements WideContentPage {
   const RadioTab({super.key, this.pages});
@@ -53,7 +53,7 @@ class RadioTab extends StatefulWidget implements WideContentPage {
 
 class _RadioTabState extends State<RadioTab> with TickerProviderStateMixin {
   TabController? _controller;
-  bool? _mornye;
+  bool? _morphie;
 
   /// The refreshed Material pager, whose picked page fades in past no other
   /// as the Library's does; null where a [TabBarView] holds the pages.
@@ -78,22 +78,22 @@ class _RadioTabState extends State<RadioTab> with TickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final mornye = context.isMornye;
-    if (mornye == _mornye) return;
-    _mornye = mornye;
+    final morphie = context.ismorphie;
+    if (morphie == _morphie) return;
+    _morphie = morphie;
     final stale = _controller;
     final controller = _controller = TabController(
       length: RadioTabPage.values.length,
       initialIndex: radioTabPage.value.index,
       // A tapped segment or a computer's pill swaps its page at once; the
       // pages of Material phones and tablets slide.
-      animationDuration: mornye || isDesktopPlatform ? Duration.zero : null,
+      animationDuration: morphie || isDesktopPlatform ? Duration.zero : null,
       vsync: this,
     )..addListener(_followController);
     controller.animation!.addListener(_followSwipe);
     _nearest.value = controller.index;
     final stalePager = _pager;
-    _pager = !mornye && materialRefreshedLayout(context)
+    _pager = !morphie && materialRefreshedLayout(context)
         ? PageController(initialPage: controller.index)
         : null;
     if (stale != null) {
@@ -120,7 +120,7 @@ class _RadioTabState extends State<RadioTab> with TickerProviderStateMixin {
     final controller = _controller!;
     if (controller.indexIsChanging) return;
     radioTabPage.value = RadioTabPage.values[controller.index];
-    if ((_mornye ?? false) || isDesktopPlatform) setState(() {});
+    if ((_morphie ?? false) || isDesktopPlatform) setState(() {});
   }
 
   void _followSwipe() {
@@ -181,7 +181,7 @@ class _RadioTabState extends State<RadioTab> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final controller = _controller!;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final inset = wideListInset(context);
     final labels = [
       l10n.libraryLiveRadio,
@@ -241,7 +241,7 @@ class _RadioTabState extends State<RadioTab> with TickerProviderStateMixin {
                 title: l10n.navRadio,
                 alignToContent: true,
                 // The desktop sidebar's account row already opens the profile.
-                titleTrailing: mornye ? const HomeProfileButton() : null,
+                titleTrailing: morphie ? const HomeProfileButton() : null,
                 // The shown page's search and More buttons.
                 headingEnd: pager == null
                     ? null
@@ -263,15 +263,15 @@ class _RadioTabState extends State<RadioTab> with TickerProviderStateMixin {
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(
                       16 + inset,
-                      mornye ? 8 : 12,
+                      morphie ? 8 : 12,
                       16 + inset,
                       4,
                     ),
-                    child: mornye
+                    child: morphie
                         ? ValueListenableBuilder<int>(
                             valueListenable: _nearest,
                             builder: (context, nearest, _) =>
-                                MornyeSegmentedControl(
+                                morphieSegmentedControl(
                                   labels: labels,
                                   selectedIndex: nearest,
                                   onChanged: (index) => radioTabPage.value =
@@ -297,8 +297,8 @@ class _RadioTabState extends State<RadioTab> with TickerProviderStateMixin {
               null => TabBarView(
                 controller: controller,
                 // A page swapped in at once would show its loading rows for a
-                // frame on every return, so Mornye keeps the pages it has shown.
-                children: mornye
+                // frame on every return, so morphie keeps the pages it has shown.
+                children: morphie
                     ? [
                         for (final (index, page) in pages.indexed)
                           _KeptPage(
@@ -354,7 +354,7 @@ class _RadioTabState extends State<RadioTab> with TickerProviderStateMixin {
   }
 }
 
-/// A Mornye computer's pages, each built at its first showing and kept with
+/// A morphie computer's pages, each built at its first showing and kept with
 /// its scroll offset after.
 class _DesktopPages extends StatefulWidget {
   const _DesktopPages({required this.index, required this.pages});

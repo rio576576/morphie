@@ -6,17 +6,17 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/recognition/recognition_stage.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_sleep_timer.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_flower.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_dim.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_pill.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_reading.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/recognition/recognition_stage.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_kinds/player_sleep_timer.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_flower.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_dim.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_pill.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_reading.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/sleep_timer_player.dart';
@@ -33,7 +33,7 @@ double _darkness(WidgetTester tester) => _dim.evaluate().isEmpty
 /// A page with the pill in its bar and the dim over it, as the player.
 Future<SleepTimerPlayer> _pump(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   bool still = false,
   MaterialMotionTier tier = MaterialMotionTier.flagship,
   Size size = const Size(393, 852),
@@ -62,7 +62,7 @@ Future<SleepTimerPlayer> _pump(
         playerSleepRestProvider.overrideWith((ref) => rest),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         builder: (context, child) =>
             MaterialMotionScope(tier: tier, child: child!),
         locale: const Locale('en'),
@@ -695,8 +695,8 @@ void main() {
     expect(find.text('Now Playing'), findsOneWidget);
   });
 
-  testWidgets('Mornye keeps its list, with no pill and no dim', (tester) async {
-    final player = await _pump(tester, mornye: true);
+  testWidgets('morphie keeps its list, with no pill and no dim', (tester) async {
+    final player = await _pump(tester, morphie: true);
     player.run(const Duration(seconds: 20));
     await tester.pump();
     expect(_pill, findsNothing);

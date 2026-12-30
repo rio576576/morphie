@@ -4,7 +4,7 @@ import 'dart:ui' show lerpDouble;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
 
 /// What the floating player and the bar beside it tell each other.
 class PlayerBesideBar {

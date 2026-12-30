@@ -1,15 +1,15 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/extension_link_resolver.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/service_track_link.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/extension_link_resolver.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/service_track_link.dart';
 
 void main() {
   final messenger =
       TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});

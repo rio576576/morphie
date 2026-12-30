@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/settings_previews.dart';
+import 'package:morphie/widgets/settings_previews.dart';
 
 /// The colour of the [index]th kind in a [StorageShareBar], and of its own
 /// row's [StorageShareLine]: the accent in steps from full to faint.

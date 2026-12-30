@@ -1,10 +1,10 @@
 use cap_std::fs::OpenOptions;
-use mornye_core::downloads::DownloadRequest;
-use mornye_core::lyrics::matching::normalize_loose_artist;
-use mornye_core::matching::lowercase;
-use mornye_core::metadata::reenrich::{self, text};
-use mornye_core::resolver::{artists_match, titles_match, track_identity_title};
-use mornye_providers::resolver::Check;
+use morphie_core::downloads::DownloadRequest;
+use morphie_core::lyrics::matching::normalize_loose_artist;
+use morphie_core::matching::lowercase;
+use morphie_core::metadata::reenrich::{self, text};
+use morphie_core::resolver::{artists_match, titles_match, track_identity_title};
+use morphie_providers::resolver::Check;
 use serde_json::{Value, json};
 use std::io::{Seek, SeekFrom};
 
@@ -24,14 +24,14 @@ pub(super) fn probe_result(
     if let Ok(mut file) = file {
         // Provider labels may disagree with the bytes, which decide the
         // published suffix. Probe duration before the planner commits a file.
-        container = mornye_core::tags::sniff_container(&mut file).unwrap_or_default();
+        container = morphie_core::tags::sniff_container(&mut file).unwrap_or_default();
         let quality = matches!(container, "flac" | "m4a");
         if !container.is_empty() {
             result["actual_container"] = container.into();
         }
         let album = album_pending && text(result, "album").trim().is_empty();
         if file.seek(SeekFrom::Start(0)).is_ok()
-            && let Ok(metadata) = mornye_core::tags::read_file_metadata(&mut file, &path, "", check)
+            && let Ok(metadata) = morphie_core::tags::read_file_metadata(&mut file, &path, "", check)
         {
             if metadata["isVideo"] != true
                 && metadata["duration_estimated"] != true

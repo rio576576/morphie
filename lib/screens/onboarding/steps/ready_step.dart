@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_look.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/onboarding_stage.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_look.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
 
 /// The song waits in the middle, and one ring of covers and shapes turns
 /// slowly around it.

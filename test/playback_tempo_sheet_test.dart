@@ -2,34 +2,34 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/settings_category_row.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/playback_settings_page.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/playback_tempo_sheet.dart';
+import 'package:morphie/widgets/settings_category_row.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/slider_value_header.dart';
 
 const _speedSlider = ValueKey('playback-speed-slider');
 const _pitchSlider = ValueKey('playback-pitch-slider');
 
-ThemeData _theme(bool mornye) => mornye
-    ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+ThemeData _theme(bool morphie) => morphie
+    ? morphieTheme.build(Brightness.dark, accent: morphieAccent.blue)
     : AppTheme.light();
 
 /// Pumps a page whose button opens the sheet, and opens it.
 Future<ProviderContainer> _openSheet(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   AppSettings settings = const AppSettings(),
 }) async {
   tester.view.physicalSize = const Size(420, 1000);
@@ -43,7 +43,7 @@ Future<ProviderContainer> _openSheet(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: _theme(mornye),
+        theme: _theme(morphie),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -185,8 +185,8 @@ void main() {
     );
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style badge shows only what the output applies', (
       tester,
@@ -199,7 +199,7 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
-      final theme = _theme(mornye);
+      final theme = _theme(morphie);
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
@@ -221,7 +221,7 @@ void main() {
           of: find.byKey(const ValueKey('playback-tempo-badge')),
           matching: find.byType(ExpressivePressable),
         ),
-        mornye ? findsNothing : findsOneWidget,
+        morphie ? findsNothing : findsOneWidget,
       );
       playbackTempoSupport.value = PlaybackTempoSupport.speedOnly;
       await tester.pump();
@@ -237,7 +237,7 @@ void main() {
     ) async {
       final container = await _openSheet(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         settings: const AppSettings(
           playbackSpeed: 1.25,
           playbackKeepPitch: false,
@@ -271,7 +271,7 @@ void main() {
     testWidgets('$style speed slider previews live and saves on release', (
       tester,
     ) async {
-      final container = await _openSheet(tester, mornye: mornye);
+      final container = await _openSheet(tester, morphie: morphie);
       expect(_reset(tester).onPressed, isNull);
       await _drag(
         tester,
@@ -295,7 +295,7 @@ void main() {
     ) async {
       final container = await _openSheet(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         settings: const AppSettings(playbackKeepPitch: false),
       );
       await _drag(
@@ -323,7 +323,7 @@ void main() {
     testWidgets('$style quick choices and Keep pitch save at once', (
       tester,
     ) async {
-      final container = await _openSheet(tester, mornye: mornye);
+      final container = await _openSheet(tester, morphie: morphie);
       await tester.tap(_choice('1.5x'));
       await tester.pumpAndSettle();
       expect(container.read(settingsProvider).playbackSpeed, 1.5);
@@ -339,7 +339,7 @@ void main() {
     ) async {
       final container = await _openSheet(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         settings: const AppSettings(playbackSpeed: 1.25),
       );
       final l10n = AppLocalizations.of(
@@ -395,7 +395,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: _theme(mornye),
+            theme: _theme(morphie),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -433,7 +433,7 @@ void main() {
   testWidgets('a Material phone keeps the sheet colour behind the groups', (
     tester,
   ) async {
-    await _openSheet(tester, mornye: false);
+    await _openSheet(tester, morphie: false);
     final sheet = find.byType(BottomSheet);
     // The groups' own colour as the sheet colour would hide them.
     expect(

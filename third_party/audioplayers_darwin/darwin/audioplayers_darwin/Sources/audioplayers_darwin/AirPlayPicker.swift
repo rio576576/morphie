@@ -26,7 +26,7 @@
         let picker = MusicRoutePicker(frame: NSRect(x: 0, y: 0, width: 32, height: 32))
         picker.isRoutePickerButtonBordered = false
         let channel = FlutterMethodChannel(
-          name: "com.zarz.mornye/airplay/\(id)", binaryMessenger: messenger)
+          name: "com.zarz.morphie/airplay/\(id)", binaryMessenger: messenger)
         channel.setMethodCallHandler { [weak self, weak picker] call, result in
           MainActor.assumeIsolated {
             switch call.method {

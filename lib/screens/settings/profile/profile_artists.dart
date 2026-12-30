@@ -3,18 +3,18 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart'
+import 'package:morphie/controllers/clickable_metadata.dart'
     show openLibraryArtist;
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/settings/profile/profile_motion.dart';
-import 'package:mornye/screens/settings/profile/profile_pictures.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/bar_back_button.dart' show barControlStyle;
-import 'package:mornye/widgets/library_artist_picture.dart';
-import 'package:mornye/widgets/motion/rolling_line.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/settings/profile/profile_motion.dart';
+import 'package:morphie/screens/settings/profile/profile_pictures.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/bar_back_button.dart' show barControlStyle;
+import 'package:morphie/widgets/library_artist_picture.dart';
+import 'package:morphie/widgets/motion/rolling_line.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
 /// One artist of the crowd: how long they were heard, in milliseconds.
 typedef CrowdArtist = ({String name, int time, String? artwork, String note});

@@ -1,12 +1,12 @@
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/collection_hero/collection_link.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart';
-import 'package:mornye/widgets/collection_hero/hero_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/collection_hero/collection_link.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart';
+import 'package:morphie/widgets/collection_hero/hero_shapes.dart';
 
 /// One cover of a [CoverCollage]: what tells it apart, and how it is drawn.
 class CollageCover {

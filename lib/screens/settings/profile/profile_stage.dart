@@ -3,15 +3,15 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/settings/profile/profile_figures.dart';
-import 'package:mornye/screens/settings/profile/profile_motion.dart';
-import 'package:mornye/screens/settings/profile/profile_plan.dart';
-import 'package:mornye/screens/settings/profile/profile_words.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/motion/rolling_line.dart';
-import 'package:mornye/widgets/repainting_slide_transition.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/settings/profile/profile_figures.dart';
+import 'package:morphie/screens/settings/profile/profile_motion.dart';
+import 'package:morphie/screens/settings/profile/profile_plan.dart';
+import 'package:morphie/screens/settings/profile/profile_words.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/motion/rolling_line.dart';
+import 'package:morphie/widgets/repainting_slide_transition.dart';
 
 /// What a finger finds under the ring and the photo, which are drawn over
 /// the page: the touches of the ring, the words under it and its faces.

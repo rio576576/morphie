@@ -1,10 +1,10 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.util.Log
-import com.zarz.mornye.SafDownloadHandler.mimeTypeForExt
-import com.zarz.mornye.NativeFinalizationPolicy.applyQualityVariantFilenameLabel
-import com.zarz.mornye.NativeFinalizationPolicy.removeQualityVariantStagingLabel
+import com.zarz.morphie.SafDownloadHandler.mimeTypeForExt
+import com.zarz.morphie.NativeFinalizationPolicy.applyQualityVariantFilenameLabel
+import com.zarz.morphie.NativeFinalizationPolicy.removeQualityVariantStagingLabel
 import org.json.JSONObject
 import java.io.File
 

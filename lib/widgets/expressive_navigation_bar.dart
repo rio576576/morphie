@@ -5,12 +5,12 @@ import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/rendering.dart' show BoxHitTestResult, RenderProxyBox;
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/navigation_pill.dart';
-import 'package:mornye/widgets/page_ground.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/navigation_pill.dart';
+import 'package:morphie/widgets/page_ground.dart';
 
 /// The fill of the phone's floating chrome: `surfaceContainerHigh`, frosted
 /// over a blur of the page, opaque without the blur.
@@ -195,7 +195,7 @@ class FloatingChromeFrame extends InheritedWidget {
   final double end;
 
   /// The widest the shapes grow, side margins included, centred in the
-  /// pane; null where they span it, as on a phone or in the Mornye style.
+  /// pane; null where they span it, as on a phone or in the morphie style.
   final double? maxWidth;
 
   static FloatingChromeFrame? maybeOf(BuildContext context) =>

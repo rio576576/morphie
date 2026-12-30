@@ -2,14 +2,14 @@ import 'dart:math' show max;
 
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_part_scope.dart';
-import 'package:mornye/widgets/settings_percent_slider.dart';
-import 'package:mornye/widgets/settings_previews.dart' show SettingsDrawing;
-import 'package:mornye/widgets/transition_tap_guard.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/settings_choice_item.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_part_scope.dart';
+import 'package:morphie/widgets/settings_percent_slider.dart';
+import 'package:morphie/widgets/settings_previews.dart' show SettingsDrawing;
+import 'package:morphie/widgets/transition_tap_guard.dart';
 
 /// The row a Settings search result is looking for on this page, or null
 /// when the page was not opened from search.
@@ -420,7 +420,7 @@ class SettingsMovingRows extends StatelessWidget {
   Widget build(BuildContext context) {
     // A hand-built form or a plain layout never shows the transitions.
     // Skip the row diff, keys and tickers altogether in that case.
-    if (!(context.isMornye || materialRefreshedLayout(context)) ||
+    if (!(context.ismorphie || materialRefreshedLayout(context)) ||
         rows.any((row) => row is SizedBox || row is Divider)) {
       return builder(context, rows);
     }

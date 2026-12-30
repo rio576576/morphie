@@ -4,12 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/expressive_seek_track.dart';
-import 'package:mornye/widgets/mornye_playback_time.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/expressive_seek_track.dart';
+import 'package:morphie/widgets/morphie_playback_time.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
 
 const _vsync = Duration(microseconds: 8333);
 
@@ -81,7 +81,7 @@ void main() {
   testWidgets('Linux CPU rendering keeps bars, wave and digits still', (
     tester,
   ) async {
-    const channel = MethodChannel('com.zarz.mornye/window');
+    const channel = MethodChannel('com.zarz.morphie/window');
     final messenger = tester.binding.defaultBinaryMessenger;
     debugDesktopPlatformOverride = true;
     addTearDown(() {
@@ -107,7 +107,7 @@ void main() {
         child: Column(
           children: [
             NowPlayingIndicator(playing: playing),
-            MornyePlaybackTime(seconds: seconds, style: null),
+            morphiePlaybackTime(seconds: seconds, style: null),
             ExpressiveSeekTrack(
               playing: playing,
               child: Slider(value: 0.5, onChanged: (value) => seek = value),

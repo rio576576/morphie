@@ -2,13 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/m3u_playlist_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/m3u_playlist_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:path/path.dart' as p;
 
 final _log = AppLogger('FolderPlaylists');

@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/controllers/queue_library_refresh_policy.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/widgets/pinned_section_sliver_list.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/controllers/queue_library_refresh_policy.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/widgets/pinned_section_sliver_list.dart';
 
 void main() {
   const empty = QueueLibraryCounts(

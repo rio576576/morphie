@@ -1,6 +1,6 @@
-import 'package:mornye/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
 
-export 'package:mornye/models/selection_action_id.dart';
+export 'package:morphie/models/selection_action_id.dart';
 
 /// The bar's buttons before an order could be chosen, most used first. It
 /// keeps those of them that apply and nothing else.

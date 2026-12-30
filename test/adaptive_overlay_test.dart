@@ -3,24 +3,24 @@ import 'package:material_3_expressive/material_3_expressive.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/download_settings_page.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/material_symbols.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_announcement_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/update_dialog.dart';
-import 'package:mornye/widgets/update_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/download_settings_page.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/services/update_checker.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/material_symbols.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_announcement_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/update_dialog.dart';
+import 'package:morphie/widgets/update_sheet.dart';
 
 import 'support/reduced_motion.dart';
 import 'support/tooltip_finder.dart';
@@ -40,12 +40,12 @@ class _ChoiceSettings extends SettingsNotifier {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final brightness in Brightness.values) {
-      final theme = mornye
-          ? MornyeTheme.build(brightness)
+      final theme = morphie
+          ? morphieTheme.build(brightness)
           : ThemeData(brightness: brightness);
-      final variant = 'Mornye: $mornye, $brightness';
+      final variant = 'morphie: $morphie, $brightness';
 
       testWidgets('choice rows preserve adaptive appearance ($variant)', (
         tester,
@@ -104,8 +104,8 @@ void main() {
                 .toList();
             // Material keeps the check's place in every choice row, hidden
             // where it is not chosen, so a pick can ease it across.
-            expect(choiceIcons.length, selected || !mornye ? 2 : 1);
-            if (!mornye && !selected) {
+            expect(choiceIcons.length, selected || !morphie ? 2 : 1);
+            if (!morphie && !selected) {
               final mark = tester.widget<AnimatedOpacity>(
                 find.descendant(
                   of: row('Choice'),
@@ -126,7 +126,7 @@ void main() {
               tester.getSemantics(find.text('Choice $selected')),
               isSemantics(isSelected: selected, hasTapAction: true),
             );
-            if (mornye) {
+            if (morphie) {
               expect(
                 tester.getSemantics(find.text('Choice $selected')),
                 isSemantics(isInMutuallyExclusiveGroup: true),
@@ -152,7 +152,7 @@ void main() {
           final pageTheme = theme.copyWith(
             colorScheme: theme.colorScheme.copyWith(primary: Colors.green),
           );
-          final phone = !mornye;
+          final phone = !morphie;
           await tester.pumpWidget(
             ProviderScope(
               overrides: [settingsProvider.overrideWith(_ChoiceSettings.new)],
@@ -160,7 +160,7 @@ void main() {
                 theme,
                 Theme(
                   data: pageTheme,
-                  child: const MornyeSettingsTheme(
+                  child: const morphieSettingsTheme(
                     child: DownloadSettingsPage(),
                   ),
                 ),
@@ -171,8 +171,8 @@ void main() {
           final container = ProviderScope.containerOf(
             tester.element(find.byType(DownloadSettingsPage)),
           );
-          final check = mornye
-              ? mornyeIconFor(Icons.check)
+          final check = morphie
+              ? morphieIconFor(Icons.check)
               : materialSymbolFor(Icons.check)!.icon;
           for (final (picker, initial, next) in [
             ('Output format', 'MP3', 'Opus'),
@@ -232,7 +232,7 @@ void main() {
               expect(shown, hasLength(1));
             }
             expect(tester.widget<Icon>(checkmark).color, Colors.green);
-            expect(tester.getSize(checkmark), Size.square(mornye ? 20 : 24));
+            expect(tester.getSize(checkmark), Size.square(morphie ? 20 : 24));
             await tester.tap(option(next));
             await tester.pumpAndSettle();
             expect(find.byType(AppBottomSheet), findsNothing);
@@ -535,10 +535,10 @@ void main() {
         await tester.tap(find.text('Open'));
         await tester.pumpAndSettle();
         expect(
-          find.byType(MornyeGlassPanel),
-          mornye ? findsOneWidget : findsNothing,
+          find.byType(morphieGlassPanel),
+          morphie ? findsOneWidget : findsNothing,
         );
-        expect(find.byType(M3EChip), mornye ? findsNothing : findsOneWidget);
+        expect(find.byType(M3EChip), morphie ? findsNothing : findsOneWidget);
         await tester.tap(find.text('Unavailable'));
         expect(disabledTaps, 0);
         await tester.tap(find.text('Downloaded tracks'));
@@ -595,8 +595,8 @@ void main() {
         await tester.pumpAndSettle();
         expect(nestedNavigator.currentState!.canPop(), isTrue);
         expect(
-          find.byType(MornyeGlassPanel),
-          mornye ? findsOneWidget : findsNothing,
+          find.byType(morphieGlassPanel),
+          morphie ? findsOneWidget : findsNothing,
         );
         expect(
           Theme.of(tester.element(find.text('Import playlist'))).brightness,
@@ -617,7 +617,7 @@ void main() {
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
-        if (!mornye) reduceMotion(tester);
+        if (!morphie) reduceMotion(tester);
         await tester.pumpWidget(
           _app(
             theme,
@@ -649,21 +649,21 @@ void main() {
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
         expect(
-          find.byType(mornye ? UpdateDialog : UpdateSheet),
+          find.byType(morphie ? UpdateDialog : UpdateSheet),
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);
       });
     }
 
-    testWidgets('announcement keeps explicit dismissal (Mornye: $mornye)', (
+    testWidgets('announcement keeps explicit dismissal (morphie: $morphie)', (
       tester,
     ) async {
-      if (!mornye) reduceMotion(tester);
+      if (!morphie) reduceMotion(tester);
       var dismissals = 0;
       await tester.pumpWidget(
         _app(
-          mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
           Builder(
             builder: (context) => Scaffold(
               body: TextButton(
@@ -693,7 +693,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Service notice'), findsOneWidget);
       expect(dismissals, 0);
-      await tester.tap(mornye ? findByTooltip('Close') : find.text('Got it'));
+      await tester.tap(morphie ? findByTooltip('Close') : find.text('Got it'));
       await tester.pumpAndSettle();
       expect(find.text('Service notice'), findsNothing);
       expect(dismissals, 1);

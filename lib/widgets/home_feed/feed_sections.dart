@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/home_feed/feed_host.dart';
-import 'package:mornye/widgets/home_feed/feed_moods.dart';
-import 'package:mornye/widgets/home_feed/feed_opening.dart';
-import 'package:mornye/widgets/home_feed/feed_picks.dart';
-import 'package:mornye/widgets/home_feed/feed_plan.dart';
-import 'package:mornye/widgets/home_feed/feed_shelves.dart';
-import 'package:mornye/widgets/home_feed/feed_songs.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/home_feed/feed_host.dart';
+import 'package:morphie/widgets/home_feed/feed_moods.dart';
+import 'package:morphie/widgets/home_feed/feed_opening.dart';
+import 'package:morphie/widgets/home_feed/feed_picks.dart';
+import 'package:morphie/widgets/home_feed/feed_plan.dart';
+import 'package:morphie/widgets/home_feed/feed_shelves.dart';
+import 'package:morphie/widgets/home_feed/feed_songs.dart';
 
 /// Space over a section's heading, and between it and its section.
 const double feedSectionGap = 32;

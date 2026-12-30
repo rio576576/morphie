@@ -289,7 +289,7 @@ extension _HomeTabExploreUI on _HomeTabState {
               padding: EdgeInsets.symmetric(
                 horizontal: plain ? _plainShelfGap / 2 : 6,
               ),
-              child: MornyeZoomSource(
+              child: morphieZoomSource(
                 radius: 10,
                 child: Column(
                   crossAxisAlignment: isArtist
@@ -384,7 +384,7 @@ extension _HomeTabExploreUI on _HomeTabState {
         ),
       ),
     );
-    if (!isDesktopPlatform || context.isMornye) return tile;
+    if (!isDesktopPlatform || context.ismorphie) return tile;
     return DesktopContextMenuRegion(
       onContextMenu: (position) => _showExploreItemMenu(
         item,
@@ -606,7 +606,7 @@ extension _HomeTabExploreUI on _HomeTabState {
             if (item.artists.trim().isNotEmpty)
               ContextMenuAction(
                 icon: Icons.person_outline_rounded,
-                label: l10n.mornyeGoToArtist,
+                label: l10n.morphieGoToArtist,
                 kind: MenuKind.artist,
                 short: item.artists,
                 value: l10n.trackArtist,
@@ -667,28 +667,28 @@ extension _HomeTabExploreUI on _HomeTabState {
       );
       return;
     }
-    if (context.isMornye) {
+    if (context.ismorphie) {
       final box = itemContext.findRenderObject();
       final anchor = box is RenderBox && box.hasSize
           ? box.localToGlobal(Offset.zero) & box.size
           : null;
-      showMornyeContextMenu<void>(
+      showmorphieContextMenu<void>(
         context: itemContext,
         // Featured cards can exceed the menu helper's page-size heuristic.
         anchor: anchor,
-        builder: (menuContext) => MornyeContextMenu(
+        builder: (menuContext) => morphieContextMenu(
           groups: [
             [
-              MornyeMenuAction(
-                icon: mornyeIconFor(Icons.download),
+              morphieMenuAction(
+                icon: morphieIconFor(Icons.download),
                 label: menuContext.l10n.downloadTitle,
                 onPressed: () {
                   Navigator.pop(menuContext);
                   _handleExploreTrackPrimaryAction(item);
                 },
               ),
-              MornyeMenuAction(
-                icon: mornyeIconFor(Icons.album),
+              morphieMenuAction(
+                icon: morphieIconFor(Icons.album),
                 label: menuContext.l10n.homeGoToAlbum,
                 onPressed: () {
                   Navigator.pop(menuContext);
@@ -765,7 +765,7 @@ extension _HomeTabExploreUI on _HomeTabState {
               ),
             ),
             // Material sheets separate the header by space alone.
-            if (context.isMornye) const Divider(height: 1),
+            if (context.ismorphie) const Divider(height: 1),
             AppSheetOptions(
               children: [
                 ListTile(
@@ -870,7 +870,7 @@ extension _HomeTabExploreUI on _HomeTabState {
           if (!failed) {
             return const SliverToBoxAdapter(child: SizedBox.shrink());
           }
-          if (searchMornyeDesktop(context)) {
+          if (searchmorphieDesktop(context)) {
             return SliverPadding(
               padding: const EdgeInsets.only(top: 48, bottom: 12),
               sliver: SliverToBoxAdapter(

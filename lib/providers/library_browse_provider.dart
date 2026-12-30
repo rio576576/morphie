@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/library_artist_grouping.dart';
-import 'package:mornye/models/library_source.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/album_completeness.dart';
-import 'package:mornye/services/library_database.dart';
+import 'package:morphie/models/library_artist_grouping.dart';
+import 'package:morphie/models/library_source.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/album_completeness.dart';
+import 'package:morphie/services/library_database.dart';
 
 /// [source] is the part of the Library listed, a [LibrarySource] value.
 typedef LibraryBrowseRequest = ({

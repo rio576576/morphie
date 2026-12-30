@@ -3,27 +3,27 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/album_gap_fill_provider.dart';
-import 'package:mornye/providers/album_track_sort_provider.dart';
-import 'package:mornye/providers/collection_suggestions_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/services/album_gap_fill.dart';
-import 'package:mornye/services/collection_suggestions.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_track_tile.dart';
-import 'package:mornye/widgets/cover_viewer.dart';
-import 'package:mornye/widgets/disc_separator_chip.dart';
-import 'package:mornye/widgets/local_library_artwork_builder.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/album_gap_fill_provider.dart';
+import 'package:morphie/providers/album_track_sort_provider.dart';
+import 'package:morphie/providers/collection_suggestions_provider.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/screens/downloaded_album_screen.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/services/album_gap_fill.dart';
+import 'package:morphie/services/collection_suggestions.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/album_track_tile.dart';
+import 'package:morphie/widgets/cover_viewer.dart';
+import 'package:morphie/widgets/disc_separator_chip.dart';
+import 'package:morphie/widgets/local_library_artwork_builder.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Song extends LocalLibraryItem {
@@ -62,10 +62,10 @@ class _Player extends MusicPlayerController {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final downloaded in [false, true]) {
       testWidgets('long album builds discs and related songs near the viewport '
-          '(downloaded=$downloaded, Mornye=$mornye)', (tester) async {
+          '(downloaded=$downloaded, morphie=$morphie)', (tester) async {
         SharedPreferences.setMockInitialValues({});
         tester.view.physicalSize = const Size(430, 900);
         tester.view.devicePixelRatio = 1;
@@ -110,8 +110,8 @@ void main() {
               }),
             ],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,

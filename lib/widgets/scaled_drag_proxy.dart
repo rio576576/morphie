@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/widgets/reorder_lift.dart';
+import 'package:morphie/widgets/reorder_lift.dart';
 
 /// Keeps a reorderable list's dragged row under the finger while the
 /// interface is scaled. Flutter places that row by screen positions, which

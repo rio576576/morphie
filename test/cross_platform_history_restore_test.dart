@@ -1,12 +1,12 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/backup_service.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/history_row_mapper.dart';
-import 'package:mornye/services/history_schema.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/library_schema.dart';
+import 'package:morphie/services/backup_service.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/history_row_mapper.dart';
+import 'package:morphie/services/history_schema.dart';
+import 'package:morphie/services/library_row_mapper.dart';
+import 'package:morphie/services/library_schema.dart';
 
 import 'support/sqlite_process_database.dart';
 

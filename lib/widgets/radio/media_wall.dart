@@ -2,25 +2,25 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show contextMenuOriginOf;
-import 'package:mornye/widgets/desktop/control_cursor.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/kept_builder.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart'
+import 'package:morphie/widgets/desktop/control_cursor.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/kept_builder.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart'
     show loadedFadeEnabled;
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/shelf_tile_ink.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
 
 /// A page of the Radio tab on a computer: what to show in a column at the
 /// start, and it in the rest of the pane. The column holds still while the
@@ -65,17 +65,17 @@ class MediaWallPane extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final inset = wideListInset(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final beside = constraints.maxWidth - 2 * inset >= _columnFrom;
         // The column's fills start left of the title, their text under it.
-        final start = inset + (mornye ? 24 : 16);
-        final top = mornye ? 10.0 : 4.0;
+        final start = inset + (morphie ? 24 : 16);
+        final top = morphie ? 10.0 : 4.0;
         final pane = EdgeInsetsDirectional.only(
           start: beside ? start + _columnWidth + _columnGap : start,
-          end: inset + (mornye ? 34 : 28),
+          end: inset + (morphie ? 34 : 28),
         );
         return CustomScrollView(
           key: PageStorageKey(storageId),
@@ -93,7 +93,7 @@ class MediaWallPane extends StatelessWidget {
                       width: _columnWidth,
                       child: AnimatedOpacity(
                         opacity: column.isEmpty ? 0 : 1,
-                        duration: mornye || !loadedFadeEnabled(context)
+                        duration: morphie || !loadedFadeEnabled(context)
                             ? Duration.zero
                             : AppMotion.effects(
                                 context,
@@ -200,7 +200,7 @@ class _MediaWallTileState extends State<MediaWallTile> {
     final radius = mediaWallRadius(context, large: large);
     final onMenu = widget.onMenu;
     final animate =
-        context.isMornye ||
+        context.ismorphie ||
         MaterialMotionScope.allows(context, MaterialMotionTier.mid);
     final fade = animate
         ? AppMotion.effectsFast(
@@ -575,7 +575,7 @@ class MediaLeadPill extends StatelessWidget {
     padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 14, 6),
     decoration: BoxDecoration(
       color: mediaMarkShade,
-      borderRadius: BorderRadius.circular(context.isMornye ? 6 : 17),
+      borderRadius: BorderRadius.circular(context.ismorphie ? 6 : 17),
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
@@ -612,27 +612,27 @@ class MediaPlayMark extends StatelessWidget {
   final bool playing;
   final bool loading;
 
-  static double sizeOf(BuildContext context) => context.isMornye ? 30 : 38;
+  static double sizeOf(BuildContext context) => context.ismorphie ? 30 : 38;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final size = sizeOf(context);
-    final foreground = mornye ? colors.onPrimary : colors.onPrimaryContainer;
+    final foreground = morphie ? colors.onPrimary : colors.onPrimaryContainer;
     return Container(
       width: size,
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: mornye ? colors.primary : colors.primaryContainer,
-        borderRadius: BorderRadius.circular(mornye ? size / 2 : 13),
+        color: morphie ? colors.primary : colors.primaryContainer,
+        borderRadius: BorderRadius.circular(morphie ? size / 2 : 13),
       ),
       child: loading
           ? AppLoadingIndicator(size: 20, color: foreground)
           : AppIcon.adaptive(
               playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-              size: mornye ? 14 : 22,
+              size: morphie ? 14 : 22,
               color: foreground,
             ),
     );
@@ -642,7 +642,7 @@ class MediaPlayMark extends StatelessWidget {
 /// The corners of a wall tile.
 BorderRadius mediaWallRadius(BuildContext context, {bool large = false}) =>
     BorderRadius.circular(
-      context.isMornye
+      context.ismorphie
           ? 8
           : large
           ? 36
@@ -700,20 +700,20 @@ class MediaColumnRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final style = theme.textTheme.labelLarge?.copyWith(
-      fontSize: mornye ? 13 : 14,
+      fontSize: morphie ? 13 : 14,
       fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-      color: selected && !mornye
+      color: selected && !morphie
           ? colors.onSecondaryContainer
-          : selected || mornye
+          : selected || morphie
           ? colors.onSurface
           : colors.onSurfaceVariant,
     );
     final text = Padding(
-      padding: EdgeInsets.symmetric(horizontal: mornye ? 10 : 16),
+      padding: EdgeInsets.symmetric(horizontal: morphie ? 10 : 16),
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: mornye ? 30 : 38),
+        constraints: BoxConstraints(minHeight: morphie ? 30 : 38),
         child: Row(
           spacing: 8,
           children: [
@@ -731,7 +731,7 @@ class MediaColumnRow extends StatelessWidget {
                 style: style?.copyWith(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
-                  color: selected && !mornye
+                  color: selected && !morphie
                       ? colors.onSecondaryContainer
                       : colors.onSurfaceVariant,
                 ),
@@ -742,9 +742,9 @@ class MediaColumnRow extends StatelessWidget {
     );
     return Semantics(
       selected: selected,
-      child: mornye
-          ? MornyeRowSurface(
-              fill: selected ? MornyeTheme.controlFill(context) : null,
+      child: morphie
+          ? morphieRowSurface(
+              fill: selected ? morphieTheme.controlFill(context) : null,
               onTap: onTap,
               child: text,
             )
@@ -760,9 +760,9 @@ class MediaColumnRow extends StatelessWidget {
   }
 }
 
-/// A row of the Mornye column: a quiet fill where chosen, as the sidebar's.
-class MornyeRowSurface extends StatelessWidget {
-  const MornyeRowSurface({
+/// A row of the morphie column: a quiet fill where chosen, as the sidebar's.
+class morphieRowSurface extends StatelessWidget {
+  const morphieRowSurface({
     super.key,
     required this.fill,
     required this.onTap,

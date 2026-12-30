@@ -2,10 +2,10 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/services/desktop_icon_progress.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/services/desktop_icon_progress.dart';
 
 DownloadItem _item(
   String id, [
@@ -48,7 +48,7 @@ class _Queue extends DownloadQueueNotifier {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/window');
+  const channel = MethodChannel('com.zarz.morphie/window');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   const downloading = DownloadStatus.downloading;

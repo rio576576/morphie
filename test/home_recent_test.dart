@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Download extends DownloadHistoryItem {

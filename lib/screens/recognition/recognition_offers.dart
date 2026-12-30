@@ -2,19 +2,19 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/music_recognition_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/recognition/recognition_flow.dart';
-import 'package:mornye/screens/recognition/recognition_song.dart';
-import 'package:mornye/services/music_recognition.dart';
-import 'package:mornye/services/music_recognition_library.dart';
-import 'package:mornye/widgets/expressive_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/music_recognition_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/recognition/recognition_flow.dart';
+import 'package:morphie/screens/recognition/recognition_song.dart';
+import 'package:morphie/services/music_recognition.dart';
+import 'package:morphie/services/music_recognition_library.dart';
+import 'package:morphie/widgets/expressive_actions.dart';
 
-/// Whether a song that is not in Mornye can be searched for.
+/// Whether a song that is not in morphie can be searched for.
 final _searchesProvider = Provider.autoDispose<bool>(
   (ref) =>
       resolveSearchExtension(
@@ -287,6 +287,6 @@ mixin RecognitionOffers<T extends RecognitionFlow> on ConsumerState<T> {
     );
   }
 
-  /// Whether a song that is not in Mornye can be searched for.
+  /// Whether a song that is not in morphie can be searched for.
   bool get searches => ref.read(_searchesProvider);
 }

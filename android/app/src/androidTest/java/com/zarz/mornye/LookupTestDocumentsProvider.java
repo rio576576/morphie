@@ -1,4 +1,4 @@
-package com.zarz.mornye;
+package com.zarz.morphie;
 
 import android.content.Intent;
 import android.database.Cursor;
@@ -94,7 +94,7 @@ public final class LookupTestDocumentsProvider extends DocumentsProvider {
                 try {
                     getContext().grantUriPermission(
                         extras.getString("targetPackage"),
-                        DocumentsContract.buildTreeDocumentUri("com.mornye.test.documents.lookup", "root"),
+                        DocumentsContract.buildTreeDocumentUri("com.morphie.test.documents.lookup", "root"),
                         Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION |
                             Intent.FLAG_GRANT_PREFIX_URI_PERMISSION |
                             (extras.getBoolean("persistable") ? Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION : 0)

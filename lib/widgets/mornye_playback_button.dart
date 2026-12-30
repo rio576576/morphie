@@ -5,8 +5,8 @@ import 'package:flutter/gestures.dart'
     show PointerDeviceKind, kPrimaryMouseButton, kTouchSlop;
 import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
 
 /// A press highlight is settled once it is within a hundredth of its end.
 const _pressTolerance = Tolerance(distance: 0.01, velocity: 0.5);
@@ -14,7 +14,7 @@ const _pressTolerance = Tolerance(distance: 0.01, velocity: 0.5);
 /// The capsule's dark disc darkens over 230 ms while held, as measured.
 const _discIn = Duration(milliseconds: 230);
 
-/// How long a [MornyePlaybackButton.pressDim] glyph stays grey from a press.
+/// How long a [morphiePlaybackButton.pressDim] glyph stays grey from a press.
 const _dimTime = Duration(milliseconds: 500);
 
 /// A swapped glyph grows back on this spring, fitted to the reference app.
@@ -30,9 +30,9 @@ const _replaceOut = Duration(milliseconds: 100);
 const _skipStretch = 0.079;
 const _skipStretchTime = Duration(milliseconds: 370);
 
-/// The press response and advancing skip glyphs used by Mornye's transport.
-class MornyePlaybackButton extends StatefulWidget {
-  const MornyePlaybackButton({
+/// The press response and advancing skip glyphs used by morphie's transport.
+class morphiePlaybackButton extends StatefulWidget {
+  const morphiePlaybackButton({
     super.key,
     required this.icon,
     required this.tooltip,
@@ -93,10 +93,10 @@ class MornyePlaybackButton extends StatefulWidget {
   final Duration? pressRelease;
 
   @override
-  State<MornyePlaybackButton> createState() => _MornyePlaybackButtonState();
+  State<morphiePlaybackButton> createState() => _morphiePlaybackButtonState();
 }
 
-class _MornyePlaybackButtonState extends State<MornyePlaybackButton>
+class _morphiePlaybackButtonState extends State<morphiePlaybackButton>
     with TickerProviderStateMixin {
   final _states = WidgetStatesController();
 
@@ -109,7 +109,7 @@ class _MornyePlaybackButtonState extends State<MornyePlaybackButton>
   /// One advance of the skip glyph, on the fast spring.
   late final _skip = AnimationController(
     vsync: this,
-    duration: MornyeMotion.fast.duration,
+    duration: morphieMotion.fast.duration,
   );
 
   /// A skip pressed during an advance runs one more once it ends, so the
@@ -171,7 +171,7 @@ class _MornyePlaybackButtonState extends State<MornyePlaybackButton>
     }
     _press.animateWith(
       SpringSimulation(
-        MornyeMotion.effectsFastSpring,
+        morphieMotion.effectsFastSpring,
         _press.value,
         1,
         0,
@@ -201,7 +201,7 @@ class _MornyePlaybackButtonState extends State<MornyePlaybackButton>
     }
     _press.animateBackWith(
       SpringSimulation(
-        MornyeMotion.effectsSpring,
+        morphieMotion.effectsSpring,
         _press.value,
         0,
         0,
@@ -292,7 +292,7 @@ class _MornyePlaybackButtonState extends State<MornyePlaybackButton>
                 ? Transform.translate(offset: widget.glyphOffset, child: icon)
                 : icon,
           );
-    final crossfade = MornyeMotion.effects;
+    final crossfade = morphieMotion.effects;
     final glyph = SizedBox.square(
       dimension: widget.iconSize,
       child: !widget.animateSwap
@@ -346,7 +346,7 @@ class _MornyePlaybackButtonState extends State<MornyePlaybackButton>
     animation: _skip,
     builder: (context, _) {
       if (!_skip.isAnimating || reduceMotion) return Icon(widget.icon);
-      final progress = MornyeMotion.fast.curve.transform(_skip.value);
+      final progress = morphieMotion.fast.curve.transform(_skip.value);
       final size = widget.iconSize;
       Widget triangle(double position, double scale) => Positioned(
         left: size * (position - 0.26),
@@ -384,9 +384,9 @@ class _MornyePlaybackButtonState extends State<MornyePlaybackButton>
     // Motion keeps.
     final scale = reduceMotion
         ? const AppMotionSpec(Duration.zero, Curves.linear)
-        : MornyeMotion.fast;
-    final dim = MornyeMotion.effectsFast;
-    final crossfade = MornyeMotion.effects;
+        : morphieMotion.fast;
+    final dim = morphieMotion.effectsFast;
+    final crossfade = morphieMotion.effects;
     final enabled = widget.onPressed != null && !widget.loading;
     final button = IconButton(
       statesController: _states,
@@ -518,7 +518,7 @@ class _MornyePlaybackButtonState extends State<MornyePlaybackButton>
                 child: Transform.translate(
                   offset: widget.pressOffset,
                   child: SizedBox.square(
-                    key: const ValueKey('mornye-playback-press-disc'),
+                    key: const ValueKey('morphie-playback-press-disc'),
                     dimension: diameter,
                     child: DecoratedBox(
                       decoration: BoxDecoration(

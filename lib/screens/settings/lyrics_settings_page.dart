@@ -1,35 +1,35 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/lyrics_output_offset_provider.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/screens/settings/lyrics_ai_translation_page.dart';
-import 'package:mornye/screens/settings/lyrics_provider_priority_page.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_provider_names.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/lyrics_options_button.dart';
-import 'package:mornye/widgets/lyrics_size_setting.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
-import 'package:mornye/widgets/slider_hold.dart' show SliderHoldScope;
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/lyrics_output_offset_provider.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/screens/settings/lyrics_ai_translation_page.dart';
+import 'package:morphie/screens/settings/lyrics_provider_priority_page.dart';
+import 'package:morphie/services/lyrics_ai_client.dart';
+import 'package:morphie/widgets/settings_choice_item.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyrics_provider_names.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/lyrics_options_button.dart';
+import 'package:morphie/widgets/lyrics_size_setting.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
+import 'package:morphie/widgets/slider_hold.dart' show SliderHoldScope;
+import 'package:morphie/widgets/slider_value_header.dart';
 
 /// A part of the lyrics settings that Material shows by itself.
 enum LyricsSettingsSection { reading, language, sources }
@@ -55,7 +55,7 @@ LyricsSettingsSection lyricsSectionFor(AppLocalizations l10n, String label) {
 class LyricsSettingsPage extends ConsumerStatefulWidget {
   const LyricsSettingsPage({super.key, this.section});
 
-  /// The part Material shows; null shows the view. Mornye and a TV keep
+  /// The part Material shows; null shows the view. morphie and a TV keep
   /// every part on one page.
   final LyricsSettingsSection? section;
 
@@ -96,7 +96,7 @@ class _LyricsSettingsPageState extends ConsumerState<LyricsSettingsPage> {
   bool get _phone => materialRefreshedLayout(context);
 
   /// A row's description and its notes: Material takes the short
-  /// description and a line each, Mornye keeps paragraphs.
+  /// description and a line each, morphie keeps paragraphs.
   String _notes(String phone, String other, [List<String> notes = const []]) =>
       [_phone ? phone : other, ...notes].join(_phone ? '\n' : '\n\n');
 
@@ -129,7 +129,7 @@ class _LyricsSettingsPageState extends ConsumerState<LyricsSettingsPage> {
     );
   }
 
-  /// Every row on one page, as on a tablet, a computer and in Mornye.
+  /// Every row on one page, as on a tablet, a computer and in morphie.
   List<Widget> _allSlivers() => [
     ...settingsSectionSlivers(
       title: context.l10n.sectionLyrics,
@@ -143,7 +143,7 @@ class _LyricsSettingsPageState extends ConsumerState<LyricsSettingsPage> {
             child: const LyricsSizeSetting(),
           ),
           // Lyrics blur only where the player draws it.
-          if (context.isMornye && ref.watch(mornyeLiquidGlassProvider))
+          if (context.ismorphie && ref.watch(morphieLiquidGlassProvider))
             const LyricsBlurSetting(),
           _timingRow(),
           _keepScreenOnRow(),
@@ -152,7 +152,7 @@ class _LyricsSettingsPageState extends ConsumerState<LyricsSettingsPage> {
             _lockScreenPreference(context, ref, settings),
             _keepTitleRow(),
           ],
-          // iOS shows the line wherever Mornye is in the background.
+          // iOS shows the line wherever morphie is in the background.
           if (android) _notificationRow(),
           if (android || ios) _widgetRow(),
           // The line sits under the phone player's cover only.

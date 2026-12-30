@@ -5,10 +5,10 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:material_color_utilities/hct/hct.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 
 /// How a station's icon sits on its tile.
 @immutable

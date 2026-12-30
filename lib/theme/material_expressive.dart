@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/skip_autofocus.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/skip_autofocus.dart';
 
 /// Motion-heavy expressive controls use their static Material counterpart when
-/// the OS requests reduced motion. Mornye owns its own component system.
+/// the OS requests reduced motion. morphie owns its own component system.
 bool materialExpressiveEnabled(BuildContext context) =>
-    !context.isMornye && !MediaQuery.disableAnimationsOf(context);
+    !context.ismorphie && !MediaQuery.disableAnimationsOf(context);
 
 /// Supplies tokens to controls that still use material_3_expressive.
 /// Local artwork colors, dynamic colors, fonts and AMOLED surfaces stay intact.

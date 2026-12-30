@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/library_queue_store.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/library_schema.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/library_queue_store.dart';
+import 'package:morphie/services/library_row_mapper.dart';
+import 'package:morphie/services/library_schema.dart';
 
 import 'support/sqlite_process_database.dart';
 
@@ -422,7 +422,7 @@ void main() {
         sample_rate = CASE id WHEN 'h2' THEN 48000 ELSE 44100 END
     ''');
       await db.execute('''
-      UPDATE history_db.history SET service = 'Mornye Link',
+      UPDATE history_db.history SET service = 'morphie Link',
         origin_file_path = '/offline/file', spotify_id = 'origin'
       WHERE id = 'single'
     ''');

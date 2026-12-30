@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/home_feed/feed_art.dart';
-import 'package:mornye/widgets/home_feed/feed_host.dart';
-import 'package:mornye/widgets/home_feed/feed_shelves.dart';
-import 'package:mornye/widgets/home_feed/feed_tone.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/home_feed/feed_art.dart';
+import 'package:morphie/widgets/home_feed/feed_host.dart';
+import 'package:morphie/widgets/home_feed/feed_shelves.dart';
+import 'package:morphie/widgets/home_feed/feed_tone.dart';
 
 /// One band of a mosaic: a row of small tiles, or two rows around a large one.
 @immutable

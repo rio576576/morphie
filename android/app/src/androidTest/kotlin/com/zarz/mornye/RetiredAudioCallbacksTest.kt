@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.media.MediaPlayer
 import androidx.test.ext.junit.runners.AndroidJUnit4

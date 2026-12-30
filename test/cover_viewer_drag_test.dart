@@ -4,11 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart' show debugAndroidTvOverride;
-import 'package:mornye/widgets/cover_viewer.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart' show debugAndroidTvOverride;
+import 'package:morphie/widgets/cover_viewer.dart';
 
 const _cover = ValueKey('cover');
 const _app = Key('app');
@@ -36,7 +36,7 @@ List<Object?> _haptics(WidgetTester tester) {
 
 Future<void> _openViewer(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   bool still = false,
 }) async {
   SharedPreferences.setMockInitialValues({});
@@ -48,8 +48,8 @@ Future<void> _openViewer(
       child: RepaintBoundary(
         key: _app,
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context).copyWith(disableAnimations: still),
@@ -230,8 +230,8 @@ void main() {
     expect(played, hasLength(1));
   });
 
-  for (final (name, mornye, tv) in [
-    ('Mornye', true, false),
+  for (final (name, morphie, tv) in [
+    ('morphie', true, false),
     ('TV', false, true),
   ]) {
     testWidgets('$name keeps square corners and ticks on the release', (
@@ -239,7 +239,7 @@ void main() {
     ) async {
       debugAndroidTvOverride = tv;
       final played = _haptics(tester);
-      await _openViewer(tester, mornye: mornye);
+      await _openViewer(tester, morphie: morphie);
       final gesture = await _grab(tester);
       await _dragOn(tester, gesture, _noReturn * 1.2);
       expect(await _cornerCut(tester), 0);

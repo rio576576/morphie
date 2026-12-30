@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
 
 /// One inline surface, matching the metadata groups and dialog controls.
 class AppContentCard extends StatelessWidget {
@@ -18,7 +18,7 @@ class AppContentCard extends StatelessWidget {
     this.margin,
     this.onTap,
     this.onLongPress,
-    this.mornyeSurface = true,
+    this.morphieSurface = true,
     this.expressiveSurface = true,
   });
 
@@ -29,16 +29,16 @@ class AppContentCard extends StatelessWidget {
   final Clip clipBehavior;
   final bool preserveColor;
 
-  /// Outer margin; Material defaults to its card theme, Mornye to zero.
+  /// Outer margin; Material defaults to its card theme, morphie to zero.
   final EdgeInsetsGeometry? margin;
 
   /// Makes the whole card pressable, with the expressive press feedback.
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 
-  /// False keeps a plain [Card] under Mornye for surfaces that carry their
-  /// own tinted color (errors, notices) rather than the Mornye control fill.
-  final bool mornyeSurface;
+  /// False keeps a plain [Card] under morphie for surfaces that carry their
+  /// own tinted color (errors, notices) rather than the morphie control fill.
+  final bool morphieSurface;
 
   /// False uses a lightweight surface with lazy color fading for high-volume
   /// track rows instead of per-row M3ECard wrappers and tickers.
@@ -46,8 +46,8 @@ class AppContentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!context.isMornye || !mornyeSurface) {
-      if (!context.isMornye &&
+    if (!context.ismorphie || !morphieSurface) {
+      if (!context.ismorphie &&
           materialExpressiveEnabled(context) &&
           (shape == null || shape is RoundedRectangleBorder)) {
         final radius = shape is RoundedRectangleBorder
@@ -138,11 +138,11 @@ class AppContentCard extends StatelessWidget {
     final content = DividerTheme(
       data: DividerTheme.of(
         context,
-      ).copyWith(color: MornyeTheme.metadataDividerColor(context)),
+      ).copyWith(color: morphieTheme.metadataDividerColor(context)),
       child: child,
     );
     final surface = Material(
-      color: preserveColor ? color : MornyeTheme.controlFill(context),
+      color: preserveColor ? color : morphieTheme.controlFill(context),
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: onTap != null || onLongPress != null

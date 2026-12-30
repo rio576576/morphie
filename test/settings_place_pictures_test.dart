@@ -3,13 +3,13 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/playback_output.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_canvas.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_type.dart';
-import 'package:mornye/screens/settings/places/pictures/place_pictures.dart';
-import 'package:mornye/screens/settings/places/place_motion.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
+import 'package:morphie/models/playback_output.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_canvas.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_type.dart';
+import 'package:morphie/screens/settings/places/pictures/place_pictures.dart';
+import 'package:morphie/screens/settings/places/place_motion.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
 
 PictureLook _look({
   Brightness brightness = Brightness.dark,
@@ -381,7 +381,7 @@ void main() {
   testWidgets('covers and moving words wait for a surface to rasterize', (
     tester,
   ) async {
-    const surface = MethodChannel('com.zarz.mornye/surface');
+    const surface = MethodChannel('com.zarz.morphie/surface');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(surface, (_) async => false);
     addTearDown(() {

@@ -2,18 +2,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/album_gap_fill_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/album_gap_fill.dart';
-import 'package:mornye/widgets/album_gap_fill_sheet.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/song_share_sheet.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/album_gap_fill_provider.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/album_gap_fill.dart';
+import 'package:morphie/widgets/album_gap_fill_sheet.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/song_share_sheet.dart';
+import 'package:morphie/widgets/track_detail_actions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -278,7 +278,7 @@ void main() {
   for (final form in MenuForm.values) {
     testWidgets('Back from the links leads to the ways to share '
         '(${form.name})', (tester) async {
-      const backend = MethodChannel('com.zarz.mornye/backend');
+      const backend = MethodChannel('com.zarz.morphie/backend');
       final messenger = tester.binding.defaultBinaryMessenger
         ..setMockMethodCallHandler(backend, (_) async => '[]');
       addTearDown(() => messenger.setMockMethodCallHandler(backend, null));

@@ -1,5 +1,5 @@
-import 'package:mornye/models/library_artist_grouping.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:morphie/models/library_artist_grouping.dart';
+import 'package:morphie/utils/artist_utils.dart';
 import 'package:unorm_dart/unorm_dart.dart' as unicode;
 
 final _spaces = RegExp(r'[\s\u0085]+');

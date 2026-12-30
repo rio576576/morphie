@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show kPrimaryButton;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/material_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/material_motion.dart';
 
 /// A row of header actions laid out as a Material 3 Expressive button group.
 ///

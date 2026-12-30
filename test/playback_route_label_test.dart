@@ -4,10 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/playback_route_label.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/services/cast_output.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/playback_route_label.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -34,10 +34,10 @@ void main() {
     messenger.setMockMethodCallHandler(castChannel, null);
   });
 
-  Widget host({bool mornye = false}) => ProviderScope(
+  Widget host({bool morphie = false}) => ProviderScope(
     overrides: [wirelessOutputNameProvider.overrideWith((ref) => names.stream)],
     child: MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+      theme: morphie ? morphieTheme.build(Brightness.light) : null,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
@@ -85,8 +85,8 @@ void main() {
     expect(find.byKey(const ValueKey('playback-route')), findsNothing);
   });
 
-  testWidgets('a Mornye label swaps at once', (tester) async {
-    await tester.pumpWidget(host(mornye: true));
+  testWidgets('a morphie label swaps at once', (tester) async {
+    await tester.pumpWidget(host(morphie: true));
     await tester.pump();
     names.add('Kitchen speaker');
     await tester.pump();

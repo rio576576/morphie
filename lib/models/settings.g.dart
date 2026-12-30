@@ -349,7 +349,7 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => AppSettings(
       (json['lyricsProviders'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList() ??
-      const ['apple_music', 'lrcred', 'mornye_lyrics', 'lyricsplus', 'lrclib'],
+      const ['apple_music', 'lrcred', 'morphie_lyrics', 'lyricsplus', 'lrclib'],
   lyricsPreferBestTiming: json['lyricsPreferBestTiming'] as bool? ?? true,
   lyricsMultiPersonWordByWord:
       json['lyricsMultiPersonWordByWord'] as bool? ?? true,

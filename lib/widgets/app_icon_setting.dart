@@ -3,18 +3,18 @@ import 'dart:async' show unawaited;
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/app_icon_variant.dart';
-import 'package:mornye/providers/app_icon_provider.dart';
-import 'package:mornye/services/app_icon_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/expressive_pressable.dart' show PhonePressGive;
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/app_icon_variant.dart';
+import 'package:morphie/providers/app_icon_provider.dart';
+import 'package:morphie/services/app_icon_service.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/expressive_pressable.dart' show PhonePressGive;
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
 
 /// The Appearance group "App icon": the launcher icons and "Match the app
 /// color". Hidden where the icon cannot change: computers, TVs, Android 7.
@@ -30,7 +30,7 @@ class AppIconSetting extends ConsumerWidget {
     final l10n = context.l10n;
     final settings = ref.watch(appIconProvider);
     final notifier = ref.read(appIconProvider.notifier);
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final matchSwitch = SettingsSwitchItem(
       key: const ValueKey('app-icon-match-color'),
       icon: Icons.color_lens_outlined,
@@ -38,10 +38,10 @@ class AppIconSetting extends ConsumerWidget {
       subtitle: l10n.appIconMatchColorSubtitle,
       value: settings.matchAppColor,
       onChanged: notifier.setMatchAppColor,
-      showDivider: !mornye,
+      showDivider: !morphie,
     );
     final choices = Padding(
-      padding: mornye
+      padding: morphie
           ? settingsRowPadding(context, const EdgeInsets.all(16))
           : const EdgeInsets.all(16),
       child: Column(
@@ -78,7 +78,7 @@ class AppIconSetting extends ConsumerWidget {
       children: [
         SettingsSectionHeader(title: l10n.appIconTitle),
         // Each style lays the group out as its own Color group does.
-        if (mornye)
+        if (morphie)
           SettingsGroup(children: [choices, matchSwitch])
         else
           SettingsRevealGroup(children: [matchSwitch, choices]),
@@ -88,7 +88,7 @@ class AppIconSetting extends ConsumerWidget {
 }
 
 /// The icon tiles, the chosen one marked. Material sets them in a scrolling
-/// row like the color swatches, Mornye in a grid that fits the group.
+/// row like the color swatches, morphie in a grid that fits the group.
 class AppIconChoices extends StatelessWidget {
   const AppIconChoices({
     super.key,
@@ -132,7 +132,7 @@ class AppIconChoices extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
@@ -197,7 +197,7 @@ class AppIconTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final scheme = Theme.of(context).colorScheme;
     // The mark's height in the launcher's view of the icon: 59 percent on
     // Android, 55 on iOS (the asset adds two percent of padding).
@@ -212,7 +212,7 @@ class AppIconTile extends StatelessWidget {
     final side = white && scheme.brightness == Brightness.light
         ? BorderSide(color: scheme.outlineVariant)
         : BorderSide.none;
-    final shape = mornye
+    final shape = morphie
         ? RoundedSuperellipseBorder(
             borderRadius: BorderRadius.circular(size * 0.225),
             side: side,
@@ -229,8 +229,8 @@ class AppIconTile extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          splashColor: mornye ? Colors.transparent : null,
-          highlightColor: mornye ? Colors.transparent : null,
+          splashColor: morphie ? Colors.transparent : null,
+          highlightColor: morphie ? Colors.transparent : null,
           child: SizedBox.square(
             dimension: size,
             child: icon == AppIconVariant.holiday
@@ -256,27 +256,27 @@ class AppIconTile extends StatelessWidget {
     );
     // A check on a white disc, as on the color swatches, in the corner so
     // the chosen icon stays in view; in the icon's own color, which reads
-    // in dark mode too. The white icon swaps the two. Mornye uses its check
+    // in dark mode too. The white icon swaps the two. morphie uses its check
     // circle.
     final badge = Container(
-      padding: EdgeInsets.all(mornye ? 1 : 3),
+      padding: EdgeInsets.all(morphie ? 1 : 3),
       decoration: BoxDecoration(
-        color: white && !mornye ? icon.mark : Colors.white,
+        color: white && !morphie ? icon.mark : Colors.white,
         shape: BoxShape.circle,
       ),
-      child: mornye
+      child: morphie
           ? AppIcon(Icons.check_circle, size: 18, color: scheme.primary)
           : AppIcon(Icons.check, size: 14, color: icon.background),
     );
     final grow = AppMotion.spatialFast(
       context,
       _still,
-      mornye: MornyeMotion.fast,
+      morphie: morphieMotion.fast,
     );
     final fade = AppMotion.effectsFast(
       context,
       _still,
-      mornye: MornyeMotion.effectsFast,
+      morphie: morphieMotion.effectsFast,
     );
     return Semantics(
       button: true,

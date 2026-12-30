@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.ActivityManager
 import android.app.KeyguardManager
@@ -114,7 +114,7 @@ internal class AppIconSwitcher(private val context: Context) {
 
 internal fun MainActivity.registerAppIconChannel(messenger: BinaryMessenger) {
     val switcher = AppIconSwitcher(applicationContext)
-    appIconChannel = MethodChannel(messenger, "com.zarz.mornye/app_icon").also { channel ->
+    appIconChannel = MethodChannel(messenger, "com.zarz.morphie/app_icon").also { channel ->
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
                 "state" -> result.success(appIconState(switcher))

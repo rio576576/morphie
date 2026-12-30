@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show immutable;
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_statistics.dart';
 import 'package:sqflite/sqflite.dart';
 
 /// A calendar day as a number, so days can be counted without time zones or

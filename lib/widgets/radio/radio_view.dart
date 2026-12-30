@@ -6,44 +6,44 @@ import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/screens/radio/radio_browse_screen.dart';
-import 'package:mornye/screens/radio/radio_station_list_screen.dart';
-import 'package:mornye/services/radio/radio_genres.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/browse_widgets.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/motion/fold_away.dart';
-import 'package:mornye/widgets/radio/radio_actions.dart';
-import 'package:mornye/widgets/radio/radio_add_station_sheet.dart';
-import 'package:mornye/widgets/radio/radio_common.dart';
-import 'package:mornye/widgets/radio/radio_country.dart';
-import 'package:mornye/widgets/radio/radio_paged_stations.dart';
-import 'package:mornye/widgets/radio/radio_services.dart';
-import 'package:mornye/widgets/radio/radio_station_cards.dart';
-import 'package:mornye/widgets/radio/radio_station_tile.dart';
-import 'package:mornye/widgets/radio/radio_tab_toolbar.dart';
-import 'package:mornye/widgets/radio/radio_tuner.dart';
-import 'package:mornye/widgets/radio/radio_wall.dart';
-import 'package:mornye/widgets/scaled_drag_proxy.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/screens/radio/radio_browse_screen.dart';
+import 'package:morphie/screens/radio/radio_station_list_screen.dart';
+import 'package:morphie/services/radio/radio_genres.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/browse_widgets.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/motion/fold_away.dart';
+import 'package:morphie/widgets/radio/radio_actions.dart';
+import 'package:morphie/widgets/radio/radio_add_station_sheet.dart';
+import 'package:morphie/widgets/radio/radio_common.dart';
+import 'package:morphie/widgets/radio/radio_country.dart';
+import 'package:morphie/widgets/radio/radio_paged_stations.dart';
+import 'package:morphie/widgets/radio/radio_services.dart';
+import 'package:morphie/widgets/radio/radio_station_cards.dart';
+import 'package:morphie/widgets/radio/radio_station_tile.dart';
+import 'package:morphie/widgets/radio/radio_tab_toolbar.dart';
+import 'package:morphie/widgets/radio/radio_tuner.dart';
+import 'package:morphie/widgets/radio/radio_wall.dart';
+import 'package:morphie/widgets/scaled_drag_proxy.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 /// Live radio. Phones and tablets lead with a tuner: one large station
 /// logo over a dial, then the listener's stations, the ones played lately
@@ -200,7 +200,7 @@ class _RadioViewState extends ConsumerState<RadioView> {
     final wall = isDesktopPlatform && !editing;
     final tuner = !isDesktopPlatform && !isAndroidTv;
     // A Material phone's tools: the search opens its field in the page.
-    final phoneTools = !tuner || context.isMornye || editing
+    final phoneTools = !tuner || context.ismorphie || editing
         ? null
         : [
             RadioTabSearchButton(
@@ -219,7 +219,7 @@ class _RadioViewState extends ConsumerState<RadioView> {
       buttons: editing
           ? const []
           : phoneTools ??
-                (context.isMornye
+                (context.ismorphie
                     ? [
                         IconButton(
                           tooltip: l10n.radioAddStation,
@@ -349,7 +349,7 @@ class _RadioViewState extends ConsumerState<RadioView> {
     final l10n = context.l10n;
     final tokens = context.tokens;
     // A computer keeps the search a short field at the start of the row.
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     final field = _searchInput(context, compact: desktop);
     final Widget shown = desktop
         ? Align(
@@ -680,7 +680,7 @@ class _RadioViewState extends ConsumerState<RadioView> {
         : RadioStationQuery(countryCode: code, tag: tag);
     final top = ref.watch(radioSearchProvider(query));
     final stations = top.value;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final Widget body;
     if (stations != null && stations.isNotEmpty) {
       final list = List<RadioStation>.unmodifiable(stations);
@@ -716,9 +716,9 @@ class _RadioViewState extends ConsumerState<RadioView> {
       SliverToBoxAdapter(
         child: MediaSectionHeading(
           title: title,
-          // Mornye ends the heading's line with the country, as a pull-down;
+          // morphie ends the heading's line with the country, as a pull-down;
           // Material leads the chip row with it.
-          trailing: mornye ? _country : null,
+          trailing: morphie ? _country : null,
           // The arrow stands there while the list loads, too.
           onShowAll: stations?.isEmpty ?? top.hasError && !top.isLoading
               ? null
@@ -749,7 +749,7 @@ class _RadioViewState extends ConsumerState<RadioView> {
                 genres: own,
                 child: ChoiceChipRow(
                   inset: browseTileInset(context) + radioPageInset(context),
-                  leading: context.isMornye ? null : _country,
+                  leading: context.ismorphie ? null : _country,
                   labels: [
                     context.l10n.historyFilterAll,
                     for (final genre in genres) radioTagLabel(genre),
@@ -776,7 +776,7 @@ class _RadioViewState extends ConsumerState<RadioView> {
 
   Widget _countryButton(BuildContext context, WidgetRef ref, Widget? child) {
     final l10n = context.l10n;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final countryLabel = radioCountryLabel(context, ref);
     void choose() => unawaited(chooseRadioCountry(context, ref));
     return Semantics(
@@ -786,9 +786,9 @@ class _RadioViewState extends ConsumerState<RadioView> {
           ? RadioCountryPill(label: countryLabel, onPressed: choose)
           : ExpressiveButton(
               text: true,
-              // Mornye's sits after the heading, where a glyph would crowd
+              // morphie's sits after the heading, where a glyph would crowd
               // it.
-              icon: mornye ? null : const Icon(Icons.public),
+              icon: morphie ? null : const Icon(Icons.public),
               onPressed: choose,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -796,7 +796,7 @@ class _RadioViewState extends ConsumerState<RadioView> {
                   ConstrainedBox(
                     // The heading's line has a little more room than the
                     // chip row.
-                    constraints: BoxConstraints(maxWidth: mornye ? 136 : 112),
+                    constraints: BoxConstraints(maxWidth: morphie ? 136 : 112),
                     child: Text(
                       countryLabel,
                       maxLines: 1,
@@ -804,7 +804,7 @@ class _RadioViewState extends ConsumerState<RadioView> {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  if (mornye)
+                  if (morphie)
                     const Icon(CupertinoIcons.chevron_up_chevron_down, size: 14)
                   else
                     const AppIcon.adaptive(Icons.expand_more, size: 18),
@@ -941,7 +941,7 @@ class _RadioViewState extends ConsumerState<RadioView> {
           return TrackCard(
             style: mediaRowStyle(context),
             dense: refreshed,
-            // Mornye shows the bare glyph in the accent, as its
+            // morphie shows the bare glyph in the accent, as its
             // Library rows do; Material sets it on a filled square,
             // neutral as a station's placeholder.
             leading: refreshed
@@ -961,7 +961,7 @@ class _RadioViewState extends ConsumerState<RadioView> {
                       ),
                     ),
                   )
-                : context.isMornye
+                : context.ismorphie
                 ? SizedBox.square(
                     dimension: tokens.coverCompact,
                     child: Center(
@@ -992,7 +992,7 @@ class _RadioViewState extends ConsumerState<RadioView> {
                 ? mediaRowCoverSize(context)
                 : tokens.coverCompact,
             title: entry.label,
-            trailing: context.isMornye
+            trailing: context.ismorphie
                 ? AppIcon.adaptive(
                     Icons.chevron_right,
                     size: 14,

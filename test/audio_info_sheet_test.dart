@@ -5,20 +5,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/services/audio_route_info.dart';
-import 'package:mornye/services/linux_audio_route.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/services/saf_siblings.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/audio_info_sheet.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/services/audio_route_info.dart';
+import 'package:morphie/services/linux_audio_route.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/services/saf_siblings.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/audio_info_sheet.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
 
-const _route = MethodChannel('com.zarz.mornye/audio_route');
+const _route = MethodChannel('com.zarz.morphie/audio_route');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -141,9 +141,9 @@ void main() {
     );
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'exclusive path and bit-perfect facts stay consistent (Mornye=$mornye)',
+      'exclusive path and bit-perfect facts stay consistent (morphie=$morphie)',
       (tester) async {
         playbackExclusiveOutput.value = true;
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -176,7 +176,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(
@@ -275,9 +275,9 @@ void main() {
     }
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'Bluetooth transport is separate from PCM defaults (Mornye=$mornye)',
+      'Bluetooth transport is separate from PCM defaults (morphie=$morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(390, 844);
         tester.view.devicePixelRatio = 1;
@@ -317,7 +317,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(
@@ -528,8 +528,8 @@ void main() {
     expect(find.text('44.1 kHz → 48 kHz'), findsOneWidget);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('USB changes refresh an open audio sheet (Mornye=$mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('USB changes refresh an open audio sheet (morphie=$morphie)', (
       tester,
     ) async {
       var device = 'First DAC';
@@ -557,7 +557,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Builder(
@@ -619,12 +619,12 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Studio Mac via Mornye Link'), findsOneWidget);
+    expect(find.text('Studio Mac via morphie Link'), findsOneWidget);
     expect(find.text('Network storage'), findsNothing);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('Copy report confirms on its button (Mornye=$mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Copy report confirms on its button (morphie=$morphie)', (
       tester,
     ) async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -654,7 +654,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+            theme: morphie ? morphieTheme.build(Brightness.dark) : null,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Builder(
@@ -683,7 +683,7 @@ void main() {
         find.byWidgetPredicate(
           (widget) => widget is GlyphSwap && widget.value == false,
         ),
-        mornye ? findsNothing : findsOneWidget,
+        morphie ? findsNothing : findsOneWidget,
       );
       await tester.pump(const Duration(seconds: 2));
       await tester.pumpAndSettle();
@@ -691,15 +691,15 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'SAF ReplayGain is loaded on opening Audio info (Mornye=$mornye)',
+      'SAF ReplayGain is loaded on opening Audio info (morphie=$morphie)',
       (tester) async {
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(_route, (call) async => null);
         // The song has no .lrc file. An unanswered platform call never
         // completes under fake time and would keep the tags loading.
-        const backend = MethodChannel('com.zarz.mornye/backend');
+        const backend = MethodChannel('com.zarz.morphie/backend');
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(backend, (call) async => null);
         addTearDown(
@@ -734,7 +734,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(

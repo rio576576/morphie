@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import xyz.luan.audioplayers.player.EqualizerEffect
 import xyz.luan.audioplayers.player.EqualizerSettings

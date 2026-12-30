@@ -1,14 +1,14 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/lyrics_sidecar.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/file_access.dart'
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/services/folder_path_template.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/services/lyrics_sidecar.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/file_access.dart'
     show deleteFileQuietly, isContentUri, isCueVirtualPath;
 
 /// Whether [item] is a file on this device that can be copied to network
@@ -314,7 +314,7 @@ class NetworkLibraryUploader {
         final text = await readDocumentLyrics(song.path);
         checkpoint();
         if (text == null || text.trim().isEmpty) return;
-        temporary = await Directory.systemTemp.createTemp('mornye-upload-');
+        temporary = await Directory.systemTemp.createTemp('morphie-upload-');
         lyrics = File(p.join(temporary.path, 'lyrics.lrc'));
         await lyrics.writeAsString(text);
         transferId = 'library/${song.path}.lrc';

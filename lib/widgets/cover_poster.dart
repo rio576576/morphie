@@ -4,8 +4,8 @@ import 'package:cached_network_image/cached_network_image.dart'
     show CachedNetworkImageProvider;
 import 'package:flutter/scheduler.dart' show SchedulerBinding, SchedulerPhase;
 import 'package:flutter/widgets.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 
 enum _Frame { loading, memory, still, frozen }
 

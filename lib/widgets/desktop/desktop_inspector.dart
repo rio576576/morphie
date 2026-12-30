@@ -7,48 +7,48 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart'
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart'
     show DesktopSidebar;
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show
         DesktopTitleBarColor,
         desktopTitleBarHeightFor,
         desktopWindowFullScreen;
-import 'package:mornye/widgets/lyrics_options_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_transcript.dart';
-import 'package:mornye/widgets/player_lyrics_section.dart';
-import 'package:mornye/widgets/player_queue_sheet.dart';
-import 'package:mornye/widgets/no_scrollbars.dart';
-import 'package:mornye/widgets/repainting_slide_transition.dart';
+import 'package:morphie/widgets/lyrics_options_button.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_player_queue.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_kinds/player_transcript.dart';
+import 'package:morphie/widgets/player_lyrics_section.dart';
+import 'package:morphie/widgets/player_queue_sheet.dart';
+import 'package:morphie/widgets/no_scrollbars.dart';
+import 'package:morphie/widgets/repainting_slide_transition.dart';
 
 enum DesktopInspectorPanel { lyrics, upNext }
 
 /// Width of the trailing inspector.
 const double desktopInspectorWidth = 340;
 
-/// Width of Mornye's floating glass inspector.
-const double mornyeGlassInspectorWidth = 260;
+/// Width of morphie's floating glass inspector.
+const double morphieGlassInspectorWidth = 260;
 
-/// Width of Mornye's inspector beside the content, a side panel in the
+/// Width of morphie's inspector beside the content, a side panel in the
 /// sidebar's material.
-const double mornyeInspectorWidth = 258;
+const double morphieInspectorWidth = 258;
 
 /// Window width from which the inspector sits beside the content pane.
 /// Narrower windows show it as a panel over the content.
@@ -177,8 +177,8 @@ class DesktopInspector extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final mornye = context.isMornye;
-    final glass = mornye && overlay;
+    final morphie = context.ismorphie;
+    final glass = morphie && overlay;
     final l10n = context.l10n;
     final hasTrack = ref.watch(
       currentMediaItemProvider.select((s) => s.value != null),
@@ -200,7 +200,7 @@ class DesktopInspector extends ConsumerWidget {
         key: const ValueKey('desktop-inspector-close'),
         tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
         color: colorScheme.onSurfaceVariant,
-        icon: AppIcon(mornye ? CupertinoIcons.xmark : Icons.close),
+        icon: AppIcon(morphie ? CupertinoIcons.xmark : Icons.close),
         onPressed: () => desktopInspectorPanel.value = null,
       );
       final underButtons = buttonRoom > 0;
@@ -248,8 +248,8 @@ class DesktopInspector extends ConsumerWidget {
         body = Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            // Mornye's side pane takes the page's artwork tint.
-            child: mornye && !glass
+            // morphie's side pane takes the page's artwork tint.
+            child: morphie && !glass
                 ? ValueListenableBuilder<Color?>(
                     valueListenable: ShellNavigationService.chromeSurface,
                     builder: (context, tint, _) => note(
@@ -268,8 +268,8 @@ class DesktopInspector extends ConsumerWidget {
             colorScheme: colorScheme,
           ),
           DesktopInspectorPanel.upNext =>
-            mornye
-                ? MornyePlayerQueue(
+            morphie
+                ? morphiePlayerQueue(
                     colorScheme: colorScheme,
                     foreground: colorScheme.onSurface,
                     panel: !glass,
@@ -277,11 +277,11 @@ class DesktopInspector extends ConsumerWidget {
                 : DesktopMaterialQueue(colorScheme: colorScheme),
         };
       }
-      // The player capsule's toggles close Mornye's panel, which has no
+      // The player capsule's toggles close morphie's panel, which has no
       // header. Beside the content, Up Next sets its mode buttons in the
       // title bar row and lyrics start under it. Window buttons in that row
       // move both under them.
-      if (mornye) {
+      if (morphie) {
         final queue = panel == DesktopInspectorPanel.upNext && hasTrack;
         final top = underButtons
             ? desktopTitleBarHeightFor(context) + (queue ? 2 : 0)
@@ -305,22 +305,22 @@ class DesktopInspector extends ConsumerWidget {
     }
 
     Widget panelSurface;
-    final mornyeContent = Material(
+    final morphieContent = Material(
       type: MaterialType.transparency,
       child: Builder(builder: content),
     );
     if (glass) {
       // The floating glass keeps the full player's dark look, which draws
       // lyrics and Up Next in white.
-      final blur = ref.watch(mornyeBlurEnabledProvider);
+      final blur = ref.watch(morphieBlurEnabledProvider);
       panelSurface = Theme(
-        data: MornyeTheme.fromContext(context, brightness: Brightness.dark),
-        child: MornyeGlassPanel.overlay(
+        data: morphieTheme.fromContext(context, brightness: Brightness.dark),
+        child: morphieGlassPanel.overlay(
           radius: 0,
           blurEnabled: blur,
           tintColor: const Color(0xff363636),
           tintOpacity: blur ? 0.74 : 0.97,
-          child: mornyeContent,
+          child: morphieContent,
         ),
       );
       if (buttonRoom > 0) {
@@ -332,7 +332,7 @@ class DesktopInspector extends ConsumerWidget {
           child: panelSurface,
         );
       }
-    } else if (mornye) {
+    } else if (morphie) {
       // Beside the content it is a side panel in the sidebar's material,
       // tinted with it.
       panelSurface = ValueListenableBuilder<Color?>(
@@ -345,7 +345,7 @@ class DesktopInspector extends ConsumerWidget {
           builder: (context, color, child) =>
               ColoredBox(color: color!, child: child),
         ),
-        child: mornyeContent,
+        child: morphieContent,
       );
     } else {
       // Over the page it is a side sheet, a step up from the panel beside it.
@@ -362,7 +362,7 @@ class DesktopInspector extends ConsumerWidget {
       Directionality.of(context) == TextDirection.rtl ? 4 : -4,
       0,
     );
-    if (!mornye) {
+    if (!morphie) {
       // Beside the page the tone alone sets it apart; over the page its
       // leading corners round and a shadow falls on the page.
       final radius = Radius.circular(context.tokens.radiusSheet);
@@ -395,9 +395,9 @@ class DesktopInspector extends ConsumerWidget {
       );
     }
 
-    // Mornye's edge is one device pixel on a Retina screen, as measured.
+    // morphie's edge is one device pixel on a Retina screen, as measured.
     final divider = BorderSide(
-      color: MornyeTheme.metadataDividerColor(context),
+      color: morphieTheme.metadataDividerColor(context),
       width: 0.5,
     );
     return Semantics(
@@ -406,7 +406,7 @@ class DesktopInspector extends ConsumerWidget {
       label: title,
       child: Container(
         key: ValueKey('desktop-inspector-${panel.name}'),
-        width: glass ? mornyeGlassInspectorWidth : mornyeInspectorWidth,
+        width: glass ? morphieGlassInspectorWidth : morphieInspectorWidth,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           border: BorderDirectional(
@@ -433,8 +433,8 @@ class DesktopInspector extends ConsumerWidget {
 }
 
 /// Motion for opening the inspector: Material's expressive spatial spring,
-/// or for Mornye a native split view's 250 ms ease in and out, both ways.
-AppMotionSpec desktopInspectorMotion(BuildContext context) => context.isMornye
+/// or for morphie a native split view's 250 ms ease in and out, both ways.
+AppMotionSpec desktopInspectorMotion(BuildContext context) => context.ismorphie
     ? AppMotionSpec(
         MotionPace.duration(const Duration(milliseconds: 250)),
         Curves.easeInOut,
@@ -450,7 +450,7 @@ SpringDescription _inspectorSpring() =>
     MotionPace.spring(Springs.expressiveDefaultSpatial);
 
 /// Opens and closes [panel] with motion, keeping the last panel on screen
-/// while it leaves. Beside the content Mornye's pane grows from the trailing
+/// while it leaves. Beside the content morphie's pane grows from the trailing
 /// edge and pushes the content aside, while Material's takes its width at
 /// once and slides into it; as an [overlay] it slides in over the content.
 /// Switching between panels cross-fades.
@@ -532,7 +532,7 @@ class _DesktopInspectorTransitionState extends State<DesktopInspectorTransition>
     final fade = AppMotion.effects(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.effects,
+      morphie: morphieMotion.effects,
     );
     if (fade.duration == Duration.zero) return _settlePanels();
     final blend = _blend ??=
@@ -558,18 +558,18 @@ class _DesktopInspectorTransitionState extends State<DesktopInspectorTransition>
     final reduce = _still || moved;
     if (panel != null) _show(panel, immediate: reduce);
     if ((panel == null) == (oldWidget.panel == null)) return;
-    // Mornye's pane takes its timed curve for the share of the way left.
-    final mornye = desktopInspectorMotion(context);
-    Duration mornyeTime(double distance) =>
-        mornye.duration * distance.clamp(0.0, 1.0);
+    // morphie's pane takes its timed curve for the share of the way left.
+    final morphie = desktopInspectorMotion(context);
+    Duration morphieTime(double distance) =>
+        morphie.duration * distance.clamp(0.0, 1.0);
     if (panel != null) {
       if (reduce) {
         _controller.value = 1;
-      } else if (context.isMornye) {
+      } else if (context.ismorphie) {
         _controller.animateTo(
           1,
-          duration: mornyeTime(1 - _controller.value),
-          curve: mornye.curve,
+          duration: morphieTime(1 - _controller.value),
+          curve: morphie.curve,
         );
       } else {
         // A pane closing when it opens again turns on its own velocity.
@@ -596,12 +596,12 @@ class _DesktopInspectorTransitionState extends State<DesktopInspectorTransition>
       if (reduce) {
         _controller.value = 0;
         finish();
-      } else if (context.isMornye) {
+      } else if (context.ismorphie) {
         _controller
             .animateBack(
               0,
-              duration: mornyeTime(_controller.value),
-              curve: mornye.curve,
+              duration: morphieTime(_controller.value),
+              curve: morphie.curve,
             )
             .whenCompleteOrCancel(finish);
       } else {
@@ -663,9 +663,9 @@ class _DesktopInspectorTransitionState extends State<DesktopInspectorTransition>
       ],
     );
     final pane = RepaintBoundary(child: content);
-    final mornye = context.isMornye;
-    if (!widget.overlay && mornye) {
-      // Only Mornye's split pane changes the layout of its neighbour.
+    final morphie = context.ismorphie;
+    if (!widget.overlay && morphie) {
+      // Only morphie's split pane changes the layout of its neighbour.
       return ClipRect(
         child: AnimatedBuilder(
           animation: _controller,
@@ -690,8 +690,8 @@ class _DesktopInspectorTransitionState extends State<DesktopInspectorTransition>
           return Offset((1 - value) * (rtl ? -1 : 1), 0);
         }),
       ),
-      // An opacity layer would hide the backdrop from Mornye's glass.
-      child: mornye
+      // An opacity layer would hide the backdrop from morphie's glass.
+      child: morphie
           ? pane
           : FadeTransition(
               opacity: _controller.drive(

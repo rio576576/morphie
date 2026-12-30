@@ -1,21 +1,21 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/slider_hold.dart' show ScrubTime;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/widgets/expressive_playback_transport.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
+import 'package:morphie/widgets/playback_tempo_sheet.dart';
+import 'package:morphie/widgets/slider_hold.dart' show ScrubTime;
 
 /// Material's compact player: idle lyrics shrink the full player to this
 /// smaller one (title, timeline and transport, with the times beside the

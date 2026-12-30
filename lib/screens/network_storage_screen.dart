@@ -1,55 +1,55 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/link/link_source_names.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/network_stream_quality.dart';
-import 'package:mornye/services/network_storage_error.dart';
-import 'package:mornye/services/network_certificate.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/control_surface.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart';
-import 'package:mornye/widgets/discard_changes_dialog.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/link/link_transfer_tile.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/motion/fold_away.dart' show foldedPart;
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/network_upload_actions.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/network_upload_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/link/link_source_names.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/network_stream_quality.dart';
+import 'package:morphie/services/network_storage_error.dart';
+import 'package:morphie/services/network_certificate.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/control_surface.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/network_desktop_list.dart';
+import 'package:morphie/widgets/discard_changes_dialog.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/widgets/link/link_transfer_tile.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/motion/fold_away.dart' show foldedPart;
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/network_upload_actions.dart';
+import 'package:morphie/widgets/radio/radio_common.dart'
     show MediaRowColumns, mediaRowColumns, mediaSearchRowWidth;
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart'
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart'
     show SettingsFormPopUp;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_part_scope.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_part_scope.dart';
 
 class NetworkStorageScreen extends ConsumerStatefulWidget {
   const NetworkStorageScreen({
@@ -447,7 +447,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
         ? connection.name
         : widget.displayName ??
               widget.path.split('/').where((p) => p.isNotEmpty).last;
-    // Paired computers are served over Subsonic but are Mornye Link, which
+    // Paired computers are served over Subsonic but are morphie Link, which
     // manages them: they show as that, and only their quality is edited here.
     final links = ref.watch(linkSourceNamesProvider);
     final visible = widget.pickUploadFolder
@@ -456,7 +456,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
     if (SettingsPartScope.maybeOf(context) != null) {
       return _buildPart(context, links);
     }
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _buildDesktop(
         context,
         connection: connection,
@@ -467,7 +467,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
         isDownloadDestination: isDownloadDestination,
       );
     }
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
@@ -496,7 +496,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
             // form's groups find their column themselves.
             WideListSliverPadding(
               padding: EdgeInsets.symmetric(
-                horizontal: MornyeSettingsForm.of(context)
+                horizontal: morphieSettingsForm.of(context)
                     ? 0
                     : wideListInset(context),
               ),
@@ -505,7 +505,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                   if (_subsonic && widget.path.isEmpty)
                     SliverToBoxAdapter(
                       child: Padding(
-                        padding: context.isMornye && isDesktopPlatform
+                        padding: context.ismorphie && isDesktopPlatform
                             ? const EdgeInsets.fromLTRB(
                                 networkDesktopInset,
                                 4,
@@ -513,7 +513,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                                 10,
                               )
                             : EdgeInsets.all(context.tokens.gapLg),
-                        // A Mornye computer keeps the search a short field;
+                        // A morphie computer keeps the search a short field;
                         // a wide Material pane, the width of the media pages'.
                         child: mediaSearchRowWidth(
                           context,
@@ -521,7 +521,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                             alignment: AlignmentDirectional.centerStart,
                             child: ConstrainedBox(
                               constraints: BoxConstraints(
-                                maxWidth: context.isMornye && isDesktopPlatform
+                                maxWidth: context.ismorphie && isDesktopPlatform
                                     ? 320
                                     : double.infinity,
                               ),
@@ -530,7 +530,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                                 hintText: context.l10n.subsonicSearch,
                                 clearTooltip: context.l10n.dialogClear,
                                 samplesBackdrop: false,
-                                compact: context.isMornye && isDesktopPlatform,
+                                compact: context.ismorphie && isDesktopPlatform,
                                 onClear: _load,
                                 onSubmitted: (_) => _load(),
                               ),
@@ -725,7 +725,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                       else if (_failed)
                         SliverToBoxAdapter(
                           child: _NetworkMessage(
-                            icon: context.isMornye
+                            icon: context.ismorphie
                                 ? CupertinoIcons.wifi_exclamationmark
                                 : Icons.wifi_off_rounded,
                             message: _networkErrorMessage(
@@ -744,7 +744,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                       if (_loaded && !_failed && connection == null) ...[
                         SliverToBoxAdapter(
                           child: _NetworkMessage(
-                            icon: context.isMornye
+                            icon: context.ismorphie
                                 ? CupertinoIcons.cloud
                                 : Icons.dns_outlined,
                             message: context.l10n.networkStorageDescription,
@@ -801,7 +801,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                         else if (visible.isEmpty)
                           SliverToBoxAdapter(
                             child: _NetworkMessage(
-                              icon: switch ((_searched, context.isMornye)) {
+                              icon: switch ((_searched, context.ismorphie)) {
                                 (true, true) => CupertinoIcons.search,
                                 (true, false) => Icons.search_off_rounded,
                                 (false, true) => CupertinoIcons.folder,
@@ -822,7 +822,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                               icon: entry.directory
                                   ? Icons.folder_outlined
                                   : Icons.music_note,
-                              showIconInMornye: true,
+                              showIconInmorphie: true,
                               title: _entryName(entry),
                               subtitle: entry.directory
                                   ? null
@@ -865,14 +865,14 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                                 borderRadius: BorderRadius.vertical(
                                   top: Radius.circular(
                                     index == 0
-                                        ? (context.isMornye
+                                        ? (context.ismorphie
                                               ? 28
                                               : context.tokens.radiusCard)
                                         : 0,
                                   ),
                                   bottom: Radius.circular(
                                     index == visible.length - 1
-                                        ? (context.isMornye
+                                        ? (context.ismorphie
                                               ? 28
                                               : context.tokens.radiusCard)
                                         : 0,
@@ -962,7 +962,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
         for (final (index, c) in connections.indexed)
           SettingsItem(
             key: ValueKey('network-connection:${c.id}'),
-            icon: switch ((links.containsKey(c.id), context.isMornye)) {
+            icon: switch ((links.containsKey(c.id), context.ismorphie)) {
               (true, true) =>
                 phones.contains(c.id)
                     ? CupertinoIcons.device_phone_portrait
@@ -972,7 +972,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
               (false, true) => CupertinoIcons.cloud,
               (false, false) => Icons.dns_outlined,
             },
-            showIconInMornye: true,
+            showIconInmorphie: true,
             title: c.name,
             subtitle: '${_kindLabel(c, links)} · ${c.root.host}',
             onTap: () => _open(c),
@@ -1069,7 +1069,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
     );
   }
 
-  /// Mornye on a computer: a file list on the window background, a large
+  /// morphie on a computer: a file list on the window background, a large
   /// title with small capsules, and the toolbar's discs.
   Widget _buildDesktop(
     BuildContext context, {
@@ -1590,7 +1590,7 @@ class _NetworkConnectionFormState
         labelTop: 1,
       );
     }
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
         child: Column(
@@ -1687,7 +1687,7 @@ class _NetworkConnectionFormState
       ? CupertinoColors.systemRed.darkColor
       : CupertinoColors.systemRed.highContrastColor;
 
-  /// A form row on a Mornye computer: the gray [label] right-aligned in the
+  /// A form row on a morphie computer: the gray [label] right-aligned in the
   /// label column, then [control]. An empty label leaves the column blank.
   /// [labelTop] centers the 12pt label on a 22pt pop-up; fields pass less.
   Widget _desktopRow(String label, Widget control, {double labelTop = 3.5}) =>
@@ -1746,7 +1746,7 @@ class _NetworkConnectionFormState
     ),
   );
 
-  /// Mornye on a computer: a labeled form on the window background, as the
+  /// morphie on a computer: a labeled form on the window background, as the
   /// song info editor, with Cancel and Save at the bottom right.
   Widget _buildDesktopPage(BuildContext context) {
     final l10n = context.l10n;
@@ -2001,7 +2001,7 @@ class _NetworkConnectionFormState
                         const SizedBox(height: 14),
                         Container(
                           height: 1,
-                          color: MornyeTheme.metadataDividerColor(context),
+                          color: morphieTheme.metadataDividerColor(context),
                         ),
                         const SizedBox(height: 16),
                         Row(
@@ -2240,7 +2240,7 @@ class _NetworkConnectionFormState
                           context,
                           shown: _failed,
                           part: () => _NetworkMessage(
-                            icon: context.isMornye
+                            icon: context.ismorphie
                                 ? CupertinoIcons.exclamationmark_circle
                                 : Icons.error_outline,
                             message: switch (_pendingCertificate) {
@@ -2292,7 +2292,7 @@ class _NetworkConnectionFormState
                         if (widget.connection != null)
                           Padding(
                             padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
-                            child: context.isMornye
+                            child: context.ismorphie
                                 ? CupertinoButton(
                                     onPressed: _busy ? null : _remove,
                                     child: Text(
@@ -2352,7 +2352,7 @@ String _protocolLabel(NetworkProtocol protocol) => switch (protocol) {
   NetworkProtocol.subsonic => 'Subsonic',
 };
 
-/// What [connection] is: Mornye Link for a paired computer ([links]), else
+/// What [connection] is: morphie Link for a paired computer ([links]), else
 /// its protocol.
 String _kindLabel(NetworkConnection connection, Map<String, String> links) =>
     links.containsKey(connection.id)
@@ -2419,7 +2419,7 @@ class _NetworkIconAction extends StatelessWidget {
   final bool onBar;
 
   @override
-  Widget build(BuildContext context) => MornyeSettingsForm.of(context)
+  Widget build(BuildContext context) => morphieSettingsForm.of(context)
       // The form's 22 pt glyph button, sized by its button theme.
       ? AppIconButton(
           tooltip: tooltip,
@@ -2428,7 +2428,7 @@ class _NetworkIconAction extends StatelessWidget {
               ? const AppLoadingIndicator(size: 14)
               : AppIcon.adaptive(icon),
         )
-      : context.isMornye
+      : context.ismorphie
       ? Tooltip(
           message: tooltip,
           child: CupertinoButton(
@@ -2481,7 +2481,7 @@ class _NetworkUploadStatus extends ConsumerWidget {
     final progress = status.progress;
     final result = status.result;
     final failed = !status.running && (result == null || result.failed > 0);
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _desktop(context, ref, status, failed: failed);
     }
     return SettingsGroup(
@@ -2494,7 +2494,7 @@ class _NetworkUploadStatus extends ConsumerWidget {
               ? Icons.error_outline
               : Icons.check_circle_outline,
           iconColor: failed ? Theme.of(context).colorScheme.error : null,
-          showIconInMornye: true,
+          showIconInmorphie: true,
           title: status.running
               ? l10n.networkUploading
               : l10n.networkUploadLast,
@@ -2524,7 +2524,7 @@ class _NetworkUploadStatus extends ConsumerWidget {
     );
   }
 
-  /// A compact row under the page heading on a Mornye computer, with a
+  /// A compact row under the page heading on a morphie computer, with a
   /// hairline under it.
   Widget _desktop(
     BuildContext context,
@@ -2670,7 +2670,7 @@ class _NetworkMessage extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final action = this.action;
     // The form shows the message as a note with its button, no glyph tile.
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return SettingsGroup(
         children: [
           Padding(
@@ -2697,11 +2697,11 @@ class _NetworkMessage extends StatelessWidget {
                 alignment: AlignmentDirectional.centerStart,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: context.isMornye
-                        ? MornyeTheme.controlFill(context)
+                    color: context.ismorphie
+                        ? morphieTheme.controlFill(context)
                         : scheme.secondaryContainer,
                     borderRadius: BorderRadius.circular(
-                      context.isMornye ? 16 : 24,
+                      context.ismorphie ? 16 : 24,
                     ),
                   ),
                   child: Padding(
@@ -2709,7 +2709,7 @@ class _NetworkMessage extends StatelessWidget {
                     child: Icon(
                       icon,
                       size: 32,
-                      color: context.isMornye
+                      color: context.ismorphie
                           ? scheme.primary
                           : scheme.onSecondaryContainer,
                     ),
@@ -2778,7 +2778,7 @@ List<Widget> _streamQualityChipList(
   ),
 ];
 
-/// The streaming quality of a computer paired over Mornye Link. Link
+/// The streaming quality of a computer paired over morphie Link. Link
 /// manages its address and key, so only the quality is chosen here; each
 /// choice is saved at once.
 class _LinkStreamQualityPage extends StatefulWidget {
@@ -2831,7 +2831,7 @@ class _LinkStreamQualityPageState extends State<_LinkStreamQualityPage> {
   }
 
   @override
-  Widget build(BuildContext context) => MornyeSettingsTheme(
+  Widget build(BuildContext context) => morphieSettingsTheme(
     child: Scaffold(
       body: CustomScrollView(
         slivers: [

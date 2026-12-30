@@ -1,6 +1,6 @@
 import 'package:material_color_utilities/material_color_utilities.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/theme_settings.dart';
+import 'package:morphie/models/theme_settings.dart';
 
 /// The launcher icons: the brand mark and background in other hues, at Deep
 /// Teal's and Mist's HCT chroma and tone. Ids are shared with the native side.
@@ -79,21 +79,21 @@ AppIconVariant appIconForColor(Color color) {
   return best ?? AppIconVariant.brand;
 }
 
-AppIconVariant appIconForAccent(MornyeAccent accent) => switch (accent) {
-  MornyeAccent.red => AppIconVariant.red,
-  MornyeAccent.orange => AppIconVariant.orange,
-  MornyeAccent.green => AppIconVariant.green,
-  MornyeAccent.teal => AppIconVariant.brand,
-  MornyeAccent.blue => AppIconVariant.blue,
-  MornyeAccent.purple => AppIconVariant.purple,
-  MornyeAccent.pink => AppIconVariant.pink,
+AppIconVariant appIconForAccent(morphieAccent accent) => switch (accent) {
+  morphieAccent.red => AppIconVariant.red,
+  morphieAccent.orange => AppIconVariant.orange,
+  morphieAccent.green => AppIconVariant.green,
+  morphieAccent.teal => AppIconVariant.brand,
+  morphieAccent.blue => AppIconVariant.blue,
+  morphieAccent.purple => AppIconVariant.purple,
+  morphieAccent.pink => AppIconVariant.pink,
 };
 
-/// The icon for the app's color: the Mornye accent, else the wallpaper's
+/// The icon for the app's color: the morphie accent, else the wallpaper's
 /// color while Dynamic Color is on and known, else the chosen seed color.
 AppIconVariant matchingAppIcon(ThemeSettings theme, {Color? dynamicPrimary}) {
-  if (theme.style == AppThemeStyle.mornye) {
-    return appIconForAccent(theme.mornyeAccent);
+  if (theme.style == AppThemeStyle.morphie) {
+    return appIconForAccent(theme.morphieAccent);
   }
   if (theme.useDynamicColor && dynamicPrimary != null) {
     return appIconForColor(dynamicPrimary);

@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/widgets/picture_sheet/browser_picture.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/widgets/picture_sheet/browser_picture.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
 
 /// Waits in the Material style for what an extension asks in the browser,
 /// with help where the page or its answer did not get through.

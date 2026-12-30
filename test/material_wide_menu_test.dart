@@ -5,14 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/song_action_sheet.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/compact_menu.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/song_action_sheet.dart';
 
 import 'support/app_icon_finder.dart';
 
@@ -454,13 +454,13 @@ void main() {
     expect(find.byType(SongActionSheet), findsOneWidget);
   });
 
-  testWidgets('Mornye on a computer keeps its compact menu', (tester) async {
+  testWidgets('morphie on a computer keeps its compact menu', (tester) async {
     _window(tester, const Size(1280, 800));
     await _open(
       tester,
       const Offset(300, 200),
       [],
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: morphieTheme.build(Brightness.dark),
     );
 
     expect(find.byType(CompactMenu), findsOneWidget);

@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// Whether the row or tile around a [RowActionReveal] is under the pointer,
 /// and whether it keeps its actions showing (selected or current).
@@ -37,7 +37,7 @@ class RowActionHost extends StatefulWidget {
 
   /// Whether rows reveal their actions here: a Material computer.
   static bool enabled(BuildContext context) =>
-      isDesktopPlatform && !context.isMornye;
+      isDesktopPlatform && !context.ismorphie;
 
   @override
   State<RowActionHost> createState() => _RowActionHostState();

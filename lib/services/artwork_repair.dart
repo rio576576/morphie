@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/native_file_hash.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/native_file_hash.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/string_utils.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 

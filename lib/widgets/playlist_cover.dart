@@ -3,10 +3,10 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/models/library_collections.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 
 /// A playlist's cover as the playlist picker draws it: its own picture,
 /// else its first song's cover where this device can load it. It fills its

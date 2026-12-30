@@ -4,8 +4,8 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:flutter/services.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -50,7 +50,7 @@ String systemSearchFingerprint(SystemSearchEntry entry) {
 /// carries to a new device: without the file the index starts over.
 class SystemSearchIndex {
   SystemSearchIndex({
-    MethodChannel channel = const MethodChannel('com.zarz.mornye/spotlight'),
+    MethodChannel channel = const MethodChannel('com.zarz.morphie/spotlight'),
     Future<Directory> Function()? directory,
     Future<String?> Function(String url)? storedCover,
     this.batchSize = 200,

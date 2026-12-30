@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// The outline of the glass lens: Flutter's continuous-corner superellipse.
 /// The fill, shadow, clip and rim must agree to avoid cutting off the glass edge.
-class MornyeSquircleBorder extends ShapeBorder {
-  const MornyeSquircleBorder(this.radius);
+class morphieSquircleBorder extends ShapeBorder {
+  const morphieSquircleBorder(this.radius);
 
   final double radius;
 
@@ -11,7 +11,7 @@ class MornyeSquircleBorder extends ShapeBorder {
   EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
 
   @override
-  ShapeBorder scale(double t) => MornyeSquircleBorder(radius * t);
+  ShapeBorder scale(double t) => morphieSquircleBorder(radius * t);
 
   static final _pathCache = <(double, double, double), Path>{};
   static const int _maxCacheEntries = 64;
@@ -47,7 +47,7 @@ class MornyeSquircleBorder extends ShapeBorder {
 
   @override
   bool operator ==(Object other) =>
-      other is MornyeSquircleBorder && other.radius == radius;
+      other is morphieSquircleBorder && other.radius == radius;
 
   @override
   int get hashCode => radius.hashCode;

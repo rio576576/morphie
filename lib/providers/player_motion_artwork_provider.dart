@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/motion_artwork_folder.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/motion_artwork_folder.dart';
+import 'package:morphie/services/motion_artwork_store.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/string_utils.dart';
 
 typedef PlayerArtworkAlbum = ({String album, String artist});
 

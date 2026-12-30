@@ -1,19 +1,19 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/local_player_api.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/local_player_api.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
 
 class KeyboardShortcutsPage extends ConsumerStatefulWidget {
   const KeyboardShortcutsPage({super.key, this.platform});
@@ -43,7 +43,7 @@ class _KeyboardShortcutsPageState extends ConsumerState<KeyboardShortcutsPage> {
     // With an external player the player's keys do nothing; leave them out.
     final player = ref.watch(playerUiEnabledProvider);
     final global = _global && player;
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: Scaffold(
         body: ListenableBuilder(
           listenable: Listenable.merge([desktopBindings, localPlayerApi]),
@@ -62,7 +62,7 @@ class _KeyboardShortcutsPageState extends ConsumerState<KeyboardShortcutsPage> {
               ShellTab.home => l10n.navHome,
               ShellTab.library => l10n.navLibrary,
               ShellTab.radio => l10n.navRadio,
-              ShellTab.search => l10n.mornyeSearch,
+              ShellTab.search => l10n.morphieSearch,
               ShellTab.settings => l10n.navSettings,
             };
 

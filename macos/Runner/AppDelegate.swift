@@ -17,7 +17,7 @@ class AppDelegate: FlutterAppDelegate {
 
   func installAppActionChannel(_ messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(
-      name: "com.zarz.mornye/app_actions", binaryMessenger: messenger)
+      name: "com.zarz.morphie/app_actions", binaryMessenger: messenger)
     appActionChannel = channel
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self else { result(nil); return }
@@ -77,7 +77,7 @@ class AppDelegate: FlutterAppDelegate {
   }
 
   func installAudioOpenChannel(_ messenger: FlutterBinaryMessenger) {
-    let channel = FlutterMethodChannel(name: "com.zarz.mornye/open_audio", binaryMessenger: messenger)
+    let channel = FlutterMethodChannel(name: "com.zarz.morphie/open_audio", binaryMessenger: messenger)
     audioOpenChannel = channel
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self else { result(nil); return }
@@ -106,7 +106,7 @@ class AppDelegate: FlutterAppDelegate {
     }
     let links = urls.filter { !$0.isFileURL }
     if !links.isEmpty {
-      if links.contains(where: { $0.scheme == "mornye" }) {
+      if links.contains(where: { $0.scheme == "morphie" }) {
         hiddenMainWindow?.restoreFromMenuBar()
       }
       super.application(application, open: links)

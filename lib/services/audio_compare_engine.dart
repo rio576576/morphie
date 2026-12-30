@@ -7,16 +7,16 @@ import 'dart:ui' as ui;
 
 import 'package:ffmpeg_kit_flutter_new_audio/media_information.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/audio_analysis_ffmpeg.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/audio_analysis_runner.dart';
-import 'package:mornye/services/audio_compare_dsp.dart';
-import 'package:mornye/services/audio_compare_ffmpeg.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/network_audio_analysis_input.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/audio_analysis_ffmpeg.dart';
+import 'package:morphie/services/audio_analysis_jobs.dart';
+import 'package:morphie/services/audio_analysis_runner.dart';
+import 'package:morphie/services/audio_compare_dsp.dart';
+import 'package:morphie/services/audio_compare_ffmpeg.dart';
+import 'package:morphie/services/ffmpeg_models.dart';
+import 'package:morphie/services/ffmpeg_support.dart';
+import 'package:morphie/services/network_audio_analysis_input.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('AudioCompare');
 

@@ -1,10 +1,10 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.util.Base64
 import android.util.Log
-import com.zarz.mornye.NativeFinalizationPolicy.normalizeAudioCodec
-import com.zarz.mornye.NativeFinalizationPolicy.resolvePreferredDecryptionExtension
+import com.zarz.morphie.NativeFinalizationPolicy.normalizeAudioCodec
+import com.zarz.morphie.NativeFinalizationPolicy.resolvePreferredDecryptionExtension
 import java.io.File
 import java.util.Locale
 import java.util.concurrent.CancellationException

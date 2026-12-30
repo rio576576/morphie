@@ -4,18 +4,18 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_output.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/providers/lyrics_output_offset_provider.dart';
-import 'package:mornye/screens/equalizer_screen.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/equalizer_output.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/providers/lyrics_output_offset_provider.dart';
+import 'package:morphie/screens/equalizer_screen.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -243,7 +243,7 @@ void main() {
   group('the page', () {
     Future<(ProviderContainer, ValueNotifier<LyricsOutput?>)> pump(
       WidgetTester tester, {
-      required bool mornye,
+      required bool morphie,
       LyricsOutput? output = _car,
     }) async {
       tester.view.physicalSize = const Size(420, 3200);
@@ -255,8 +255,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -271,7 +271,7 @@ void main() {
 
     testWidgets('gives the output playing now its own setting from its '
         'sheet and removes it there', (tester) async {
-      final (container, source) = await pump(tester, mornye: false);
+      final (container, source) = await pump(tester, morphie: false);
       expect(find.text('On every output'), findsOneWidget);
       await tester.tap(find.text('Car Audio'));
       await tester.pumpAndSettle();
@@ -304,12 +304,12 @@ void main() {
     });
 
     // A television keeps the page with rows.
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('binds the output playing now, says so and removes it '
-          '(Mornye: $mornye)', (tester) async {
-        debugAndroidTvOverride = !mornye;
+          '(morphie: $morphie)', (tester) async {
+        debugAndroidTvOverride = !morphie;
         addTearDown(() => debugAndroidTvOverride = null);
-        final (container, source) = await pump(tester, mornye: mornye);
+        final (container, source) = await pump(tester, morphie: morphie);
         expect(find.text('Equalizer per output'), findsNothing);
         await tester.tap(find.text('Use this for Car Audio'));
         await tester.pumpAndSettle();
@@ -339,13 +339,13 @@ void main() {
     testWidgets('offers nothing without a known output or on a computer', (
       tester,
     ) async {
-      await pump(tester, mornye: false, output: null);
+      await pump(tester, morphie: false, output: null);
       expect(find.textContaining('Use this for'), findsNothing);
 
       SharedPreferences.setMockInitialValues(_stored(outputs: {_car: _forCar}));
       debugDesktopPlatformOverride = true;
       await tester.pumpWidget(const SizedBox());
-      await pump(tester, mornye: false, output: null);
+      await pump(tester, morphie: false, output: null);
       expect(find.textContaining('Use this for'), findsNothing);
       expect(find.text('On every output'), findsNothing);
       expect(find.text('Equalizer per output'), findsNothing);

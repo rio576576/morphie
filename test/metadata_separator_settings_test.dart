@@ -2,23 +2,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/metadata_separator_settings_page.dart';
-import 'package:mornye/screens/settings/metadata_settings_page.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/metadata_separator_settings_page.dart';
+import 'package:morphie/screens/settings/metadata_settings_page.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/fixed_settings.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'download comment and genre switches are independent ($mornye)',
+      'download comment and genre switches are independent ($morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(900, 2000);
         tester.view.devicePixelRatio = 1;
@@ -31,7 +31,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: ThemeData(extensions: [if (mornye) const MornyeTheme()]),
+              theme: ThemeData(extensions: [if (morphie) const morphieTheme()]),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: const MetadataSettingsPage(),
@@ -52,7 +52,7 @@ void main() {
 
     for (final size in [const Size(390, 844), const Size(844, 390)]) {
       testWidgets(
-        'separator preview, save, cancel and reset ($mornye, $size)',
+        'separator preview, save, cancel and reset ($morphie, $size)',
         (tester) async {
           tester.view.physicalSize = size;
           tester.view.devicePixelRatio = 1;
@@ -67,7 +67,7 @@ void main() {
             UncontrolledProviderScope(
               container: container,
               child: MaterialApp(
-                theme: ThemeData(extensions: [if (mornye) const MornyeTheme()]),
+                theme: ThemeData(extensions: [if (morphie) const morphieTheme()]),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 home: const MetadataSeparatorSettingsPage(),
@@ -75,7 +75,7 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          if (!mornye && size.width < 600) {
+          if (!morphie && size.width < 600) {
             // A Material phone's intro is the quiet note colour.
             final intro = tester.widget<Text>(
               find.text(
@@ -181,10 +181,10 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const MornyeSettingsForm(
+          home: const morphieSettingsForm(
             child: MetadataSeparatorSettingsPage(),
           ),
         ),

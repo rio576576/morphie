@@ -5,15 +5,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/song_file_ahead.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/widgets/collection_hero/hero_flight.dart';
-import 'package:mornye/widgets/collection_hero/hero_sliver.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/song_file_ahead.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/widgets/collection_hero/hero_flight.dart';
+import 'package:morphie/widgets/collection_hero/hero_sliver.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _path = 'content://library/document/song.flac';
@@ -34,7 +34,7 @@ final _song = LocalLibraryItem(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   Completer<void>? slow;

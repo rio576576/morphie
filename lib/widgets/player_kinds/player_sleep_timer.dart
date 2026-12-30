@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_choice_settle.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_flower.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_reading.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_choice_settle.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_flower.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_reading.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_sheet.dart';
 
 /// "End of song", "End of episode" or "End of this part" for [kind].
 String playerSleepEndOfItem(AppLocalizations l10n, MediaKind kind) =>
@@ -92,7 +92,7 @@ Future<void> showPlayerSleepTimerSheet(
     maxHeightFactor: 0.85,
     builder: (sheetContext) {
       final l10n = sheetContext.l10n;
-      if (sheetContext.isMornye && isDesktopPlatform) {
+      if (sheetContext.ismorphie && isDesktopPlatform) {
         // A computer lists the choices as small ruled rows with gray glyphs.
         final gray = Theme.of(sheetContext).colorScheme.onSurfaceVariant;
         Widget glyph(IconData icon) =>

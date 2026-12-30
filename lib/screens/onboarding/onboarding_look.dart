@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
 
 /// A colour to pick. Without a [seed] it follows the wallpaper.
 @immutable

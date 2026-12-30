@@ -1,7 +1,7 @@
-import 'package:mornye/services/file_access_check.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:morphie/services/file_access_check.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/file_access.dart';
 
 /// What a song's file says, read from the tap on the song on. Its page opens
 /// with it, instead of changing its words once it stands.

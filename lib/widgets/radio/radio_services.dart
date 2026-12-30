@@ -6,29 +6,29 @@ import 'dart:ui' show Rect;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show immutable, listEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/services/radio/radio_genres.dart';
-import 'package:mornye/services/streaming/relay_stream_gateway.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/page_choices.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart'
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/music_player_runtime.dart';
+import 'package:morphie/services/radio/radio_genres.dart';
+import 'package:morphie/services/streaming/relay_stream_gateway.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/page_choices.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart'
     show stationOnAir;
 import 'package:share_plus/share_plus.dart';
 
-export 'package:mornye/services/streaming/relay_stream_gateway.dart'
+export 'package:morphie/services/streaming/relay_stream_gateway.dart'
     show
         StreamProbe,
         AudioStreamProbe,
         HlsStreamProbe,
         PlaylistStreamProbe,
         FailedStreamProbe;
-export 'package:mornye/services/streaming/icy.dart' show IcyHeaders;
-export 'package:mornye/services/streaming/stream_playlist.dart'
+export 'package:morphie/services/streaming/icy.dart' show IcyHeaders;
+export 'package:morphie/services/streaming/stream_playlist.dart'
     show StreamCandidate;
-export 'package:mornye/services/streaming/stream_resolver.dart'
+export 'package:morphie/services/streaming/stream_resolver.dart'
     show StreamOpenException, StreamOpenFailure;
 
 /// Reads what a station link leads to, for the Add a station sheet.

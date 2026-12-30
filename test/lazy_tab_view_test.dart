@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/lazy_tab_view.dart';
-import 'package:mornye/widgets/motion_header_banner.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/lazy_tab_view.dart';
+import 'package:morphie/widgets/motion_header_banner.dart';
 
 // A single long pump simulates a missed frame at the start of a tab fade.
 Future<void> _advance(WidgetTester tester, int milliseconds) async {
@@ -710,7 +710,7 @@ void main() {
 
   testWidgets('a fading tab releases its image for video, a hidden surface '
       'or memory pressure', (tester) async {
-    const surface = MethodChannel('com.zarz.mornye/surface');
+    const surface = MethodChannel('com.zarz.morphie/surface');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(surface, (_) async => true);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);

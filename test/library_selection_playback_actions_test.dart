@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/missing_song_files_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/library_selection_playback_actions.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/missing_song_files_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/library_selection_playback_actions.dart';
+import 'package:morphie/widgets/library_track_selection_bar.dart';
 
 class _Controller extends MusicPlayerController {
   List<String> enqueued = [];
@@ -106,9 +106,9 @@ void main() {
     expect(asked, hasLength(2));
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final size in [const Size(390, 844), const Size(844, 390)]) {
-      testWidgets('batch playback preserves selection order ($mornye, $size)', (
+      testWidgets('batch playback preserves selection order ($morphie, $size)', (
         tester,
       ) async {
         tester.view.physicalSize = size;
@@ -135,7 +135,7 @@ void main() {
               musicPlayerControllerProvider.overrideWithValue(controller),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
@@ -166,7 +166,7 @@ void main() {
         // The group name is a muted caption, not text in the button colour.
         // The Material phone bar groups the file actions in its More sheet.
         final caption = find.text('Edit Metadata');
-        if (mornye) {
+        if (morphie) {
           expect(
             tester.widget<Text>(caption).style?.color,
             Theme.of(tester.element(caption)).colorScheme.onSurfaceVariant,

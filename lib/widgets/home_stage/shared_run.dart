@@ -1,8 +1,8 @@
 import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
 
 /// Equal tiles in a row or a column. The one at [grown] takes [extra] of
 /// room, which the others give in equal parts, so the run keeps its length.

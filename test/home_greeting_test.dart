@@ -2,8 +2,8 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/utils/home_greeting.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/utils/home_greeting.dart';
 
 void main() {
   late AppLocalizations l10n;

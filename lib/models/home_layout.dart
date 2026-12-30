@@ -6,10 +6,10 @@ enum HomeSection {
   /// The download queue at a glance, while another app is the player.
   downloads,
 
-  /// Mornye's banner shelf of the day's mixes and playlists.
+  /// morphie's banner shelf of the day's mixes and playlists.
   topPicks,
 
-  /// Mornye's shelf of albums played lately.
+  /// morphie's shelf of albums played lately.
   recentlyPlayed,
   continueListening,
 
@@ -30,7 +30,7 @@ enum HomeSection {
   hiRes,
 
   /// The Material mixes shelf, which leads the Top Picks on a computer;
-  /// Mornye shows the mixes in [topPicks].
+  /// morphie shows the mixes in [topPicks].
   mixes,
   recentlyAdded,
 
@@ -51,7 +51,7 @@ enum HomeSection {
   /// Whether the section exists at all in the style, with the built-in
   /// [player] or with another app playing, and with the [radio] tab on.
   bool availableIn({
-    required bool mornye,
+    required bool morphie,
     bool player = true,
     bool radio = true,
     bool desktop = false,
@@ -61,15 +61,15 @@ enum HomeSection {
     // and iOS has neither.
     hiRes => player && !ios,
     downloads => !player,
-    topPicks => mornye,
-    recentlyPlayed => mornye && player,
+    topPicks => morphie,
+    recentlyPlayed => morphie && player,
     continueListening || quickPlay => player,
     // They are the Radio tab's shelves: without the tab, Home has none.
     spokenContinue || newEpisodes || stations => player && radio,
-    shortcuts => !mornye,
+    shortcuts => !morphie,
     // Material phones and tablets show the pins among the Shortcuts.
-    pins => mornye || desktop,
-    mixes => !mornye && player,
+    pins => morphie || desktop,
+    mixes => !morphie && player,
     _ => true,
   };
 }

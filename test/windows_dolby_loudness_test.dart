@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/windows_media_playback_deck.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/windows_media_playback_deck.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -20,8 +20,8 @@ void main() {
     expect(AppSettings.fromJson(const {}).windowsDolbyLoudness, 'match');
   });
 
-  test('Windows tells for each format whether Mornye sets its level', () async {
-    const channel = MethodChannel('com.zarz.mornye/windows_media_player');
+  test('Windows tells for each format whether morphie sets its level', () async {
+    const channel = MethodChannel('com.zarz.morphie/windows_media_player');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
@@ -53,7 +53,7 @@ void main() {
   });
 
   test('a Dolby loudness change reaches Windows', () async {
-    const channel = MethodChannel('com.zarz.mornye/windows_media_player');
+    const channel = MethodChannel('com.zarz.morphie/windows_media_player');
     final calls = <MethodCall>[];
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

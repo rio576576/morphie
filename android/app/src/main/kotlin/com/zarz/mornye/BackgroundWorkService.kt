@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -41,7 +41,7 @@ class BackgroundWorkService : Service() {
 
     companion object {
         private const val CHANNEL_ID = "background_work"
-        private const val WAKELOCK_TAG = "Mornye:BackgroundWorkWakeLock"
+        private const val WAKELOCK_TAG = "morphie:BackgroundWorkWakeLock"
         // A late notification write from an old instance cannot replace a new
         // instance's notification, and cleanup cancels only its own id.
         private val notificationIds = AtomicInteger(0x4D570000)
@@ -155,7 +155,7 @@ class BackgroundWorkService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        notificationThread = HandlerThread("Mornye-work-notifications").apply { start() }
+        notificationThread = HandlerThread("morphie-work-notifications").apply { start() }
         notificationHandler = Handler(notificationThread.looper)
         notificationRefresh = CoalescingWorkRefresh(
             schedule = { task, delay ->
@@ -183,7 +183,7 @@ class BackgroundWorkService : Service() {
         if (stopping) return START_NOT_STICKY
         // startForegroundService requires startForeground even when the work
         // already ended before this command arrived.
-        val current = latestWork() ?: ("" to Work("Mornye", "", -1, batch = false, live = false))
+        val current = latestWork() ?: ("" to Work("morphie", "", -1, batch = false, live = false))
         if (!inForeground) {
             val notification = buildNotification(current.first, current.second)
             try {
@@ -278,7 +278,7 @@ class BackgroundWorkService : Service() {
         val color = if (look.coverColors) cover?.seed ?: OutsideArt.BRAND else OutsideArt.BRAND
         val (start, end) = ends(kind)
         fun badge(side: Float) = if (work.step.cover.isEmpty()) {
-            val icon = if (kind == "library_scan") R.drawable.ic_widget_music else R.drawable.ic_notification_mornye
+            val icon = if (kind == "library_scan") R.drawable.ic_widget_music else R.drawable.ic_notification_morphie
             NoticePictures.mark(this, icon, look.shape, side)
         } else {
             NoticePictures.cover(this, cover, look.shape, side)

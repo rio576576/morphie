@@ -2,15 +2,15 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 class _StaticPalette extends PlayerArtworkPalette {
   @override
@@ -28,7 +28,7 @@ final _current = Provider<MediaPlaybackUi>(
 
 Future<void> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   double margin = TrackTableLayout.materialMargin,
 }) async {
   tester.view.physicalSize = const Size(1000, 700);
@@ -48,7 +48,7 @@ Future<void> _pump(
         ),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -102,7 +102,7 @@ void main() {
   testWidgets('a Material table sets its rows on one group box', (
     tester,
   ) async {
-    await _pump(tester, mornye: false);
+    await _pump(tester, morphie: false);
     final context = tester.element(find.text('Resting'));
     final tokens = context.tokens;
     final group = tester.widget<DecoratedSliver>(find.byType(DecoratedSliver));
@@ -148,7 +148,7 @@ void main() {
   testWidgets('a Material table starts its box at the page edge it is given', (
     tester,
   ) async {
-    await _pump(tester, mornye: false, margin: 16);
+    await _pump(tester, morphie: false, margin: 16);
     final tokens = tester.element(find.text('Resting')).tokens;
     final row = tester.getRect(find.byWidget(_rowFill(tester, 'Resting')));
     expect(row.left, 16 + tokens.gapXs);
@@ -156,8 +156,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye table keeps its plain rows', (tester) async {
-    await _pump(tester, mornye: true);
+  testWidgets('a morphie table keeps its plain rows', (tester) async {
+    await _pump(tester, morphie: true);
     expect(find.byType(DecoratedSliver), findsNothing);
     final tokens = tester.element(find.text('Resting')).tokens;
     expect(

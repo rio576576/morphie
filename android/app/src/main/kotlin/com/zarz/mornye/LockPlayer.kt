@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.Activity
 import android.app.KeyguardManager
@@ -55,7 +55,7 @@ internal object LockPlayer : FlutterEngine.EngineLifecycleListener {
         }
         val app = context.applicationContext
         this.context = app
-        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.zarz.mornye/lock_player").also {
+        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.zarz.morphie/lock_player").also {
             it.setMethodCallHandler { call, result ->
                 when (call.method) {
                     "look", "state", "lyrics", "film" -> {
@@ -122,7 +122,7 @@ internal object LockPlayer : FlutterEngine.EngineLifecycleListener {
             try {
                 app.startActivity(intent)
             } catch (error: RuntimeException) {
-                Log.w("Mornye", "Could not open the lock screen player", error)
+                Log.w("morphie", "Could not open the lock screen player", error)
             }
         }
     }
@@ -176,7 +176,7 @@ internal object LockPlayer : FlutterEngine.EngineLifecycleListener {
                 context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
         } catch (error: RuntimeException) {
-            Log.w("Mornye", "No settings page for $page", error)
+            Log.w("morphie", "No settings page for $page", error)
         }
     }
 

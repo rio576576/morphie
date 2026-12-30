@@ -7,12 +7,12 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
 
 const _short = Duration(milliseconds: 2900);
 
@@ -21,7 +21,7 @@ const _short = Duration(milliseconds: 2900);
 Future<ValueNotifier<Duration?>> _pumpWord(
   WidgetTester tester,
   String word, {
-  required bool mornye,
+  required bool morphie,
   Duration end = const Duration(seconds: 6),
   bool lowEnd = false,
 }) async {
@@ -30,7 +30,7 @@ Future<ValueNotifier<Duration?>> _pumpWord(
   addTearDown(tester.view.reset);
   final preview = ValueNotifier<Duration?>(Duration.zero);
   addTearDown(preview.dispose);
-  final theme = mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark();
+  final theme = morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -148,12 +148,12 @@ Future<List<int>> _tops(
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style raises a held word letter by letter', (tester) async {
       const word = 'HHHH';
-      final position = await _pumpWord(tester, word, mornye: mornye);
+      final position = await _pumpWord(tester, word, morphie: morphie);
       Future<List<int>> at(int milliseconds) async {
         position.value = Duration(milliseconds: milliseconds);
         await tester.pump();
@@ -186,7 +186,7 @@ void main() {
     tester,
   ) async {
     const word = 'ההההה';
-    final position = await _pumpWord(tester, word, mornye: true);
+    final position = await _pumpWord(tester, word, morphie: true);
     position.value = const Duration(milliseconds: 3500);
     await tester.pump();
     final letters = _letters(tester, word)!;
@@ -207,7 +207,7 @@ void main() {
     ('H', null),
   ]) {
     testWidgets('"$word" moves in ${letters ?? 'one'} part(s)', (tester) async {
-      await _pumpWord(tester, word, mornye: true);
+      await _pumpWord(tester, word, morphie: true);
       expect(_letters(tester, word)?.length, letters);
     });
   }
@@ -223,7 +223,7 @@ void main() {
       await loader.load();
     });
     const word = 'offWolf';
-    final position = await _pumpWord(tester, word, mornye: false);
+    final position = await _pumpWord(tester, word, morphie: false);
     Future<Uint8List> at(int milliseconds) async {
       position.value = Duration(milliseconds: milliseconds);
       await tester.pump();
@@ -252,10 +252,10 @@ void main() {
   testWidgets('a short word and a low-end device keep the word whole', (
     tester,
   ) async {
-    await _pumpWord(tester, 'home', mornye: true, end: _short);
+    await _pumpWord(tester, 'home', morphie: true, end: _short);
     expect(_letters(tester, 'home'), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
-    await _pumpWord(tester, 'home', mornye: true, lowEnd: true);
+    await _pumpWord(tester, 'home', morphie: true, lowEnd: true);
     expect(_letters(tester, 'home'), isNull);
   });
 }

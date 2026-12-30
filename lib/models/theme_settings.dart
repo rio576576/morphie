@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 const String kThemeModeKey = 'theme_mode';
 const String kUseDynamicColorKey = 'use_dynamic_color';
@@ -8,8 +8,8 @@ const String kSeedColorKey = 'seed_color';
 const String kUseAmoledKey = 'use_amoled';
 const String kSoftLightBackgroundKey = 'soft_light_background';
 const String kThemeStyleKey = 'theme_style';
-const String kMornyeAccentKey = 'mornye_accent';
-const String kMornyeAccentMovedToBlueKey = 'mornye_accent_moved_to_blue';
+const String kmorphieAccentKey = 'morphie_accent';
+const String kmorphieAccentMovedToBlueKey = 'morphie_accent_moved_to_blue';
 const String kUseSystemFontKey = 'use_system_font';
 const String kCustomFontIdKey = 'custom_font_id';
 const String kCustomFontNameKey = 'custom_font_name';
@@ -19,7 +19,7 @@ double normalizeLyricsTextScale(num? value) =>
     value != null && value.isFinite ? value.toDouble().clamp(0.8, 1.4) : 1.0;
 const String kLyricsBlurKey = 'lyrics_blur';
 
-/// How strongly Mornye blurs the lyric lines around the current one: 0 turns
+/// How strongly morphie blurs the lyric lines around the current one: 0 turns
 /// it off, 1 is the default.
 double normalizeLyricsBlur(num? value) =>
     value != null && value.isFinite ? value.toDouble().clamp(0.0, 1.5) : 1.0;
@@ -32,31 +32,31 @@ const int kMaxLyricsOffsetMs = 2000;
 int normalizeLyricsOffsetMs(num? value) => value != null && value.isFinite
     ? value.round().clamp(-kMaxLyricsOffsetMs, kMaxLyricsOffsetMs)
     : 0;
-const String kMornyeGlassClarityKey = 'mornye_glass_clarity';
-const String kMornyeGlassOutlinesKey = 'mornye_glass_outlines';
-const String kMornyeFullLiquidGlassKey = 'mornye_full_liquid_glass';
-const double kDefaultMornyeGlassClarity = 0.75;
+const String kmorphieGlassClarityKey = 'morphie_glass_clarity';
+const String kmorphieGlassOutlinesKey = 'morphie_glass_outlines';
+const String kmorphieFullLiquidGlassKey = 'morphie_full_liquid_glass';
+const double kDefaultmorphieGlassClarity = 0.75;
 
-double normalizeMornyeGlassClarity(num? value) =>
+double normalizemorphieGlassClarity(num? value) =>
     value != null && value.isFinite
     ? value.toDouble().clamp(0.0, 1.0)
-    : kDefaultMornyeGlassClarity;
+    : kDefaultmorphieGlassClarity;
 
-enum AppThemeStyle { material, mornye }
+enum AppThemeStyle { material, morphie }
 
-enum MornyeAccent { red, orange, green, teal, blue, purple, pink }
+enum morphieAccent { red, orange, green, teal, blue, purple, pink }
 
-MornyeAccent mornyeAccentFromString(String? value) =>
-    MornyeAccent.values.firstWhere(
+morphieAccent morphieAccentFromString(String? value) =>
+    morphieAccent.values.firstWhere(
       (accent) => accent.name == value,
-      orElse: () => MornyeAccent.blue,
+      orElse: () => morphieAccent.blue,
     );
 
-/// Style used until the person picks one: Mornye on macOS, Material on
+/// Style used until the person picks one: morphie on macOS, Material on
 /// Windows, Linux and mobile.
 AppThemeStyle defaultAppThemeStyle() =>
     isDesktopPlatform && defaultTargetPlatform == TargetPlatform.macOS
-    ? AppThemeStyle.mornye
+    ? AppThemeStyle.morphie
     : AppThemeStyle.material;
 
 AppThemeStyle themeStyleFromString(String? value) => AppThemeStyle.values
@@ -72,16 +72,16 @@ class ThemeSettings {
   final bool useAmoled;
   final bool softLightBackground;
   final AppThemeStyle style;
-  final MornyeAccent mornyeAccent;
+  final morphieAccent morphieAccent;
   final bool useSystemFont;
   final String customFontId;
   final String customFontName;
   final double lyricsTextScale;
   final double lyricsBlur;
   final int lyricsOffsetMs;
-  final double mornyeGlassClarity;
-  final bool mornyeGlassOutlines;
-  final bool mornyeFullLiquidGlass;
+  final double morphieGlassClarity;
+  final bool morphieGlassOutlines;
+  final bool morphieFullLiquidGlass;
 
   const ThemeSettings({
     this.themeMode = ThemeMode.system,
@@ -90,16 +90,16 @@ class ThemeSettings {
     this.useAmoled = false,
     this.softLightBackground = false,
     this.style = AppThemeStyle.material,
-    this.mornyeAccent = MornyeAccent.blue,
+    this.morphieAccent = morphieAccent.blue,
     this.useSystemFont = false,
     this.customFontId = '',
     this.customFontName = '',
     this.lyricsTextScale = 1,
     this.lyricsBlur = 1,
     this.lyricsOffsetMs = 0,
-    this.mornyeGlassClarity = kDefaultMornyeGlassClarity,
-    this.mornyeGlassOutlines = true,
-    this.mornyeFullLiquidGlass = false,
+    this.morphieGlassClarity = kDefaultmorphieGlassClarity,
+    this.morphieGlassOutlines = true,
+    this.morphieFullLiquidGlass = false,
   });
 
   Color get seedColor => Color(seedColorValue);
@@ -111,16 +111,16 @@ class ThemeSettings {
     bool? useAmoled,
     bool? softLightBackground,
     AppThemeStyle? style,
-    MornyeAccent? mornyeAccent,
+    morphieAccent? morphieAccent,
     bool? useSystemFont,
     String? customFontId,
     String? customFontName,
     double? lyricsTextScale,
     double? lyricsBlur,
     int? lyricsOffsetMs,
-    double? mornyeGlassClarity,
-    bool? mornyeGlassOutlines,
-    bool? mornyeFullLiquidGlass,
+    double? morphieGlassClarity,
+    bool? morphieGlassOutlines,
+    bool? morphieFullLiquidGlass,
   }) {
     return ThemeSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -129,7 +129,7 @@ class ThemeSettings {
       useAmoled: useAmoled ?? this.useAmoled,
       softLightBackground: softLightBackground ?? this.softLightBackground,
       style: style ?? this.style,
-      mornyeAccent: mornyeAccent ?? this.mornyeAccent,
+      morphieAccent: morphieAccent ?? this.morphieAccent,
       useSystemFont: useSystemFont ?? this.useSystemFont,
       customFontId: customFontId ?? this.customFontId,
       customFontName: customFontName ?? this.customFontName,
@@ -140,12 +140,12 @@ class ThemeSettings {
       lyricsOffsetMs: normalizeLyricsOffsetMs(
         lyricsOffsetMs ?? this.lyricsOffsetMs,
       ),
-      mornyeGlassClarity: normalizeMornyeGlassClarity(
-        mornyeGlassClarity ?? this.mornyeGlassClarity,
+      morphieGlassClarity: normalizemorphieGlassClarity(
+        morphieGlassClarity ?? this.morphieGlassClarity,
       ),
-      mornyeGlassOutlines: mornyeGlassOutlines ?? this.mornyeGlassOutlines,
-      mornyeFullLiquidGlass:
-          mornyeFullLiquidGlass ?? this.mornyeFullLiquidGlass,
+      morphieGlassOutlines: morphieGlassOutlines ?? this.morphieGlassOutlines,
+      morphieFullLiquidGlass:
+          morphieFullLiquidGlass ?? this.morphieFullLiquidGlass,
     );
   }
 
@@ -156,16 +156,16 @@ class ThemeSettings {
     kUseAmoledKey: useAmoled,
     kSoftLightBackgroundKey: softLightBackground,
     kThemeStyleKey: style.name,
-    kMornyeAccentKey: mornyeAccent.name,
+    kmorphieAccentKey: morphieAccent.name,
     kUseSystemFontKey: useSystemFont,
     kCustomFontIdKey: customFontId,
     kCustomFontNameKey: customFontName,
     kLyricsTextScaleKey: lyricsTextScale,
     kLyricsBlurKey: lyricsBlur,
     kLyricsOffsetKey: lyricsOffsetMs,
-    kMornyeGlassClarityKey: mornyeGlassClarity,
-    kMornyeGlassOutlinesKey: mornyeGlassOutlines,
-    kMornyeFullLiquidGlassKey: mornyeFullLiquidGlass,
+    kmorphieGlassClarityKey: morphieGlassClarity,
+    kmorphieGlassOutlinesKey: morphieGlassOutlines,
+    kmorphieFullLiquidGlassKey: morphieFullLiquidGlass,
   };
 
   factory ThemeSettings.fromJson(Map<String, dynamic> json) {
@@ -176,7 +176,7 @@ class ThemeSettings {
       useAmoled: json[kUseAmoledKey] as bool? ?? false,
       softLightBackground: json[kSoftLightBackgroundKey] as bool? ?? false,
       style: themeStyleFromString(json[kThemeStyleKey] as String?),
-      mornyeAccent: mornyeAccentFromString(json[kMornyeAccentKey] as String?),
+      morphieAccent: morphieAccentFromString(json[kmorphieAccentKey] as String?),
       useSystemFont: json[kUseSystemFontKey] as bool? ?? false,
       customFontId: json[kCustomFontIdKey] as String? ?? '',
       customFontName: json[kCustomFontNameKey] as String? ?? '',
@@ -185,11 +185,11 @@ class ThemeSettings {
       ),
       lyricsBlur: normalizeLyricsBlur(json[kLyricsBlurKey] as num?),
       lyricsOffsetMs: normalizeLyricsOffsetMs(json[kLyricsOffsetKey] as num?),
-      mornyeGlassClarity: normalizeMornyeGlassClarity(
-        json[kMornyeGlassClarityKey] as num?,
+      morphieGlassClarity: normalizemorphieGlassClarity(
+        json[kmorphieGlassClarityKey] as num?,
       ),
-      mornyeGlassOutlines: json[kMornyeGlassOutlinesKey] as bool? ?? true,
-      mornyeFullLiquidGlass: json[kMornyeFullLiquidGlassKey] as bool? ?? false,
+      morphieGlassOutlines: json[kmorphieGlassOutlinesKey] as bool? ?? true,
+      morphieFullLiquidGlass: json[kmorphieFullLiquidGlassKey] as bool? ?? false,
     );
   }
 
@@ -203,16 +203,16 @@ class ThemeSettings {
         other.useAmoled == useAmoled &&
         other.softLightBackground == softLightBackground &&
         other.style == style &&
-        other.mornyeAccent == mornyeAccent &&
+        other.morphieAccent == morphieAccent &&
         other.useSystemFont == useSystemFont &&
         other.customFontId == customFontId &&
         other.customFontName == customFontName &&
         other.lyricsTextScale == lyricsTextScale &&
         other.lyricsBlur == lyricsBlur &&
         other.lyricsOffsetMs == lyricsOffsetMs &&
-        other.mornyeGlassClarity == mornyeGlassClarity &&
-        other.mornyeGlassOutlines == mornyeGlassOutlines &&
-        other.mornyeFullLiquidGlass == mornyeFullLiquidGlass;
+        other.morphieGlassClarity == morphieGlassClarity &&
+        other.morphieGlassOutlines == morphieGlassOutlines &&
+        other.morphieFullLiquidGlass == morphieFullLiquidGlass;
   }
 
   @override
@@ -223,16 +223,16 @@ class ThemeSettings {
       useAmoled.hashCode ^
       softLightBackground.hashCode ^
       style.hashCode ^
-      mornyeAccent.hashCode ^
+      morphieAccent.hashCode ^
       useSystemFont.hashCode ^
       customFontId.hashCode ^
       customFontName.hashCode ^
       lyricsTextScale.hashCode ^
       lyricsBlur.hashCode ^
       lyricsOffsetMs.hashCode ^
-      mornyeGlassClarity.hashCode ^
-      mornyeGlassOutlines.hashCode ^
-      mornyeFullLiquidGlass.hashCode;
+      morphieGlassClarity.hashCode ^
+      morphieGlassOutlines.hashCode ^
+      morphieFullLiquidGlass.hashCode;
 }
 
 ThemeMode themeModeFromString(String? value) {

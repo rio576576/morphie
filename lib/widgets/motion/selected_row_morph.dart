@@ -1,9 +1,9 @@
 import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
 
 /// A tappable row that eases between its rest look and its selected look:
 /// the shape on the spatial spring, the fill on the effects spring.

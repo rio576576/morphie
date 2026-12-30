@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

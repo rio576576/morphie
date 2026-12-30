@@ -2,16 +2,16 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/library_radio_art.dart';
-import 'package:mornye/widgets/mornye_mix_banner.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/library_radio_art.dart';
+import 'package:morphie/widgets/morphie_mix_banner.dart';
 
 /// A Top Pick that is a radio station: its artists' circles on the mix
 /// banner's color field, the station's name and "Radio Station" in the
-/// caption, and the Mornye lockup in the top trailing corner.
-class MornyeRadioPick extends StatelessWidget {
-  const MornyeRadioPick({
+/// caption, and the morphie lockup in the top trailing corner.
+class morphieRadioPick extends StatelessWidget {
+  const morphieRadioPick({
     super.key,
     required this.seed,
     required this.title,
@@ -22,7 +22,7 @@ class MornyeRadioPick extends StatelessWidget {
     this.drift,
   });
 
-  /// Picks the field's palette, as [MornyeMixBanner.seed] does.
+  /// Picks the field's palette, as [morphieMixBanner.seed] does.
   final int seed;
   final String title;
   final String subtitle;
@@ -40,7 +40,7 @@ class MornyeRadioPick extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);
     final logoWidth = width * 0.3;
-    final ring = mornyeBannerFieldColor(seed);
+    final ring = morphieBannerFieldColor(seed);
     // Pointer layouts use a compact caption, as the banners do.
     final captionSize = isDesktopPlatform ? 12.0 : null;
     return RepaintBoundary(
@@ -48,11 +48,11 @@ class MornyeRadioPick extends StatelessWidget {
         maxScaleFactor: 1.2,
         child: SizedBox(
           width: width,
-          height: width / MornyeMixBanner.aspectRatio,
+          height: width / morphieMixBanner.aspectRatio,
           child: Stack(
             children: [
               Positioned.fill(
-                child: MornyeBannerField(seed: seed, drift: drift),
+                child: morphieBannerField(seed: seed, drift: drift),
               ),
               Positioned.fill(
                 child: Column(
@@ -119,7 +119,7 @@ class MornyeRadioPick extends StatelessWidget {
                 end: 16,
                 child: ExcludeSemantics(
                   child: Image.asset(
-                    mornyeLockupAsset,
+                    morphieLockupAsset,
                     width: logoWidth,
                     cacheWidth: (logoWidth * pixelRatio).round(),
                     filterQuality: FilterQuality.medium,

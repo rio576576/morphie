@@ -5,8 +5,8 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
 
 const _width = 200.0;
 const _height = 400.0;
@@ -40,13 +40,13 @@ class _MaskedBackground extends StatelessWidget {
         imageSource: artUri?.toFilePath(),
         builder: (context, sourceColor) {
           // The same timing as the background under test.
-          final motion = mornyePlayerPanelMotion(context);
+          final motion = morphiePlayerPanelMotion(context);
           final size = MediaQuery.sizeOf(context);
           return AnimatedContainer(
             duration: motion.duration,
             curve: motion.curve,
             decoration: BoxDecoration(
-              gradient: mornyePlayerGradient(
+              gradient: morphiePlayerGradient(
                 sourceColor,
                 fullBleed: artwork != null,
               ),
@@ -66,7 +66,7 @@ class _MaskedBackground extends StatelessWidget {
                         ),
                   child: ShaderMask(
                     blendMode: BlendMode.dstIn,
-                    shaderCallback: (bounds) => mornyeEasedGradient(
+                    shaderCallback: (bounds) => morphieEasedGradient(
                       Colors.white,
                       Colors.white.withValues(alpha: 0),
                       start: fadeStart,
@@ -135,7 +135,7 @@ void main() {
 
     for (final fullBleed in [true, false]) {
       test('a black cover ends near black (fullBleed: $fullBleed)', () {
-        final gradient = mornyePlayerGradient(
+        final gradient = morphiePlayerGradient(
           const Color(0xff050505),
           fullBleed: fullBleed,
         );
@@ -147,7 +147,7 @@ void main() {
         var last = 0.0;
         for (var gray = 0; gray <= 255; gray += 5) {
           final next = lightest(
-            mornyePlayerGradient(
+            morphiePlayerGradient(
               Color.fromARGB(255, gray, gray, gray),
               fullBleed: fullBleed,
             ),
@@ -161,8 +161,8 @@ void main() {
     test('the controls keep their tones when lyrics open', () {
       for (final source in [const Color(0xffe0e0e0), null]) {
         expect(
-          mornyePlayerGradient(source, fullBleed: true).colors,
-          mornyePlayerGradient(source, fullBleed: false).colors,
+          morphiePlayerGradient(source, fullBleed: true).colors,
+          morphiePlayerGradient(source, fullBleed: false).colors,
         );
       }
     });
@@ -204,7 +204,7 @@ void main() {
         ),
         side(
           overlay,
-          MornyePlayerBackground(
+          morphiePlayerBackground(
             artUri: artUri,
             artwork: artwork ? _artwork : null,
             artworkAspectRatio: ratio,
@@ -334,8 +334,8 @@ void main() {
     Widget background({required bool dim}) => Stack(
       fit: StackFit.expand,
       children: [
-        const MornyePlayerBackground(artUri: null, artwork: bright),
-        MornyeControlsDim(strength: dim ? 1 : 0),
+        const morphiePlayerBackground(artUri: null, artwork: bright),
+        morphieControlsDim(strength: dim ? 1 : 0),
       ],
     );
     await tester.pumpWidget(
@@ -396,7 +396,7 @@ void main() {
         MediaQuery(
           data: MediaQueryData(size: size),
           // The full-screen cover, 56% of the page.
-          child: MornyeControlsDim(
+          child: morphieControlsDim(
             strength: 1,
             squareArtwork: false,
             artworkAspectRatio: size.width / (size.height * 0.56),
@@ -409,7 +409,7 @@ void main() {
           (tester
                       .widget<DecoratedBox>(
                         find.descendant(
-                          of: find.byType(MornyeControlsDim),
+                          of: find.byType(morphieControlsDim),
                           matching: find.byType(DecoratedBox),
                         ),
                       )
@@ -417,7 +417,7 @@ void main() {
                   as BoxDecoration)
               .gradient!;
       expect(gradient.colors.first.a, 0, reason: '$size');
-      expect(gradient.colors.last.a, closeTo(mornyeControlsDimAlpha, 0.001));
+      expect(gradient.colors.last.a, closeTo(morphieControlsDimAlpha, 0.001));
       expect(gradient.stops!.last, lessThanOrEqualTo(title), reason: '$size');
       expect(
         gradient.stops!.last - gradient.stops!.first,
@@ -435,7 +435,7 @@ void main() {
           textDirection: TextDirection.ltr,
           child: side(
             overlay,
-            MornyePlayerBackground(
+            morphiePlayerBackground(
               artUri: null,
               artwork: artwork ? _artwork : null,
               immersion: immersion,
@@ -443,7 +443,7 @@ void main() {
           ),
         );
     final fade = find.descendant(
-      of: find.byType(MornyePlayerBackground),
+      of: find.byType(morphiePlayerBackground),
       matching: find.byType(CustomPaint),
     );
 
@@ -469,7 +469,7 @@ void main() {
 
   test('a cover grows from its own height to the screen', () {
     const screen = Size(400, 800);
-    double height(double immersion) => mornyeArtworkHeight(
+    double height(double immersion) => morphieArtworkHeight(
       screen,
       squareArtwork: false,
       aspectRatio: 3 / 4,
@@ -487,7 +487,7 @@ void main() {
     Widget page({required bool immersive, bool reducedMotion = false}) =>
         MediaQuery(
           data: MediaQueryData(disableAnimations: reducedMotion),
-          child: MornyeCoverImmersion(
+          child: morphieCoverImmersion(
             immersive: immersive,
             builder: (context, immersion) {
               seen.add(immersion);

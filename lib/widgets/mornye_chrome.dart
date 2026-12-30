@@ -2,22 +2,22 @@ import 'dart:ui' show ImageFilter, lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart'
     show DesktopScopeCapsule;
-import 'package:mornye/widgets/mornye_glass_press.dart';
-import 'package:mornye/widgets/mornye_selection_pill.dart';
-import 'package:mornye/widgets/mornye_liquid_backdrop.dart';
-import 'package:mornye/widgets/mornye_motion_glass.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
-import 'package:mornye/widgets/nav_destination_icons.dart';
-import 'package:mornye/widgets/settings_form.dart';
+import 'package:morphie/widgets/morphie_glass_press.dart';
+import 'package:morphie/widgets/morphie_selection_pill.dart';
+import 'package:morphie/widgets/morphie_liquid_backdrop.dart';
+import 'package:morphie/widgets/morphie_motion_glass.dart';
+import 'package:morphie/widgets/morphie_squircle_border.dart';
+import 'package:morphie/widgets/nav_destination_icons.dart';
+import 'package:morphie/widgets/settings_form.dart';
 
-class MornyeSegmentedControl extends ConsumerWidget {
-  const MornyeSegmentedControl({
+class morphieSegmentedControl extends ConsumerWidget {
+  const morphieSegmentedControl({
     super.key,
     required this.labels,
     required this.selectedIndex,
@@ -30,7 +30,7 @@ class MornyeSegmentedControl extends ConsumerWidget {
   final int selectedIndex;
   final ValueChanged<int> onChanged;
 
-  /// See [MornyeGlass.samplesBackdrop].
+  /// See [morphieGlass.samplesBackdrop].
   final bool samplesBackdrop;
 
   /// A pointer-sized control for a desktop toolbar, 36 tall.
@@ -39,8 +39,8 @@ class MornyeSegmentedControl extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // A computer's Settings takes the small segmented control as well.
-    if (MornyeSettingsForm.of(context) ||
-        MornyeSettingsTheme.desktopList(context)) {
+    if (morphieSettingsForm.of(context) ||
+        morphieSettingsTheme.desktopList(context)) {
       return SettingsFormSegments(
         labels: labels,
         selectedIndex: selectedIndex,
@@ -54,27 +54,27 @@ class MornyeSegmentedControl extends ConsumerWidget {
         ? scaler.scale(36)
         : (scaler.scale(15) + 36).clamp(56.0, double.infinity);
     final contrastBlocked = ref.watch(
-      mornyeGlassContrastBlockedProvider(MediaQuery.highContrastOf(context)),
+      morphieGlassContrastBlockedProvider(MediaQuery.highContrastOf(context)),
     );
     return Padding(
       padding: EdgeInsets.symmetric(vertical: compact ? 0 : 8),
       child: SizedBox(
         height: height,
-        child: MornyeGlassPress(
+        child: morphieGlassPress(
           radius: height / 2,
-          child: MornyeGlass.navigation(
-            blurEnabled: ref.watch(mornyeBlurEnabledProvider),
+          child: morphieGlass.navigation(
+            blurEnabled: ref.watch(morphieBlurEnabledProvider),
             radius: height / 2,
             samplesBackdrop: samplesBackdrop,
-            child: MornyeSelectionPill(
+            child: morphieSelectionPill(
               contrastBlocked: contrastBlocked,
               // The held lens follows a finger. A click never holds it, and
               // over an opaque toolbar it only refracts a flat fill, so desktop
               // skips it.
               liquidInteraction:
                   !isDesktopPlatform &&
-                  ref.watch(mornyeLiquidGlassProvider) &&
-                  MornyeTheme.glassClarityOf(context) > 0.2,
+                  ref.watch(morphieLiquidGlassProvider) &&
+                  morphieTheme.glassClarityOf(context) > 0.2,
               labels: labels,
               selectedIndex: selectedIndex,
               onChanged: onChanged,
@@ -99,8 +99,8 @@ class MornyeSegmentedControl extends ConsumerWidget {
 }
 
 /// Shared material for panels, menus, dialogs and floating sheets.
-class MornyeGlassPanel extends ConsumerWidget {
-  const MornyeGlassPanel({
+class morphieGlassPanel extends ConsumerWidget {
+  const morphieGlassPanel({
     super.key,
     required this.child,
     this.radius = 32,
@@ -118,7 +118,7 @@ class MornyeGlassPanel extends ConsumerWidget {
     this.glassProgress = 1,
   });
 
-  const MornyeGlassPanel.overlay({
+  const morphieGlassPanel.overlay({
     super.key,
     required this.child,
     this.radius = 32,
@@ -138,7 +138,7 @@ class MornyeGlassPanel extends ConsumerWidget {
   /// A computer's panel: tinted nearly solid and without the lens, which
   /// lets the page through whatever its tint, so its text reads over a
   /// colorful page.
-  const MornyeGlassPanel.desktopPanel({
+  const morphieGlassPanel.desktopPanel({
     super.key,
     required this.child,
     this.radius = 28,
@@ -167,10 +167,10 @@ class MornyeGlassPanel extends ConsumerWidget {
   final Color? tintColor;
   final bool blurEnabled;
 
-  /// See [MornyeGlass.samplesBackdrop].
+  /// See [morphieGlass.samplesBackdrop].
   final bool samplesBackdrop;
 
-  /// See [MornyeGlass.refracts].
+  /// See [morphieGlass.refracts].
   final bool refracts;
   final bool highlightBorder;
   final bool smoothCorners;
@@ -179,7 +179,7 @@ class MornyeGlassPanel extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return MornyeGlass.navigation(
+    return morphieGlass.navigation(
       refracts: refracts,
       radius: radius,
       firstInGroup: firstInGroup,
@@ -187,7 +187,7 @@ class MornyeGlassPanel extends ConsumerWidget {
       strongTint: strongTint,
       tintOpacity: tintOpacity,
       tintColor: tintColor,
-      blurEnabled: blurEnabled && ref.watch(mornyeBlurEnabledProvider),
+      blurEnabled: blurEnabled && ref.watch(morphieBlurEnabledProvider),
       samplesBackdrop: samplesBackdrop,
       highlightBorder: highlightBorder,
       smoothCorners: smoothCorners,
@@ -200,8 +200,8 @@ class MornyeGlassPanel extends ConsumerWidget {
 }
 
 /// Keeps glass controls mounted while Android chrome chooses its backdrop.
-class MornyeMovingGlass extends InheritedWidget {
-  const MornyeMovingGlass({
+class morphieMovingGlass extends InheritedWidget {
+  const morphieMovingGlass({
     required this.moving,
     this.alwaysAdaptiveBlur = false,
     this.glassLevel,
@@ -213,13 +213,13 @@ class MornyeMovingGlass extends InheritedWidget {
   final bool alwaysAdaptiveBlur;
 
   /// An explicit level supplies the blur policy for the phone bar.
-  final MornyeGlassLevel? glassLevel;
+  final morphieGlassLevel? glassLevel;
 
-  static MornyeMovingGlass? _of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<MornyeMovingGlass>();
+  static morphieMovingGlass? _of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<morphieMovingGlass>();
 
   @override
-  bool updateShouldNotify(MornyeMovingGlass oldWidget) =>
+  bool updateShouldNotify(morphieMovingGlass oldWidget) =>
       moving != oldWidget.moving ||
       alwaysAdaptiveBlur != oldWidget.alwaysAdaptiveBlur ||
       glassLevel != oldWidget.glassLevel;
@@ -227,8 +227,8 @@ class MornyeMovingGlass extends InheritedWidget {
 
 /// Bounded glass: Impeller lenses refract a blurred backdrop, while frosted
 /// surfaces share ordinary blur passes. Foreground content stays above glass.
-class MornyeGlass extends ConsumerWidget {
-  const MornyeGlass.navigation({
+class morphieGlass extends ConsumerWidget {
+  const morphieGlass.navigation({
     super.key,
     required this.child,
     required this.blurEnabled,
@@ -283,11 +283,11 @@ class MornyeGlass extends ConsumerWidget {
       debugShaderFilterSupport ?? ImageFilter.isShaderFilterSupported;
 
   /// The phone bar uses blur independently of the effects budget of its page.
-  static MornyeGlassLevel? get phoneChromeLevel {
-    if (!usesMornyePhoneGlassSettings) return null;
+  static morphieGlassLevel? get phoneChromeLevel {
+    if (!usesmorphiePhoneGlassSettings) return null;
     return shaderFiltersSupported
-        ? MornyeGlassLevel.liquid
-        : MornyeGlassLevel.frosted;
+        ? morphieGlassLevel.liquid
+        : morphieGlassLevel.frosted;
   }
 
   final Widget child;
@@ -318,22 +318,22 @@ class MornyeGlass extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
-    final clarity = MornyeTheme.glassClarityOf(context);
-    final motion = MornyeMovingGlass._of(context);
-    final level = motion?.glassLevel ?? ref.watch(mornyeGlassLevelProvider);
+    final clarity = morphieTheme.glassClarityOf(context);
+    final motion = morphieMovingGlass._of(context);
+    final level = motion?.glassLevel ?? ref.watch(morphieGlassLevelProvider);
     final reveal = glassProgress.clamp(0.0, 1.0);
     final translucent =
         reveal > 0 &&
         (motion?.glassLevel != null || blurEnabled) &&
-        level != MornyeGlassLevel.flat &&
+        level != morphieGlassLevel.flat &&
         clarity > 0 &&
         !ref.watch(
-          mornyeGlassContrastBlockedProvider(
+          morphieGlassContrastBlockedProvider(
             MediaQuery.highContrastOf(context),
           ),
         );
     final dark = scheme.brightness == Brightness.dark;
-    final outlines = MornyeTheme.glassOutlinesOf(context);
+    final outlines = morphieTheme.glassOutlinesOf(context);
     final shape = BorderRadius.vertical(
       top: firstInGroup ? Radius.circular(radius) : Radius.zero,
       bottom: lastInGroup ? Radius.circular(radius) : Radius.zero,
@@ -342,7 +342,7 @@ class MornyeGlass extends ConsumerWidget {
     if (translucent) {
       final artworkTint = Theme.of(
         context,
-      ).extension<MornyeTheme>()?.chromeSurface;
+      ).extension<morphieTheme>()?.chromeSurface;
       var tintSource =
           tintColor ?? (dark ? scheme.surfaceContainerHigh : Colors.white);
       var opacity = tintOpacity ?? (strongTint ? 0.80 : 0.60);
@@ -383,7 +383,7 @@ class MornyeGlass extends ConsumerWidget {
         null;
     // At low clarity the tint obscures almost all detail. In particular, 10%
     // must not suddenly enable backdrop sampling on a mid-range GPU.
-    final blurThreshold = level == MornyeGlassLevel.frosted ? 0.5 : 0.2;
+    final blurThreshold = level == morphieGlassLevel.frosted ? 0.5 : 0.2;
     final sampleBackdrop =
         translucent &&
         samplesBackdrop &&
@@ -395,7 +395,7 @@ class MornyeGlass extends ConsumerWidget {
         sampleBackdrop &&
         firstInGroup &&
         lastInGroup &&
-        level == MornyeGlassLevel.liquid &&
+        level == morphieGlassLevel.liquid &&
         shaderFiltersSupported;
     final ownMaterial = lensAvailable && !strongTint && !_isColored(tintColor);
     final useAdaptiveBlur =
@@ -403,7 +403,7 @@ class MornyeGlass extends ConsumerWidget {
     final useLens = lensAvailable && !moving && !useAdaptiveBlur;
     // Clear glass softens the backdrop less. Keep the mid-range fallback at
     // its small blur budget, and reuse these filters in the lens renderer too.
-    final filterIndex = level == MornyeGlassLevel.frosted
+    final filterIndex = level == morphieGlassLevel.frosted
         ? 1
         : clarity >= 0.9
         ? 0
@@ -413,9 +413,9 @@ class MornyeGlass extends ConsumerWidget {
         ? 2
         : 3;
     // At the default clarity the lens is the glass package's iOS 27 material
-    // untouched. Lower clarity lays Mornye's tint into it, higher thins it.
-    final material = MornyeLiquidBackdrop.material(scheme.brightness);
-    const rest = kDefaultMornyeGlassClarity;
+    // untouched. Lower clarity lays morphie's tint into it, higher thins it.
+    final material = morphieLiquidBackdrop.material(scheme.brightness);
+    const rest = kDefaultmorphieGlassClarity;
     final tinted = ((rest - clarity) / (rest - 0.2)).clamp(0.0, 1.0);
     final thinned = ((clarity - rest) / (1 - rest)).clamp(0.0, 1.0);
     final cleared = ownMaterial ? thinned : 0.0;
@@ -442,7 +442,7 @@ class MornyeGlass extends ConsumerWidget {
     final backdropChild = motion == null ? content : const SizedBox.expand();
     final surface = DecoratedBox(
       decoration: squircle
-          ? ShapeDecoration(color: fill, shape: MornyeSquircleBorder(radius))
+          ? ShapeDecoration(color: fill, shape: morphieSquircleBorder(radius))
           : BoxDecoration(color: fill, borderRadius: shape),
       child: backdropChild,
     );
@@ -471,7 +471,7 @@ class MornyeGlass extends ConsumerWidget {
     // The lens tints, blurs and clips by itself, and reads the backdrop with
     // its group (`GlassBackdropGroup`) or alone.
     final lens = useLens
-        ? MornyeLiquidBackdrop(
+        ? morphieLiquidBackdrop(
             borderRadius: shape,
             tint: ownMaterial && tinted == 0 && reveal == 1 ? null : fill,
             blurSigma: tinted > 0
@@ -491,7 +491,7 @@ class MornyeGlass extends ConsumerWidget {
     final backdrop =
         lens ??
         (useAdaptiveBlur
-            ? MornyeMotionGlass(
+            ? morphieMotionGlass(
                 sigma: _blurSigmas[filterIndex],
                 tint: fillWith(materialTint),
                 saturation: material.saturation,
@@ -500,13 +500,13 @@ class MornyeGlass extends ConsumerWidget {
               )
             : frosted);
     Widget clip(Widget child) => squircle
-        ? ClipPath.shape(shape: MornyeSquircleBorder(radius), child: child)
+        ? ClipPath.shape(shape: morphieSquircleBorder(radius), child: child)
         : ClipRRect(borderRadius: shape, child: child);
 
     return DecoratedBox(
       decoration: squircle
           ? ShapeDecoration(
-              shape: MornyeSquircleBorder(radius),
+              shape: morphieSquircleBorder(radius),
               shadows: shadows,
             )
           : BoxDecoration(borderRadius: shape, boxShadow: shadows),
@@ -514,7 +514,7 @@ class MornyeGlass extends ConsumerWidget {
         // The optical lens already draws its own rim. Avoid a second dark
         // contact stroke on top, particularly visible against light pages.
         foregroundPainter: outlines && (!useLens || highlightBorder)
-            ? _MornyeGlassRim(
+            ? _morphieGlassRim(
                 shape: shape,
                 firstInGroup: firstInGroup,
                 lastInGroup: lastInGroup,
@@ -549,8 +549,8 @@ class _GlassBackdropScope extends InheritedWidget {
 }
 
 /// Subtle edge definition without another offscreen layer or backdrop read.
-class _MornyeGlassRim extends CustomPainter {
-  const _MornyeGlassRim({
+class _morphieGlassRim extends CustomPainter {
+  const _morphieGlassRim({
     required this.shape,
     required this.firstInGroup,
     required this.lastInGroup,
@@ -587,7 +587,7 @@ class _MornyeGlassRim extends CustomPainter {
     void stroke(double inset, Paint paint) {
       if (smoothCorners) {
         canvas.drawPath(
-          MornyeSquircleBorder(
+          morphieSquircleBorder(
             (shape.topLeft.x - inset).clamp(0, double.infinity),
           ).getOuterPath(bounds.deflate(inset)),
           paint,
@@ -639,7 +639,7 @@ class _MornyeGlassRim extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _MornyeGlassRim oldDelegate) =>
+  bool shouldRepaint(covariant _morphieGlassRim oldDelegate) =>
       shape != oldDelegate.shape ||
       firstInGroup != oldDelegate.firstInGroup ||
       lastInGroup != oldDelegate.lastInGroup ||
@@ -651,8 +651,8 @@ class _MornyeGlassRim extends CustomPainter {
 }
 
 /// A searchable category chip; callers supply any glass around it.
-class MornyeFilterChip extends StatelessWidget {
-  const MornyeFilterChip({
+class morphieFilterChip extends StatelessWidget {
+  const morphieFilterChip({
     super.key,
     required this.label,
     required this.selected,
@@ -696,7 +696,7 @@ class MornyeFilterChip extends StatelessWidget {
             ? Colors.transparent
             : selected
             ? scheme.primary.withValues(alpha: 0.12)
-            : MornyeTheme.controlFill(context, enabled: onTap != null),
+            : morphieTheme.controlFill(context, enabled: onTap != null),
         child: InkWell(
           onTap: onTap,
           child: Padding(
@@ -721,7 +721,7 @@ class MornyeFilterChip extends StatelessWidget {
         ),
       ),
     );
-    return MornyeGlassPress(
+    return morphieGlassPress(
       radius: 24,
       enabled: onTap != null,
       child: ClipRRect(borderRadius: BorderRadius.circular(24), child: content),
@@ -729,8 +729,8 @@ class MornyeFilterChip extends StatelessWidget {
   }
 }
 
-class MornyeNavigationIcon extends StatelessWidget {
-  const MornyeNavigationIcon({
+class morphieNavigationIcon extends StatelessWidget {
+  const morphieNavigationIcon({
     super.key,
     required this.icon,
     required this.watchCount,
@@ -742,12 +742,12 @@ class MornyeNavigationIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) => NavigationBadge(
     watchCount: watchCount,
-    child: MornyeSelectionForeground(child: Icon(icon)),
+    child: morphieSelectionForeground(child: Icon(icon)),
   );
 }
 
-class MornyeTabBar extends ConsumerWidget {
-  const MornyeTabBar({
+class morphieTabBar extends ConsumerWidget {
+  const morphieTabBar({
     super.key,
     required this.destinations,
     required this.selectedIndex,
@@ -785,7 +785,7 @@ class MornyeTabBar extends ConsumerWidget {
   }) =>
       blurEnabled &&
       liquidGlass &&
-      MornyeTheme.glassClarityOf(context) > 0 &&
+      morphieTheme.glassClarityOf(context) > 0 &&
       !MediaQuery.disableAnimationsOf(context) &&
       !contrastBlocked;
 
@@ -799,9 +799,9 @@ class MornyeTabBar extends ConsumerWidget {
           child: SizedBox(
             width: lerpDouble(constraints.maxWidth, foldedSize, amount),
             height: lerpDouble(constraints.maxHeight, foldedSize, amount),
-            child: MornyeGlass.navigation(
+            child: morphieGlass.navigation(
               blurEnabled: blurEnabled,
-              tintOpacity: MornyeTheme.navigationOpacity(context),
+              tintOpacity: morphieTheme.navigationOpacity(context),
               refractionDepth: 0.45 + 0.15 * progress,
               radius: lerpDouble(32, foldedSize / 2, amount)!,
               child: const SizedBox.expand(),
@@ -816,7 +816,7 @@ class MornyeTabBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
     final contrastBlocked = ref.watch(
-      mornyeGlassContrastBlockedProvider(MediaQuery.highContrastOf(context)),
+      morphieGlassContrastBlockedProvider(MediaQuery.highContrastOf(context)),
     );
     final floating = usesLiquidGlass(
       context,
@@ -824,16 +824,16 @@ class MornyeTabBar extends ConsumerWidget {
       liquidGlass: liquidGlass,
       contrastBlocked: contrastBlocked,
     );
-    final motion = MornyeMovingGlass._of(context);
+    final motion = morphieMovingGlass._of(context);
     // Flat and adaptive bars scale on press without animating refraction.
     // The same capsule still follows the fold and changes in constraints.
-    final flat = motion?.glassLevel == MornyeGlassLevel.flat;
+    final flat = motion?.glassLevel == morphieGlassLevel.flat;
     final adaptive = flat || motion?.alwaysAdaptiveBlur == true
         ? RepaintBoundary(child: _capsule(0))
         : null;
     return Padding(
       padding: EdgeInsets.symmetric(vertical: floating ? 8 : 0),
-      child: MornyeSelectionPill(
+      child: morphieSelectionPill(
         contrastBlocked: contrastBlocked,
         selectionColor: scheme.primary,
         // A dark well keeps the accent glyph readable on dark glass.
@@ -844,7 +844,7 @@ class MornyeTabBar extends ConsumerWidget {
         refractSelection: !flat,
         liquidInteraction:
             floating &&
-            MornyeTheme.glassClarityOf(context) > 0.2 &&
+            morphieTheme.glassClarityOf(context) > 0.2 &&
             !(motion?.moving ?? false),
         labels: [for (final destination in destinations) destination.label],
         selectedIndex: selectedIndex,
@@ -874,7 +874,7 @@ class MornyeTabBar extends ConsumerWidget {
           final color = selected ? scheme.primary : scheme.onSurface;
           // A plain icon and its label can share one moving mask. An icon
           // with a badge masks itself so the counter keeps its own colors.
-          final separateIcon = destination.icon is MornyeNavigationIcon;
+          final separateIcon = destination.icon is morphieNavigationIcon;
           final label = Text(
             destination.label,
             maxLines: 1,
@@ -897,7 +897,7 @@ class MornyeTabBar extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 2),
-              separateIcon ? MornyeSelectionForeground(child: label) : label,
+              separateIcon ? morphieSelectionForeground(child: label) : label,
             ],
           );
           return ConstrainedBox(
@@ -906,7 +906,7 @@ class MornyeTabBar extends ConsumerWidget {
               padding: EdgeInsets.symmetric(vertical: floating ? 0 : 6),
               child: separateIcon
                   ? content
-                  : MornyeSelectionForeground(child: content),
+                  : morphieSelectionForeground(child: content),
             ),
           );
         },

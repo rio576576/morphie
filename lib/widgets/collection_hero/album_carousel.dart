@@ -3,13 +3,13 @@ import 'dart:math' as math;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart' show MornyeZoomSource;
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/collection_hero/hero_shapes.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart' show morphieZoomSource;
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/collection_hero/hero_shapes.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
 
 /// One album of an [AlbumCarousel].
 class CarouselAlbum {
@@ -321,7 +321,7 @@ class _CarouselCover extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => MornyeZoomSource(
+  Widget build(BuildContext context) => morphieZoomSource(
     radius: 34,
     child: PhonePressGive(
       enabled: enabled,

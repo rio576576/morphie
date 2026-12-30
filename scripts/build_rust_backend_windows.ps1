@@ -1,6 +1,6 @@
-# Build the Rust desktop backend (mornye_desktop.dll) on Windows and stage it
+# Build the Rust desktop backend (morphie_desktop.dll) on Windows and stage it
 # in rust_backend\target\desktop\windows\<arch>\, where windows\CMakeLists.txt
-# installs it next to mornye.exe. This is the Windows counterpart of
+# installs it next to morphie.exe. This is the Windows counterpart of
 # `bash scripts/build_rust_backend.sh desktop`.
 #
 # Requirements: rustup (the toolchain is pinned by rust_backend\rust-toolchain.toml)
@@ -50,15 +50,15 @@ try {
     rustup target add $Target
     if ($LASTEXITCODE -ne 0) { throw "rustup target add $Target failed." }
 
-    cargo rustc --locked --release -p mornye-desktop --lib --target $Target -- `
+    cargo rustc --locked --release -p morphie-desktop --lib --target $Target -- `
         -C link-arg=/OPT:REF `
         -C link-arg=/OPT:ICF
-    if ($LASTEXITCODE -ne 0) { throw "Building mornye-desktop for $Target failed." }
+    if ($LASTEXITCODE -ne 0) { throw "Building morphie-desktop for $Target failed." }
 
     $arch = if ($Target -eq 'aarch64-pc-windows-msvc') { 'arm64' } else { 'x64' }
     $desktopDir = Join-Path $targetDir "desktop\windows\$arch"
     New-Item -ItemType Directory -Force $desktopDir | Out-Null
-    Copy-Item -Force (Join-Path $targetDir "$Target\release\mornye_desktop.dll") $desktopDir
+    Copy-Item -Force (Join-Path $targetDir "$Target\release\morphie_desktop.dll") $desktopDir
     Write-Host "Rust desktop library is staged in $desktopDir."
 }
 finally {

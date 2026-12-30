@@ -6,17 +6,17 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/lyrics_share_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/lyrics_share_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -377,7 +377,7 @@ void main() {
         final card = tester.getRect(find.byType(LyricsShareCard));
         for (final inside in [
           find.textContaining('Line 4'),
-          find.text('Mornye'),
+          find.text('morphie'),
         ]) {
           final rect = tester.getRect(inside);
           expect(card.contains(rect.topLeft), isTrue, reason: '$align');
@@ -467,15 +467,15 @@ void main() {
     expect(large.textAlign, TextAlign.center);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a picked line eases and Save shows its work '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: LyricsShareScreen(
@@ -505,17 +505,17 @@ void main() {
       // Material's row gives under a press, as the queue's does.
       expect(
         find.ancestor(of: row, matching: find.byType(ExpressivePressable)),
-        mornye ? findsNothing : findsOneWidget,
+        morphie ? findsNothing : findsOneWidget,
       );
       await tester.tap(row);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 16));
-      if (!mornye) {
+      if (!morphie) {
         expect(fill(), isNot(colors.surfaceContainerLow));
         expect(fill(), isNot(colors.secondaryContainer));
       }
       await tester.pumpAndSettle();
-      if (!mornye) expect(fill(), colors.secondaryContainer);
+      if (!morphie) expect(fill(), colors.secondaryContainer);
 
       Finder working(String label) => find.descendant(
         of: find.ancestor(
@@ -528,13 +528,13 @@ void main() {
       await tester.tap(find.text('Save'));
       await tester.pump();
       // Material spins the tapped action's glyph; Share keeps its own.
-      expect(working('Save'), mornye ? findsNothing : findsOneWidget);
+      expect(working('Save'), morphie ? findsNothing : findsOneWidget);
       expect(working('Share'), findsNothing);
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
     testWidgets('the style is chosen, kept and the card saved '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -555,8 +555,8 @@ void main() {
             initialSettingsProvider.overrideWithValue(const AppSettings()),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -614,13 +614,13 @@ void main() {
       expect(saved.single.$1, 'Track_ one_two lyrics.png');
       expect(saved.single.$2, greaterThan(1000));
       expect(find.text('Lyrics card saved'), findsOneWidget);
-      // Mornye shows its glass message, not a Material snack bar.
+      // morphie shows its glass message, not a Material snack bar.
       expect(
         find.ancestor(
           of: find.text('Lyrics card saved'),
-          matching: find.byType(MornyeGlassPanel),
+          matching: find.byType(morphieGlassPanel),
         ),
-        mornye ? findsOneWidget : findsNothing,
+        morphie ? findsOneWidget : findsNothing,
       );
       expect(tester.takeException(), isNull);
     });

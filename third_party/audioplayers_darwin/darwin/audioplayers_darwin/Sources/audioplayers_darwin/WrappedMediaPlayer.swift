@@ -19,7 +19,7 @@ enum ReleaseMode: String {
 @MainActor class WrappedMediaPlayer {
   /// The URL fragment the app adds to a file still arriving
   /// (`darwinArrivingUrl` in lib/services/music_playback_deck.dart).
-  static let arrivingFragment = "mornye-arriving"
+  static let arrivingFragment = "morphie-arriving"
 
   private(set) var eventHandler: AudioPlayersStreamHandler
   private(set) var isPlaying: Bool
@@ -257,7 +257,7 @@ enum ReleaseMode: String {
   /// A plain `rate` change holds the item's clock while the audio restarts
   /// at the new rate, so every change leaves the song 21 to 26 ms further
   /// behind (measured on macOS with every time pitch algorithm, also
-  /// between two rates other than 1). Small repeated changes, as Mornye
+  /// between two rates other than 1). Small repeated changes, as morphie
   /// Link Play together makes, then never close a gap. Pinning the item
   /// time at this host instant keeps the clock continuous. A player that
   /// waits for data or is not moving changes its rate the plain way, and so

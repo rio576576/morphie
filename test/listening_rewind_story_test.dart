@@ -9,30 +9,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/played_songs_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_rewind/calendar_pages.dart';
-import 'package:mornye/screens/listening_rewind/opening_pages.dart';
-import 'package:mornye/screens/listening_rewind/rewind_chrome.dart';
-import 'package:mornye/screens/listening_rewind/rewind_page.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/played_songs_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/listening_rewind/calendar_pages.dart';
+import 'package:morphie/screens/listening_rewind/opening_pages.dart';
+import 'package:morphie/screens/listening_rewind/rewind_chrome.dart';
+import 'package:morphie/screens/listening_rewind/rewind_page.dart';
+import 'package:morphie/screens/listening_rewind_screen.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -135,7 +135,7 @@ Future<void> _open(
   List<String> covers = const [],
   ListeningRewindPeriod period = ListeningRewindPeriod.year,
   Size size = _phone,
-  bool mornye = false,
+  bool morphie = false,
   bool still = true,
   bool recording = true,
   double text = 1,
@@ -172,7 +172,7 @@ Future<void> _open(
           musicPlayerRuntimeProvider.overrideWithValue(sounds.runtime()),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
         locale: const Locale('en'),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -514,18 +514,18 @@ void main() {
       expect(_page(tester), 3);
     });
 
-    for (final (tier, mornye) in [
+    for (final (tier, morphie) in [
       for (final tier in MaterialMotionTier.values) (tier, false),
       (MaterialMotionTier.low, true),
     ]) {
       testWidgets(
         'keeps Share still when the last page settles on ${tier.name} '
-        '(Mornye: $mornye)',
+        '(morphie: $morphie)',
         (tester) async {
           await _open(
             tester,
             still: false,
-            mornye: mornye,
+            morphie: morphie,
             around: (child) => MaterialMotionScope(tier: tier, child: child),
           );
           await _toEnd(tester);
@@ -539,7 +539,7 @@ void main() {
               await tester.pump(const Duration(milliseconds: 8));
             }
           });
-          if (mornye || tier == MaterialMotionTier.flagship) {
+          if (morphie || tier == MaterialMotionTier.flagship) {
             expect(paints, 24);
           } else if (tier == MaterialMotionTier.high) {
             expect(paints, inInclusiveRange(4, 7));
@@ -578,10 +578,10 @@ void main() {
     });
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a year tells its pages in order, by hand only with reduced '
-        'motion (Mornye: $mornye)', (tester) async {
-      await _open(tester, mornye: mornye);
+        'motion (morphie: $morphie)', (tester) async {
+      await _open(tester, morphie: morphie);
       for (final (i, begins) in _year.indexed) {
         expect(
           _told(tester),
@@ -771,9 +771,9 @@ void main() {
     ('tablet', const Size(800, 1280), 1.0),
     ('wide window', const Size(1920, 1000), 1.0),
   ]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('long names fit every page of a $name while it moves '
-          '(Mornye: $mornye)', (tester) async {
+          '(morphie: $morphie)', (tester) async {
         final long = 'A very long name that cannot fit on one line ' * 3;
         final rows = [
           for (final row in listeningYear())
@@ -787,7 +787,7 @@ void main() {
           tester,
           rewind: rewindOf(rows, ListeningRewindPeriod.year),
           size: size,
-          mornye: mornye,
+          morphie: morphie,
           still: false,
           text: text,
         );
@@ -822,8 +822,8 @@ void main() {
   });
 
   for (final (choice, fileName, size) in [
-    ('Share summary card', 'mornye_rewind_card.png', const Size(1080, 1920)),
-    ('Share this slide', 'mornye_rewind.png', _phone),
+    ('Share summary card', 'morphie_rewind_card.png', const Size(1080, 1920)),
+    ('Share this slide', 'morphie_rewind.png', _phone),
   ]) {
     testWidgets('$choice shares $fileName at $size', (tester) async {
       await _open(tester);
@@ -858,13 +858,13 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('the summary card keeps its size with long names '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final long = 'A very long name that cannot fit on one line ' * 3;
       await tester.pumpWidget(
         MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Center(
@@ -942,13 +942,13 @@ void main() {
         .map((element) => (element.widget as Text).data)
         .lastOrNull;
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('is a song of the year, named until it is turned off '
-          '(Mornye: $mornye)', (tester) async {
+          '(morphie: $morphie)', (tester) async {
         final sounds = RewindSounds();
         final rewind = rewindOf(listeningYear(), ListeningRewindPeriod.year);
         final top = rewind.summary.tracks.first.track;
-        await _open(tester, mornye: mornye, sounds: sounds);
+        await _open(tester, morphie: morphie, sounds: sounds);
         await hear(tester, () => sounds.playing.length == 1);
         // The page of the top song comes later and keeps it.
         expect(sounds.playing.single, isNot(top.key));
@@ -972,7 +972,7 @@ void main() {
         // The next story remembers it.
         await tester.pumpWidget(const SizedBox());
         final later = RewindSounds();
-        await _open(tester, mornye: mornye, sounds: later);
+        await _open(tester, morphie: morphie, sounds: later);
         await hear(
           tester,
           () => find.byType(AppIconButton).evaluate().length > 1,
@@ -1046,10 +1046,10 @@ void main() {
       matching: find.byType(CupertinoButton),
     );
 
-    testWidgets('Mornye gives the story window chrome and side buttons', (
+    testWidgets('morphie gives the story window chrome and side buttons', (
       tester,
     ) async {
-      await _open(tester, size: window, mornye: true);
+      await _open(tester, size: window, morphie: true);
       // Close is a small glyph button after the window controls.
       final close = glyph(CupertinoIcons.xmark);
       expect(close, findsOneWidget);
@@ -1093,10 +1093,10 @@ void main() {
       expect(findByTooltip('Close').hitTestable(), findsOneWidget);
     });
 
-    testWidgets('Mornye ends on capsules, Share and the card in the accent', (
+    testWidgets('morphie ends on capsules, Share and the card in the accent', (
       tester,
     ) async {
-      await _open(tester, size: window, mornye: true);
+      await _open(tester, size: window, morphie: true);
       await _toEnd(tester);
       expect(glyph(CupertinoIcons.chevron_right), findsNothing);
       final share = find.widgetWithText(DesktopPushButton, 'Share');
@@ -1113,11 +1113,11 @@ void main() {
       expect(tester.getRect(page).right, lessThan(tester.getRect(card).left));
     });
 
-    for (final mornye in const [false, true]) {
-      testWidgets('an arrow without a page fades away (Mornye: $mornye)', (
+    for (final morphie in const [false, true]) {
+      testWidgets('an arrow without a page fades away (morphie: $morphie)', (
         tester,
       ) async {
-        await _open(tester, size: window, mornye: mornye, still: false);
+        await _open(tester, size: window, morphie: morphie, still: false);
         Finder side(bool back) => find.byWidgetPredicate(
           (widget) => widget is RewindSideButton && widget.back == back,
         );
@@ -1150,7 +1150,7 @@ void main() {
       await _open(
         tester,
         size: window,
-        mornye: true,
+        morphie: true,
         rewind: rewindOf([], ListeningRewindPeriod.year),
       );
       final line = tester.widget<Text>(

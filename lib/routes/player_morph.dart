@@ -3,9 +3,9 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialPhoneLayout;
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialPhoneLayout;
 
 /// Whether the player on this screen grows out of the mini player part by
 /// part: a Material phone held upright, with room for its cover.

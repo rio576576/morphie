@@ -1,13 +1,13 @@
-group 'com.zarz.mornye.discord'
+group 'com.zarz.morphie.discord'
 version '1.0'
 
 apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 
-def discordSdkEnabled = System.getenv('MORNYE_DISCORD_SDK') != '0'
+def discordSdkEnabled = System.getenv('morphie_DISCORD_SDK') != '0'
 
 android {
-    namespace 'com.zarz.mornye.discord'
+    namespace 'com.zarz.morphie.discord'
     compileSdk 37
     ndkVersion '30.0.16248370'
     defaultConfig {
@@ -15,7 +15,7 @@ android {
         externalNativeBuild {
             cmake {
                 arguments '-DANDROID_STL=c++_static',
-                    "-DMORNYE_DISCORD_SDK=${discordSdkEnabled ? 'ON' : 'OFF'}"
+                    "-Dmorphie_DISCORD_SDK=${discordSdkEnabled ? 'ON' : 'OFF'}"
             }
         }
     }

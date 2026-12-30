@@ -1,14 +1,14 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/material_card_route.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/adaptive_layout.dart' show AdaptiveUiScaler;
+import 'package:morphie/routes/material_card_route.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/adaptive_layout.dart' show AdaptiveUiScaler;
 
 final _navigator = GlobalKey<NavigatorState>();
 const _page = ValueKey('page');
@@ -21,7 +21,7 @@ var _pageBuilds = 0;
 Future<void> _pump(
   WidgetTester tester, {
   Size size = _phone,
-  bool mornye = false,
+  bool morphie = false,
   bool reducedMotion = false,
   MaterialMotionTier tier = MaterialMotionTier.flagship,
   double scrolled = 0,
@@ -31,7 +31,7 @@ Future<void> _pump(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   _pageBuilds = 0;
-  final theme = mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark();
+  final theme = morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark();
   await tester.pumpWidget(
     MaterialApp(
       navigatorKey: _navigator,
@@ -57,7 +57,7 @@ Future<void> _pump(
           crossAxisSpacing: 16,
           children: [
             for (var index = 0; index < 12; index++)
-              MornyeZoomSource(
+              morphieZoomSource(
                 radius: 16,
                 child: Builder(
                   builder: (context) => GestureDetector(
@@ -142,7 +142,7 @@ void main() {
     tester,
   ) async {
     await _pump(tester);
-    final card = tester.getRect(find.byType(MornyeZoomSource).at(1));
+    final card = tester.getRect(find.byType(morphieZoomSource).at(1));
     await tester.tap(find.text('card 1'));
     await tester.pump();
     expect(_top(), isA<MaterialCardPageRoute<void>>());
@@ -189,7 +189,7 @@ void main() {
     tester,
   ) async {
     await _pump(tester);
-    final card = tester.getRect(find.byType(MornyeZoomSource).at(2));
+    final card = tester.getRect(find.byType(morphieZoomSource).at(2));
     await tester.tap(find.text('card 2'));
     await tester.pumpAndSettle();
 
@@ -266,7 +266,7 @@ void main() {
     tester.view.display.refreshRate = 120;
     addTearDown(tester.view.display.resetRefreshRate);
     const tick = Duration(microseconds: 8333);
-    final tile = tester.getRect(find.byType(MornyeZoomSource).at(6));
+    final tile = tester.getRect(find.byType(morphieZoomSource).at(6));
     await tester.tap(find.text('card 6'));
     await tester.pumpAndSettle(tick);
     _navigator.currentState!.pop();
@@ -337,7 +337,7 @@ void main() {
   ) async {
     _observeBackSwipe();
     await _pump(tester);
-    final card = tester.getRect(find.byType(MornyeZoomSource).at(0));
+    final card = tester.getRect(find.byType(morphieZoomSource).at(0));
     await tester.tap(find.text('card 0'));
     await tester.pumpAndSettle();
 
@@ -374,7 +374,7 @@ void main() {
         'lands back on it', (tester) async {
       await _pump(tester, interfaceSize: interfaceSize);
       // Both rects in window pixels, whatever the app's own scale.
-      final card = tester.getRect(find.byType(MornyeZoomSource).at(1));
+      final card = tester.getRect(find.byType(morphieZoomSource).at(1));
       await tester.tap(find.text('card 1'));
       await tester.pump();
       expect(_top(), isA<MaterialCardPageRoute<void>>());
@@ -403,7 +403,7 @@ void main() {
   ) async {
     await _pump(tester, scrolled: 120);
     // The first row's cards sit mostly above the top now.
-    final card = tester.getRect(find.byType(MornyeZoomSource).at(0));
+    final card = tester.getRect(find.byType(morphieZoomSource).at(0));
     expect(card.top, lessThan(-card.height / 2));
     // A card in sight below it still grows.
     await tester.tap(find.text('card 2'));
@@ -415,7 +415,7 @@ void main() {
 
     final hidden = find.text('card 0');
     await tester.tapAt(
-      tester.getRect(find.byType(MornyeZoomSource).at(0)).bottomCenter -
+      tester.getRect(find.byType(morphieZoomSource).at(0)).bottomCenter -
           const Offset(0, 4),
     );
     await tester.pump();
@@ -488,18 +488,18 @@ void main() {
     expect(slow, closeTo(normal * 2, 3));
   });
 
-  for (final (label, size, mornye) in [
+  for (final (label, size, morphie) in [
     ('a Material tablet', const Size(1000, 1300), false),
-    ('Mornye', _phone, true),
+    ('morphie', _phone, true),
   ]) {
     testWidgets('$label keeps its own way in', (tester) async {
-      await _pump(tester, size: size, mornye: mornye);
+      await _pump(tester, size: size, morphie: morphie);
       await tester.tap(find.text('card 1'));
       await tester.pump();
       expect(
         _top(),
-        mornye
-            ? isA<MornyeZoomPageRoute<void>>()
+        morphie
+            ? isA<morphieZoomPageRoute<void>>()
             : isA<SteadyPageRoute<void>>(),
       );
       await tester.pumpAndSettle();

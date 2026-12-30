@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
 
 void main() {
   testWidgets('scrubbing previews locally and commits only the final target', (
@@ -110,7 +110,7 @@ void main() {
     expect(sharedPreview.value, isNull);
   });
 
-  testWidgets('removing a Mornye slider releases its pending preview safely', (
+  testWidgets('removing a morphie slider releases its pending preview safely', (
     tester,
   ) async {
     final preview = PlaybackSeekPreview();
@@ -118,7 +118,7 @@ void main() {
     final completion = Completer<void>();
     await tester.pumpWidget(
       MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -207,14 +207,14 @@ void main() {
     expect(seeks, isEmpty);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('a screen reader hears what the bar is (mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('a screen reader hears what the bar is (morphie: $morphie)', (
       tester,
     ) async {
       final semantics = tester.ensureSemantics();
       await tester.pumpWidget(
         MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+          theme: morphie ? morphieTheme.build(Brightness.dark) : null,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(

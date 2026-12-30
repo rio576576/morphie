@@ -3,14 +3,14 @@ import 'dart:collection';
 import 'dart:math' show min;
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/link/features/link_computer_permissions.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_permissions.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/link/features/link_computer_permissions.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_permissions.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/link/link_transfers.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('LinkPhoneReceiver');
 

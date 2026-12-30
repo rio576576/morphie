@@ -1,15 +1,15 @@
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:json_annotation/json_annotation.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/library_artist_grouping.dart';
-import 'package:mornye/models/library_layout.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/models/metadata_separators.dart';
-import 'package:mornye/models/output_tuning.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:morphie/models/album_track_time.dart';
+import 'package:morphie/models/automix_options.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/models/library_artist_grouping.dart';
+import 'package:morphie/models/library_layout.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/models/metadata_separators.dart';
+import 'package:morphie/models/output_tuning.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/utils/artist_utils.dart';
 
 part 'settings.g.dart';
 
@@ -574,7 +574,7 @@ class AppSettings {
   @JsonKey(fromJson: lockPlayerFromJson)
   final LockPlayerLook lockPlayer;
 
-  /// The order of the Mornye Library overview's rows and the ones unchecked.
+  /// The order of the morphie Library overview's rows and the ones unchecked.
   @JsonKey(fromJson: libraryLayoutFromJson)
   final LibraryLayout libraryLayout;
 
@@ -614,7 +614,7 @@ class AppSettings {
   /// December.
   final bool seasonalDecoration;
 
-  /// Mornye on a computer: Songs is a striped table across the window. Off
+  /// morphie on a computer: Songs is a striped table across the window. Off
   /// brings back the earlier inset list with fewer columns.
   final bool desktopSongsTable;
 
@@ -662,7 +662,7 @@ class AppSettings {
   final bool lockScreenLyricsInWidget;
   final bool motionArtworkEnabled;
 
-  /// Mornye: animated artwork fills the screen once the player's controls
+  /// morphie: animated artwork fills the screen once the player's controls
   /// have hidden, by themselves after a quiet spell or on a tap.
   final bool fullScreenMotionArtwork;
 
@@ -716,7 +716,7 @@ class AppSettings {
   final String
   localLibraryAutoScan; // Auto-scan mode: 'off', 'on_open', 'daily', 'weekly'
 
-  /// Hide a Mornye Link device's songs from the Library while it is not
+  /// Hide a morphie Link device's songs from the Library while it is not
   /// connected: a phone's on the desktop, a computer's on a phone.
   final bool linkHideDisconnectedSongs;
 
@@ -1005,7 +1005,7 @@ class AppSettings {
     this.lyricsProviders = const [
       'apple_music',
       'lrcred',
-      'mornye_lyrics',
+      'morphie_lyrics',
       'lyricsplus',
       'lrclib',
     ],
@@ -1058,11 +1058,11 @@ class AppSettings {
       : startupTab;
 
   /// The cover art style the player shows: the one chosen, else the app
-  /// style's own, full screen in Material and a card in Mornye.
-  String playerCoverStyleFor({required bool mornye}) =>
+  /// style's own, full screen in Material and a card in morphie.
+  String playerCoverStyleFor({required bool morphie}) =>
       playerCoverStyle.isNotEmpty
       ? playerCoverStyle
-      : mornye
+      : morphie
       ? 'default'
       : 'fullscreen';
 
@@ -1614,7 +1614,7 @@ class AppSettings {
     final providers = {
       for (final provider in saved)
         if (!_retiredLyricsProviders.contains(provider))
-          provider == 'spotiflac_lyrics' ? 'mornye_lyrics' : provider,
+          provider == 'spotiflac_lyrics' ? 'morphie_lyrics' : provider,
     }.toList();
     if (listEquals(saved, providers)) return settings;
     return settings.copyWith(

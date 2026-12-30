@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/release_notes.dart';
+import 'package:morphie/services/release_notes.dart';
 
 void main() {
   const body = '''

@@ -3,26 +3,26 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/album_related_provider.dart';
-import 'package:mornye/providers/collection_suggestions_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/track_provider.dart' show ArtistAlbum;
-import 'package:mornye/routes/material_card_route.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/playlist_screen.dart';
-import 'package:mornye/services/collection_suggestions.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/widgets/settled_blur.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/album_related_provider.dart';
+import 'package:morphie/providers/collection_suggestions_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/track_provider.dart' show ArtistAlbum;
+import 'package:morphie/routes/material_card_route.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/screens/album_screen.dart';
+import 'package:morphie/screens/library_tracks_folder_screen.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/screens/playlist_screen.dart';
+import 'package:morphie/services/collection_suggestions.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/widgets/settled_blur.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _song = Track(
@@ -110,7 +110,7 @@ void main() {
     late _Collections collections;
     Future<NavigatorState> mount(
       WidgetTester tester, {
-      bool mornye = false,
+      bool morphie = false,
       String? cover,
       bool withResults = false,
       MaterialMotionTier tier = MaterialMotionTier.flagship,
@@ -169,8 +169,8 @@ void main() {
             navigatorKey: navigator,
             builder: (_, child) =>
                 MaterialMotionScope(tier: tier, child: child!),
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -181,10 +181,10 @@ void main() {
       return navigator.currentState!;
     }
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       for (final reduced in [false, true]) {
         testWidgets('a ${page.name} slide defers fresh suggestions only '
-            'while moving (Mornye: $mornye, reduced: $reduced)', (
+            'while moving (morphie: $morphie, reduced: $reduced)', (
           tester,
         ) async {
           if (reduced) {
@@ -196,8 +196,8 @@ void main() {
           }
           final navigator = await mount(
             tester,
-            mornye: mornye,
-            tier: mornye ? MaterialMotionTier.flagship : MaterialMotionTier.low,
+            morphie: morphie,
+            tier: morphie ? MaterialMotionTier.flagship : MaterialMotionTier.low,
           );
           final route = SteadyPageRoute<void>(builder: (_) => page.screen());
           unawaited(navigator.push(route));
@@ -274,11 +274,11 @@ void main() {
       });
     }
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       PageRoute<void> open(NavigatorState navigator, WidgetBuilder builder) {
         Rect bounds() => const Rect.fromLTWH(12, 450, 160, 160);
-        final route = mornye
-            ? MornyeZoomPageRoute<void>(cardBounds: bounds, builder: builder)
+        final route = morphie
+            ? morphieZoomPageRoute<void>(cardBounds: bounds, builder: builder)
             : MaterialCardPageRoute<void>(cardBounds: bounds, builder: builder);
         unawaited(navigator.push(route));
         return route;
@@ -286,9 +286,9 @@ void main() {
 
       if (page == _Page.album) {
         testWidgets(
-          'a local album shows a matching playlist before fresh reads (Mornye: $mornye)',
+          'a local album shows a matching playlist before fresh reads (morphie: $morphie)',
           (tester) async {
-            final nav = await mount(tester, mornye: mornye);
+            final nav = await mount(tester, morphie: morphie);
             ProviderScope.containerOf(
               nav.context,
               listen: false,
@@ -322,9 +322,9 @@ void main() {
           },
         );
         testWidgets(
-          'a short album shows cached rows mid-zoom (Mornye: $mornye)',
+          'a short album shows cached rows mid-zoom (morphie: $morphie)',
           (tester) async {
-            final nav = await mount(tester, mornye: mornye, withResults: true);
+            final nav = await mount(tester, morphie: morphie, withResults: true);
             final container = ProviderScope.containerOf(
               nav.context,
               listen: false,
@@ -365,8 +365,8 @@ void main() {
       }
 
       testWidgets('${page.name} shows songs first and reads suggestions after '
-          'the card opens (Mornye: $mornye)', (tester) async {
-        final navigator = await mount(tester, mornye: mornye);
+          'the card opens (morphie: $morphie)', (tester) async {
+        final navigator = await mount(tester, morphie: morphie);
         final route = open(navigator, (_) => page.screen());
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 75));

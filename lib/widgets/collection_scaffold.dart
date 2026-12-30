@@ -4,30 +4,30 @@ import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:material_ui/material_ui.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassBackdropGroup;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/routes/card_entrance.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart' show PageColumn;
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_search_field.dart' show searchedListKeyboard;
-import 'package:mornye/widgets/cached_cover_image.dart' show OpeningCovers;
-import 'package:mornye/widgets/collection_hero/collection_link.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart';
-import 'package:mornye/widgets/expressive_pressable.dart' show PhonePressGive;
-import 'package:mornye/widgets/page_ground.dart';
-import 'package:mornye/widgets/row_player.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/routes/card_entrance.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart' show PageColumn;
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/desktop/detail_header.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_search_field.dart' show searchedListKeyboard;
+import 'package:morphie/widgets/cached_cover_image.dart' show OpeningCovers;
+import 'package:morphie/widgets/collection_hero/collection_link.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart';
+import 'package:morphie/widgets/expressive_pressable.dart' show PhonePressGive;
+import 'package:morphie/widgets/page_ground.dart';
+import 'package:morphie/widgets/row_player.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
 
 typedef CollectionSelectionBarBuilder = Widget Function(double bottomPadding);
 
 /// Keep the still cover across unrelated Material page rebuilds. A new child
-/// tells SettledBlur to discard its blurred image. Mornye shows artwork
+/// tells SettledBlur to discard its blurred image. morphie shows artwork
 /// directly and motion banners stay outside the cached picture.
 class CollectionBackdrop {
   Object? _source;
@@ -39,7 +39,7 @@ class CollectionBackdrop {
     Object source,
     ValueGetter<Widget> build,
   ) {
-    if (context.isMornye || _source != source) {
+    if (context.ismorphie || _source != source) {
       _image = build();
       _source = source;
     }
@@ -422,8 +422,8 @@ class _CollectionScaffoldState extends State<CollectionScaffold> {
             ],
           );
           // Share one backdrop capture across the pinned leading back circle
-          // and trailing MornyeActionCapsule in collection detail headers.
-          if (!context.isMornye) return scrollView;
+          // and trailing morphieActionCapsule in collection detail headers.
+          if (!context.ismorphie) return scrollView;
           return GlassBackdropGroup(child: BackdropGroup(child: scrollView));
         }(),
       ),

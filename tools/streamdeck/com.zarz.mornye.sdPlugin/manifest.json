@@ -1,11 +1,11 @@
 {
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
-  "UUID": "com.zarz.mornye",
-  "Name": "Mornye",
-  "Author": "Mornye",
+  "UUID": "com.zarz.morphie",
+  "Name": "morphie",
+  "Author": "morphie",
   "Version": "1.0.0.0",
-  "Description": "Control Mornye Desktop and see the current track on your Stream Deck.",
-  "Category": "Mornye",
+  "Description": "Control morphie Desktop and see the current track on your Stream Deck.",
+  "Category": "morphie",
   "CategoryIcon": "note",
   "Icon": "icon",
   "CodePath": "plugin.js",
@@ -18,7 +18,7 @@
   ],
   "Actions": [
     {
-      "UUID": "com.zarz.mornye.control",
+      "UUID": "com.zarz.morphie.control",
       "Name": "Player control",
       "Icon": "note",
       "Tooltip": "Choose a playback command or display the current track.",

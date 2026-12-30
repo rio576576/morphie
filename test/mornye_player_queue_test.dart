@@ -6,17 +6,17 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart'
     show DesktopDoubleClick;
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/mornye_queue_panel_row.dart';
-import 'package:mornye/widgets/player_queue_artwork.dart';
+import 'package:morphie/widgets/morphie_player_queue.dart';
+import 'package:morphie/widgets/morphie_queue_panel_row.dart';
+import 'package:morphie/widgets/player_queue_artwork.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -71,7 +71,7 @@ void main() {
         for (final name in ['Previous', 'Current', 'Next', 'Last'])
           MediaItem(id: name, title: name, artist: 'Artist'),
       ];
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = morphieTheme.build(Brightness.dark);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -88,7 +88,7 @@ void main() {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
-              body: MornyePlayerQueue(colorScheme: theme.colorScheme),
+              body: morphiePlayerQueue(colorScheme: theme.colorScheme),
             ),
           ),
         ),
@@ -100,7 +100,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(findByTooltip('Autoplay on'), findsOneWidget);
       expect(find.text('Autoplay from your Library'), findsOneWidget);
-      final list = find.byKey(const PageStorageKey('mornye-player-queue'));
+      final list = find.byKey(const PageStorageKey('morphie-player-queue'));
       final beforeShuffle = tester.widget(list);
       playback.add(
         PlaybackState(queueIndex: 1, shuffleMode: AudioServiceShuffleMode.all),
@@ -145,7 +145,7 @@ void main() {
       await tester.tap(find.byIcon(CupertinoIcons.repeat));
       expect(player.repeat, AudioServiceRepeatMode.all);
       final shuffleLibrary = AppLocalizations.of(
-        tester.element(find.byType(MornyePlayerQueue)),
+        tester.element(find.byType(morphiePlayerQueue)),
       ).nowPlayingShuffleLibrary;
       expect(find.text(shuffleLibrary), findsNothing);
       expect(find.text('Next'), findsOneWidget);
@@ -175,7 +175,7 @@ void main() {
             for (final name in ['Previous', 'Current', 'Next', 'Last'])
               MediaItem(id: name, title: name, artist: 'Artist'),
           ];
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = morphieTheme.build(Brightness.dark);
       final scheme = theme.colorScheme;
       await tester.pumpWidget(
         ProviderScope(
@@ -201,7 +201,7 @@ void main() {
                 child: SizedBox(
                   width: 257.5,
                   height: 600,
-                  child: MornyePlayerQueue(
+                  child: morphiePlayerQueue(
                     colorScheme: scheme,
                     foreground: scheme.onSurface,
                     panel: true,
@@ -222,7 +222,7 @@ void main() {
       await tester.pumpAndSettle();
       Finder row(String title) => find.ancestor(
         of: find.text(title),
-        matching: find.byType(MornyeQueuePanelRow),
+        matching: find.byType(morphieQueuePanelRow),
       );
       Color? fill(String title) {
         final box = tester.widget<DecoratedBox>(
@@ -374,7 +374,7 @@ void main() {
       tester,
     ) async {
       final song = MediaItem(id: 'Only', title: 'Only', artist: 'Artist');
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = morphieTheme.build(Brightness.dark);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -396,7 +396,7 @@ void main() {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
-              body: MornyePlayerQueue(colorScheme: theme.colorScheme),
+              body: morphiePlayerQueue(colorScheme: theme.colorScheme),
             ),
           ),
         ),
@@ -420,7 +420,7 @@ void main() {
     final queue = [
       for (var index = 0; index < 300; index++) _CountedItem(index, built),
     ];
-    final theme = MornyeTheme.build(Brightness.dark);
+    final theme = morphieTheme.build(Brightness.dark);
     final shown = ValueNotifier(true);
     addTearDown(shown.dispose);
     await tester.pumpWidget(
@@ -444,7 +444,7 @@ void main() {
             body: ValueListenableBuilder(
               valueListenable: shown,
               builder: (context, shown, _) => shown
-                  ? MornyePlayerQueue(colorScheme: theme.colorScheme)
+                  ? morphiePlayerQueue(colorScheme: theme.colorScheme)
                   : const SizedBox(),
             ),
           ),
@@ -466,7 +466,7 @@ void main() {
 
     shown.value = false;
     await tester.pumpAndSettle();
-    expect(find.byType(MornyePlayerQueue), findsNothing);
+    expect(find.byType(morphiePlayerQueue), findsNothing);
     built.clear();
     shown.value = true;
     await tester.pump();

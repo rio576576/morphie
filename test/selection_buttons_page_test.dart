@@ -3,17 +3,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/selection_buttons_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/selection_quick_actions.dart';
-import 'package:mornye/widgets/settings_group.dart' show SettingsItem;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/selection_buttons_page.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/selection_quick_actions.dart';
+import 'package:morphie/widgets/settings_group.dart' show SettingsItem;
 import 'package:shared_preferences/shared_preferences.dart';
 
 typedef _Id = SelectionActionId;
@@ -25,7 +25,7 @@ Future<ProviderContainer> _open(
   bool reduceMotion = false,
   List<SelectionActionButton>? offered,
   bool desktop = false,
-  bool mornye = false,
+  bool morphie = false,
 }) async {
   SharedPreferences.setMockInitialValues({});
   debugDesktopPlatformOverride = desktop;
@@ -45,7 +45,7 @@ Future<ProviderContainer> _open(
         ),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
@@ -482,13 +482,13 @@ void main() {
         .widget<SelectionLineDrawing>(find.byType(SelectionLineDrawing))
         .buttons;
 
-    for (final (look, desktop, mornye, slots) in [
+    for (final (look, desktop, morphie, slots) in [
       ('Material on a computer', true, false, 4),
       ('Material on a wide tablet', false, false, 3),
-      ('Mornye on a computer', true, true, 3),
+      ('morphie on a computer', true, true, 3),
     ]) {
       testWidgets('$look keeps $slots in the bar', (tester) async {
-        await _open(tester, desktop: desktop, mornye: mornye);
+        await _open(tester, desktop: desktop, morphie: morphie);
         if (!desktop) {
           // As wide as a computer's window.
           tester.view.physicalSize = const Size(1280, 1800);

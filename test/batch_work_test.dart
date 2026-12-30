@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations_en.dart';
-import 'package:mornye/services/batch_work.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/outside/notice.dart';
+import 'package:morphie/l10n/app_localizations_en.dart';
+import 'package:morphie/services/batch_work.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/services/outside/notice.dart';
 
 class _Notifications extends Fake implements NotificationService {
   final active = <String, VoidCallback>{};

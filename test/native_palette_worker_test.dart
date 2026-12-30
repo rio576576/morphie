@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/cover_palette.dart';
+import 'package:morphie/theme/cover_palette.dart';
 
 void main() {
   // Material's seeds, except two near-gray samples whose grays no longer vote.

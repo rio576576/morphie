@@ -2,14 +2,14 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart';
 
 /// The player's background for a cover whose average is [sourceColor]: the
 /// same two muted tones on every page, so the controls keep their surface
 /// when lyrics or the queue open. With [fullBleed] they run straight down,
 /// behind the artwork and the controls; otherwise across the page.
-LinearGradient mornyePlayerGradient(
+LinearGradient morphiePlayerGradient(
   Color? sourceColor, {
   required bool fullBleed,
 }) {
@@ -36,7 +36,7 @@ LinearGradient mornyePlayerGradient(
 
 /// Height of the full-bleed artwork on a screen of [size]. [immersion] grows
 /// it from there (0) to the whole screen (1).
-double mornyeArtworkHeight(
+double morphieArtworkHeight(
   Size size, {
   required bool squareArtwork,
   required double? aspectRatio,
@@ -54,14 +54,14 @@ double mornyeArtworkHeight(
 
 /// The pace of the player's fades: level where it starts and where it ends.
 /// A plain gradient turns a corner at both, which shows as the edge of a band.
-double mornyeEase(double t) {
+double morphieEase(double t) {
   final x = t.clamp(0.0, 1.0);
   return x * x * (3 - 2 * x);
 }
 
 /// From [from] to [to] down the box, between [start] and [end] of its height,
-/// at the pace of [mornyeEase].
-LinearGradient mornyeEasedGradient(
+/// at the pace of [morphieEase].
+LinearGradient morphieEasedGradient(
   Color from,
   Color to, {
   double start = 0,
@@ -76,15 +76,15 @@ LinearGradient mornyeEasedGradient(
     ],
     colors: [
       for (var i = 0; i <= steps; i++)
-        Color.lerp(from, to, mornyeEase(i / steps))!,
+        Color.lerp(from, to, morphieEase(i / steps))!,
     ],
   );
 }
 
 /// Runs [builder] with how far an animated cover has grown over the screen,
 /// from 0 to 1, on the player's panel motion.
-class MornyeCoverImmersion extends StatelessWidget {
-  const MornyeCoverImmersion({
+class morphieCoverImmersion extends StatelessWidget {
+  const morphieCoverImmersion({
     super.key,
     required this.immersive,
     required this.builder,
@@ -95,7 +95,7 @@ class MornyeCoverImmersion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final motion = mornyePlayerPanelMotion(context);
+    final motion = morphiePlayerPanelMotion(context);
     return TweenAnimationBuilder<double>(
       tween: Tween(end: immersive ? 1 : 0),
       duration: motion.duration,
@@ -107,8 +107,8 @@ class MornyeCoverImmersion extends StatelessWidget {
 
 /// Opaque cover-derived surface, with full-bleed artwork on the player page
 /// and a muted two-tone gradient behind lyrics and the queue.
-class MornyePlayerBackground extends StatelessWidget {
-  const MornyePlayerBackground({
+class morphiePlayerBackground extends StatelessWidget {
+  const morphiePlayerBackground({
     super.key,
     required this.artUri,
     this.artwork,
@@ -126,7 +126,7 @@ class MornyePlayerBackground extends StatelessWidget {
   /// Fraction of the artwork's height that stays sharp before fading out.
   final double fadeStart;
 
-  /// See [mornyeArtworkHeight]. The fade into the background leaves with it:
+  /// See [morphieArtworkHeight]. The fade into the background leaves with it:
   /// a cover that fills the screen has nothing below it to fade into.
   final double immersion;
 
@@ -146,12 +146,12 @@ class MornyePlayerBackground extends StatelessWidget {
         imageSource: artUri?.toString(),
         keepsLast: true,
         builder: (context, sourceColor) {
-          final motion = mornyePlayerPanelMotion(context);
-          final background = mornyePlayerGradient(
+          final motion = morphiePlayerPanelMotion(context);
+          final background = morphiePlayerGradient(
             sourceColor,
             fullBleed: artwork != null,
           );
-          final artworkHeight = mornyeArtworkHeight(
+          final artworkHeight = morphieArtworkHeight(
             MediaQuery.sizeOf(context),
             squareArtwork: squareArtwork,
             aspectRatio: artworkAspectRatio,
@@ -219,25 +219,25 @@ class MornyePlayerBackground extends StatelessWidget {
   }
 }
 
-/// The Mornye player's change between the full cover and a panel (lyrics or
+/// The morphie player's change between the full cover and a panel (lyrics or
 /// the queue), and between two covers: the cover, the gradient, the shade
 /// and the moving artwork's glow all change together, as content, on the
 /// standard spring without bounce. Reduced motion changes them at once.
-AppMotionSpec mornyePlayerPanelMotion(BuildContext context) =>
+AppMotionSpec morphiePlayerPanelMotion(BuildContext context) =>
     MediaQuery.disableAnimationsOf(context)
     ? const AppMotionSpec(Duration.zero, Curves.linear)
-    : MornyeMotion.standard;
+    : morphieMotion.standard;
 
-/// How dark [MornyeControlsDim] is at full strength.
-const mornyeControlsDimAlpha = 0.4;
+/// How dark [morphieControlsDim] is at full strength.
+const morphieControlsDimAlpha = 0.4;
 
 /// Keeps the player's white labels readable from the artwork's fade down: a
-/// soft dark layer over [MornyePlayerBackground] with the same artwork
+/// soft dark layer over [morphiePlayerBackground] with the same artwork
 /// geometry. Moving artwork has all of it; a still cover has as much as the
 /// contrast sample asks for, none while white already reads on it. It stays
 /// outside that sample, so it does not change what is read.
-class MornyeControlsDim extends StatelessWidget {
-  const MornyeControlsDim({
+class morphieControlsDim extends StatelessWidget {
+  const morphieControlsDim({
     super.key,
     required this.strength,
     this.squareArtwork = true,
@@ -252,7 +252,7 @@ class MornyeControlsDim extends StatelessWidget {
   final double? artworkAspectRatio;
   final double fadeStart;
 
-  /// See [mornyeArtworkHeight].
+  /// See [morphieArtworkHeight].
   final double immersion;
 
   /// What the title, the timeline and the controls take at the foot of a
@@ -265,7 +265,7 @@ class MornyeControlsDim extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    final artworkHeight = mornyeArtworkHeight(
+    final artworkHeight = morphieArtworkHeight(
       size,
       squareArtwork: squareArtwork,
       aspectRatio: artworkAspectRatio,
@@ -285,7 +285,7 @@ class MornyeControlsDim extends StatelessWidget {
     final start = size.height <= 0
         ? 0.0
         : math.min(fadeTop / size.height, end - _shortestRamp).clamp(0.0, end);
-    final motion = mornyePlayerPanelMotion(context);
+    final motion = morphiePlayerPanelMotion(context);
     return IgnorePointer(
       child: TweenAnimationBuilder<double>(
         tween: Tween(end: strength.clamp(0.0, 1.0)),
@@ -296,10 +296,10 @@ class MornyeControlsDim extends StatelessWidget {
           if (alpha <= 0) return const SizedBox.shrink();
           return DecoratedBox(
             decoration: BoxDecoration(
-              gradient: mornyeEasedGradient(
+              gradient: morphieEasedGradient(
                 Colors.black.withValues(alpha: 0),
                 // 4.5:1 for white over a white frame behind the title.
-                Colors.black.withValues(alpha: mornyeControlsDimAlpha * alpha),
+                Colors.black.withValues(alpha: morphieControlsDimAlpha * alpha),
                 start: start,
                 end: end,
               ),
@@ -338,7 +338,7 @@ class _ArtworkFade extends CustomPainter {
         background.end == Alignment.bottomCenter) {
       // Stops along the ease, and where the colour changes slope.
       final stops = {
-        ...mornyeEasedGradient(Colors.transparent, Colors.white).stops!,
+        ...morphieEasedGradient(Colors.transparent, Colors.white).stops!,
         for (final stop in background.stops ?? const <double>[])
           if (stop * size.height > top && stop * size.height < bottom)
             (stop * size.height - top) / (bottom - top),
@@ -350,7 +350,7 @@ class _ArtworkFade extends CustomPainter {
             for (final stop in stops)
               _backgroundAt(
                 (top + stop * (bottom - top)) / size.height,
-              ).withValues(alpha: mornyeEase(stop) * opacity),
+              ).withValues(alpha: morphieEase(stop) * opacity),
           ], stops),
       );
       return;
@@ -369,7 +369,7 @@ class _ArtworkFade extends CustomPainter {
       rect,
       paint
         ..blendMode = BlendMode.dstIn
-        ..shader = mornyeEasedGradient(
+        ..shader = morphieEasedGradient(
           Colors.white.withValues(alpha: 0),
           Colors.white,
         ).createShader(rect),

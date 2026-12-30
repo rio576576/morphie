@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/download_state_switcher.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/download_state_switcher.dart';
 
 void main() {
   Widget control(DownloadStatus status) => switch (status) {
@@ -48,11 +48,11 @@ void main() {
     matching: find.byType(type),
   );
 
-  for (final mornye in [false, true]) {
-    testWidgets('a header can close while revealing (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('a header can close while revealing (morphie: $morphie)', (
       tester,
     ) async {
-      final theme = mornye ? MornyeTheme.build(Brightness.light) : null;
+      final theme = morphie ? morphieTheme.build(Brightness.light) : null;
       await pump(tester, DownloadStatus.completed, theme: theme, header: true);
       await pump(
         tester,
@@ -71,10 +71,10 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('switches state with a short transition (Mornye: $mornye)', (
+    testWidgets('switches state with a short transition (morphie: $morphie)', (
       tester,
     ) async {
-      final theme = mornye ? MornyeTheme.build(Brightness.light) : null;
+      final theme = morphie ? morphieTheme.build(Brightness.light) : null;
       await pump(tester, DownloadStatus.downloading, theme: theme);
       expect(switcherSize(tester).width, 40);
 
@@ -107,7 +107,7 @@ void main() {
           of: find.byKey(const ValueKey('done')),
           matching: inSwitcher(ScaleTransition),
         ),
-        mornye ? findsNothing : findsOneWidget,
+        morphie ? findsNothing : findsOneWidget,
       );
       expect(switcherSize(tester).width, inExclusiveRange(40, 88));
 

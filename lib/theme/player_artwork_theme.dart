@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 
 /// Cover schemes for [PlayerArtworkTheme]: [CoverPalette] with the neutral
 /// scheme for black and white covers.
@@ -350,15 +350,15 @@ class _PlayerArtworkThemeState extends State<PlayerArtworkTheme>
     final progress = base.progressIndicatorTheme;
     final navBar = base.navigationBarTheme;
     final slider = base.sliderTheme;
-    // Mornye's sheets and dialogs keep their own ground.
-    final mornye = base.extension<MornyeTheme>() != null;
+    // morphie's sheets and dialogs keep their own ground.
+    final morphie = base.extension<morphieTheme>() != null;
     return base.copyWith(
       colorScheme: scheme,
       bottomSheetTheme: base.bottomSheetTheme.copyWith(
-        backgroundColor: mornye ? null : scheme.surfaceContainerLow,
+        backgroundColor: morphie ? null : scheme.surfaceContainerLow,
       ),
       dialogTheme: base.dialogTheme.copyWith(
-        backgroundColor: mornye ? null : scheme.surfaceContainerHigh,
+        backgroundColor: morphie ? null : scheme.surfaceContainerHigh,
       ),
       canvasColor: scheme.surface,
       scaffoldBackgroundColor: scheme.surface,

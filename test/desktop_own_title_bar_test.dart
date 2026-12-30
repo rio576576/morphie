@@ -9,57 +9,57 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/app.dart' show appScrollBehavior;
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/home_shortcut.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/lyrics_share_screen.dart';
-import 'package:mornye/screens/main_shell.dart';
-import 'package:mornye/screens/setup_screen.dart';
-import 'package:mornye/screens/tutorial_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart' show showAppDialog;
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/cover_viewer.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart'
+import 'package:morphie/app.dart' show appScrollBehavior;
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/home_shortcut.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/screens/listening_rewind_screen.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/screens/lyrics_share_screen.dart';
+import 'package:morphie/screens/main_shell.dart';
+import 'package:morphie/screens/setup_screen.dart';
+import 'package:morphie/screens/tutorial_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart' show showAppDialog;
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/cover_viewer.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart'
     show desktopMiniPlayerOpen;
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/desktop/desktop_window_buttons.dart';
-import 'package:mornye/widgets/desktop/desktop_window_controls.dart';
-import 'package:mornye/widgets/top_bar_frost.dart';
+import 'package:morphie/widgets/desktop/desktop_shortcuts.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/desktop/desktop_window_buttons.dart';
+import 'package:morphie/widgets/desktop/desktop_window_controls.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
 
-const _channel = MethodChannel('com.zarz.mornye/window');
+const _channel = MethodChannel('com.zarz.morphie/window');
 final _l10n = lookupAppLocalizations(const Locale('en'));
 final _calls = <MethodCall>[];
 
@@ -105,7 +105,7 @@ Map<String, Object?> _frame({
 /// The whole computer app, in a window whose runner reports its frame.
 Future<void> _pumpApp(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   bool dark = true,
   Size size = const Size(1280, 800),
   double interfaceSize = 1,
@@ -183,15 +183,15 @@ Future<void> _pumpApp(
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        theme: mornye
-            ? MornyeTheme.build(brightness)
+        theme: morphie
+            ? morphieTheme.build(brightness)
             : dark
             ? AppTheme.dark()
             : AppTheme.light(),
         locale: locale,
         scrollBehavior: appScrollBehavior(
           disableOverscrollEffects: false,
-          materialStyle: !mornye,
+          materialStyle: !morphie,
         ),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -235,7 +235,7 @@ final _rewind = ListeningRewind.compute(
 Future<void> _pumpPage(
   WidgetTester tester,
   Widget page, {
-  required bool mornye,
+  required bool morphie,
   required Size size,
   double interfaceSize = 1,
 }) async {
@@ -252,7 +252,7 @@ Future<void> _pumpPage(
         listeningRewindProvider.overrideWith((ref, period) async => _rewind),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => AdaptiveUiScaler(
@@ -312,7 +312,7 @@ void main() {
         ({required priority, required scheduler}) => true;
     SharedPreferences.setMockInitialValues({});
     messenger.setMockMethodCallHandler(
-      const MethodChannel('com.zarz.mornye/backend'),
+      const MethodChannel('com.zarz.morphie/backend'),
       (_) async => null,
     );
     messenger.setMockMethodCallHandler(
@@ -351,9 +351,9 @@ void main() {
     messenger.setMockMethodCallHandler(_channel, null);
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
-    final row = mornye ? 52.0 : 56.0;
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
+    final row = morphie ? 52.0 : 56.0;
 
     for (final (size, interfaceSize) in [
       (const Size(1280, 800), 0.8),
@@ -366,7 +366,7 @@ void main() {
           '${size.width.toInt()} px window at $interfaceSize', (tester) async {
         await _pumpApp(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           size: size,
           interfaceSize: interfaceSize,
         );
@@ -399,7 +399,7 @@ void main() {
 
     testWidgets('$style keeps the native title bar until the runner reports '
         'the new frame', (tester) async {
-      await _pumpApp(tester, mornye: mornye, own: false);
+      await _pumpApp(tester, morphie: morphie, own: false);
       expect(_buttons, findsNothing);
       final field = find.byType(AppSearchField).hitTestable();
       await _open(tester, ShellTab.library);
@@ -419,7 +419,7 @@ void main() {
 
     testWidgets('$style shows no window buttons in full screen, borderless '
         'or the mini player', (tester) async {
-      await _pumpApp(tester, mornye: mornye);
+      await _pumpApp(tester, morphie: morphie);
       expect(_buttons, findsOneWidget);
       final shell = tester.state(find.byType(MainShell));
       for (final mode in ['fullscreen', 'borderless']) {
@@ -442,12 +442,12 @@ void main() {
 
     testWidgets('$style Now Playing and its panels keep clear of the window '
         'buttons', (tester) async {
-      await _pumpApp(tester, mornye: mornye);
+      await _pumpApp(tester, morphie: morphie);
       for (final panel in DesktopInspectorPanel.values) {
         desktopInspectorPanel.value = panel;
         await _settle(tester);
         expect(_underButtons(tester), isEmpty, reason: '${panel.name} panel');
-        if (!mornye) {
+        if (!morphie) {
           // The panel closes from its own left, clear of the window's X.
           final header = find.byKey(
             ValueKey('desktop-inspector-${panel.name}'),
@@ -473,7 +473,7 @@ void main() {
     testWidgets('$style albums and dialogs keep clear of the window buttons', (
       tester,
     ) async {
-      await _pumpApp(tester, mornye: mornye);
+      await _pumpApp(tester, morphie: morphie);
       await _open(tester, ShellTab.library);
       final library = tester.element(find.byType(MainShell));
       ShellNavigationService.libraryTabNavigatorKey.currentState!.push(
@@ -519,7 +519,7 @@ void main() {
 
     testWidgets('$style moves and maximizes the window from its empty top '
         'row only', (tester) async {
-      await _pumpApp(tester, mornye: mornye);
+      await _pumpApp(tester, morphie: morphie);
       await _open(tester, ShellTab.library);
       List<String> sent() => [
         for (final call in _calls)
@@ -579,7 +579,7 @@ void main() {
 
       // The row is as tall as the buttons at every Interface size.
       for (final interfaceSize in [0.8, 1.3]) {
-        await _pumpApp(tester, mornye: mornye, interfaceSize: interfaceSize);
+        await _pumpApp(tester, morphie: morphie, interfaceSize: interfaceSize);
         await _open(tester, ShellTab.library);
         for (final (y, moves) in [(4.0, true), (48.0, true), (62.0, false)]) {
           _calls.clear();
@@ -601,7 +601,7 @@ void main() {
       tester,
     ) async {
       // Even if a runner answered as the Windows one does.
-      await _pumpApp(tester, mornye: mornye);
+      await _pumpApp(tester, morphie: morphie);
       expect(_buttons, findsNothing);
       expect(find.byType(DesktopTopRowGestures), findsNothing);
       expect(
@@ -618,7 +618,7 @@ void main() {
       tester,
     ) async {
       debugDesktopNativeTitleBarColoredOverride = null;
-      await _pumpApp(tester, mornye: mornye);
+      await _pumpApp(tester, morphie: morphie);
       expect(tester.getRect(_buttons), Rect.fromLTRB(1280 - 138, 0, 1280, row));
       for (final tab in ShellTab.values) {
         await _open(tester, tab);
@@ -665,10 +665,10 @@ void main() {
     }, variant: _linux);
   }
 
-  testWidgets('a narrow Mornye Search gives its row to the field and sets the '
+  testWidgets('a narrow morphie Search gives its row to the field and sets the '
       'switch under it', (tester) async {
     // The test font is wide, so the switch is too.
-    await _pumpApp(tester, mornye: true, size: const Size(1440, 800));
+    await _pumpApp(tester, morphie: true, size: const Size(1440, 800));
     await _open(tester, ShellTab.search);
     final field = find.byType(AppSearchField).hitTestable();
     final scope = find.byKey(const ValueKey('search-scope'));
@@ -678,7 +678,7 @@ void main() {
     final pane = tester.getRect(find.byType(DesktopSidebar)).right;
     expect(tester.getCenter(field).dx, closeTo((pane + 1440) / 2, 1));
 
-    await _pumpApp(tester, mornye: true, size: const Size(800, 600));
+    await _pumpApp(tester, morphie: true, size: const Size(800, 600));
     await _open(tester, ShellTab.search);
     expect(tester.getRect(field).right, lessThanOrEqualTo(800 - 146));
     expect(tester.getRect(field).width, greaterThanOrEqualTo(280));
@@ -688,18 +688,18 @@ void main() {
   testWidgets('a cover and a menu open under the window buttons', (
     tester,
   ) async {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       await _pumpPage(
         tester,
         const Scaffold(),
-        mornye: mornye,
+        morphie: morphie,
         size: const Size(800, 600),
       );
       final page = tester.element(find.byType(Scaffold));
       unawaited(openCoverViewer(page, title: 'Album', artist: 'Artist'));
       await _settle(tester);
       expect(findByTooltip(_l10n.coverViewerSave), findsOneWidget);
-      expect(_underButtons(tester), isEmpty, reason: 'cover, Mornye $mornye');
+      expect(_underButtons(tester), isEmpty, reason: 'cover, morphie $morphie');
       Navigator.of(page, rootNavigator: true).pop();
       await _settle(tester);
 
@@ -723,9 +723,9 @@ void main() {
       await _settle(tester);
       expect(
         tester.getRect(find.text('Action 0')).top,
-        greaterThan(mornye ? 52 : 56),
+        greaterThan(morphie ? 52 : 56),
       );
-      expect(_underButtons(tester), isEmpty, reason: 'menu, Mornye $mornye');
+      expect(_underButtons(tester), isEmpty, reason: 'menu, morphie $morphie');
     }
     expect(tester.takeException(), isNull);
   }, variant: _windows);
@@ -733,7 +733,7 @@ void main() {
   testWidgets('pages outside the shell keep clear of the window buttons', (
     tester,
   ) async {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       for (final (size, interfaceSize) in [
         (const Size(800, 600), 1.0),
         (const Size(800, 600), 1.3),
@@ -754,14 +754,14 @@ void main() {
           await _pumpPage(
             tester,
             page,
-            mornye: mornye,
+            morphie: morphie,
             size: size,
             interfaceSize: interfaceSize,
           );
           expect(
             _underButtons(tester),
             isEmpty,
-            reason: '$page, Mornye $mornye, $size at $interfaceSize',
+            reason: '$page, morphie $morphie, $size at $interfaceSize',
           );
         }
       }
@@ -769,13 +769,13 @@ void main() {
     expect(tester.takeException(), isNull);
   }, variant: _windows);
 
-  testWidgets('a Mornye page frosts its top row only once it scrolls', (
+  testWidgets('a morphie page frosts its top row only once it scrolls', (
     tester,
   ) async {
     for (final interfaceSize in [0.8, 1.0, 1.3]) {
       await _pumpPage(
         tester,
-        mornye: true,
+        morphie: true,
         size: const Size(1280, 800),
         interfaceSize: interfaceSize,
         Builder(
@@ -817,7 +817,7 @@ void main() {
       'dark over a light page', (tester) async {
     await _pumpApp(
       tester,
-      mornye: true,
+      morphie: true,
       dark: false,
       size: const Size(800, 600),
     );
@@ -833,7 +833,7 @@ void main() {
   testWidgets('the window buttons follow the pointer the runner reports', (
     tester,
   ) async {
-    await _pumpApp(tester, mornye: true);
+    await _pumpApp(tester, morphie: true);
     Color? fill(String name) =>
         (tester
                     .widget<AnimatedContainer>(
@@ -882,7 +882,7 @@ void main() {
   testWidgets('the window buttons take a contrast theme\'s colors', (
     tester,
   ) async {
-    await _pumpApp(tester, mornye: false, dark: false);
+    await _pumpApp(tester, morphie: false, dark: false);
     await _runner(
       'windowFrameChanged',
       _frame(contrast: [0x000000, 0xffffff, 0x1aebff, 0x000001]),
@@ -907,7 +907,7 @@ void main() {
   testWidgets('the window buttons are named for a screen reader and no stop '
       'for Tab', (tester) async {
     final semantics = tester.ensureSemantics();
-    await _pumpApp(tester, mornye: true);
+    await _pumpApp(tester, morphie: true);
     for (final (name, label, method) in [
       ('minimize', _l10n.desktopMinimizeWindow, 'minimizeWindow'),
       ('maximize', _l10n.desktopZoomWindow, 'zoomWindow'),
@@ -938,10 +938,10 @@ void main() {
 
   testWidgets('a right-to-left language keeps the window buttons at the right, '
       'over the navigation', (tester) async {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       await _pumpApp(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         direction: TextDirection.rtl,
         size: const Size(1000, 700),
       );
@@ -952,7 +952,7 @@ void main() {
       );
       for (final tab in ShellTab.values) {
         await _open(tester, tab);
-        expect(_underButtons(tester), isEmpty, reason: '${tab.name} $mornye');
+        expect(_underButtons(tester), isEmpty, reason: '${tab.name} $morphie');
       }
     }
   }, variant: _windows);
@@ -966,7 +966,7 @@ void main() {
         for (final width in [1000.0, 1280.0]) {
           await _pumpApp(
             tester,
-            mornye: false,
+            morphie: false,
             size: Size(width, 800),
             interfaceSize: interfaceSize,
             direction: direction,
@@ -1017,7 +1017,7 @@ void main() {
   testWidgets('the Settings scrollbar starts under the window buttons', (
     tester,
   ) async {
-    await _pumpApp(tester, mornye: false, size: const Size(1100, 600));
+    await _pumpApp(tester, morphie: false, size: const Size(1100, 600));
     await _open(tester, ShellTab.settings);
     final bars = tester
         .stateList<RawScrollbarState>(
@@ -1029,7 +1029,7 @@ void main() {
 
   testWidgets('a maximized window offers to restore it, and an inactive one '
       'dims its buttons', (tester) async {
-    await _pumpApp(tester, mornye: true);
+    await _pumpApp(tester, morphie: true);
     CustomPainter glyph(String name) => tester
         .widget<CustomPaint>(
           find.descendant(

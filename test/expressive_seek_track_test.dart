@@ -4,24 +4,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/expressive_seek_track.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/expressive_seek_track.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
 
 Widget _host({
   bool playing = true,
   bool reduceMotion = false,
   bool visible = true,
-  bool mornye = false,
+  bool morphie = false,
   MaterialMotionTier tier = MaterialMotionTier.flagship,
   TextDirection direction = TextDirection.ltr,
   Duration position = const Duration(seconds: 30),
   Duration duration = const Duration(seconds: 100),
   Future<void> Function(Duration)? onSeek,
 }) => MaterialApp(
-  theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+  theme: morphie ? morphieTheme.build(Brightness.dark) : null,
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   builder: (context, child) => MaterialMotionScope(tier: tier, child: child!),
@@ -256,10 +256,10 @@ void main() {
     }
   });
 
-  testWidgets('Mornye keeps its continuous track without a wave or handle', (
+  testWidgets('morphie keeps its continuous track without a wave or handle', (
     tester,
   ) async {
-    await tester.pumpWidget(_host(mornye: true));
+    await tester.pumpWidget(_host(morphie: true));
     await tester.pumpAndSettle();
     expect(find.byType(ExpressiveSeekTrack), findsNothing);
     final theme = SliderTheme.of(tester.element(find.byType(Slider)));

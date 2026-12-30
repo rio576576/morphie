@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/theme/app_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
 
 /// Takes a tab back, as picking its destination again does: from an open
 /// page to the tab's first page, and from there to the top of that page.

@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import androidx.documentfile.provider.DocumentFile
@@ -26,7 +26,7 @@ internal class SafFolderCovers(
     fun image(dir: DocumentFile, path: String, children: List<SafChildEntry>): SafChildEntry? {
         val files = children.filter { !it.isDirectory && it.name != null }
         val own = if (files.isEmpty()) null else {
-            com.mornye.backend.libraryFolderImage(files.map { it.name!! })
+            com.morphie.backend.libraryFolderImage(files.map { it.name!! })
                 ?.let { name -> files.firstOrNull { it.name == name } }
         }
         val parent = parents.remove(dir.uri.toString())
@@ -36,7 +36,7 @@ internal class SafFolderCovers(
             }
         }
         return own ?: parent?.takeIf {
-            com.mornye.backend.isLibraryDiscFolder(path.substringAfterLast('/'))
+            com.morphie.backend.isLibraryDiscFolder(path.substringAfterLast('/'))
         }
     }
 
@@ -53,7 +53,7 @@ internal class SafFolderCovers(
         }
     } catch (error: Exception) {
         // The songs keep their rows; only the folder artwork is missing.
-        android.util.Log.w("Mornye", "Could not use folder image ${image.name}", error)
+        android.util.Log.w("morphie", "Could not use folder image ${image.name}", error)
         null
     }
 }

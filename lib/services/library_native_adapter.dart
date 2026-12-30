@@ -3,14 +3,14 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_cleanup.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/library_schema.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/services/sqlite_native_snapshot.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/native_platform_name.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_cleanup.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/library_schema.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/services/sqlite_native_snapshot.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/native_platform_name.dart';
 
 typedef NativeLibraryJobRunner =
     Future<Map<String, dynamic>> Function(

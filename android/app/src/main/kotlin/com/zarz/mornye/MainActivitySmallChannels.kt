@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Intent
 import android.os.Build
@@ -12,7 +12,7 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 
 internal fun MainActivity.registerConcertCalendarChannel(messenger: BinaryMessenger) {
-    concertCalendarChannel = MethodChannel(messenger, "com.zarz.mornye/concert_calendar").also { channel ->
+    concertCalendarChannel = MethodChannel(messenger, "com.zarz.morphie/concert_calendar").also { channel ->
         channel.setMethodCallHandler { call, result ->
             if (call.method != "add") {
                 result.notImplemented()
@@ -43,7 +43,7 @@ internal fun MainActivity.registerConcertCalendarChannel(messenger: BinaryMessen
 }
 
 internal fun MainActivity.registerAudioOutputChannel(messenger: BinaryMessenger) {
-    audioOutputChannel = MethodChannel(messenger, "com.zarz.mornye/audio_output").also { channel ->
+    audioOutputChannel = MethodChannel(messenger, "com.zarz.morphie/audio_output").also { channel ->
         channel.setMethodCallHandler { call, result ->
             if (call.method != "show") {
                 result.notImplemented()
@@ -71,7 +71,7 @@ internal fun MainActivity.registerAudioOutputChannel(messenger: BinaryMessenger)
 // raster snapshot without one (RasterSnapshots in Dart).
 internal fun MainActivity.registerSurfaceChannel(flutterEngine: FlutterEngine) {
     val renderer = flutterEngine.renderer
-    val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.zarz.mornye/surface")
+    val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.zarz.morphie/surface")
     channel.setMethodCallHandler { call, result ->
         if (call.method == "displayed") {
             result.success(renderer.isDisplayingFlutterUi)
@@ -107,7 +107,7 @@ internal fun MainActivity.unregisterSurfaceChannel() {
 private var statusBarHidden = false
 
 internal fun MainActivity.registerSystemBarsChannel(messenger: BinaryMessenger) {
-    systemBarsChannel = MethodChannel(messenger, "com.zarz.mornye/system_bars").also { channel ->
+    systemBarsChannel = MethodChannel(messenger, "com.zarz.morphie/system_bars").also { channel ->
         channel.setMethodCallHandler { call, result ->
             if (call.method != "hideStatusBar") {
                 result.notImplemented()

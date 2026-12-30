@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/song_gain_store.dart';
-import 'package:mornye/services/song_tempo_store.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/song_gain_store.dart';
+import 'package:morphie/services/song_tempo_store.dart';
 
 const _song = PlayableMedia(
   id: 'song',

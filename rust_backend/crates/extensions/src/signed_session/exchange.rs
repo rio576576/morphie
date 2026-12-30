@@ -4,8 +4,8 @@ use super::coordinator::{Check, Flight, SignedSessionClient};
 use super::pow::{Job, Offer};
 use super::protocol::{self, Record};
 use crate::auth::{PendingAuthRequest, callback_state};
-use mornye_core::cancellation::RequestLease;
-use mornye_network::{query, url::UrlParts};
+use morphie_core::cancellation::RequestLease;
+use morphie_network::{query, url::UrlParts};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
@@ -252,9 +252,9 @@ impl SignedSessionClient {
                 })
                 .transpose()?
                 .unwrap_or_default();
-            let proof = headers.get("x-mornye-device-proof").cloned();
+            let proof = headers.get("x-morphie-device-proof").cloned();
             let has_receipt = headers
-                .get("x-mornye-device-receipt")
+                .get("x-morphie-device-receipt")
                 .is_some_and(|value| !value.is_empty());
             self.diagnostic("bootstrap request");
             let received = Instant::now();

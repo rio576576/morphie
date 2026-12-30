@@ -6,18 +6,18 @@ import 'package:flutter/rendering.dart'
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/screens/repo/shelf/shelf_list.dart';
-import 'package:mornye/screens/repo_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/extension_row.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/screens/repo/shelf/shelf_list.dart';
+import 'package:morphie/screens/repo_tab.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/extension_row.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 class _LoadingRepo extends RepoNotifier {
   @override
@@ -111,10 +111,10 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye song placeholders pause without moving the rows', (
+  testWidgets('morphie song placeholders pause without moving the rows', (
     tester,
   ) async {
-    final theme = MornyeTheme.build(Brightness.light);
+    final theme = morphieTheme.build(Brightness.light);
     Widget app({bool visible = true, bool reduced = false}) => MaterialApp(
       theme: theme,
       home: MediaQuery(
@@ -159,21 +159,21 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  for (final (skeleton, direction, mornye) in const [
+  for (final (skeleton, direction, morphie) in const [
     (AlbumTrackListSkeleton(itemCount: 3), TextDirection.ltr, false),
     (TrackListSkeleton(itemCount: 3), TextDirection.rtl, false),
     (AlbumTrackListSkeleton(itemCount: 3), TextDirection.ltr, true),
     (TrackListSkeleton(itemCount: 3), TextDirection.rtl, true),
   ]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = morphie ? 'morphie' : 'Material';
     final name = '$style ${skeleton.runtimeType}';
     testWidgets('$name sweep matches the mask as it moves', (tester) async {
       tester.view.physicalSize = const Size(412, 915);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       final light = direction == TextDirection.ltr;
-      final theme = mornye
-          ? MornyeTheme.build(light ? Brightness.light : Brightness.dark)
+      final theme = morphie
+          ? morphieTheme.build(light ? Brightness.light : Brightness.dark)
           : light
           ? AppTheme.light()
           : AppTheme.dark();
@@ -191,13 +191,13 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       const direct = ValueKey('direct');
       const masked = ValueKey('masked');
-      // Mornye's round preview buttons have antialiased edges. Compare
+      // morphie's round preview buttons have antialiased edges. Compare
       // them on the same surface as the collection page.
       Widget sample(Key key, Widget child) => RepaintBoundary(
         key: key,
         child: SizedBox.fromSize(
           size: size,
-          child: mornye
+          child: morphie
               ? ColoredBox(color: theme.colorScheme.surface, child: child)
               : child,
         ),
@@ -408,8 +408,8 @@ void main() {
       });
     }
 
-    for (final mornye in [false, true]) {
-      testWidgets('store skeleton fits at $width with Mornye=$mornye', (
+    for (final morphie in [false, true]) {
+      testWidgets('store skeleton fits at $width with morphie=$morphie', (
         tester,
       ) async {
         tester.view.physicalSize = Size(width, 1200);
@@ -420,15 +420,15 @@ void main() {
             TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
         messenger.setMockMethodCallHandler(
           paths,
-          (_) async => '/tmp/mornye-loading-test',
+          (_) async => '/tmp/morphie-loading-test',
         );
         addTearDown(() => messenger.setMockMethodCallHandler(paths, null));
         await tester.pumpWidget(
           ProviderScope(
             overrides: [repoProvider.overrideWith(_LoadingRepo.new)],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -439,7 +439,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
         // Material holds the places of its own list.
         expect(
-          find.byType(mornye ? ExtensionRow : ShelfListSkeleton),
+          find.byType(morphie ? ExtensionRow : ShelfListSkeleton),
           findsWidgets,
         );
         expect(tester.takeException(), isNull);

@@ -2,19 +2,19 @@ import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_button.dart';
 
 Future<void> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required bool desktop,
   required WidgetBuilder builder,
 }) async {
@@ -23,7 +23,7 @@ Future<void> _pump(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: Builder(builder: builder)),
@@ -48,13 +48,13 @@ double? _size(WidgetTester tester, String text) =>
     tester.renderObject<RenderParagraph>(find.text(text)).text.style!.fontSize;
 
 void main() {
-  testWidgets('a Mornye computer says an empty page in a gray line', (
+  testWidgets('a morphie computer says an empty page in a gray line', (
     tester,
   ) async {
     var added = 0;
     await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       desktop: true,
       builder: (_) => _empty(() => added++),
     );
@@ -81,13 +81,13 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye computer says a failure without a card', (
+  testWidgets('a morphie computer says a failure without a card', (
     tester,
   ) async {
     var retried = 0;
     await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       desktop: true,
       builder: (context) => ErrorCard(
         error: 'Could not reach the server',
@@ -107,7 +107,7 @@ void main() {
   testWidgets('a failure that cannot be retried has no action', (tester) async {
     await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       desktop: true,
       builder: (context) => ErrorCard(
         error: 'HTTP 429',
@@ -120,12 +120,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final (mornye, desktop) in [(true, false), (false, true)]) {
-    testWidgets('the picture and a boxed failure stay for mornye $mornye, '
+  for (final (morphie, desktop) in [(true, false), (false, true)]) {
+    testWidgets('the picture and a boxed failure stay for morphie $morphie, '
         'computer $desktop', (tester) async {
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         desktop: desktop,
         builder: (context) => Column(
           children: [
@@ -139,12 +139,12 @@ void main() {
         ),
       );
 
-      // Mornye keeps the solid card; Material says it in a tonal row.
+      // morphie keeps the solid card; Material says it in a tonal row.
       expect(
         find.byType(AppContentCard),
-        mornye ? findsOneWidget : findsNothing,
+        morphie ? findsOneWidget : findsNothing,
       );
-      expect(find.byType(StateBadge), mornye ? findsNothing : findsOneWidget);
+      expect(find.byType(StateBadge), morphie ? findsNothing : findsOneWidget);
       expect(find.byType(DesktopPushButton), findsNothing);
       expect(find.byType(DesktopTextAction), findsNothing);
       expect(find.byType(ExpressiveButton), findsNWidgets(2));
@@ -157,7 +157,7 @@ void main() {
   ) async {
     await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       desktop: true,
       builder: (_) => Center(
         child: ExpressiveButton(onPressed: () {}, child: const Text('Go')),

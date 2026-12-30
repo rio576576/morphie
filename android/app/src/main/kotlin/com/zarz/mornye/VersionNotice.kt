@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.job.JobInfo
 import android.app.job.JobParameters
@@ -171,7 +171,7 @@ class VersionCheckService : JobService() {
 
     private companion object {
         val worker = Executors.newSingleThreadExecutor { task ->
-            Thread(task, "mornye-version-check").apply { isDaemon = true }
+            Thread(task, "morphie-version-check").apply { isDaemon = true }
         }
     }
 }

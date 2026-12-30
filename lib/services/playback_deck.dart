@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/output_tuning.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/models/output_tuning.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 enum PlaybackDeckState { stopped, playing, paused, completed, disposed }
 

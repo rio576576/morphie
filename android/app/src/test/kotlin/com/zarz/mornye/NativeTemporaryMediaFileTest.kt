@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import java.io.ByteArrayInputStream
 import java.io.File

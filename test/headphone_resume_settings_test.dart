@@ -4,24 +4,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/playback_settings_page.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 const _title = 'Play when headphones or a car connect';
 
 Future<ProviderContainer> _pumpPage(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   AppSettings settings = const AppSettings(),
   String locale = 'en',
 }) async {
@@ -38,8 +38,8 @@ Future<ProviderContainer> _pumpPage(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye
-            ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+        theme: morphie
+            ? morphieTheme.build(Brightness.dark, accent: morphieAccent.blue)
             : AppTheme.light(),
         locale: Locale(locale),
         localizationsDelegates: appLocalizationsDelegates,
@@ -90,18 +90,18 @@ void main() {
     debugDesktopPlatformOverride = null;
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('one three-way choice, off by default ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('one three-way choice, off by default ($morphie)', (
       tester,
     ) async {
-      final container = await _pumpPage(tester, mornye: mornye);
+      final container = await _pumpPage(tester, morphie: morphie);
       await _scrollToChoice(tester);
       // The page has other choices of this kind: this is the one with Always.
       expect(
         find.ancestor(
           of: _option('Always'),
-          matching: mornye
-              ? find.byType(MornyeSegmentedControl)
+          matching: morphie
+              ? find.byType(morphieSegmentedControl)
               : find.byType(SettingsSegmentedChoice<String>),
         ),
         findsOneWidget,
@@ -127,7 +127,7 @@ void main() {
       // A Material phone gives the one-line description.
       expect(
         find.textContaining(
-          mornye ? 'Disconnecting pauses' : 'pause when they go',
+          morphie ? 'Disconnecting pauses' : 'pause when they go',
         ),
         findsOneWidget,
       );
@@ -148,8 +148,8 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Indonesian shows its own choices ($mornye)', (tester) async {
-      await _pumpPage(tester, mornye: mornye, locale: 'id');
+    testWidgets('Indonesian shows its own choices ($morphie)', (tester) async {
+      await _pumpPage(tester, morphie: morphie, locale: 'id');
       // By its title: the page holds other segmented controls above it.
       await tester.scrollUntilVisible(
         find.text('Putar saat earphone atau mobil terhubung'),
@@ -163,12 +163,12 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('the external player hides the choice ($mornye)', (
+    testWidgets('the external player hides the choice ($morphie)', (
       tester,
     ) async {
       await _pumpPage(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         settings: const AppSettings(playerMode: 'external'),
       );
       expect(find.text(_title), findsNothing);

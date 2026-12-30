@@ -6,13 +6,13 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/screens/equalizer/equalizer_line.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/screens/equalizer/equalizer_line.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
 
 /// `63 Hz`, `1.25 kHz` or `16 kHz`.
 String soundFrequencyLabel(double hz) {

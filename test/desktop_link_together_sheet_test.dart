@@ -1,17 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_link_devices_button.dart';
-import 'package:mornye/widgets/desktop/desktop_link_devices_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_link_devices_button.dart';
+import 'package:morphie/widgets/desktop/desktop_link_devices_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -72,7 +72,7 @@ void main() {
 
   Finder row(String key) => find.byKey(ValueKey(key));
   Finder together() => row('desktop-link-together');
-  // Mornye on a computer draws plain rows; Material keeps settings rows.
+  // morphie on a computer draws plain rows; Material keeps settings rows.
   ({bool selected, VoidCallback? onTap, Widget? trailing}) rowOf(
     Widget widget,
   ) => switch (widget) {
@@ -96,7 +96,7 @@ void main() {
   Future<_Host> pump(
     WidgetTester tester, {
     String? together,
-    bool mornye = false,
+    bool morphie = false,
     bool reduceMotion = false,
     Widget body = const DesktopLinkDevicesSheet(),
   }) async {
@@ -108,8 +108,8 @@ void main() {
       ProviderScope(
         overrides: [linkDesktopHostProvider.overrideWith(() => host)],
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -127,12 +127,12 @@ void main() {
     return host;
   }
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: alone, this computer is checked and nothing says '
         'Play together', (tester) async {
-      await pump(tester, mornye: mornye);
+      await pump(tester, morphie: morphie);
       expect(together(), findsNothing);
       expect(item(tester, 'link-device-computer').selected, isTrue);
       expect(item(tester, 'link-device-computer').onTap, isNull);
@@ -142,7 +142,7 @@ void main() {
 
     testWidgets('$style: playing together shows a checked row and no '
         'checked device', (tester) async {
-      await pump(tester, together: 'p1', mornye: mornye);
+      await pump(tester, together: 'p1', morphie: morphie);
       expect(together(), findsOneWidget);
       expect(
         find.descendant(of: together(), matching: find.text('Play together')),
@@ -160,17 +160,17 @@ void main() {
         tester.widget(
           find.descendant(
             of: together(),
-            matching: find.byType(mornye ? DesktopPlainRow : SettingsItem),
+            matching: find.byType(morphie ? DesktopPlainRow : SettingsItem),
           ),
         ),
       );
-      // No card around the rows on a Mornye computer.
+      // No card around the rows on a morphie computer.
       expect(
         find.descendant(
           of: row('desktop-link-devices-sheet'),
           matching: find.byType(SettingsGroup),
         ),
-        mornye ? findsNothing : findsWidgets,
+        morphie ? findsNothing : findsWidgets,
       );
       expect(status.selected, isTrue);
       expect(status.trailing, isNotNull);
@@ -180,7 +180,7 @@ void main() {
       // No check, and no page chevron where a Material row draws one.
       expect(
         item(tester, 'link-device-computer').trailing,
-        mornye ? isNull : isA<SizedBox>(),
+        morphie ? isNull : isA<SizedBox>(),
       );
       expect(item(tester, 'link-device-phone-p1').selected, isFalse);
       // Another phone waits until the two stop.
@@ -287,13 +287,13 @@ void main() {
     expect(color(tester), scheme.primary);
   });
 
-  testWidgets('Mornye keeps the player bar button in neutral ink', (
+  testWidgets('morphie keeps the player bar button in neutral ink', (
     tester,
   ) async {
     await pump(
       tester,
       together: 'p1',
-      mornye: true,
+      morphie: true,
       body: const DesktopLinkDevicesButton(),
     );
     final scheme = Theme.of(

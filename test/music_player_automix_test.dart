@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/automix_analysis.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/playback_notification.dart';
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/services/automix_status.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/automix_analysis.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/playback_notification.dart';
+import 'package:morphie/models/automix_options.dart';
+import 'package:morphie/services/automix_status.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/utils/logger.dart';
 
 import 'support/music_player_automix_harness.dart';
 
@@ -604,7 +604,7 @@ void main() {
     );
     configurePlaybackNotification(
       presentation: const PlaybackNotification(
-        mornye: true,
+        morphie: true,
         mediaId: 'one',
         source: '/one.flac',
         loved: true,
@@ -665,7 +665,7 @@ void main() {
       ),
     );
     configurePlaybackNotification(
-      presentation: const PlaybackNotification(mornye: true),
+      presentation: const PlaybackNotification(morphie: true),
       toggleFavorite: (_) async => false,
     );
     expect(
@@ -1016,7 +1016,7 @@ void main() {
       final save = Completer<void>();
       final selected = <String>[];
       configurePlaybackNotification(
-        presentation: const PlaybackNotification(mornye: true),
+        presentation: const PlaybackNotification(morphie: true),
         toggleFavorite: (item) async {
           selected.add(item.id);
           await save.future;
@@ -1085,7 +1085,7 @@ void main() {
 
   test('failed favorite save leaves the notification icon unchanged', () async {
     configurePlaybackNotification(
-      presentation: const PlaybackNotification(mornye: true),
+      presentation: const PlaybackNotification(morphie: true),
       toggleFavorite: (_) async => throw StateError('Save failed'),
     );
     handler.mediaItem.add(_tracks.first.toMediaItem());
@@ -1108,7 +1108,7 @@ void main() {
   test(
     'a ReplayGain edit replaces only the affected AutoMix preparation',
     () async {
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final original = musicPlayerRuntime.settings;
       addTearDown(() {
         native.messenger.setMockMethodCallHandler(channel, null);

@@ -3,8 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
 
 /// Turns a full-screen cover into the page's colour behind the title, so the
 /// title reads on any picture. The cover above it stays as it is.
@@ -40,7 +40,7 @@ class PlayerTitleShade {
     if (top == null || height <= 0 || cover.isEmpty) return;
     final whole = (top - _clear) / height;
     final fade = math.max(0.01, 1 - fadeStart);
-    final shown = 1 - mornyeEase((whole - fadeStart) / fade);
+    final shown = 1 - morphieEase((whole - fadeStart) / fade);
     if (shown <= _left) return;
     final alpha = (1 - _left / shown) * strength.clamp(0.0, 1.0);
     final area = Rect.fromLTRB(
@@ -53,7 +53,7 @@ class PlayerTitleShade {
       area,
       Paint()
         ..shader =
-            mornyeEasedGradient(
+            morphieEasedGradient(
               color.withValues(alpha: 0),
               color.withValues(alpha: alpha),
             ).createShader(
@@ -96,7 +96,7 @@ class PlayerTitleShaded extends StatelessWidget {
   static final _landing = Animation<double>.fromValueListenable(
     NowPlayingRoute.growth,
     // None stands for an open player as well.
-    transformer: (open) => open <= 0 ? 1 : mornyeEase((open - 0.5) / 0.5),
+    transformer: (open) => open <= 0 ? 1 : morphieEase((open - 0.5) / 0.5),
   );
 
   @override

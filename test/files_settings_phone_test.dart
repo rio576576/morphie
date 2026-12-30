@@ -1,20 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/files_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews.dart';
-import 'package:mornye/widgets/settings_previews_files.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/files_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews.dart';
+import 'package:morphie/widgets/settings_previews_files.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -27,7 +27,7 @@ const _files = SettingsPartPage(SettingsPart.files);
 Future<ProviderContainer> _pump(
   WidgetTester tester,
   Widget page, {
-  bool mornye = false,
+  bool morphie = false,
   AppSettings settings = const AppSettings(),
   Size size = _phone,
 }) async {
@@ -45,7 +45,7 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -383,8 +383,8 @@ void main() {
     expect(titles, contains(l10n.downloadFolderCoverSize));
   });
 
-  testWidgets('Mornye keeps the whole page in one list', (tester) async {
-    await _pump(tester, const FilesSettingsPage(), mornye: true);
+  testWidgets('morphie keeps the whole page in one list', (tester) async {
+    await _pump(tester, const FilesSettingsPage(), morphie: true);
     expect(find.byType(SettingsPreviewRow), findsNothing);
     expect(find.text(l10n.downloadFilenameFormat), findsOneWidget);
     expect(find.text(l10n.filesNamesTitle), findsNothing);

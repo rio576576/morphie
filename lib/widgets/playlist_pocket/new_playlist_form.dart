@@ -7,19 +7,19 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/playlist_pocket/playlist_pocket.dart';
-import 'package:mornye/widgets/playlist_pocket/pocket_body_fade.dart';
-import 'package:mornye/widgets/playlist_pocket/pocket_motion.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/playlist_pocket/playlist_pocket.dart';
+import 'package:morphie/widgets/playlist_pocket/pocket_body_fade.dart';
+import 'package:morphie/widgets/playlist_pocket/pocket_motion.dart';
 
 /// Names a new playlist of [songs] may take, the likeliest first: [given],
 /// with a number where it is [taken], what the songs share, and the month.

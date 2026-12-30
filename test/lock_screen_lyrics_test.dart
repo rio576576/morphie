@@ -5,17 +5,17 @@ import 'package:audio_service_platform_interface/audio_service_platform_interfac
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/lyrics_output_offset_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/services/lock_screen_lyrics.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/services/lyrics_sidecar.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/romanization/text_romanizer.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/lyrics_output_offset_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/services/lock_screen_lyrics.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/services/lyrics_sidecar.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/services/romanization/text_romanizer.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Duration _seconds(num seconds) =>

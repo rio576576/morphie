@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/artist_concert.dart';
-import 'package:mornye/screens/artist_concerts_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/artist_concert.dart';
+import 'package:morphie/screens/artist_concerts_screen.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/expressive_button.dart';
 
 class ArtistConcertsButton extends StatelessWidget {
   const ArtistConcertsButton({
@@ -38,7 +38,7 @@ class ArtistConcertsButton extends StatelessWidget {
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
     );
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return ExpressiveButton(
         tonal: true,
         onPressed: open,

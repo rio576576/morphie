@@ -4,15 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/view_queue_snackbar_action.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/view_queue_snackbar_action.dart';
+import 'package:morphie/widgets/track_detail_actions.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -29,7 +29,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(brightness),
+            theme: morphieTheme.build(brightness),
             builder: (_, child) => RepaintBoundary(
               key: capture,
               child: AppScaffoldMessenger(child: child!),
@@ -66,7 +66,7 @@ void main() {
       await tester.pump();
       for (final elapsed in [16, 80, 250]) {
         await tester.pump(Duration(milliseconds: elapsed));
-        final rect = tester.getRect(find.byType(MornyeGlassPanel));
+        final rect = tester.getRect(find.byType(morphieGlassPanel));
         final colors = await tester.runAsync(() async {
           final boundary = tester.renderObject<RenderRepaintBoundary>(
             find.byKey(capture),
@@ -96,7 +96,7 @@ void main() {
         // backdrop hues must remain visibly distinct throughout the transition.
         expect(colors![0].b - colors[0].r, greaterThan(0.16));
         expect(colors[1].r - colors[1].b, greaterThan(0.16));
-        final foreground = MornyeTheme.build(brightness).colorScheme.onSurface;
+        final foreground = morphieTheme.build(brightness).colorScheme.onSurface;
         for (final background in colors) {
           final luminances = [
             foreground.computeLuminance(),
@@ -112,15 +112,15 @@ void main() {
     });
   }
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     testWidgets(
-      'new messages replace old ones and still dismiss (Mornye: $mornye)',
+      'new messages replace old ones and still dismiss (morphie: $morphie)',
       (tester) async {
         late BuildContext messageContext;
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               builder: (_, child) => AppScaffoldMessenger(child: child!),
               home: Builder(
                 builder: (context) {
@@ -154,14 +154,14 @@ void main() {
       },
     );
 
-    testWidgets('View Queue times out and closes by hand ($mornye)', (
+    testWidgets('View Queue times out and closes by hand ($morphie)', (
       tester,
     ) async {
       late BuildContext messageContext;
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             builder: (_, child) => AppScaffoldMessenger(child: child!),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -177,10 +177,10 @@ void main() {
       showAddedToQueueSnackBar(messageContext, 'Track');
       await tester.pumpAndSettle();
       expect(find.text('View Queue'), findsOneWidget);
-      expect(findByTooltip('Close'), mornye ? findsOneWidget : findsNothing);
+      expect(findByTooltip('Close'), morphie ? findsOneWidget : findsNothing);
       expect(
-        find.byType(MornyeGlassPanel),
-        mornye ? findsOneWidget : findsNothing,
+        find.byType(morphieGlassPanel),
+        morphie ? findsOneWidget : findsNothing,
       );
       await tester.pump(const Duration(seconds: 3));
       await tester.pumpAndSettle();
@@ -190,14 +190,14 @@ void main() {
       await tester.pumpAndSettle();
       // A Material board on a phone closes with a tap on its words.
       await tester.tap(
-        mornye ? findByTooltip('Close') : find.textContaining('Another track'),
+        morphie ? findByTooltip('Close') : find.textContaining('Another track'),
       );
       await tester.pumpAndSettle();
       expect(find.byType(SnackBar), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('queue confirmation keeps its View action ($mornye)', (
+    testWidgets('queue confirmation keeps its View action ($morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(320, 780);
@@ -216,11 +216,11 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.light) : ThemeData(),
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(
                 context,
-              ).copyWith(textScaler: TextScaler.linear(mornye ? 2 : 1)),
+              ).copyWith(textScaler: TextScaler.linear(morphie ? 2 : 1)),
               child: AppScaffoldMessenger(child: child!),
             ),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -247,14 +247,14 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.byType(MornyeGlassPanel),
-        mornye ? findsOneWidget : findsNothing,
+        find.byType(morphieGlassPanel),
+        morphie ? findsOneWidget : findsNothing,
       );
       expect(tester.takeException(), isNull);
     });
   }
 
-  for (final (label, mornye, reducedMotion) in [
+  for (final (label, morphie, reducedMotion) in [
     ('waits for the current one', true, false),
     ('rolls into the current one', false, false),
     ('cuts the current one with reduced motion', false, true),
@@ -264,8 +264,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(
@@ -296,7 +296,7 @@ void main() {
       if (reducedMotion) {
         expect(find.text('First'), findsNothing);
         expect(find.text('Second'), findsOneWidget);
-      } else if (!mornye) {
+      } else if (!morphie) {
         // Both words are on the one board that stays where it is.
         expect(find.byType(SnackBar), findsOneWidget);
         expect(find.text('First'), findsOneWidget);
@@ -336,8 +336,8 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('a message floats above a selection bar (mornye=$mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('a message floats above a selection bar (morphie=$morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(400, 800);
@@ -350,8 +350,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             builder: (_, child) => AppScaffoldMessenger(child: child!),
             home: SelectionOverlayHost(
@@ -371,7 +371,7 @@ void main() {
       );
       double messageBottom() => tester
           .getRect(
-            mornye ? find.byType(MornyeGlassPanel) : find.text('Nothing here'),
+            morphie ? find.byType(morphieGlassPanel) : find.text('Nothing here'),
           )
           .bottom;
 
@@ -407,7 +407,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           builder: (context, child) => AppScaffoldMessenger(child: child!),
           home: Builder(
             builder: (context) {
@@ -450,7 +450,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           builder: (_, child) => AppScaffoldMessenger(child: child!),
           home: Builder(
             builder: (context) {

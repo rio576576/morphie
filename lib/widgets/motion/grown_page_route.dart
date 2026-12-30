@@ -4,10 +4,10 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/motion/material_motion_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/motion/material_motion_route.dart';
 
 /// A page that grows out of something on the page below, on a spring, and
 /// that a finger can put back. The page draws its own opening.

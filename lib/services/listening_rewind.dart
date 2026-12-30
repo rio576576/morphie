@@ -1,7 +1,7 @@
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/utils/artist_utils.dart';
+import 'package:morphie/utils/string_utils.dart';
 import 'package:sqflite/sqflite.dart';
 
 /// Windows a Rewind can look back over. Rolling windows end today; [year]

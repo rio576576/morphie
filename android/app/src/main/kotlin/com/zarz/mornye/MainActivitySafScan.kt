@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import androidx.documentfile.provider.DocumentFile
 import org.json.JSONArray
@@ -884,7 +884,7 @@ internal fun MainActivity.scanSafTreeIncremental(
                     }
                 }
             } catch (e: Exception) {
-                android.util.Log.w("Mornye", "SAF incremental scan: failed to resolve audio for unchanged CUE: ${e.message}")
+                android.util.Log.w("morphie", "SAF incremental scan: failed to resolve audio for unchanged CUE: ${e.message}")
             }
         }
 

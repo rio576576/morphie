@@ -1,12 +1,12 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.util.Log
 import com.antonkarpenko.ffmpegkit.FFmpegKit
 import com.antonkarpenko.ffmpegkit.FFmpegSessionCompleteCallback
-import com.zarz.mornye.SafDownloadHandler.mimeTypeForExt
-import com.zarz.mornye.SafDownloadHandler.normalizeExt
-import com.zarz.mornye.NativeFinalizationPolicy.normalizeAudioCodec
+import com.zarz.morphie.SafDownloadHandler.mimeTypeForExt
+import com.zarz.morphie.SafDownloadHandler.normalizeExt
+import com.zarz.morphie.NativeFinalizationPolicy.normalizeAudioCodec
 import org.json.JSONObject
 import java.io.File
 import java.util.Locale
@@ -384,7 +384,7 @@ object NativeDownloadFinalizer {
                     filesWritten++
                     wroteForAlbum = true
                 } catch (e: Exception) {
-                    android.util.Log.w("Mornye", "Failed to write native album ReplayGain: ${e.message}")
+                    android.util.Log.w("morphie", "Failed to write native album ReplayGain: ${e.message}")
                 }
             }
             if (wroteForAlbum) albumsWritten++

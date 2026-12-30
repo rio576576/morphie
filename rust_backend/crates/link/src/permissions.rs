@@ -1,6 +1,6 @@
 //! Per-device permissions (contract section 17): what a paired device or a
 //! Subsonic app key may do on this host. Every path a device reaches asks
-//! here first: Subsonic methods, forwarded `/mornye/v1` ops, uploads, the
+//! here first: Subsonic methods, forwarded `/morphie/v1` ops, uploads, the
 //! frames it sends over the WebSocket and the pushes it receives. A name not
 //! listed below needs every permission, so an op added later stays closed to
 //! a narrowed device until it is listed here.
@@ -9,16 +9,16 @@ use crate::store::DeviceRecord;
 use serde_json::{Map, Value, json};
 
 /// While false, a Subsonic app key reaches the Subsonic API only, never
-/// `/mornye/v1`, uploads or the WebSocket. `true` gives app keys the access
+/// `/morphie/v1`, uploads or the WebSocket. `true` gives app keys the access
 /// they had before permissions, limited by their permission set.
-pub(crate) const SUBSONIC_APPS_REACH_MORNYE_API: bool = false;
+pub(crate) const SUBSONIC_APPS_REACH_morphie_API: bool = false;
 
 /// `permission` in a refusal for an op that is not listed (it needs every
 /// permission), for one that any of several allow, or for a device no
 /// longer paired.
 pub(crate) const ALL: &str = "all";
 /// `permission` in a refusal for a Subsonic app key outside the Subsonic API.
-pub(crate) const MORNYE_API: &str = "mornye_api";
+pub(crate) const morphie_API: &str = "morphie_api";
 /// The client feature a `hello` names to receive `permissions` and
 /// `refused` messages, and the host feature that says it enforces them.
 pub const FEATURE: &str = "permissions";
@@ -165,8 +165,8 @@ impl Permissions {
 pub(crate) enum Surface {
     /// `/rest`.
     Subsonic,
-    /// `/mornye/v1`, uploads and the WebSocket.
-    Mornye,
+    /// `/morphie/v1`, uploads and the WebSocket.
+    morphie,
 }
 
 /// What a request needs.
@@ -238,7 +238,7 @@ impl Refusal {
         }
     }
 
-    /// The `/mornye/v1` reply: 403 `{"error":"forbidden","permission","message"}`.
+    /// The `/morphie/v1` reply: 403 `{"error":"forbidden","permission","message"}`.
     pub(crate) fn body(&self) -> Value {
         json!({
             "error": "forbidden",
@@ -250,9 +250,9 @@ impl Refusal {
 
 /// Whether `record` may do what `need` names on `surface`.
 pub(crate) fn check(record: &DeviceRecord, surface: Surface, need: Need) -> Result<(), Refusal> {
-    if surface == Surface::Mornye && record.is_subsonic_app() && !SUBSONIC_APPS_REACH_MORNYE_API {
+    if surface == Surface::morphie && record.is_subsonic_app() && !SUBSONIC_APPS_REACH_morphie_API {
         return Err(Refusal {
-            permission: MORNYE_API,
+            permission: morphie_API,
             message: "Subsonic apps reach the Subsonic API only".to_owned(),
         });
     }
@@ -309,7 +309,7 @@ const SUBSONIC: &[(&str, Need)] = &[
     ("savePlayQueue", PLAYER),
 ];
 
-/// Forwarded `/mornye/v1/<op>`s.
+/// Forwarded `/morphie/v1/<op>`s.
 const OPS: &[(&str, Need)] = &[
     ("state", PLAYER),
     ("player/details", PLAYER),
@@ -418,7 +418,7 @@ pub(crate) fn for_subsonic(method: &str) -> Need {
     lookup(SUBSONIC, method, Need::Nothing)
 }
 
-/// What the forwarded `/mornye/v1/<op>` needs.
+/// What the forwarded `/morphie/v1/<op>` needs.
 pub(crate) fn for_op(op: &str) -> Need {
     lookup(OPS, op, Need::Everything)
 }
@@ -443,7 +443,7 @@ pub(crate) fn for_body(op: &str, args: &Map<String, Value>) -> Need {
     for_op(op)
 }
 
-/// `PUT /mornye/v1/files/<name>`: songs sent for Play on this device, or
+/// `PUT /morphie/v1/files/<name>`: songs sent for Play on this device, or
 /// copied here. Also its resumable forms (contract 13.10).
 const UPLOAD: Need = Need::Any(&[Permission::Player, Permission::Transfers]);
 
@@ -554,24 +554,24 @@ mod tests {
     fn checks_follow_the_record() {
         let player = Permissions::NONE.with(Permission::Player);
         let phone = record("android", Some(player));
-        assert_eq!(check(&phone, Surface::Mornye, for_op("command")), Ok(()));
-        let refused = check(&phone, Surface::Mornye, for_op("collections")).unwrap_err();
+        assert_eq!(check(&phone, Surface::morphie, for_op("command")), Ok(()));
+        let refused = check(&phone, Surface::morphie, for_op("collections")).unwrap_err();
         assert_eq!(refused.permission, "collections");
         assert_eq!(refused.body()["error"], "forbidden");
         assert_eq!(refused.body()["permission"], "collections");
         assert_eq!(
-            check(&phone, Surface::Mornye, for_op("later/op"))
+            check(&phone, Surface::morphie, for_op("later/op"))
                 .unwrap_err()
                 .permission,
             ALL
         );
-        assert_eq!(check(&phone, Surface::Mornye, for_upload(None)), Ok(()));
+        assert_eq!(check(&phone, Surface::morphie, for_upload(None)), Ok(()));
         assert_eq!(
-            check(&phone, Surface::Mornye, for_upload(Some("player"))),
+            check(&phone, Surface::morphie, for_upload(Some("player"))),
             Ok(())
         );
         assert_eq!(
-            check(&phone, Surface::Mornye, for_upload(Some("transfers")))
+            check(&phone, Surface::morphie, for_upload(Some("transfers")))
                 .unwrap_err()
                 .permission,
             "transfers"
@@ -585,7 +585,7 @@ mod tests {
             (Some("files"), ALL),
         ] {
             assert_eq!(
-                check(&nothing, Surface::Mornye, for_upload(purpose))
+                check(&nothing, Surface::morphie, for_upload(purpose))
                     .unwrap_err()
                     .permission,
                 named,
@@ -607,7 +607,7 @@ mod tests {
         // later; one narrowed to every permission known today does not.
         let everything = record("android", None);
         assert_eq!(
-            check(&everything, Surface::Mornye, for_op("later/op")),
+            check(&everything, Surface::morphie, for_op("later/op")),
             Ok(())
         );
         assert_eq!(
@@ -617,7 +617,7 @@ mod tests {
         let listed = record("android", Some(Permissions::ALL));
         assert_eq!(listed.grant().permissions(), Permissions::ALL);
         assert_eq!(
-            check(&listed, Surface::Mornye, for_op("later/op"))
+            check(&listed, Surface::morphie, for_op("later/op"))
                 .unwrap_err()
                 .permission,
             ALL
@@ -632,7 +632,7 @@ mod tests {
         assert_eq!(
             check(
                 &phone,
-                Surface::Mornye,
+                Surface::morphie,
                 for_body(
                     "library/jobs",
                     &args(json!({"id": "job-1", "cancel": true}))
@@ -648,7 +648,7 @@ mod tests {
             assert_eq!(
                 check(
                     &phone,
-                    Surface::Mornye,
+                    Surface::morphie,
                     for_body("library/jobs", &args(body))
                 )
                 .unwrap_err()
@@ -699,11 +699,11 @@ mod tests {
         );
         assert_eq!(check(&app, Surface::Subsonic, for_subsonic("star")), Ok(()));
         assert_eq!(
-            check(&app, Surface::Mornye, for_op("command")).map_err(|refusal| refusal.permission),
-            if SUBSONIC_APPS_REACH_MORNYE_API {
+            check(&app, Surface::morphie, for_op("command")).map_err(|refusal| refusal.permission),
+            if SUBSONIC_APPS_REACH_morphie_API {
                 Ok(())
             } else {
-                Err(MORNYE_API)
+                Err(morphie_API)
             }
         );
     }

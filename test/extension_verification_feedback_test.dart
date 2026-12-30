@@ -4,14 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/extension_auth_launcher.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/verification_sheet.dart';
+import 'package:morphie/controllers/extension_auth_launcher.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/verification_sheet.dart';
 
 import 'support/reduced_motion.dart';
 
@@ -33,7 +33,7 @@ class _NamedExtensions extends ExtensionNotifier {
 }
 
 void main() {
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   const browser = MethodChannel('plugins.flutter.io/url_launcher');
 
   tearDown(() {
@@ -43,14 +43,14 @@ void main() {
         .setMockMethodCallHandler(browser, null);
   });
 
-  Future<void> showApp(WidgetTester tester, {bool mornye = false}) {
-    if (!mornye) reduceMotion(tester);
+  Future<void> showApp(WidgetTester tester, {bool morphie = false}) {
+    if (!morphie) reduceMotion(tester);
     return tester.pumpWidget(
       ProviderScope(
         overrides: [extensionProvider.overrideWith(ExtensionNotifier.new)],
         child: MaterialApp(
           navigatorKey: AppNavigationService.rootNavigatorKey,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+          theme: morphie ? morphieTheme.build(Brightness.dark) : null,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: Text('Library')),
@@ -268,11 +268,11 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  for (final mornye in [false, true]) {
-    final prompt = find.byType(mornye ? AppAlertDialog : VerificationSheet);
+  for (final morphie in [false, true]) {
+    final prompt = find.byType(morphie ? AppAlertDialog : VerificationSheet);
 
     testWidgets('pasting without a callback says what to do '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
         return call.method == 'Clipboard.getData'
@@ -282,7 +282,7 @@ void main() {
       addTearDown(
         () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
       );
-      await showApp(tester, mornye: mornye);
+      await showApp(tester, morphie: morphie);
       final cancellation = Completer<void>();
       unawaited(
         showExtensionVerificationHelpDialog(
@@ -297,7 +297,7 @@ void main() {
           find.descendant(of: prompt, matching: find.text(text));
       await tester.tap(
         find.text(
-          mornye ? 'Paste callback' : 'Paste the answer from the browser',
+          morphie ? 'Paste callback' : 'Paste the answer from the browser',
         ),
       );
       await tester.pumpAndSettle();
@@ -319,7 +319,7 @@ void main() {
     });
 
     testWidgets('cancelling a wait dismisses its already-visible help '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
         channel,
@@ -328,7 +328,7 @@ void main() {
         },
       );
       messenger.setMockMethodCallHandler(browser, (_) async => true);
-      await showApp(tester, mornye: mornye);
+      await showApp(tester, morphie: morphie);
       final cancellation = Completer<void>();
       final waiting = openVerificationAndAwaitGrant(
         'provider-a',

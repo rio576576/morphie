@@ -6,12 +6,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_color_utilities/material_color_utilities.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/dynamic_color_wrapper.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/dynamic_color_wrapper.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The default seed, a warm one and a blue one.
@@ -320,20 +320,20 @@ void main() {
       expect(light.colorScheme, AppTheme.light().colorScheme);
     });
 
-    testWidgets('the Mornye style keeps its own surfaces', (tester) async {
+    testWidgets('the morphie style keeps its own surfaces', (tester) async {
       final (light, dark) = await _wrapperThemes(
         tester,
         const ThemeSettings(
           useDynamicColor: false,
-          style: AppThemeStyle.mornye,
+          style: AppThemeStyle.morphie,
           softLightBackground: true,
         ),
       );
       expect(
         light.colorScheme,
-        MornyeTheme.build(Brightness.light).colorScheme,
+        morphieTheme.build(Brightness.light).colorScheme,
       );
-      expect(dark.colorScheme, MornyeTheme.build(Brightness.dark).colorScheme);
+      expect(dark.colorScheme, morphieTheme.build(Brightness.dark).colorScheme);
     });
   });
 

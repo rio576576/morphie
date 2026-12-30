@@ -6,37 +6,37 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/providers/collection_suggestions_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/material_card_route.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/services/collection_suggestions.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/album_track_tile.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/library_album_rows.dart';
-import 'package:mornye/widgets/library_selection_playback_actions.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/settings_group.dart' show settingsGroupColor;
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/album_track_time.dart';
+import 'package:morphie/providers/collection_suggestions_provider.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/routes/material_card_route.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/screens/downloaded_album_screen.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/services/collection_suggestions.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/album_track_tile.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/library_album_rows.dart';
+import 'package:morphie/widgets/library_selection_playback_actions.dart';
+import 'package:morphie/widgets/library_track_selection_bar.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/settings_group.dart' show settingsGroupColor;
+import 'package:morphie/widgets/song_row_tap.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/tooltip_finder.dart';
@@ -362,14 +362,14 @@ void main() {
         ],
         child: MaterialApp(
           navigatorKey: navigator,
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(),
         ),
       ),
     );
-    final route = MornyeZoomPageRoute<void>(
+    final route = morphieZoomPageRoute<void>(
       cardBounds: () => const Rect.fromLTWH(20, 200, 160, 160),
       builder: (_) => LocalAlbumScreen(
         albumName: 'Album',
@@ -398,18 +398,18 @@ void main() {
     expect((relatedReads, suggestionReads), (1, 1));
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final tapPlays in [false, true]) {
       testWidgets(
         'local album controls pause and resume without restarting '
-        '($mornye, tapPlays: $tapPlays)',
+        '($morphie, tapPlays: $tapPlays)',
         (tester) => _pauseAndResume(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           tapPlays: tapPlays,
           // Upright Material phones and tablets turn the playing row into the
           // player: row_player_test.dart. A phone on its side does not.
-          size: mornye ? const Size(430, 1200) : const Size(900, 430),
+          size: morphie ? const Size(430, 1200) : const Size(900, 430),
         ),
       );
     }
@@ -418,11 +418,11 @@ void main() {
 
 /// With [tapPlays] the row tap does what the row's Play button does
 /// otherwise, and the row shows a details button instead of a play glyph.
-/// A Mornye phone row shows a More glyph instead, whose menu starts with
+/// A morphie phone row shows a More glyph instead, whose menu starts with
 /// Play or Pause.
 Future<void> _pauseAndResume(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required bool tapPlays,
   required Size size,
 }) async {
@@ -474,7 +474,7 @@ Future<void> _pauseAndResume(
         librarySongTapPlaysProvider.overrideWithValue(tapPlays),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: LocalAlbumScreen(
@@ -506,7 +506,7 @@ Future<void> _pauseAndResume(
   expect(rowText(1, '03:46'), findsOneWidget);
   expect(rowText(2, '00:00'), findsNothing);
   Future<void> tapRow(int number, String menuLabel) async {
-    if (tapPlays || !mornye) {
+    if (tapPlays || !morphie) {
       final target = tapPlays
           ? find.text('Song $number')
           : find.descendant(of: row(number), matching: find.byType(IconButton));
@@ -523,22 +523,22 @@ Future<void> _pauseAndResume(
     await _settle(tester);
     await tester.tap(
       find.descendant(
-        of: find.byType(MornyeContextMenu),
+        of: find.byType(morphieContextMenu),
         matching: find.text(menuLabel),
       ),
     );
   }
 
-  final rowGlyph = tapPlays || mornye ? findsNothing : findsOneWidget;
+  final rowGlyph = tapPlays || morphie ? findsNothing : findsOneWidget;
   expect(
     find.descendant(
       of: find.byType(AlbumTrackTile),
       matching: findByTooltip('Show menu'),
     ),
-    mornye ? findsNWidgets(2) : findsNothing,
+    morphie ? findsNWidgets(2) : findsNothing,
   );
   // A Material phone joins the album's rows in boxes as the Library does;
-  // Mornye rows stay flat.
+  // morphie rows stay flat.
   TrackCard card(int number) => tester.widget(
     find.descendant(of: row(number), matching: find.byType(TrackCard)),
   );
@@ -548,12 +548,12 @@ Future<void> _pauseAndResume(
   for (final number in [1, 2]) {
     expect(
       card(number).style,
-      mornye ? TrackCardStyle.flat : TrackCardStyle.filled,
+      morphie ? TrackCardStyle.flat : TrackCardStyle.filled,
     );
   }
   expect((segment(1).first, segment(1).last), (true, false));
   expect((segment(2).first, segment(2).last), (false, true));
-  if (!mornye) {
+  if (!morphie) {
     Finder box(int number) =>
         find.descendant(of: row(number), matching: find.byType(AppContentCard));
     final fill = settingsGroupColor(tester.element(row(1)));
@@ -567,7 +567,7 @@ Future<void> _pauseAndResume(
     expect(painted(2).top - painted(1).bottom, 2);
     expect(painted(1).left, 16);
   }
-  if (!mornye && !tapPlays) {
+  if (!morphie && !tapPlays) {
     // The row's play control is the tonal circle.
     final play = find.descendant(
       of: row(1),
@@ -580,10 +580,10 @@ Future<void> _pauseAndResume(
   }
   expect(
     findByTooltip('Show details'),
-    tapPlays && !mornye ? findsNWidgets(2) : findsNothing,
+    tapPlays && !morphie ? findsNWidgets(2) : findsNothing,
   );
-  final pauseIcon = mornye ? CupertinoIcons.pause_fill : Icons.pause;
-  final playIcon = mornye ? CupertinoIcons.play_fill : Icons.play_arrow;
+  final pauseIcon = morphie ? CupertinoIcons.pause_fill : Icons.pause;
+  final playIcon = morphie ? CupertinoIcons.play_fill : Icons.play_arrow;
 
   await tester.tap(find.descendant(of: header, matching: find.text('Play')));
   await _settle(tester);

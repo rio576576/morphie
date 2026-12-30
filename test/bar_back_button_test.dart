@@ -2,19 +2,19 @@ import 'package:flutter/rendering.dart' show RenderSliver;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
 
 import 'support/painted_objects.dart';
 
@@ -275,13 +275,13 @@ void main() {
     });
   }
 
-  testWidgets('Mornye and TV keep their back buttons', (tester) async {
+  testWidgets('morphie and TV keep their back buttons', (tester) async {
     _window(tester, const Size(392, 872));
     for (final header in <Widget>[
       const AppSliverHeader.page(title: 'Playback'),
       _album(),
     ]) {
-      await _pump(tester, header, theme: MornyeTheme.build(Brightness.dark));
+      await _pump(tester, header, theme: morphieTheme.build(Brightness.dark));
       expect(find.byType(BarBackButton), findsNothing);
       expect(find.byType(AppIconButtonTone), findsNothing);
       await tester.pumpWidget(const SizedBox());
@@ -299,7 +299,7 @@ void main() {
     );
   });
 
-  testWidgets('Mornye\'s 44 pt glass back takes a 48 dp target', (
+  testWidgets('morphie\'s 44 pt glass back takes a 48 dp target', (
     tester,
   ) async {
     _window(tester, const Size(392, 872));
@@ -307,7 +307,7 @@ void main() {
     await _pump(
       tester,
       const AppSliverHeader.page(title: 'Playback'),
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: morphieTheme.build(Brightness.dark),
     );
     final disc = tester.getRect(find.byType(AppIconButton));
     expect(disc.size, const Size.square(44));

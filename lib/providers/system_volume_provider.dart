@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_output_volume.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/services/system_volume_service.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_output_volume.dart';
+import 'package:morphie/services/cast_output.dart';
+import 'package:morphie/services/remote_playback.dart';
+import 'package:morphie/services/system_volume_service.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:volume_controller/volume_controller.dart';
 
 final usbVolumeProvider = StreamProvider.autoDispose<UsbVolumeState?>((ref) {

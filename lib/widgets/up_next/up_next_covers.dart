@@ -5,12 +5,12 @@ import 'dart:ui' as ui;
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/widgets.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/track_artwork_folder.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/cover_poster.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/track_artwork_folder.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/cover_poster.dart';
 
 /// A cover to draw, and how much of it a painter shows: one that comes
 /// after its row fades in over the note there.

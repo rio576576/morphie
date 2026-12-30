@@ -4,11 +4,11 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/computer_scrollbar.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/computer_scrollbar.dart';
 
 /// A draggable scroll thumb for long library lists, with a bubble naming the
 /// section under the thumb (a letter or a month).
@@ -274,7 +274,7 @@ class _LibraryFastScrollerState extends State<LibraryFastScroller> {
 
   Widget _buildOverlay(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     // A computer shows the thumb when the pointer comes to the edge, in the
     // look of its scrollbar.
     final pointer = isDesktopPlatform;
@@ -289,7 +289,7 @@ class _LibraryFastScrollerState extends State<LibraryFastScroller> {
         ? computerScrollbarColor(context, states)
         : _dragging
         ? colors.primary
-        : colors.onSurfaceVariant.withValues(alpha: mornye ? 0.45 : 0.6);
+        : colors.onSurfaceVariant.withValues(alpha: morphie ? 0.45 : 0.6);
     final reduced = MediaQuery.disableAnimationsOf(context);
     final motion = AppMotion.spatialFast(
       context,
@@ -333,7 +333,7 @@ class _LibraryFastScrollerState extends State<LibraryFastScroller> {
       final next = _Bubble(
         key: const ValueKey('library-scroll-bubble'),
         label: label,
-        mornye: mornye,
+        morphie: morphie,
         small: pointer,
         motion: motion,
       );
@@ -550,19 +550,19 @@ class _ScrollerLayout extends MultiChildLayoutDelegate {
 }
 
 /// The section bubble beside the thumb. Material uses a container-colored
-/// shape pointing at the thumb; Mornye a plain rounded tile. [small] is a
+/// shape pointing at the thumb; morphie a plain rounded tile. [small] is a
 /// computer's, the size of a tooltip.
 class _Bubble extends StatelessWidget {
   const _Bubble({
     super.key,
     required this.label,
-    required this.mornye,
+    required this.morphie,
     required this.small,
     required this.motion,
   });
 
   final String label;
-  final bool mornye;
+  final bool morphie;
   final bool small;
   final AppMotionSpec motion;
 
@@ -601,12 +601,12 @@ class _Bubble extends StatelessWidget {
         constraints: const BoxConstraints(minWidth: 72, minHeight: 72),
         child: DecoratedBox(
           decoration: ShapeDecoration(
-            color: mornye
+            color: morphie
                 ? colors.surfaceContainerHighest
                 : colors.primaryContainer,
             shadows: kElevationToShadow[2],
             shape: RoundedRectangleBorder(
-              borderRadius: mornye
+              borderRadius: morphie
                   ? BorderRadius.circular(18)
                   // The sharp corner points at the thumb.
                   : const BorderRadiusDirectional.only(
@@ -632,7 +632,7 @@ class _Bubble extends StatelessWidget {
                               : Theme.of(context).textTheme.titleMedium)
                           ?.copyWith(
                             fontWeight: FontWeight.w700,
-                            color: mornye
+                            color: morphie
                                 ? colors.onSurface
                                 : colors.onPrimaryContainer,
                           ),

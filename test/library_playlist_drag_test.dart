@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/ordered_range_selection.dart';
-import 'package:mornye/widgets/drag_select.dart';
-import 'package:mornye/widgets/library_playlist_drag_source.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/ordered_range_selection.dart';
+import 'package:morphie/widgets/drag_select.dart';
+import 'package:morphie/widgets/library_playlist_drag_source.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 void main() {
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('the drag chip counts songs in the app language '
-        '(mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       Future<void> pumpChip(int count) => tester.pumpWidget(
         MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
           locale: const Locale('id'),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

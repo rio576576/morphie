@@ -1,5 +1,5 @@
 [package]
-name = "mornye-mobile"
+name = "morphie-mobile"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -11,17 +11,17 @@ crate-type = ["lib", "cdylib", "staticlib"]
 
 [features]
 default = ["uniffi"]
-uniffi = ["dep:uniffi", "dep:mornye-cast", "dep:mornye-link"]
+uniffi = ["dep:uniffi", "dep:morphie-cast", "dep:morphie-link"]
 
 [dependencies]
 containr = { version = "=0.1.2", features = ["mp4"] }
-mornye-cast = { workspace = true, optional = true }
-mornye-core.workspace = true
-mornye-link = { path = "../link", default-features = false, optional = true }
-mornye-network.workspace = true
-mornye-providers.workspace = true
+morphie-cast = { workspace = true, optional = true }
+morphie-core.workspace = true
+morphie-link = { path = "../link", default-features = false, optional = true }
+morphie-network.workspace = true
+morphie-providers.workspace = true
 base64.workspace = true
-mornye-extensions.workspace = true
+morphie-extensions.workspace = true
 thiserror.workspace = true
 # UniFFI 0.33 emits the FFI scaffolding only with this feature.
 uniffi = { workspace = true, optional = true, features = ["macro-scaffolding"] }

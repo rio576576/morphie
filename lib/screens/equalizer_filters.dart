@@ -24,14 +24,14 @@ class _Segments extends StatelessWidget {
   final ValueChanged<int> onChanged;
   final String semanticLabel;
 
-  /// The pointer-sized Mornye control of a computer.
+  /// The pointer-sized morphie control of a computer.
   final bool compact;
 
   @override
-  Widget build(BuildContext context) => context.isMornye
+  Widget build(BuildContext context) => context.ismorphie
       ? Semantics(
           label: semanticLabel,
-          child: MornyeSegmentedControl(
+          child: morphieSegmentedControl(
             labels: labels,
             selectedIndex: selected,
             onChanged: onChanged,
@@ -154,7 +154,7 @@ class _FilterList extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final tokens = context.tokens;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final full = filterCount >= EqualizerSettings.maxFilters;
     if (_desktopEqualizer(context)) {
       return Column(
@@ -222,7 +222,7 @@ class _FilterList extends ConsumerWidget {
               ),
             ),
           ),
-        if (mornye)
+        if (morphie)
           _ActionRow(
             label: l10n.equalizerAddFilter,
             onTap: full ? null : () => _add(context, ref),
@@ -641,8 +641,8 @@ class _FilterSlider extends StatelessWidget {
             onPressed: () => _type(context),
           ),
         ),
-        if (context.isMornye)
-          MornyeLevelSlider(
+        if (context.ismorphie)
+          morphieLevelSlider(
             value: value,
             min: min,
             max: max,

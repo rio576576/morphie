@@ -5,24 +5,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/artist_concert.dart';
-import 'package:mornye/screens/artist_concerts_screen.dart';
-import 'package:mornye/screens/concert_detail_screen.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/top_bar_frost.dart' show FrostedBarSpace;
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/artist_concert.dart';
+import 'package:morphie/screens/artist_concerts_screen.dart';
+import 'package:morphie/screens/concert_detail_screen.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/top_bar_frost.dart' show FrostedBarSpace;
 
 import 'support/tooltip_finder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backend = MethodChannel('com.zarz.mornye/backend');
-  const calendar = MethodChannel('com.zarz.mornye/concert_calendar');
+  const backend = MethodChannel('com.zarz.morphie/backend');
+  const calendar = MethodChannel('com.zarz.morphie/concert_calendar');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -42,7 +42,7 @@ void main() {
   Widget app(Widget home, {Brightness brightness = Brightness.light}) =>
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(brightness),
+          theme: morphieTheme.build(brightness),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: home,
@@ -92,7 +92,7 @@ void main() {
   }
 
   for (final (label, theme) in [
-    ('Mornye', MornyeTheme.build(Brightness.light)),
+    ('morphie', morphieTheme.build(Brightness.light)),
     ('Material', AppTheme.light()),
   ]) {
     testWidgets('a $label concert keeps its date and place where they are '
@@ -235,9 +235,9 @@ void main() {
     },
   );
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     testWidgets(
-      'a concert without a venue shows its place alone (mornye: $mornye)',
+      'a concert without a venue shows its place alone (morphie: $morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(390, 1000);
         tester.view.devicePixelRatio = 1;
@@ -267,7 +267,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.light) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: ConcertDetailScreen(
@@ -293,7 +293,7 @@ void main() {
   }
 
   testWidgets(
-    'a Mornye computer keeps the app theme and every concert action',
+    'a morphie computer keeps the app theme and every concert action',
     (tester) async {
       tester.view.physicalSize = const Size(1200, 800);
       tester.view.devicePixelRatio = 1;
@@ -526,7 +526,7 @@ void main() {
   });
 
   for (final (width, stacked) in [(277.0, true), (600.0, false)]) {
-    testWidgets('a ${width.round()} dp Mornye phone sets the concert actions '
+    testWidgets('a ${width.round()} dp morphie phone sets the concert actions '
         '${stacked ? 'one over the other' : 'side by side'}', (tester) async {
       tester.view.physicalSize = Size(width, 900);
       tester.view.devicePixelRatio = 1;
@@ -547,7 +547,7 @@ void main() {
           ConcertDetailScreen(
             artistName: 'Example Artist',
             providerId: 'example.metadata',
-            concert: event('mornye-actions-${width.round()}'),
+            concert: event('morphie-actions-${width.round()}'),
           ),
         ),
       );

@@ -4,11 +4,11 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/services/cover_files.dart';
-import 'package:mornye/services/outside/notice.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/services/cover_files.dart';
+import 'package:morphie/services/outside/notice.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 

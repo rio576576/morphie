@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/song_details/song_words.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/song_details/song_words.dart';
 
 SongLyrics _timed(int length) => SongLyrics.parse(
   [

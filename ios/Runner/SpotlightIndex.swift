@@ -8,11 +8,11 @@ final class SpotlightIndex: NSObject, CSSearchableIndexDelegate {
     static let shared = SpotlightIndex()
     private static let domain = "library"
     private static let reindexKey = "spotlight.reindex"
-    private let queue = DispatchQueue(label: "com.zarz.mornye.spotlight", qos: .utility)
+    private let queue = DispatchQueue(label: "com.zarz.morphie.spotlight", qos: .utility)
     private var channel: FlutterMethodChannel?
 
     func attach(_ messenger: FlutterBinaryMessenger) {
-        let channel = FlutterMethodChannel(name: "com.zarz.mornye/spotlight", binaryMessenger: messenger)
+        let channel = FlutterMethodChannel(name: "com.zarz.morphie/spotlight", binaryMessenger: messenger)
         self.channel = channel
         channel.setMethodCallHandler { [weak self] call, result in
             self?.handle(call, result)

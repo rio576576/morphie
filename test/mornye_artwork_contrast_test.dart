@@ -5,9 +5,9 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/mornye_artwork_contrast.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/morphie_artwork_contrast.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
 
 /// Records in [reports] when the readings turn the dark layer on or off.
 ValueChanged<double> changes(List<bool> reports) => (strength) {
@@ -32,7 +32,7 @@ void main() {
           home: Stack(
             fit: StackFit.expand,
             children: [
-              MornyeArtworkContrast(
+              morphieArtworkContrast(
                 enabled: true,
                 targets: {'header': target},
                 onDim: reports.add,
@@ -77,7 +77,7 @@ void main() {
       final reports = <double>[];
       final started = Completer<void>();
       final release = Completer<void>();
-      MornyeArtworkContrast.debugReadback = (boundary, scale) async {
+      morphieArtworkContrast.debugReadback = (boundary, scale) async {
         final image = await boundary.toImage(pixelRatio: scale);
         if (!started.isCompleted) {
           started.complete();
@@ -86,14 +86,14 @@ void main() {
         return image;
       };
       addTearDown(() {
-        MornyeArtworkContrast.debugReadback = null;
+        morphieArtworkContrast.debugReadback = null;
         if (!release.isCompleted) release.complete();
       });
       Widget app(int index) => MaterialApp(
         home: Stack(
           fit: StackFit.expand,
           children: [
-            MornyeArtworkContrast(
+            morphieArtworkContrast(
               key: capture,
               enabled: true,
               artUri: Uri.file('/cover-$index.png'),
@@ -119,12 +119,12 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
         await tester.pumpWidget(app(index));
       }
-      expect(MornyeArtworkContrast.debugReadbackCount(capture), 1);
+      expect(morphieArtworkContrast.debugReadbackCount(capture), 1);
       await tester.pump(const Duration(milliseconds: 334));
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 30)),
       );
-      expect(MornyeArtworkContrast.debugReadbackCount(capture), 2);
+      expect(morphieArtworkContrast.debugReadbackCount(capture), 2);
       expect(reports, [0.0]);
       await tester.pumpWidget(const SizedBox());
     },
@@ -139,7 +139,7 @@ void main() {
         final captured = Completer<void>();
         final release = Completer<void>();
         var first = true;
-        MornyeArtworkContrast.debugReadback = (boundary, scale) async {
+        morphieArtworkContrast.debugReadback = (boundary, scale) async {
           final image = await boundary.toImage(pixelRatio: scale);
           if (first) {
             first = false;
@@ -149,7 +149,7 @@ void main() {
           return image;
         };
         addTearDown(() {
-          MornyeArtworkContrast.debugReadback = null;
+          morphieArtworkContrast.debugReadback = null;
           if (!release.isCompleted) release.complete();
         });
         final reports = <bool>[];
@@ -160,7 +160,7 @@ void main() {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    MornyeArtworkContrast(
+                    morphieArtworkContrast(
                       key: capture,
                       enabled: enabled,
                       targets: {'header': target},
@@ -187,7 +187,7 @@ void main() {
         // Consume the only queued static invalidation while the old pixels
         // are still held, then finish without submitting another scene.
         await tester.pump(const Duration(milliseconds: 334));
-        expect(MornyeArtworkContrast.debugReadbackCount(capture), 1);
+        expect(morphieArtworkContrast.debugReadbackCount(capture), 1);
         if (interruption == 'disabled') {
           await tester.pumpWidget(app(Colors.white, enabled: false));
         } else if (interruption == 'hidden') {
@@ -204,10 +204,10 @@ void main() {
         await tester.pump(const Duration(milliseconds: 334));
         await finishReadback();
         if (interruption == 'none') {
-          expect(MornyeArtworkContrast.debugReadbackCount(capture), 2);
+          expect(morphieArtworkContrast.debugReadbackCount(capture), 2);
           expect(reports, [true]);
         } else {
-          expect(MornyeArtworkContrast.debugReadbackCount(capture), 1);
+          expect(morphieArtworkContrast.debugReadbackCount(capture), 1);
           if (interruption == 'disabled' || interruption == 'hidden') {
             await tester.pumpWidget(app(Colors.white));
           } else {
@@ -220,12 +220,12 @@ void main() {
           await finishReadback();
           expect(reports, [true]);
         }
-        final settled = MornyeArtworkContrast.debugReadbackCount(capture);
+        final settled = morphieArtworkContrast.debugReadbackCount(capture);
         for (var frame = 0; frame < 4; frame++) {
           await tester.pump(const Duration(milliseconds: 334));
           await finishReadback();
         }
-        expect(MornyeArtworkContrast.debugReadbackCount(capture), settled);
+        expect(morphieArtworkContrast.debugReadbackCount(capture), settled);
         await tester.pumpWidget(const SizedBox());
       },
     );
@@ -255,7 +255,7 @@ void main() {
         home: Stack(
           fit: StackFit.expand,
           children: [
-            MornyeArtworkContrast(
+            morphieArtworkContrast(
               key: capture,
               enabled: true,
               targets: {'header': target},
@@ -292,11 +292,11 @@ void main() {
 
     await sample();
     expect(reports, isEmpty);
-    final initial = MornyeArtworkContrast.debugReadbackCount(capture);
+    final initial = morphieArtworkContrast.debugReadbackCount(capture);
     for (var i = 0; i < 4; i++) {
       await sample();
     }
-    expect(MornyeArtworkContrast.debugReadbackCount(capture), initial);
+    expect(morphieArtworkContrast.debugReadbackCount(capture), initial);
 
     final image = await tester.runAsync(() async {
       final recorder = ui.PictureRecorder();
@@ -315,16 +315,16 @@ void main() {
     await tester.pumpAndSettle();
     await sample();
     expect(reports, [true]);
-    final decoded = MornyeArtworkContrast.debugReadbackCount(capture);
+    final decoded = morphieArtworkContrast.debugReadbackCount(capture);
     expect(decoded, greaterThan(initial));
     await sample();
-    expect(MornyeArtworkContrast.debugReadbackCount(capture), decoded);
+    expect(morphieArtworkContrast.debugReadbackCount(capture), decoded);
 
     targetTop.value = 500;
     await tester.pump();
     await sample();
     expect(reports, [true, false]);
-    expect(MornyeArtworkContrast.debugReadbackCount(capture), decoded + 1);
+    expect(morphieArtworkContrast.debugReadbackCount(capture), decoded + 1);
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -348,21 +348,21 @@ void main() {
   });
 
   test('the layer is only as strong as white labels need', () {
-    expect(mornyeDimStrength(0), 0);
-    expect(mornyeDimStrength(mornyeLabelBackgroundLuminance), 0);
-    expect(mornyeDimStrength(1), 1);
+    expect(morphieDimStrength(0), 0);
+    expect(morphieDimStrength(morphieLabelBackgroundLuminance), 0);
+    expect(morphieDimStrength(1), 1);
     var previous = 0.0;
     for (var luminance = 0.0; luminance <= 1; luminance += 0.01) {
-      final strength = mornyeDimStrength(luminance);
+      final strength = morphieDimStrength(luminance);
       expect(strength, greaterThanOrEqualTo(previous));
       previous = strength;
       if (strength == 0 || strength == 1) continue;
       // Dimmed, the background is about as light as the limit: no darker
       // than a step of the layer below it.
-      final scale = 1 - strength * mornyeControlsDimAlpha;
+      final scale = 1 - strength * morphieControlsDimAlpha;
       expect(
         luminance * math.pow(scale, 2.2),
-        closeTo(mornyeLabelBackgroundLuminance, 0.03),
+        closeTo(morphieLabelBackgroundLuminance, 0.03),
         reason: 'luminance $luminance',
       );
     }
@@ -378,7 +378,7 @@ void main() {
       home: Stack(
         fit: StackFit.expand,
         children: [
-          MornyeArtworkContrast(
+          morphieArtworkContrast(
             enabled: true,
             targets: {'header': header, 'controls': controls},
             onDim: reports.add,
@@ -457,7 +457,7 @@ void main() {
     expect(reports.last, inExclusiveRange(0.5, 0.9));
     expect(
       reports.last,
-      closeTo(mornyeDimStrength(silver.computeLuminance()), 0.051),
+      closeTo(morphieDimStrength(silver.computeLuminance()), 0.051),
     );
     await tester.pumpWidget(const SizedBox());
   });

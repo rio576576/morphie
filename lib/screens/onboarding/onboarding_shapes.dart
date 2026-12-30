@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
 
 const int _points = 96;
 const double _turn = math.pi * 2;

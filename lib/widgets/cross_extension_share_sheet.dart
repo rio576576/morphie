@@ -2,24 +2,24 @@ import 'dart:io';
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/song_action_sheet.dart' show SheetGroupInset;
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/error_card.dart' show EmptyState;
+import 'package:morphie/widgets/song_action_sheet.dart' show SheetGroupInset;
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton;
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/cross_extension_share_service.dart';
-import 'package:mornye/services/share_intent_service.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/services/cross_extension_share_service.dart';
+import 'package:morphie/services/share_intent_service.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// [results] with the services that found the item first, each group in
@@ -192,7 +192,7 @@ class _CrossExtensionShareSheetState
           );
         }
 
-        if (context.isMornye && isDesktopPlatform) {
+        if (context.ismorphie && isDesktopPlatform) {
           // Plain ruled rows; the option rows inset themselves to the title.
           return SingleChildScrollView(
             padding: const EdgeInsets.only(bottom: 16),
@@ -249,7 +249,7 @@ class _CrossExtensionShareTile extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final url = result.url;
     final hasUrl = result.found && url != null && url.isNotEmpty;
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     void copyLink() {
       Clipboard.setData(ClipboardData(text: url!));
       ScaffoldMessenger.of(context).showSnackBar(

@@ -5,7 +5,7 @@ part of 'equalizer_screen.dart';
 class _OutputScope extends ConsumerWidget {
   const _OutputScope({required this.gap});
 
-  /// The space above it in Mornye, where no header parts the groups.
+  /// The space above it in morphie, where no header parts the groups.
   final double gap;
 
   @override
@@ -20,7 +20,7 @@ class _OutputScope extends ConsumerWidget {
         ? l10n.equalizerOutputOnlyHint
         : l10n.equalizerOutputUseHint(name);
     void bind() => ref.read(equalizerProvider.notifier).bindOutput();
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return SettingsGroup(
         children: [
           SettingsItem(
@@ -86,7 +86,7 @@ Future<HeadphoneCorrection?> _askHeadphones(
 class _HeadphonesRow extends ConsumerWidget {
   const _HeadphonesRow({required this.gap});
 
-  /// The space above it in Mornye, where no header parts the groups.
+  /// The space above it in morphie, where no header parts the groups.
   final double gap;
 
   @override
@@ -95,15 +95,15 @@ class _HeadphonesRow extends ConsumerWidget {
       equalizerProvider.select((state) => state.correction),
     );
     final l10n = context.l10n;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final model = correction?.model ?? l10n.headphonesOnly;
     final row = SettingsGroup(
       children: [
         SettingsItem(
-          icon: mornye ? null : Icons.hearing,
+          icon: morphie ? null : Icons.hearing,
           title: 'AutoEq',
-          subtitle: mornye ? null : model,
-          trailing: mornye
+          subtitle: morphie ? null : model,
+          trailing: morphie
               ? _DetailValue(
                   correction == null || correction.enabled
                       ? correction?.model ?? ''
@@ -115,7 +115,7 @@ class _HeadphonesRow extends ConsumerWidget {
         ),
       ],
     );
-    if (!mornye) return row;
+    if (!morphie) return row;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

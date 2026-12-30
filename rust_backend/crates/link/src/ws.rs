@@ -1,4 +1,4 @@
-//! The push channel (contract section 7): `GET /mornye/v1/ws` with a Bearer
+//! The push channel (contract section 7): `GET /morphie/v1/ws` with a Bearer
 //! key, JSON text frames. The first client frame must be `hello` for the
 //! key's device (else close 4401); the server answers `welcome`, reports the
 //! client list as `linkClients`, forwards later frames as `linkMessage`,
@@ -239,7 +239,7 @@ impl Clients {
     }
 }
 
-/// Answers `GET /mornye/v1/ws` for an authenticated device: `101` now, the
+/// Answers `GET /morphie/v1/ws` for an authenticated device: `101` now, the
 /// session on its own task once hyper hands over the connection.
 pub(crate) fn upgrade(
     state: &Arc<State>,
@@ -474,7 +474,7 @@ fn forward(state: &State, device_id: &str, text: &str) {
         return;
     }
     let need = permissions::for_message(kind);
-    if let Err(refusal) = state.store.check(device_id, Surface::Mornye, need) {
+    if let Err(refusal) = state.store.check(device_id, Surface::morphie, need) {
         state.clients.tell_refused(device_id, kind, &refusal);
         return;
     }

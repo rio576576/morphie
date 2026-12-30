@@ -3,15 +3,15 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/motion/mark_title_latch.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/motion/mark_title_latch.dart';
 
 const _title = 'Good evening';
 const _word = 'Home';
@@ -400,9 +400,9 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('Mornye and TV keep their header', (tester) async {
+  testWidgets('morphie and TV keep their header', (tester) async {
     _phone(tester);
-    await tester.pumpWidget(_app(theme: MornyeTheme.build(Brightness.dark)));
+    await tester.pumpWidget(_app(theme: morphieTheme.build(Brightness.dark)));
     expect(find.byType(MarkTitle), findsNothing);
     expect(find.text(_word), findsNothing);
 

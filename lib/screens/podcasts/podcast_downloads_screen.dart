@@ -1,33 +1,33 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_list_screens.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/screens/podcasts/podcast_list_screens.dart'
     show PodcastEmptyNote;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/file_access.dart' show fileStat;
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_download_row.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/podcasts/podcast_episode_row.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/file_access.dart' show fileStat;
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_download_row.dart';
+import 'package:morphie/widgets/desktop/desktop_media_row.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/podcasts/podcast_common.dart';
+import 'package:morphie/widgets/podcasts/podcast_episode_row.dart';
+import 'package:morphie/widgets/radio/radio_common.dart'
     show
         mediaRowCoverRadius,
         mediaRowCoverSize,
         mediaRowStyle,
         radioHeadingInset;
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 /// One saved or saving episode download and the bytes its file takes.
 @immutable
@@ -115,7 +115,7 @@ class PodcastDownloadsScreen extends ConsumerWidget {
       for (final entry in list ?? const <PodcastDownloadEntry>[])
         if (!entry.downloading) entry,
     ];
-    final desktopList = context.isMornye && isDesktopPlatform;
+    final desktopList = context.ismorphie && isDesktopPlatform;
     // A computer lines the headings up with the Downloads page's rows.
     final inset = desktopList
         ? desktopMediaListInset(context, detail: false)
@@ -251,7 +251,7 @@ class _DownloadRow extends ConsumerWidget {
     } else {
       detail = l10n.podcastDownloadQueued;
     }
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _desktop(context, ref, state, detail, playing, onTap);
     }
     return TrackCard(
@@ -282,7 +282,7 @@ class _DownloadRow extends ConsumerWidget {
     );
   }
 
-  /// The Mornye desktop row, as the Downloads page's: the show under the
+  /// The morphie desktop row, as the Downloads page's: the show under the
   /// title, a status column with a thin bar while it saves, one gray glyph
   /// and More. [playing] is null unless this episode is the current one.
   Widget _desktop(

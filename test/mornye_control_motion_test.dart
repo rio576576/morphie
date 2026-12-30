@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/mornye_liquid_backdrop.dart';
-import 'package:mornye/widgets/mornye_selection_pill.dart';
-import 'package:mornye/widgets/repainting_shader_mask.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/morphie_liquid_backdrop.dart';
+import 'package:morphie/widgets/morphie_selection_pill.dart';
+import 'package:morphie/widgets/repainting_shader_mask.dart';
 
-/// The Mornye controls a finger moves keep the finger's velocity when let
+/// The morphie controls a finger moves keep the finger's velocity when let
 /// go, and go on from their own velocity when a new value interrupts them.
 void main() {
   group('selection pill', () {
@@ -23,7 +23,7 @@ void main() {
       selected = 0;
       await tester.pumpWidget(
         MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           home: MediaQuery(
             data: MediaQueryData(disableAnimations: reduced),
             child: Center(
@@ -33,7 +33,7 @@ void main() {
                 child: StatefulBuilder(
                   builder: (_, setState) {
                     update = setState;
-                    return MornyeSelectionPill(
+                    return morphieSelectionPill(
                       labels: const ['A', 'B', 'C'],
                       selectedIndex: selected,
                       selectionColor: masked ? Colors.blue : null,
@@ -54,7 +54,7 @@ void main() {
 
     /// The resting pill's directional alignment: -1, 0 and 1 for the slots.
     double pill(WidgetTester tester) {
-      final control = find.byType(MornyeSelectionPill);
+      final control = find.byType(morphieSelectionPill);
       final fill = find.descendant(
         of: control,
         matching: find.byType(DecoratedBox),
@@ -160,7 +160,7 @@ void main() {
         lift = 0;
         await tester.pumpWidget(
           MaterialApp(
-            theme: MornyeTheme.build(Brightness.light),
+            theme: morphieTheme.build(Brightness.light),
             home: Center(
               child: SizedBox(
                 width: 300,
@@ -168,7 +168,7 @@ void main() {
                 child: StatefulBuilder(
                   builder: (_, setState) {
                     update = setState;
-                    return MornyeSelectionPill(
+                    return morphieSelectionPill(
                       labels: const ['A', 'B', 'C'],
                       selectedIndex: selected,
                       padding: EdgeInsets.zero,
@@ -311,9 +311,9 @@ void main() {
         await gesture.moveBy(const Offset(30, 0));
         await tester.pumpAndSettle();
         final lens = find.byWidgetPredicate(
-          (widget) => widget is MornyeLiquidBackdrop && widget.interaction,
+          (widget) => widget is morphieLiquidBackdrop && widget.interaction,
         );
-        final glass = tester.widget<MornyeLiquidBackdrop>(lens);
+        final glass = tester.widget<morphieLiquidBackdrop>(lens);
         final before = tester.getCenter(lens);
         final slots = find
             .descendant(
@@ -333,7 +333,7 @@ void main() {
         await gesture.moveBy(const Offset(100, 0));
         await tester.pump();
         expect(tester.getCenter(lens).dx, closeTo(before.dx + 100, 0.01));
-        expect(tester.widget<MornyeLiquidBackdrop>(lens), same(glass));
+        expect(tester.widget<morphieLiquidBackdrop>(lens), same(glass));
         expect(rebuilt, isEmpty);
         await gesture.up();
         await tester.pumpAndSettle();
@@ -396,7 +396,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.light),
+            theme: morphieTheme.build(Brightness.light),
             home: MediaQuery(
               data: MediaQueryData(disableAnimations: reduced),
               child: Scaffold(

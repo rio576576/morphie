@@ -5,16 +5,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show RenderSliverVariedExtentList;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/lyric_scroll_motion.dart';
-import 'package:mornye/widgets/lyric_supplement_transition.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/lyric_scroll_motion.dart';
+import 'package:morphie/widgets/lyric_supplement_transition.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
 
 Future<
   ({
@@ -194,12 +194,12 @@ void main() {
     }
   });
 
-  testWidgets('Mornye lays out only nearby rows late in the lyrics', (
+  testWidgets('morphie lays out only nearby rows late in the lyrics', (
     tester,
   ) async {
     final preview = ValueNotifier<Duration?>(const Duration(seconds: 12));
     addTearDown(preview.dispose);
-    final theme = MornyeTheme.build(Brightness.dark);
+    final theme = morphieTheme.build(Brightness.dark);
     final lyrics = ParsedLyrics(
       synced: true,
       wordSynced: false,
@@ -284,13 +284,13 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
     testWidgets(
       '$style desktop keeps upcoming rows continuous on fast phrases',
       (tester) async {
         final tier = ValueNotifier(
-          mornye ? MaterialMotionTier.low : MaterialMotionTier.mid,
+          morphie ? MaterialMotionTier.low : MaterialMotionTier.mid,
         );
         addTearDown(tier.dispose);
         debugDesktopPlatformOverride = true;
@@ -302,8 +302,8 @@ void main() {
         final preview = ValueNotifier<Duration?>(null);
         addTearDown(playback.close);
         addTearDown(preview.dispose);
-        final theme = mornye
-            ? MornyeTheme.build(Brightness.dark)
+        final theme = morphie
+            ? morphieTheme.build(Brightness.dark)
             : AppTheme.dark();
         final lyrics = ParsedLyrics(
           synced: true,
@@ -409,7 +409,7 @@ void main() {
               'Becoming active must preserve the remaining row displacement',
         );
         await tester.pumpAndSettle();
-        if (!mornye) {
+        if (!morphie) {
           tier.value = MaterialMotionTier.low;
           await tester.pumpAndSettle();
           final start = top(15);
@@ -439,8 +439,8 @@ void main() {
       final preview = ValueNotifier<Duration?>(null);
       addTearDown(playback.close);
       addTearDown(preview.dispose);
-      final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
+      final theme = morphie
+          ? morphieTheme.build(Brightness.dark)
           : AppTheme.dark();
       const lyrics = ParsedLyrics(
         synced: true,
@@ -548,8 +548,8 @@ void main() {
       final preview = ValueNotifier<Duration?>(Duration.zero);
       addTearDown(playback.close);
       addTearDown(preview.dispose);
-      final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
+      final theme = morphie
+          ? morphieTheme.build(Brightness.dark)
           : AppTheme.dark();
       const lyrics = ParsedLyrics(
         synced: true,
@@ -650,8 +650,8 @@ void main() {
       final preview = ValueNotifier<Duration?>(null);
       addTearDown(playback.close);
       addTearDown(preview.dispose);
-      final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
+      final theme = morphie
+          ? morphieTheme.build(Brightness.dark)
           : AppTheme.dark();
       var colorScheme = theme.colorScheme;
       var writers = 'Fixture writer';
@@ -757,7 +757,7 @@ void main() {
       );
       await tester.pump();
       expect(rebuiltRows(unchanged), texts.length);
-      if (!mornye) {
+      if (!morphie) {
         expect(
           tester.widget<Text>(find.text('Fixture phrase 1')).style?.color,
           const Color(0xFF00FF00),
@@ -777,8 +777,8 @@ void main() {
     ) async {
       final preview = ValueNotifier<Duration?>(null);
       addTearDown(preview.dispose);
-      final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
+      final theme = morphie
+          ? morphieTheme.build(Brightness.dark)
           : AppTheme.dark();
       var direction = TextDirection.ltr;
       late StateSetter rebuildParent;

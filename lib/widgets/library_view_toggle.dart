@@ -9,21 +9,21 @@ import 'package:material_3_expressive/material_3_expressive.dart'
         M3EButtonSize,
         M3EButtonStyle;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_choice_chip.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_choice_chip.dart'
     show AppChoiceChipGroup, AppChoiceGroupMember, AppChoiceGroupRole;
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout, materialWideLayout;
 
 /// A switch between the views of a Library page, such as Albums | Singles:
 /// a connected button group across a Material phone, pills on a Material
-/// tablet or computer, a Mornye segmented control on Mornye, or a segmented
+/// tablet or computer, a morphie segmented control on morphie, or a segmented
 /// button where Material expressive components are off.
 class LibraryViewToggle extends StatelessWidget {
   const LibraryViewToggle({
@@ -59,10 +59,10 @@ class LibraryViewToggle extends StatelessWidget {
         ),
       );
     }
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return LayoutBuilder(
         builder: (context, constraints) {
-          final control = MornyeSegmentedControl(
+          final control = morphieSegmentedControl(
             labels: labels,
             selectedIndex: selected,
             onChanged: onChanged,

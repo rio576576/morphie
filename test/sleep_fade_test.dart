@@ -1,7 +1,7 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/sleep_fade.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/sleep_fade.dart';
 
 void main() {
   setUp(() => playbackSleepGain.value = 1);

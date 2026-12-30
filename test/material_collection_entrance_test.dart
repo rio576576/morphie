@@ -5,14 +5,14 @@ import 'dart:ui' as ui;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 
 final _navigator = GlobalKey<NavigatorState>();
 

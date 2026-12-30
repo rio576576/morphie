@@ -4,20 +4,20 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoColors, CupertinoDynamicColor;
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/cast_output.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/sheet_choice_settle.dart';
+import 'package:morphie/widgets/sheet_choice_settle.dart';
 
 /// The protocol names of [kinds] (every named kind when null) as one phrase,
 /// such as "Google Cast, DLNA, FCast and BluOS".
@@ -222,7 +222,7 @@ class _CastDeviceListState extends State<CastDeviceList>
         // A session of a kind this sheet does not list belongs to another row.
         final connected =
             output.connected && (kinds == null || kinds.contains(output.kind));
-        if (context.isMornye && isDesktopPlatform) {
+        if (context.ismorphie && isDesktopPlatform) {
           return _desktop(context, devices, connected: connected);
         }
         final refreshed = materialRefreshedLayout(context);

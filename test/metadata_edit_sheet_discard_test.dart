@@ -2,12 +2,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/track_metadata_edit_sheet.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/metadata_text_field.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/track_metadata_edit_sheet.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/metadata_text_field.dart';
 
 Future<void> _openSheet(
   WidgetTester tester,
@@ -67,7 +67,7 @@ void main() {
   testWidgets(
     'lyrics lookup sends the song credits instead of the album artist',
     (tester) async {
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final messenger = tester.binding.defaultBinaryMessenger;
       final requests = <Object?>[];
       messenger.setMockMethodCallHandler(channel, (call) async {

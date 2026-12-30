@@ -3,14 +3,14 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/equalizer_filter_text.dart';
-import 'package:mornye/models/equalizer_output.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/headphone_correction.dart';
-import 'package:mornye/providers/lyrics_output_offset_provider.dart'
+import 'package:morphie/models/equalizer_filter_text.dart';
+import 'package:morphie/models/equalizer_output.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/models/headphone_correction.dart';
+import 'package:morphie/providers/lyrics_output_offset_provider.dart'
     show lyricsOutputSourceProvider;
-import 'package:mornye/services/lyrics_output.dart' show LyricsOutput;
-import 'package:mornye/services/playback_equalizer.dart';
+import 'package:morphie/services/lyrics_output.dart' show LyricsOutput;
+import 'package:morphie/services/playback_equalizer.dart';
 
 /// What went wrong with the stored equalizer settings.
 enum EqualizerStorageError { read, save }
@@ -353,7 +353,7 @@ class EqualizerController extends Notifier<EqualizerState> {
     setHeadphones(correction.withEnabled(enabled));
   }
 
-  /// Replaces the custom presets with [presets] (Mornye Link sound sync).
+  /// Replaces the custom presets with [presets] (morphie Link sound sync).
   /// The curve playing now stays as it is.
   void replacePresets(List<EqualizerPreset> presets) {
     final names = {for (final preset in presets) preset.name};
@@ -440,7 +440,7 @@ class EqualizerController extends Notifier<EqualizerState> {
 
   String exportPreset(String name) =>
       const JsonEncoder.withIndent('  ').convert({
-        'format': 'mornye-equalizer',
+        'format': 'morphie-equalizer',
         'version': 1,
         ...EqualizerPreset(name, state.settings).toJson(),
       });
@@ -487,7 +487,7 @@ class EqualizerController extends Notifier<EqualizerState> {
     }
     final decoded = jsonDecode(source);
     if (decoded is! Map ||
-        (decoded['format'] != 'mornye-equalizer' &&
+        (decoded['format'] != 'morphie-equalizer' &&
             decoded['format'] != 'spotiflac-equalizer') ||
         decoded['version'] != 1) {
       throw const FormatException('Unsupported equalizer preset.');

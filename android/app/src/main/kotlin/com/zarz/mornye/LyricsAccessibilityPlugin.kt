@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.database.ContentObserver
@@ -26,7 +26,7 @@ internal class LyricsAccessibilityPlugin : FlutterPlugin, EventChannel.StreamHan
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
-        channel = EventChannel(binding.binaryMessenger, "com.zarz.mornye/lyrics_accessibility")
+        channel = EventChannel(binding.binaryMessenger, "com.zarz.morphie/lyrics_accessibility")
         channel.setStreamHandler(this)
     }
 

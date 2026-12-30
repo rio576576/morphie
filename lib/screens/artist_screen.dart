@@ -4,103 +4,103 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/collection_hero/album_carousel.dart'
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/shelf_tile_ink.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/widgets/morphie_artist_header.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/collection_hero/album_carousel.dart'
     show CarouselAlbum;
-import 'package:mornye/widgets/collection_hero/album_row.dart';
-import 'package:mornye/widgets/collection_hero/collection_hero.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/utils/album_track_metadata.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/collection_hero/album_row.dart';
+import 'package:morphie/widgets/collection_hero/collection_hero.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/utils/album_track_metadata.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:intl/intl.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/artist_concert.dart';
-import 'package:mornye/widgets/artist_concerts_button.dart';
-import 'package:mornye/widgets/artist_featured_album_card.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/utils/artist_album_sort.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/provider_resource_ids.dart';
-import 'package:mornye/utils/ttl_cache.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/services/artist_snapshot_store.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/screens/extension_collection_screens.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/artist_concert.dart';
+import 'package:morphie/widgets/artist_concerts_button.dart';
+import 'package:morphie/widgets/artist_featured_album_card.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/utils/artist_album_sort.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/utils/provider_resource_ids.dart';
+import 'package:morphie/utils/ttl_cache.dart';
+import 'package:morphie/screens/album_screen.dart';
+import 'package:morphie/screens/downloaded_album_screen.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/services/artist_snapshot_store.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/screens/extension_collection_screens.dart'
     show ExtensionAlbumScreen;
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/local_playback.dart';
-import 'package:mornye/controllers/selection_mode_mixin.dart';
-import 'package:mornye/controllers/track_history_snapshot.dart';
-import 'package:mornye/widgets/download_service_picker.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/controllers/local_playback.dart';
+import 'package:morphie/controllers/selection_mode_mixin.dart';
+import 'package:morphie/controllers/track_history_snapshot.dart';
+import 'package:morphie/widgets/download_service_picker.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart'
     show LoadedSliverFadeIn;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/radio/radio_common.dart'
     show MediaRowColumns, mediaRowColumnsWidth;
-import 'package:mornye/widgets/in_library_badge.dart';
-import 'package:mornye/widgets/track_collection_quick_actions.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/cover_stand_in.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/motion_header_banner.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/song_menu/lifted_cover.dart';
-import 'package:mornye/widgets/top_bar_frost.dart';
-import 'package:mornye/widgets/cross_extension_share_sheet.dart';
-import 'package:mornye/widgets/view_queue_snackbar_action.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/downloadable_cover.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
-import 'package:mornye/widgets/desktop/row_action_reveal.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
+import 'package:morphie/widgets/in_library_badge.dart';
+import 'package:morphie/widgets/track_collection_quick_actions.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/cover_stand_in.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/widgets/motion_header_banner.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/song_menu/lifted_cover.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
+import 'package:morphie/widgets/cross_extension_share_sheet.dart';
+import 'package:morphie/widgets/view_queue_snackbar_action.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/downloadable_cover.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/detail_header.dart';
+import 'package:morphie/widgets/desktop/hover_play_button.dart';
+import 'package:morphie/widgets/desktop/row_action_reveal.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_expressive.dart';
 
 part 'artist_albums_page.dart';
 part 'artist_screen_widgets.dart';
@@ -826,8 +826,8 @@ class _ArtistScreenState extends ConsumerState<ArtistScreen>
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye) {
-      return MornyeArtistSurface(
+    if (context.ismorphie) {
+      return morphieArtistSurface(
         imageSource:
             _headerImageUrl ?? widget.headerImageUrl ?? widget.coverUrl,
         logoSource: _headerLogoUrl ?? widget.headerLogoUrl,
@@ -917,7 +917,7 @@ class _ArtistScreenState extends ConsumerState<ArtistScreen>
                               child: ArtistScreenSkeleton(
                                 showCoverHeader:
                                     !isDesktopPlatform &&
-                                    !context.isMornye &&
+                                    !context.ismorphie &&
                                     (_headerImageUrl ??
                                             widget.headerImageUrl ??
                                             widget.coverUrl) ==
@@ -973,11 +973,11 @@ class _ArtistScreenState extends ConsumerState<ArtistScreen>
                                         albumsOnly,
                                       ),
                                     ),
-                            if (isDesktopPlatform && context.isMornye)
+                            if (isDesktopPlatform && context.ismorphie)
                               if (albums.isNotEmpty ||
                                   (_topTracks?.isNotEmpty ?? false))
                                 SliverToBoxAdapter(
-                                  child: _buildMornyeDesktopHighlights(
+                                  child: _buildmorphieDesktopHighlights(
                                     context,
                                     colorScheme,
                                     isSelectionMode ? null : albums.firstOrNull,
@@ -986,7 +986,7 @@ class _ArtistScreenState extends ConsumerState<ArtistScreen>
                               else
                                 const SliverToBoxAdapter()
                             else ...[
-                              if (context.isMornye &&
+                              if (context.ismorphie &&
                                   albums.isNotEmpty &&
                                   !isSelectionMode)
                                 SliverToBoxAdapter(

@@ -4,100 +4,100 @@ import 'dart:math';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_link_transfer_actions.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
-import 'package:mornye/widgets/desktop/track_table.dart' show TrackTableLayout;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/home_pin_action.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/services/file_export.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/album_track_tile.dart' show AlbumTrackPlayButton;
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/song_share_sheet.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/cover_viewer.dart';
-import 'package:mornye/widgets/track_artwork_thumbnail.dart';
-import 'package:mornye/services/track_artwork_folder.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_link_transfer_actions.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/track_list_table.dart';
+import 'package:morphie/widgets/desktop/track_table.dart' show TrackTableLayout;
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_button_group.dart';
+import 'package:morphie/widgets/home_pin_action.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/widgets/song_row_tap.dart';
+import 'package:morphie/widgets/track_card.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/services/file_export.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/album_track_tile.dart' show AlbumTrackPlayButton;
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/song_share_sheet.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/cover_viewer.dart';
+import 'package:morphie/widgets/track_artwork_thumbnail.dart';
+import 'package:morphie/services/track_artwork_folder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/home_pin.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/m3u_playlist_service.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/track_file_resolver.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/collection_playback_provider.dart';
-import 'package:mornye/providers/collection_track_files_provider.dart';
-import 'package:mornye/providers/collection_track_sort_provider.dart';
-import 'package:mornye/providers/deleted_library_files.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/playing_playlist_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/wishlist_owned_provider.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/utils/string_utils.dart' show formatClock;
-import 'package:mornye/controllers/collapsing_header_scroll_mixin.dart';
-import 'package:mornye/controllers/confirm_and_delete_tracks.dart';
-import 'package:mornye/controllers/library_tracks_folder_data.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/controllers/selection_mode_mixin.dart';
-import 'package:mornye/widgets/collection_find.dart';
-import 'package:mornye/widgets/collection_hero/collection_collage.dart';
-import 'package:mornye/widgets/collection_hero/collection_hero.dart';
-import 'package:mornye/widgets/collection_hero/cover_collage.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/collection_hero/song_columns.dart';
-import 'package:mornye/widgets/collection_queue_actions.dart';
-import 'package:mornye/widgets/collection_reorder_sliver.dart';
-import 'package:mornye/widgets/motion/arriving_row.dart' show moveListRows;
-import 'package:mornye/widgets/motion/leaving_rows.dart';
-import 'package:mornye/widgets/collection_track_sort_button.dart';
-import 'package:mornye/widgets/discard_changes_dialog.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/destructive_selection_button.dart';
-import 'package:mornye/widgets/in_library_badge.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/link/link_keep_actions.dart';
-import 'package:mornye/widgets/network_offline_actions.dart';
-import 'package:mornye/widgets/device_transfer_sheet.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/late_part.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/preview_button.dart';
-import 'package:mornye/widgets/collection_suggestions_section.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
-import 'package:mornye/services/playable_media.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/home_pin.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/m3u_playlist_service.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/track_file_resolver.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/collection_playback_provider.dart';
+import 'package:morphie/providers/collection_track_files_provider.dart';
+import 'package:morphie/providers/collection_track_sort_provider.dart';
+import 'package:morphie/providers/deleted_library_files.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/playing_playlist_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/wishlist_owned_provider.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/cover_art_utils.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/utils/string_utils.dart' show formatClock;
+import 'package:morphie/controllers/collapsing_header_scroll_mixin.dart';
+import 'package:morphie/controllers/confirm_and_delete_tracks.dart';
+import 'package:morphie/controllers/library_tracks_folder_data.dart';
+import 'package:morphie/controllers/local_track_batch_actions.dart';
+import 'package:morphie/controllers/selection_mode_mixin.dart';
+import 'package:morphie/widgets/collection_find.dart';
+import 'package:morphie/widgets/collection_hero/collection_collage.dart';
+import 'package:morphie/widgets/collection_hero/collection_hero.dart';
+import 'package:morphie/widgets/collection_hero/cover_collage.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/collection_hero/song_columns.dart';
+import 'package:morphie/widgets/collection_queue_actions.dart';
+import 'package:morphie/widgets/collection_reorder_sliver.dart';
+import 'package:morphie/widgets/motion/arriving_row.dart' show moveListRows;
+import 'package:morphie/widgets/motion/leaving_rows.dart';
+import 'package:morphie/widgets/collection_track_sort_button.dart';
+import 'package:morphie/widgets/discard_changes_dialog.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/destructive_selection_button.dart';
+import 'package:morphie/widgets/in_library_badge.dart';
+import 'package:morphie/widgets/link/link_actions.dart';
+import 'package:morphie/widgets/link/link_keep_actions.dart';
+import 'package:morphie/widgets/network_offline_actions.dart';
+import 'package:morphie/widgets/device_transfer_sheet.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/widgets/late_part.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/widgets/preview_button.dart';
+import 'package:morphie/widgets/collection_suggestions_section.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/track_detail_actions.dart';
+import 'package:morphie/services/playable_media.dart';
 
-export 'package:mornye/models/library_collections.dart'
+export 'package:morphie/models/library_collections.dart'
     show LibraryTracksFolderMode;
 
 String? _resolveRawCoverUrl(Track track) =>
@@ -127,7 +127,7 @@ class _LibraryTracksFolderScreenState
   late final _folderData = LibraryTracksFolderData(ref);
   final _backdrop = CollectionBackdrop();
 
-  /// Whether the header shows the centered cover of a Mornye phone.
+  /// Whether the header shows the centered cover of a morphie phone.
   bool _centeredCover = false;
 
   /// The wide header's covers, for the track list they were picked from.
@@ -139,7 +139,7 @@ class _LibraryTracksFolderScreenState
 
   @override
   double get titleRevealOffset => _centeredCover
-      ? mornyeCenteredTitleOffset(context)
+      ? morphieCenteredTitleOffset(context)
       : super.titleRevealOffset;
 
   /// Songs just removed, kept on screen while their rows close up.
@@ -522,8 +522,8 @@ class _LibraryTracksFolderScreenState
           context.l10n.trackOptionAddToWishlist,
         ),
       LibraryTracksFolderMode.loved => context.l10n.collectionLovedEmptyHint(
-        context.isMornye
-            ? context.l10n.mornyeFavorite
+        context.ismorphie
+            ? context.l10n.morphieFavorite
             : context.l10n.trackOptionAddToLoved,
       ),
       LibraryTracksFolderMode.playlist =>
@@ -597,7 +597,7 @@ class _LibraryTracksFolderScreenState
                   : entries.length,
             ),
       slivers: [
-        if (_editingOrder && isDesktopPlatform && context.isMornye)
+        if (_editingOrder && isDesktopPlatform && context.ismorphie)
           // A quiet note over the song covers, as the table's footer.
           SliverToBoxAdapter(
             child: Padding(
@@ -1244,7 +1244,7 @@ class _LibraryTracksFolderScreenState
       var sourcePath = picked.path;
       if (sourcePath == null || sourcePath.isEmpty) {
         materializedDir = await Directory.systemTemp.createTemp(
-          'mornye_playlist_cover_',
+          'morphie_playlist_cover_',
         );
         final pickedExtension = p.extension(picked.name);
         final materializedFile = File(
@@ -1326,7 +1326,7 @@ class _LibraryTracksFolderScreenState
       library: LibraryDatabase.instance,
       history: HistoryDatabase.instance,
     );
-    // Desktop: Mornye Link transfers of the whole collection while a phone
+    // Desktop: morphie Link transfers of the whole collection while a phone
     // is connected.
     final linkTransfers =
         widget.mode != LibraryTracksFolderMode.wishlist &&
@@ -1345,8 +1345,8 @@ class _LibraryTracksFolderScreenState
         : null;
 
     final cacheWidth = detailHeaderCoverCacheWidth(context);
-    final coverGlyph = isDesktopPlatform && context.isMornye
-        ? mornyeIconFor(
+    final coverGlyph = isDesktopPlatform && context.ismorphie
+        ? morphieIconFor(
             widget.mode == LibraryTracksFolderMode.playlist
                 ? Icons.queue_music_rounded
                 : _modeIcon(),
@@ -1405,11 +1405,11 @@ class _LibraryTracksFolderScreenState
     final findable = !_editingOrder && count > 1;
     final toolbarActions = <Widget>[
       if (_editingOrder)
-        // A Mornye computer saves from an accent capsule push button.
+        // A morphie computer saves from an accent capsule push button.
         DesktopPushButtonScope(
           child: ExpressiveButton(
             key: const ValueKey('collection-order-save'),
-            text: !(context.isMornye && isDesktopPlatform),
+            text: !(context.ismorphie && isDesktopPlatform),
             onPressed: !_orderChanged || _savingOrder || _draggingOrder
                 ? null
                 : _saveOrder,
@@ -1460,11 +1460,11 @@ class _LibraryTracksFolderScreenState
         ),
     ];
 
-    // Mornye sets this header as the album pages': no title in the toolbar
+    // morphie sets this header as the album pages': no title in the toolbar
     // at rest. A computer also has the small back button, and the action row
     // from the title's edge.
-    final plain = isDesktopPlatform && context.isMornye;
-    _centeredCover = context.isMornye && !isDesktopPlatform;
+    final plain = isDesktopPlatform && context.ismorphie;
+    _centeredCover = context.ismorphie && !isDesktopPlatform;
 
     Widget back({double? buttonSize, double iconSize = 22}) =>
         HeaderCircleButton(
@@ -1535,7 +1535,7 @@ class _LibraryTracksFolderScreenState
           ? context.l10n.playlistEditOrder
           : isSelectionMode
           ? context.l10n.selectionSelected(selectedIds.length)
-          : context.isMornye
+          : context.ismorphie
           ? null
           : title,
       expandedHeight: expandedHeight,
@@ -1657,7 +1657,7 @@ class _LibraryTracksFolderScreenState
       columnNames: isDesktopPlatform && count > 0 && !_editingOrder,
       moreMenu: moreMenu,
       // Centered so the tight leading slot cannot stretch it; the computer
-      // header of Mornye places its 36 pt button itself.
+      // header of morphie places its 36 pt button itself.
       leading: plain
           ? back(buttonSize: 36, iconSize: 18)
           : Center(child: back()),
@@ -1787,7 +1787,7 @@ class _LibraryTracksFolderScreenState
     );
   }
 
-  /// The Mornye Link kept collection id of this page: Loved or the playlist.
+  /// The morphie Link kept collection id of this page: Loved or the playlist.
   String? _keptCollection(UserPlaylistCollection? playlist) {
     switch (widget.mode) {
       case LibraryTracksFolderMode.loved:
@@ -2119,7 +2119,7 @@ class _CollectionTrackTile extends ConsumerWidget {
                 final colorScheme = Theme.of(context).colorScheme;
                 // A Material phone or tablet row ends in the album rows'
                 // play button.
-                final playButton = !context.isMornye && !isDesktopPlatform
+                final playButton = !context.ismorphie && !isDesktopPlatform
                     ? AlbumTrackPlayButton(isPlaying: isPlaying, onPlay: play)
                     : AppIconButton(
                         tooltip: isPlaying

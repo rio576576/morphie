@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/retail_barcode.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/settings_group.dart' show settingsRowPress;
+import 'package:morphie/utils/retail_barcode.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/settings_group.dart' show settingsRowPress;
 
 class MetadataBarcode extends StatelessWidget {
   final String value;

@@ -3,20 +3,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/preview_button.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/playback_settings_page.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/preview_button.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -24,7 +24,7 @@ import 'support/tooltip_finder.dart';
 /// given [container] keeps the settings of an earlier part.
 Future<ProviderContainer> _pumpPage(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   AppSettings settings = const AppSettings(autoMix: true),
   PlaybackSettingsSection? section,
   ProviderContainer? container,
@@ -43,8 +43,8 @@ Future<ProviderContainer> _pumpPage(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye
-            ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+        theme: morphie
+            ? morphieTheme.build(Brightness.dark, accent: morphieAccent.blue)
             : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -80,22 +80,22 @@ void main() {
     playbackExclusiveStatus.value = ExclusiveOutputStatus.pending;
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'Windows offers WASAPI exclusive mode ($mornye)',
+      'Windows offers WASAPI exclusive mode ($morphie)',
       variant: TargetPlatformVariant.only(TargetPlatform.windows),
       (tester) async {
         final container = await _pumpPage(
           tester,
-          mornye: mornye,
-          section: mornye ? null : PlaybackSettingsSection.upNext,
+          morphie: morphie,
+          section: morphie ? null : PlaybackSettingsSection.upNext,
         );
         // Material has the output rows in Output and AutoMix in Up next.
         Future<void> part(PlaybackSettingsSection section) async {
-          if (mornye) return;
+          if (morphie) return;
           await _pumpPage(
             tester,
-            mornye: false,
+            morphie: false,
             section: section,
             container: container,
           );
@@ -103,8 +103,8 @@ void main() {
 
         expect(_switch(tester, 'AutoMix').enabled, isTrue);
         await part(PlaybackSettingsSection.output);
-        // Mornye has a switch, Material one choice of output.
-        final title = mornye ? 'WASAPI exclusive mode' : 'Exclusive';
+        // morphie has a switch, Material one choice of output.
+        final title = morphie ? 'WASAPI exclusive mode' : 'Exclusive';
         await _scrollTo(tester, find.text(title), 300);
         await tester.tap(find.text(title));
         await tester.pumpAndSettle();
@@ -127,12 +127,12 @@ void main() {
         await _scrollTo(tester, find.text('AutoMix'), -300);
         expect(_switch(tester, 'AutoMix').enabled, isFalse);
         expect(_switch(tester, 'AutoMix').value, isFalse);
-        // A note follows the description: a paragraph in Mornye, a line in
+        // A note follows the description: a paragraph in morphie, a line in
         // Material.
         expect(
           _switch(tester, 'AutoMix').subtitle,
           endsWith(
-            mornye
+            morphie
                 ? '\n\nOff while exclusive output is on.'
                 : '\nOff while exclusive output is on.',
           ),
@@ -161,7 +161,7 @@ void main() {
     (tester) async {
       await _pumpPage(
         tester,
-        mornye: true,
+        morphie: true,
         settings: const AppSettings(exclusiveOutput: true),
       );
       const title = 'Exclusive access (hog mode)';
@@ -185,7 +185,7 @@ void main() {
     (tester) async {
       final container = await _pumpPage(
         tester,
-        mornye: false,
+        morphie: false,
         section: PlaybackSettingsSection.output,
       );
       const title = 'Exclusive';
@@ -205,7 +205,7 @@ void main() {
     (tester) async {
       final container = await _pumpPage(
         tester,
-        mornye: false,
+        morphie: false,
         section: PlaybackSettingsSection.output,
       );
       const title = 'Dolby Atmos through Windows';
@@ -223,7 +223,7 @@ void main() {
       'Dolby Atmos through Windows is searchable on Windows only ($platform)',
       variant: TargetPlatformVariant.only(platform),
       (tester) async {
-        await _pumpPage(tester, mornye: false);
+        await _pumpPage(tester, morphie: false);
         final l10n = AppLocalizations.of(tester.element(find.byType(Scaffold)));
         expect(
           SettingsSearchCatalog(
@@ -237,7 +237,7 @@ void main() {
 
   testWidgets('the option is desktop only', (tester) async {
     debugDesktopPlatformOverride = false;
-    await _pumpPage(tester, mornye: false);
+    await _pumpPage(tester, morphie: false);
     for (var i = 0; i < 10; i++) {
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
       await tester.pumpAndSettle();

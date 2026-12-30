@@ -5,13 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/moving_cover_wiring.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/motion_artwork_folder.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/moving_cover_wiring.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/player_motion_artwork_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/motion_artwork_folder.dart';
+import 'package:morphie/services/motion_artwork_store.dart';
 
 import 'support/fixed_settings.dart';
 

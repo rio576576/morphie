@@ -2,12 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/desk/desk_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/onboarding_stage.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/screens/onboarding/steps/find_step.dart';
+import 'package:morphie/screens/onboarding/desk/desk_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/onboarding/steps/find_step.dart';
 
 /// The whole window is a wall of covers, and the field really takes what is
 /// typed: every letter clears more of the wall until one song is left.

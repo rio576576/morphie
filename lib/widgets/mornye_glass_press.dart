@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
-import 'package:mornye/theme/app_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
 
 /// How far the press value rests while a mouse is over the control.
 const double _hoverLevel = 0.3;
@@ -14,8 +14,8 @@ const double _hoverLevel = 0.3;
 /// Everything here is paint: the control's layout and hit target never move,
 /// and [Listener] stays out of the gesture arena, so a cancelled press behaves
 /// exactly as it does without this widget. No ticker runs at rest.
-class MornyeGlassPress extends StatefulWidget {
-  const MornyeGlassPress({
+class morphieGlassPress extends StatefulWidget {
+  const morphieGlassPress({
     super.key,
     required this.radius,
     required this.child,
@@ -30,10 +30,10 @@ class MornyeGlassPress extends StatefulWidget {
   final bool enabled;
 
   @override
-  State<MornyeGlassPress> createState() => _MornyeGlassPressState();
+  State<morphieGlassPress> createState() => _morphieGlassPressState();
 }
 
-class _MornyeGlassPressState extends State<MornyeGlassPress>
+class _morphieGlassPressState extends State<morphieGlassPress>
     with SingleTickerProviderStateMixin {
   late final AnimationController _press = AnimationController.unbounded(
     vsync: this,
@@ -60,7 +60,7 @@ class _MornyeGlassPressState extends State<MornyeGlassPress>
   }
 
   @override
-  void didUpdateWidget(MornyeGlassPress oldWidget) {
+  void didUpdateWidget(morphieGlassPress oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!oldWidget.enabled || widget.enabled) return;
     // Removing the listener mid-press can also remove the matching up event.
@@ -95,7 +95,7 @@ class _MornyeGlassPressState extends State<MornyeGlassPress>
     }
     _press.animateWith(
       SpringSimulation(
-        MornyeMotion.glassPressSpring,
+        morphieMotion.glassPressSpring,
         _press.value,
         target,
         _press.velocity,

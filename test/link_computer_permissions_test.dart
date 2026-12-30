@@ -3,23 +3,23 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/link_computer_permissions_page.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/link/client/link_client_store.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/features/link_computer_permissions.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_permissions.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/link/link_refusal_notices.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/link_computer_permissions_page.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/link/client/link_client_store.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/features/link_computer_permissions.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_permissions.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/link/link_refusal_notices.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 // ignore: depend_on_referenced_packages
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
@@ -267,7 +267,7 @@ void main() {
 
     Future<void> pumpPage(
       WidgetTester tester, {
-      required bool mornye,
+      required bool morphie,
       LinkComputerPermissions initial = const LinkComputerPermissions(
         loaded: true,
       ),
@@ -286,12 +286,12 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: MornyeSettingsTheme(
+            home: morphieSettingsTheme(
               child: LinkComputerPermissionsPage(server: server),
             ),
           ),
@@ -326,13 +326,13 @@ void main() {
           permission,
     };
 
-    for (final mornye in [false, true]) {
-      final style = mornye ? 'Mornye' : 'Material';
+    for (final morphie in [false, true]) {
+      final style = morphie ? 'morphie' : 'Material';
 
       testWidgets('$style: groups what the computer may do here', (
         tester,
       ) async {
-        await pumpPage(tester, mornye: mornye);
+        await pumpPage(tester, morphie: morphie);
         for (final heading in [
           _l10n.linkPermissionsSectionPlayback,
           _l10n.linkComputerPermissionsSectionSongs,
@@ -359,7 +359,7 @@ void main() {
         for (final (platform, on) in [('macos', true), ('android', false)]) {
           await pumpPage(
             tester,
-            mornye: mornye,
+            morphie: morphie,
             server: linkTestServer.copyWith(
               platform: platform,
               features: const [LinkHostFeatures.connectDevices],
@@ -404,7 +404,7 @@ void main() {
       testWidgets('$style: what needs a switch that is off shows off', (
         tester,
       ) async {
-        await pumpPage(tester, mornye: mornye);
+        await pumpPage(tester, morphie: morphie);
         await tester.tap(switchOf(LinkPermission.catalog));
         await tester.pump();
         final computers = container.read(linkComputerPermissionsProvider);
@@ -446,7 +446,7 @@ void main() {
       ) async {
         await pumpPage(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           initial: LinkComputerPermissions(
             loaded: true,
             unreadable: {linkTestServer.serverId},
@@ -477,7 +477,7 @@ void main() {
     testWidgets('a change that was not saved goes back and says so', (
       tester,
     ) async {
-      await pumpPage(tester, mornye: false);
+      await pumpPage(tester, morphie: false);
       SharedPreferencesStorePlatform.instance = _Refusing();
       addTearDown(() => SharedPreferences.setMockInitialValues({}));
       await tester.tap(switchOf(LinkPermission.player));

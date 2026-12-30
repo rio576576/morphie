@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/app_icon_variant.dart';
-import 'package:mornye/widgets/motion/brand_mark.dart';
+import 'package:morphie/models/app_icon_variant.dart';
+import 'package:morphie/widgets/motion/brand_mark.dart';
 
 /// The app's icon as a small picture: [icon]'s background as a rounded tile
 /// with the brand mark drawn on it, so it is sharp at any size.

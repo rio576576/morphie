@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/autoplay_personalization.dart';
-import 'package:mornye/services/home_recommendations.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/autoplay_personalization.dart';
+import 'package:morphie/services/home_recommendations.dart';
 
 Track _track(String name, [String artist = 'Artist']) => Track(
   id: name,

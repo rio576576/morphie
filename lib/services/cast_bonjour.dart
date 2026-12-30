@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:mornye/services/link/client/link_client_bonsoir.dart';
-import 'package:mornye/services/link/client/link_client_discovery.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/link/client/link_client_bonsoir.dart';
+import 'package:morphie/services/link/client/link_client_discovery.dart';
+import 'package:morphie/utils/logger.dart';
 
 /// On iOS the system browses the two declared BluOS services. Only the
 /// resolved addresses go to the Cast sender, which owns the device list.

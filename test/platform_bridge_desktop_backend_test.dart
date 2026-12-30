@@ -3,12 +3,12 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/backend/native_backend_transport.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/download_request_payload.dart';
-import 'package:mornye/services/native_log_source.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/services/backend/native_backend_transport.dart';
+import 'package:morphie/services/backend/rust_ffi_backend.dart';
+import 'package:morphie/services/download_request_payload.dart';
+import 'package:morphie/services/native_log_source.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 class _FakeTransport implements NativeBackendTransport {
   final methods = <String>[];
@@ -93,7 +93,7 @@ void main() {
   test(
     'desktop power saving skips only the optional download action',
     () async {
-      const channel = MethodChannel('com.zarz.mornye/window');
+      const channel = MethodChannel('com.zarz.morphie/window');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       addTearDown(() {

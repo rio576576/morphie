@@ -3,23 +3,23 @@ import 'dart:math' as math;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/user_facing_error.dart' show isRateLimitMessage;
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/user_facing_error.dart' show isRateLimitMessage;
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_shape.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:morphie/widgets/desktop/desktop_push_button.dart'
     show DesktopPushButtonScope;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialPhoneLayout, materialRefreshedLayout, settingsGroupColor;
 
 /// Error card shown by detail screens: a dedicated rate-limit presentation
@@ -53,7 +53,7 @@ class ErrorCard extends StatelessWidget {
   final VoidCallback? onRetry;
 
   /// A plain sentence Material says first, such as "Couldn't load this
-  /// album", with [error] under it. Mornye and TV show [error] alone.
+  /// album", with [error] under it. morphie and TV show [error] alone.
   final String? title;
 
   /// On a Material phone, one boxed row for a part of a page that failed
@@ -97,7 +97,7 @@ class ErrorCard extends StatelessWidget {
     final message = isRateLimit
         ? context.l10n.errorRateLimitedMessage
         : displayError;
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       // A computer says a failure in a gray line with a Retry text button.
       return _DesktopNotice(
         title: title,
@@ -118,7 +118,7 @@ class ErrorCard extends StatelessWidget {
     return AppContentCard(
       elevation: 0,
       color: background,
-      mornyeSurface: false,
+      morphieSurface: false,
       shape: RoundedRectangleBorder(borderRadius: tokens.borderRadiusCard),
       child: Padding(
         padding: EdgeInsets.all(tokens.gapLg),
@@ -206,7 +206,7 @@ class EmptyState extends StatelessWidget {
         inline: inline,
       );
     }
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       // A computer's empty page is a short gray line, with no picture.
       return _DesktopNotice(title: title, message: message, action: action);
     }
@@ -217,7 +217,7 @@ class EmptyState extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (context.isMornye)
+            if (context.ismorphie)
               AppIcon.adaptive(
                 icon,
                 size: 52,
@@ -235,11 +235,11 @@ class EmptyState extends StatelessWidget {
                 ),
               ),
             SizedBox(height: tokens.gapLg),
-            // Mornye takes the reference app's larger type and a text action.
+            // morphie takes the reference app's larger type and a text action.
             Text(
               title,
               textAlign: TextAlign.center,
-              style: context.isMornye
+              style: context.ismorphie
                   ? theme.textTheme.titleLarge?.copyWith(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
@@ -254,16 +254,16 @@ class EmptyState extends StatelessWidget {
                 message!,
                 textAlign: TextAlign.center,
                 style:
-                    (context.isMornye
+                    (context.ismorphie
                             ? theme.textTheme.bodyLarge?.copyWith(fontSize: 17)
                             : theme.textTheme.bodyMedium)
                         ?.copyWith(color: colorScheme.onSurfaceVariant),
               ),
             ],
             if (action != null)
-              if (context.isMornye) ...[
+              if (context.ismorphie) ...[
                 SizedBox(height: tokens.gapMd),
-                MornyePlainActionScope(child: action!),
+                morphiePlainActionScope(child: action!),
               ] else ...[
                 SizedBox(height: tokens.gapXl),
                 action!,
@@ -275,7 +275,7 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-/// A Mornye computer's failure or empty line: centered gray text of at most
+/// A morphie computer's failure or empty line: centered gray text of at most
 /// 420 pt, a 13 pt title over a 12 pt note, with [action] under it.
 class _DesktopNotice extends StatelessWidget {
   const _DesktopNotice({this.title, this.message, this.action});

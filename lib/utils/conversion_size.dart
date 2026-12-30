@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/utils/audio_conversion_utils.dart';
 
 /// A file about to be converted, as far as its size after it goes.
 class ConversionSource {

@@ -4,64 +4,64 @@ import 'dart:math' show min;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/lock_player_look.dart' show hasLockPlayer;
-import 'package:mornye/providers/lyrics_translation_provider.dart'
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/lock_player_look.dart' show hasLockPlayer;
+import 'package:morphie/providers/lyrics_translation_provider.dart'
     show lyricsAiKeyProvider;
-import 'package:mornye/providers/profile_overview_provider.dart'
+import 'package:morphie/providers/profile_overview_provider.dart'
     show ProfileTraitFact, profileTraitsProvider;
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/screens/settings/profile_settings_page.dart';
-import 'package:mornye/screens/settings/profile_share_screen.dart'
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/screens/settings/profile_settings_page.dart';
+import 'package:morphie/screens/settings/profile_share_screen.dart'
     show profileTraitLine;
-import 'package:mornye/screens/settings/about_page.dart';
-import 'package:mornye/screens/settings/app_settings_page.dart';
-import 'package:mornye/screens/settings/appearance_settings_page.dart';
-import 'package:mornye/screens/settings/backup_restore_page.dart';
-import 'package:mornye/screens/settings/cache_management_page.dart';
-import 'package:mornye/screens/settings/donate_page.dart';
-import 'package:mornye/screens/settings/download_settings_page.dart';
-import 'package:mornye/screens/settings/files_settings_page.dart';
-import 'package:mornye/screens/settings/keyboard_shortcuts_page.dart';
-import 'package:mornye/screens/settings/library_settings_page.dart';
-import 'package:mornye/screens/settings/link_desktop_settings_page.dart';
-import 'package:mornye/screens/settings/link_settings_page.dart';
-import 'package:mornye/screens/network_storage_screen.dart';
-import 'package:mornye/screens/settings/lock_player_settings_page.dart';
-import 'package:mornye/screens/settings/log_screen.dart';
-import 'package:mornye/screens/settings/lyrics_settings_page.dart';
-import 'package:mornye/screens/settings/podcasts_settings_page.dart';
-import 'package:mornye/screens/settings/metadata_settings_page.dart';
-import 'package:mornye/screens/settings/outside_settings_page.dart';
-import 'package:mornye/screens/settings/places/place_parts.dart'
+import 'package:morphie/screens/settings/about_page.dart';
+import 'package:morphie/screens/settings/app_settings_page.dart';
+import 'package:morphie/screens/settings/appearance_settings_page.dart';
+import 'package:morphie/screens/settings/backup_restore_page.dart';
+import 'package:morphie/screens/settings/cache_management_page.dart';
+import 'package:morphie/screens/settings/donate_page.dart';
+import 'package:morphie/screens/settings/download_settings_page.dart';
+import 'package:morphie/screens/settings/files_settings_page.dart';
+import 'package:morphie/screens/settings/keyboard_shortcuts_page.dart';
+import 'package:morphie/screens/settings/library_settings_page.dart';
+import 'package:morphie/screens/settings/link_desktop_settings_page.dart';
+import 'package:morphie/screens/settings/link_settings_page.dart';
+import 'package:morphie/screens/network_storage_screen.dart';
+import 'package:morphie/screens/settings/lock_player_settings_page.dart';
+import 'package:morphie/screens/settings/log_screen.dart';
+import 'package:morphie/screens/settings/lyrics_settings_page.dart';
+import 'package:morphie/screens/settings/podcasts_settings_page.dart';
+import 'package:morphie/screens/settings/metadata_settings_page.dart';
+import 'package:morphie/screens/settings/outside_settings_page.dart';
+import 'package:morphie/screens/settings/places/place_parts.dart'
     show settingsLinkInUseProvider;
-import 'package:mornye/screens/settings/places/settings_places_root.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/services/cache_overview.dart';
-import 'package:mornye/services/frame_boost.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/mornye_page_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/screens/settings/places/settings_places_root.dart';
+import 'package:morphie/screens/settings/playback_settings_page.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/services/cache_overview.dart';
+import 'package:morphie/services/frame_boost.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/beta_badge.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/morphie_page_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/profile_avatar.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 /// Names a Settings page, so the open one stays open when the list changes.
 enum _Page {
@@ -151,12 +151,12 @@ class _Group {
   final List<_Destination> destinations;
 }
 
-/// Opens Settings as a page sheet, as Mornye phones and tablets show it.
+/// Opens Settings as a page sheet, as morphie phones and tablets show it.
 Future<void> showSettingsSheet(
   BuildContext context, {
   AppRemoteConfigService? remoteConfigService,
   ValueChanged<Animation<double>>? onSlide,
-}) => showMornyePageSheet<void>(
+}) => showmorphiePageSheet<void>(
   context: context,
   onSlide: onSlide,
   builder: (_) => Scaffold(
@@ -185,7 +185,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
   bool? _cachedBuiltInPlayer;
   bool? _cachedShowsRadioTab;
   bool? _cachedLinkListed;
-  bool? _cachedMornye;
+  bool? _cachedmorphie;
   bool? _cachedHolidaySeason;
   List<_Group>? _cachedGroups;
   final _query = ValueNotifier('');
@@ -267,13 +267,13 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
         builtInPlayer ||
         ref.read(settingsLinkInUseProvider);
     // Search leaves out the rows only the other style shows.
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final holidaySeason = ref.read(holidaySeasonProvider);
     if (identical(_cachedLocalizations, l10n) &&
         _cachedBuiltInPlayer == builtInPlayer &&
         _cachedShowsRadioTab == settings.showsRadioTab &&
         _cachedLinkListed == linkListed &&
-        _cachedMornye == mornye &&
+        _cachedmorphie == morphie &&
         _cachedHolidaySeason == holidaySeason &&
         _cachedGroups != null) {
       return _cachedGroups!;
@@ -288,7 +288,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
       showsRadioTab: settings.showsRadioTab,
       holidaySeason: holidaySeason,
       performanceMode: ref.read(frameBoostSupportedProvider),
-      mornye: mornye,
+      morphie: morphie,
     );
     final donate = _Destination(
       id: _Page.donate,
@@ -594,7 +594,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
     _cachedBuiltInPlayer = builtInPlayer;
     _cachedShowsRadioTab = settings.showsRadioTab;
     _cachedLinkListed = linkListed;
-    _cachedMornye = mornye;
+    _cachedmorphie = morphie;
     _cachedHolidaySeason = holidaySeason;
     _cachedGroups = groups;
     return groups;
@@ -652,7 +652,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
     await Navigator.of(
       context,
       rootNavigator: coversBar,
-    ).push(slidePageRoute<void>(page: MornyeSettingsTheme(child: destination)));
+    ).push(slidePageRoute<void>(page: morphieSettingsTheme(child: destination)));
     if (!mounted) return;
 
     // A route's focus scope remembers its previously focused child. Keep the
@@ -666,7 +666,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
     });
   }
 
-  Color _iconColorFor(_Destination destination) => context.isMornye
+  Color _iconColorFor(_Destination destination) => context.ismorphie
       ? destination.iconColor[Theme.of(context).brightness == Brightness.dark
             ? 300
             : 800]!
@@ -678,7 +678,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
         key: const ValueKey('settings-player-choice'),
         icon: destination.icon,
         iconColor: _iconColorFor(destination),
-        showIconInMornye: true,
+        showIconInmorphie: true,
         title: context.l10n.sectionPlayer,
         subtitle: context.l10n.libraryExternalPlayer,
         showDivider: showDivider,
@@ -688,11 +688,11 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
     return SettingsItem(
       icon: destination.icon,
       iconColor: _iconColorFor(destination),
-      showIconInMornye: true,
+      showIconInmorphie: true,
       title: destination.title,
       titleTrailing: destination.beta ? const BetaBadge() : null,
       // Search still matches what the subtitles name.
-      subtitle: context.isMornye ? null : destination.subtitle,
+      subtitle: context.ismorphie ? null : destination.subtitle,
       showDivider: showDivider,
       onTap: () => _navigateTo(context, destination.pageBuilder()),
     );
@@ -710,7 +710,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
       ),
       icon: entry.icon,
       iconColor: _iconColorFor(result.destination),
-      showIconInMornye: true,
+      showIconInmorphie: true,
       title: entry.title,
       subtitle: result.destination.title,
       showDivider: showDivider,
@@ -726,7 +726,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
 
   @override
   Widget build(BuildContext context) {
-    // Material opens on the places; Mornye and a TV keep the categories.
+    // Material opens on the places; morphie and a TV keep the categories.
     if (materialRefreshedLayout(context)) {
       return SettingsPlacesRoot(asPage: widget.asPage);
     }
@@ -791,7 +791,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
               .pageBuilder();
     }
     final target = _selectedTarget;
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: target == null
           ? page
           : SettingsSearchHighlightScope(targetLabel: target, child: page),
@@ -802,7 +802,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
   /// beside them, whose own links open inside the detail pane, as in the
   /// System Settings sidebar.
   Widget _buildListDetail(BuildContext context) {
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: Builder(
         builder: (context) {
           final theme = Theme.of(context);
@@ -833,7 +833,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
               VerticalDivider(
                 width: 1,
                 thickness: 1,
-                color: MornyeTheme.metadataDividerColor(context),
+                color: morphieTheme.metadataDividerColor(context),
               ),
               Expanded(
                 child: ClipRect(
@@ -859,10 +859,10 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                           final mediaQuery = MediaQuery.of(context);
                           // The page fills the pane up to a column width and
                           // is centered beyond that.
-                          final width = MornyeSettingsTheme.desktopList(context)
+                          final width = morphieSettingsTheme.desktopList(context)
                               ? min(
                                   constraints.maxWidth,
-                                  MornyeSettingsTheme.desktopColumnWidth,
+                                  morphieSettingsTheme.desktopColumnWidth,
                                 )
                               : constraints.maxWidth;
                           final beside = constraints.maxWidth - width;
@@ -928,7 +928,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
           hintText: context.l10n.settingsSearchHint,
           clearTooltip: context.l10n.dialogClear,
           samplesBackdrop: false,
-          compact: MornyeSettingsTheme.desktopList(context),
+          compact: morphieSettingsTheme.desktopList(context),
           onChanged: (value) => _query.value = value,
           onClear: () => _query.value = '',
         ),
@@ -947,7 +947,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
               leading: ProfileAvatar(
                 name: profile?.name ?? '',
                 photoPath: profile?.photoPath,
-                size: MornyeSettingsTheme.desktopList(context) ? 28 : 36,
+                size: morphieSettingsTheme.desktopList(context) ? 28 : 36,
               ),
               title: named ? profile!.name : context.l10n.profileSetUp,
               subtitle: traits ?? context.l10n.profileEdit,
@@ -962,7 +962,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
     if (query.isEmpty) {
       for (final group in groups) {
         children.add(
-          SizedBox(height: MornyeSettingsTheme.desktopList(context) ? 10 : 16),
+          SizedBox(height: morphieSettingsTheme.desktopList(context) ? 10 : 16),
         );
         children.addAll(group.destinations.map(categoryRow));
       }
@@ -1032,9 +1032,9 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
         ],
       );
 
-      // The short Mornye rows often fit in the viewport and its cache.
+      // The short morphie rows often fit in the viewport and its cache.
       // Building those cards up front keeps the sheet's opening frame light.
-      if (context.isMornye) {
+      if (context.ismorphie) {
         return SliverMainAxisGroup(
           slivers: [
             for (final group in groups) SliverToBoxAdapter(child: card(group)),
@@ -1082,12 +1082,12 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
     final groups = _groups(context);
     final margin = EdgeInsets.fromLTRB(
       tokens.gapLg + wideInset,
-      context.isMornye ? 12 : tokens.gapSm,
+      context.ismorphie ? 12 : tokens.gapSm,
       tokens.gapLg + wideInset,
-      context.isMornye ? 12 : tokens.gapSm,
+      context.ismorphie ? 12 : tokens.gapSm,
     );
 
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: CustomScrollView(
         slivers: [
           if (widget.asPage)
@@ -1283,7 +1283,7 @@ class _CategoryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // A computer's row is the app sidebar's: 13 pt in a 30 pt row.
-    final desktop = MornyeSettingsTheme.desktopList(context);
+    final desktop = morphieSettingsTheme.desktopList(context);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final radius = BorderRadius.circular(8);
@@ -1373,7 +1373,7 @@ class _CategoryIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final desktop = MornyeSettingsTheme.desktopList(context);
+    final desktop = morphieSettingsTheme.desktopList(context);
     return Container(
       width: desktop ? 20 : 24,
       height: desktop ? 20 : 24,

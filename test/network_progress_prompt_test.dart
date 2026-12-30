@@ -2,15 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/network_offline_provider.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/network_offline_actions.dart';
-import 'package:mornye/widgets/network_upload_actions.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/network_offline_provider.dart';
+import 'package:morphie/providers/network_upload_provider.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/network_offline_actions.dart';
+import 'package:morphie/widgets/network_upload_actions.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
 
 const _progress = LinkOfflineProgress(
   done: 3,
@@ -44,7 +44,7 @@ class _Upload extends NetworkUploadNotifier {
 
 Future<void> _open(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required List<Override> overrides,
   required Future<void> Function(BuildContext, WidgetRef) open,
 }) async {
@@ -55,7 +55,7 @@ Future<void> _open(
     ProviderScope(
       overrides: overrides,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -86,7 +86,7 @@ void main() {
     final offline = _Offline(() => cancels++);
     await _open(
       tester,
-      mornye: false,
+      morphie: false,
       overrides: [networkOfflineProvider.overrideWith(() => offline)],
       open: (context, ref) => saveNetworkOffline(context, ref, const []),
     );
@@ -107,7 +107,7 @@ void main() {
     final upload = _Upload(() => cancels++);
     await _open(
       tester,
-      mornye: false,
+      morphie: false,
       overrides: [networkUploadProvider.overrideWith(() => upload)],
       open: (context, ref) => showNetworkUploadProgress(context),
     );
@@ -120,10 +120,10 @@ void main() {
     expect(cancels, 0);
   });
 
-  testWidgets('Mornye keeps its plain progress sheet', (tester) async {
+  testWidgets('morphie keeps its plain progress sheet', (tester) async {
     await _open(
       tester,
-      mornye: true,
+      morphie: true,
       overrides: [networkOfflineProvider.overrideWith(_Offline.new)],
       open: (context, ref) => saveNetworkOffline(context, ref, const []),
     );

@@ -6,21 +6,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/playlist_screen.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/cover_viewer.dart';
-import 'package:mornye/widgets/download_from/download_from_sheet.dart';
-import 'package:mornye/widgets/download_service_picker.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/screens/album_screen.dart';
+import 'package:morphie/screens/playlist_screen.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/cover_viewer.dart';
+import 'package:morphie/widgets/download_from/download_from_sheet.dart';
+import 'package:morphie/widgets/download_service_picker.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/pump_frames.dart';
 
-const _channel = MethodChannel('com.zarz.mornye/backend');
+const _channel = MethodChannel('com.zarz.morphie/backend');
 
 class _Queue extends DownloadQueueNotifier {
   final playlists = <String?>[];
@@ -41,7 +41,7 @@ class _Queue extends DownloadQueueNotifier {
 Future<void> _pumpPlaylist(
   WidgetTester tester, {
   required String playlistId,
-  required bool mornye,
+  required bool morphie,
   required Future<Object?> Function() metadata,
   String? coverUrl,
   Widget? home,
@@ -73,7 +73,7 @@ Future<void> _pumpPlaylist(
         ],
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : ThemeData(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home:
@@ -96,7 +96,7 @@ void main() {
     await _pumpPlaylist(
       tester,
       playlistId: 'covers',
-      mornye: true,
+      morphie: true,
       metadata: () async => null,
       home: const PlaylistScreen(
         playlistId: 'covers',
@@ -120,15 +120,15 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('no song count while the playlist loads (mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('no song count while the playlist loads (morphie: $morphie)', (
       tester,
     ) async {
       final pending = Completer<Object?>();
       await _pumpPlaylist(
         tester,
-        playlistId: 'loading-$mornye',
-        mornye: mornye,
+        playlistId: 'loading-$morphie',
+        morphie: morphie,
         metadata: () => pending.future,
       );
       await tester.pump(const Duration(milliseconds: 500));
@@ -138,13 +138,13 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     });
 
-    testWidgets('no song count after the playlist failed (mornye: $mornye)', (
+    testWidgets('no song count after the playlist failed (morphie: $morphie)', (
       tester,
     ) async {
       await _pumpPlaylist(
         tester,
-        playlistId: 'failed-$mornye',
-        mornye: mornye,
+        playlistId: 'failed-$morphie',
+        morphie: morphie,
         metadata: () async =>
             throw PlatformException(code: 'failed', message: 'offline'),
       );
@@ -160,13 +160,13 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     });
 
-    testWidgets('a playlist without songs offers Retry (mornye: $mornye)', (
+    testWidgets('a playlist without songs offers Retry (morphie: $morphie)', (
       tester,
     ) async {
       await _pumpPlaylist(
         tester,
-        playlistId: 'empty-$mornye',
-        mornye: mornye,
+        playlistId: 'empty-$morphie',
+        morphie: morphie,
         metadata: () async => jsonEncode({
           'playlist_info': {'name': 'Example Playlist'},
           'track_list': <Object>[],
@@ -184,15 +184,15 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     });
 
-    testWidgets('an album without songs says so (mornye: $mornye)', (
+    testWidgets('an album without songs says so (morphie: $morphie)', (
       tester,
     ) async {
       await _pumpPlaylist(
         tester,
         playlistId: '',
-        mornye: mornye,
+        morphie: morphie,
         home: AlbumScreen(
-          albumId: 'empty-album-$mornye',
+          albumId: 'empty-album-$morphie',
           albumName: 'Example Album',
           extensionId: 'example-provider',
         ),
@@ -214,12 +214,12 @@ void main() {
     });
 
     testWidgets('selected songs download into the playlist '
-        '(mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final queue = _Queue();
       await _pumpPlaylist(
         tester,
-        playlistId: 'selection-$mornye',
-        mornye: mornye,
+        playlistId: 'selection-$morphie',
+        morphie: morphie,
         queue: queue,
         metadata: () async => jsonEncode({
           'playlist_info': {'name': 'Renamed Playlist'},
@@ -239,7 +239,7 @@ void main() {
       await tester.tap(find.textContaining('Download').last);
       await pumpFrames(tester);
       // As Download all: the source the playlist came from.
-      if (mornye) {
+      if (morphie) {
         final picker = tester.widget<DownloadServicePicker>(
           find.byType(DownloadServicePicker),
         );
@@ -259,14 +259,14 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     });
 
-    testWidgets('the header cover opens the cover viewer (mornye: $mornye)', (
+    testWidgets('the header cover opens the cover viewer (morphie: $morphie)', (
       tester,
     ) async {
       final pending = Completer<Object?>();
       await _pumpPlaylist(
         tester,
-        playlistId: 'cover-$mornye',
-        mornye: mornye,
+        playlistId: 'cover-$morphie',
+        morphie: morphie,
         coverUrl: 'https://example.com/playlist-cover.jpg',
         metadata: () => pending.future,
       );

@@ -9,11 +9,11 @@ import 'package:integration_test/integration_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show AdaptiveGlass, GlassBackdropGroup, LiquidGlassWidgets;
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/widgets/mornye_liquid_backdrop.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_selection_pill.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
+import 'package:morphie/widgets/morphie_liquid_backdrop.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_selection_pill.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -23,13 +23,13 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         // Measure the foreground mask independently of the rim's lighting.
-        theme: MornyeTheme.build(Brightness.dark, glassOutlines: false),
+        theme: morphieTheme.build(Brightness.dark, glassOutlines: false),
         home: Center(
           child: RepaintBoundary(
             key: capture,
             child: SizedBox(
               width: 360,
-              child: MornyeSelectionPill(
+              child: morphieSelectionPill(
                 labels: const ['Home', 'Library', 'Repo', 'Search'],
                 selectedIndex: 0,
                 onChanged: (_) {},
@@ -49,18 +49,18 @@ void main() {
     await tester.runAsync(() async {
       await LiquidGlassWidgets.initialize(enablePerformanceMonitor: false);
       await ui.FragmentProgram.fromAsset(
-        'assets/shaders/mornye_selection_mask.frag',
+        'assets/shaders/morphie_selection_mask.frag',
       );
     });
     await tester.pumpAndSettle();
-    final row = tester.getRect(find.byType(MornyeSelectionPill));
+    final row = tester.getRect(find.byType(morphieSelectionPill));
     final gesture = await tester.startGesture(
       row.topLeft + const Offset(45, 32),
     );
     await gesture.moveTo(row.topLeft + const Offset(90, 32));
     await tester.pump();
     final lens = find.byWidgetPredicate(
-      (widget) => widget is MornyeLiquidBackdrop && widget.interaction,
+      (widget) => widget is morphieLiquidBackdrop && widget.interaction,
     );
     for (final duration in [
       const Duration(milliseconds: 60),
@@ -156,7 +156,7 @@ void main() {
                         child: RepaintBoundary(
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(40),
-                            child: MornyeLiquidBackdrop(
+                            child: morphieLiquidBackdrop(
                               borderRadius: BorderRadius.circular(40),
                               // Untinted, so the pixels show the lens alone.
                               tint: Colors.transparent,
@@ -205,10 +205,10 @@ void main() {
       );
       final png = (await image.toByteData(format: ui.ImageByteFormat.png))!;
       final directory = await getTemporaryDirectory();
-      await File('${directory.path}/mornye-lens-check.png').writeAsBytes(
+      await File('${directory.path}/morphie-lens-check.png').writeAsBytes(
         png.buffer.asUint8List(png.offsetInBytes, png.lengthInBytes),
       );
-      debugPrint('Glass diagnostic: ${directory.path}/mornye-lens-check.png');
+      debugPrint('Glass diagnostic: ${directory.path}/morphie-lens-check.png');
       for (final y in [200, 360]) {
         // An inward lens shifts the left edge into the brighter background.
         final edgeX = y == 200 ? 42 : 72;
@@ -241,9 +241,9 @@ void main() {
   ) async {
     var selected = 0;
     final changes = <int>[];
-    final theme = MornyeTheme.build(Brightness.dark, glassClarity: 1);
+    final theme = morphieTheme.build(Brightness.dark, glassClarity: 1);
     final lens = find.byWidgetPredicate(
-      (widget) => widget is MornyeLiquidBackdrop && widget.interaction,
+      (widget) => widget is morphieLiquidBackdrop && widget.interaction,
     );
     await tester.pumpWidget(
       ProviderScope(
@@ -285,7 +285,7 @@ void main() {
                   right: 16,
                   bottom: 40,
                   child: StatefulBuilder(
-                    builder: (context, setState) => MornyeTabBar(
+                    builder: (context, setState) => morphieTabBar(
                       destinations: const [
                         NavigationDestination(
                           icon: Icon(Icons.home),
@@ -323,7 +323,7 @@ void main() {
     // The resting pill comes first; the held lens adds a second box later.
     final pill = find
         .descendant(
-          of: find.byType(MornyeSelectionPill),
+          of: find.byType(morphieSelectionPill),
           matching: find.byType(FractionallySizedBox),
         )
         .first;
@@ -332,7 +332,7 @@ void main() {
       matching: find.byType(DecoratedBox),
     );
     final icons = find.descendant(
-      of: find.byType(MornyeSelectionPill),
+      of: find.byType(morphieSelectionPill),
       matching: find.byType(Icon),
     );
     final iconSizes = [for (final icon in icons.evaluate()) icon.size];
@@ -350,7 +350,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 60));
     expectSingleContour();
     await tester.pumpAndSettle();
-    expect(tester.widget<MornyeLiquidBackdrop>(lens).progress, 1);
+    expect(tester.widget<morphieLiquidBackdrop>(lens).progress, 1);
     expect(find.byType(AdaptiveGlass), findsNWidgets(2));
     expectSingleContour();
     final heldRestingDecoration =
@@ -364,7 +364,7 @@ void main() {
         tester.getBottomRight(lens).dx - tester.getTopLeft(lens).dx;
     expect(heldWidth, greaterThan(tester.getSize(pill).width * 1.2));
     await tester.pump(const Duration(seconds: 1));
-    expect(tester.widget<MornyeLiquidBackdrop>(lens).progress, 1);
+    expect(tester.widget<morphieLiquidBackdrop>(lens).progress, 1);
     expect(changes, isEmpty);
     for (final fraction in [0.35, 0.45, 0.85, 1.2, 1.1, 0.9, 1.5]) {
       final position = Offset(

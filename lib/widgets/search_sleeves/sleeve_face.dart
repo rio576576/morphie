@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/search_sleeves/sleeve_button.dart';
-import 'package:mornye/widgets/search_sleeves/sleeve_stack.dart';
-import 'package:mornye/widgets/search_sleeves/sleeve_tone.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/search_sleeves/sleeve_button.dart';
+import 'package:morphie/widgets/search_sleeves/sleeve_stack.dart';
+import 'package:morphie/widgets/search_sleeves/sleeve_tone.dart';
 
 /// One sleeve: the cover, under a tone of its own colour that carries the
 /// words. Closed, it shows its name on its leading edge; open, the tone draws

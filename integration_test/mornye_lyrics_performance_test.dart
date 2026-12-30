@@ -4,13 +4,13 @@ import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
 
 import 'performance_probe.dart';
 
@@ -50,12 +50,12 @@ class _Settings extends SettingsNotifier {
   AppSettings build() => const AppSettings();
 }
 
-void main() => runLyricsPerformanceTests(mornye: true);
+void main() => runLyricsPerformanceTests(morphie: true);
 
 /// Identical playback, lyrics and gestures for both visual styles.
-void runLyricsPerformanceTests({required bool mornye}) {
+void runLyricsPerformanceTests({required bool morphie}) {
   final binding = PerformanceTestBinding.ensureInitialized();
-  final style = mornye ? 'mornye' : 'material';
+  final style = morphie ? 'morphie' : 'material';
   testWidgets('$style production word-synced lyrics and manual scrolling', (
     tester,
   ) async {
@@ -96,7 +96,7 @@ void runLyricsPerformanceTests({required bool mornye}) {
       active.dispose();
       fastPhrases.dispose();
     });
-    final theme = mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark();
+    final theme = morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

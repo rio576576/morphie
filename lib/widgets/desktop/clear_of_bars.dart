@@ -4,7 +4,7 @@ import 'package:flutter/gestures.dart' show HitTestResult;
 import 'package:flutter/rendering.dart'
     show RenderAbstractViewport, RenderSliver, RenderViewportBase;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
 
 /// Whether a click at [global], a point of [box], reaches it: no bar is
 /// drawn over it there.

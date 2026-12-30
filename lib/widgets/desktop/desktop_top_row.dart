@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
 
 /// Tells the pages below how far their right edge is from the window's:
 /// an inspector or the navigation beside them already keeps them that much
@@ -57,13 +57,13 @@ class DesktopWindowButtonRoom extends InheritedWidget {
       Directionality.of(context) == TextDirection.rtl ? of(context) : 0;
 
   /// The width of a toolbar's search field: [width], or what [buttons]
-  /// beside it, the window's own and a Mornye title leave in a narrow pane.
+  /// beside it, the window's own and a morphie title leave in a narrow pane.
   static double searchWidth(
     BuildContext context, {
     double width = 220,
     int buttons = 1,
   }) {
-    final title = context.isMornye ? 136 : 40;
+    final title = context.ismorphie ? 136 : 40;
     return (MediaQuery.sizeOf(context).width -
             of(context) -
             buttons * 48 -

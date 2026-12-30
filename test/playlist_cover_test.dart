@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/library_search_results.dart';
-import 'package:mornye/widgets/playlist_cover.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_search_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/library_search_results.dart';
+import 'package:morphie/widgets/playlist_cover.dart';
 
 import 'support/empty_library_lyrics.dart';
 

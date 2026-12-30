@@ -3,20 +3,20 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/link_pairing/link_pairing_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/screens/onboarding/stage_clock.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/link/desk/desk_devices.dart';
-import 'package:mornye/widgets/link/desk/desk_pairing_qr.dart';
-import 'package:mornye/widgets/link/link_device_picture.dart';
-import 'package:mornye/widgets/link/link_digit_shapes.dart';
-import 'package:mornye/widgets/link/link_pair_request_answer.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/link_pairing/link_pairing_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/onboarding/stage_clock.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/link/desk/desk_devices.dart';
+import 'package:morphie/widgets/link/desk/desk_pairing_qr.dart';
+import 'package:morphie/widgets/link/link_device_picture.dart';
+import 'package:morphie/widgets/link/link_digit_shapes.dart';
+import 'package:morphie/widgets/link/link_pair_request_answer.dart';
 
 /// "Allow `phone`?" on a computer, with the six shapes the phone shows too.
 /// Allowing takes a click, or Tab and then Enter: the focus starts on Deny,

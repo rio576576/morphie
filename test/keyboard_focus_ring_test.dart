@@ -2,14 +2,14 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/keyboard_focus_ring.dart';
-import 'package:mornye/widgets/skip_autofocus.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/keyboard_focus_ring.dart';
+import 'package:morphie/widgets/skip_autofocus.dart';
 
-Widget _app({bool mornye = false}) => MaterialApp(
-  theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+Widget _app({bool morphie = false}) => MaterialApp(
+  theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
   builder: (context, child) => KeyboardFocusRing(child: child!),
   home: Scaffold(
     body: Column(
@@ -90,8 +90,8 @@ void main() {
     expect(_ring(tester), isNull);
   });
 
-  testWidgets('the Mornye style draws no ring', (tester) async {
-    await tester.pumpWidget(_app(mornye: true));
+  testWidgets('the morphie style draws no ring', (tester) async {
+    await tester.pumpWidget(_app(morphie: true));
     await tester.pumpAndSettle();
     await _tab(tester);
     expect(_ring(tester), isNull);
@@ -155,8 +155,8 @@ void main() {
     // Ten 64 dp buttons in a 600 dp list, under a 120 dp bar at its bottom
     // that takes clicks, as the player and selection bars do. With [room]
     // the list scrolls past its last button far enough to clear the bar.
-    Widget page({bool mornye = false, bool room = true}) => MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+    Widget page({bool morphie = false, bool room = true}) => MaterialApp(
+      theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
       builder: (context, child) => KeyboardFocusRing(child: child!),
       home: Scaffold(
         body: Align(
@@ -301,10 +301,10 @@ void main() {
       );
     });
 
-    testWidgets('the Mornye style leaves the list where it was', (
+    testWidgets('the morphie style leaves the list where it was', (
       tester,
     ) async {
-      await tester.pumpWidget(page(mornye: true));
+      await tester.pumpWidget(page(morphie: true));
       await tester.pumpAndSettle();
       final bar = tester.getRect(find.byKey(const Key('bar')));
       for (var i = 0; i < 8; i++) {

@@ -4,19 +4,19 @@ import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
-import 'package:mornye/widgets/player_lyrics_section.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
+import 'package:morphie/widgets/player_lyrics_section.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/empty_lyrics_sidecar.dart';
@@ -85,9 +85,9 @@ Future<_NoLyrics> _pump(
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'one song\'s lyrics fade into the next one\'s (Mornye=$mornye)',
+      'one song\'s lyrics fade into the next one\'s (morphie=$morphie)',
       (tester) async {
         final reads = <String, Completer<Map<String, dynamic>>>{};
         final metadata = PlayerMetadataController(
@@ -124,8 +124,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -170,9 +170,9 @@ void main() {
   final search = find.widgetWithText(ExpressiveButton, 'Search online');
 
   for (final desktop in [false, true]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets(
-        'Search online saves found lyrics and reports write failure (desktop=$desktop, Mornye=$mornye)',
+        'Search online saves found lyrics and reports write failure (desktop=$desktop, morphie=$morphie)',
         (tester) async {
           debugDesktopPlatformOverride = desktop;
           addTearDown(() => debugDesktopPlatformOverride = null);
@@ -204,8 +204,8 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               child: MaterialApp(
-                theme: mornye
-                    ? MornyeTheme.build(Brightness.dark)
+                theme: morphie
+                    ? morphieTheme.build(Brightness.dark)
                     : AppTheme.light(),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -236,7 +236,7 @@ void main() {
     }
   }
 
-  testWidgets("a Mornye phone writes lyrics in the player's text colour", (
+  testWidgets("a morphie phone writes lyrics in the player's text colour", (
     tester,
   ) async {
     const scheme = ColorScheme.dark(onSurface: Color(0xFFFAFAFA));
@@ -259,7 +259,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -285,7 +285,7 @@ void main() {
     }
   });
 
-  testWidgets('a Mornye computer says no lyrics in a gray line and capsules', (
+  testWidgets('a morphie computer says no lyrics in a gray line and capsules', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
@@ -297,7 +297,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(

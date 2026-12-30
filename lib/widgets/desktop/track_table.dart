@@ -10,36 +10,36 @@ import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
-import 'package:mornye/controllers/catalog_track_selection.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/audio_quality_badge_policy.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/collection_hero/collection_link.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_list_cursor.dart';
-import 'package:mornye/widgets/desktop/desktop_row_ink.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/desktop_table_columns.dart';
-import 'package:mornye/widgets/desktop/list_tab_stop.dart';
-import 'package:mornye/widgets/desktop/row_action_reveal.dart';
-import 'package:mornye/widgets/desktop/song_drag.dart';
-import 'package:mornye/widgets/desktop/track_table_stage.dart';
-import 'package:mornye/widgets/kept_builder.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/row_player_face.dart' show TableRowPlayer;
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/controllers/catalog_track_selection.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/album_track_time.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/audio_quality_badge_policy.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/collection_hero/collection_link.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_list_cursor.dart';
+import 'package:morphie/widgets/desktop/desktop_row_ink.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/desktop_table_columns.dart';
+import 'package:morphie/widgets/desktop/list_tab_stop.dart';
+import 'package:morphie/widgets/desktop/row_action_reveal.dart';
+import 'package:morphie/widgets/desktop/song_drag.dart';
+import 'package:morphie/widgets/desktop/track_table_stage.dart';
+import 'package:morphie/widgets/kept_builder.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/row_player_face.dart' show TableRowPlayer;
+import 'package:morphie/widgets/settings_group.dart'
     show connectedRowRadius, settingsGroupColor;
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/track_card.dart' show CurrentTrackArtworkTheme;
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/track_card.dart' show CurrentTrackArtworkTheme;
 
 part 'track_table_widths.dart';
 
@@ -453,7 +453,7 @@ class _SliverTrackTableState extends State<SliverTrackTable>
 
   bool get _keyboardRows =>
       isDesktopPlatform &&
-      !context.isMornye &&
+      !context.ismorphie &&
       !widget.albumLayout &&
       !widget.libraryLayout;
 
@@ -808,7 +808,7 @@ class _SliverTrackTableState extends State<SliverTrackTable>
     claimArrows(_keyboardRows, _moveCursor);
     if (widget.albumLayout) return _buildAlbumList();
     final table = _buildTable();
-    if (widget.libraryLayout || context.isMornye) return table;
+    if (widget.libraryLayout || context.ismorphie) return table;
     // The Material group box starts at the page's edge.
     return SliverPadding(
       padding: EdgeInsets.symmetric(horizontal: widget.materialMargin),
@@ -845,7 +845,7 @@ class _SliverTrackTableState extends State<SliverTrackTable>
                 extent,
                 preferred,
                 trailing: trailing,
-                titleMinimum: context.isMornye ? 112 : _titleMinimum(context),
+                titleMinimum: context.ismorphie ? 112 : _titleMinimum(context),
               ),
             );
           },
@@ -877,9 +877,9 @@ class _SliverTrackTableState extends State<SliverTrackTable>
         });
   }
 
-  /// A Mornye table keeps every column, but in a pane narrower than this
+  /// A morphie table keeps every column, but in a pane narrower than this
   /// they would leave the title no room.
-  static const double _mornyeNarrowExtent = 520;
+  static const double _morphieNarrowExtent = 520;
 
   /// The columns a table of [extent] shows: it drops Genre, Quality,
   /// Album and then Artist until each text column's share reaches its
@@ -889,11 +889,11 @@ class _SliverTrackTableState extends State<SliverTrackTable>
     double extent,
     double trailing,
   ) {
-    final mornye = context.isMornye;
-    if (mornye && extent >= _mornyeNarrowExtent) return widget.columns;
-    final titleMinimum = mornye ? 160.0 : _titleMinimum(context);
+    final morphie = context.ismorphie;
+    if (morphie && extent >= _morphieNarrowExtent) return widget.columns;
+    final titleMinimum = morphie ? 160.0 : _titleMinimum(context);
     final columns = [...widget.columns];
-    if (!mornye && (_oneArtist ??= _namesOneArtist())) {
+    if (!morphie && (_oneArtist ??= _namesOneArtist())) {
       columns.remove(TrackTableColumn.artist);
     }
     bool fits() {
@@ -1059,7 +1059,7 @@ class _SliverTrackTableState extends State<SliverTrackTable>
                         : (position) => widget.onContextMenu!(row.id, position),
                   );
               final rowPlayback = row.playback;
-              final follows = rowPlayback != null && !context.isMornye;
+              final follows = rowPlayback != null && !context.ismorphie;
               // A row the keyboard can reach carries its key on its anchor.
               final key = keyboardRows ? null : ValueKey(row.id);
               // The page builds the table again at each pixel of a resize;
@@ -1126,7 +1126,7 @@ class _SliverTrackTableState extends State<SliverTrackTable>
   /// Material rows sit on one group surface, as a settings group does;
   /// their own fills show only for hover, selection and the current track.
   Widget _rowGroup(BuildContext context, Widget rows) {
-    if (context.isMornye ||
+    if (context.ismorphie ||
         TrackTableLayout.materialRowSurface != TrackTableRowSurface.group) {
       return rows;
     }
@@ -1294,10 +1294,10 @@ class TrackTableLayout {
   static const double libraryDurationEnd = 6;
   static const double libraryMore = 24;
 
-  // Pointer rows: 40pt for Mornye, and the M3 compact list density for Material
+  // Pointer rows: 40pt for morphie, and the M3 compact list density for Material
   // instead of the 48dp touch row.
   static double rowMinHeightFor(BuildContext context) =>
-      context.isMornye ? 40 : 44;
+      context.ismorphie ? 40 : 44;
 
   /// A row beside a page's cover, which keeps its height whatever it holds.
   static double stagedRowHeightFor(BuildContext context) => math.max(
@@ -1540,11 +1540,11 @@ class _TrackTableHeader extends StatelessWidget {
       TrackTableColumn.album => l10n.trackAlbum,
       TrackTableColumn.genre => l10n.trackGenre,
       TrackTableColumn.favorite =>
-        context.isMornye ? l10n.mornyeFavorite : l10n.collectionLoved,
+        context.ismorphie ? l10n.morphieFavorite : l10n.collectionLoved,
       TrackTableColumn.quality => l10n.audioInfoQuality,
-      // Mornye names the length column as the reference app does.
+      // morphie names the length column as the reference app does.
       TrackTableColumn.duration =>
-        context.isMornye ? l10n.trackTableTime : l10n.trackDuration,
+        context.ismorphie ? l10n.trackTableTime : l10n.trackDuration,
     };
   }
 
@@ -1605,7 +1605,7 @@ class _TrackTableHeader extends StatelessWidget {
       color: theme.scaffoldBackgroundColor,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          border: context.isMornye
+          border: context.ismorphie
               ? Border(
                   bottom: BorderSide(
                     color: colorScheme.outlineVariant,
@@ -1900,7 +1900,7 @@ class _TrackTableRowViewState extends State<_TrackTableRowView> {
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye) return _build(context);
+    if (context.ismorphie) return _build(context);
     // The current row takes the playing track's cover scheme, as a phone
     // row and the player bar do; a selected row keeps the selection fill.
     return CurrentTrackArtworkTheme(
@@ -1920,7 +1920,7 @@ class _TrackTableRowViewState extends State<_TrackTableRowView> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final tokens = context.tokens;
-    final material = !context.isMornye;
+    final material = !context.ismorphie;
     final stage = widget.stage;
     if (stage != null) {
       final fill = !current
@@ -2073,7 +2073,7 @@ class _TrackTableRowViewState extends State<_TrackTableRowView> {
       TrackTableColumn.duration => plain(row.displayDuration, end: true),
     };
 
-    final selectedFill = context.isMornye
+    final selectedFill = context.ismorphie
         ? colorScheme.primary.withValues(alpha: 0.16)
         : colorScheme.secondaryContainer;
     final press = desktopRowInk(context, content: content);

@@ -3,29 +3,29 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/utils/text_direction.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/utils/text_direction.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart'
     show DesktopPushButtonScope;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/lyrics_editor_sheet.dart';
-import 'package:mornye/widgets/lyrics_options_activity.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
-import 'package:mornye/widgets/lyrics_text_scale.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialWideLayout;
-import 'package:mornye/widgets/transition_tap_guard.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/lyrics_editor_sheet.dart';
+import 'package:morphie/widgets/lyrics_options_activity.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
+import 'package:morphie/widgets/lyrics_text_scale.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialWideLayout;
+import 'package:morphie/widgets/transition_tap_guard.dart';
 
 /// Below this height the synced lines next to the centred one reach the
 /// options button, so they end above it.
@@ -227,14 +227,14 @@ class PlayerLyricsSection extends ConsumerWidget {
   }
 
   Widget _noLyrics(BuildContext context, {double? room}) =>
-      context.isMornye && isDesktopPlatform
+      context.ismorphie && isDesktopPlatform
       ? _desktopNoLyrics(context)
       : _phoneNoLyrics(context, icon: _noLyricsIconFits(context, room));
 
   /// Whether a Material phone's [room] holds the whole message with its
   /// icon; a short one leads with the words instead.
   bool _noLyricsIconFits(BuildContext context, double? room) {
-    if (room == null || context.isMornye) return true;
+    if (room == null || context.ismorphie) return true;
     final scaler = MediaQuery.textScalerOf(context);
     final line = Theme.of(context).textTheme.bodyMedium;
     final buttons = [
@@ -280,7 +280,7 @@ class PlayerLyricsSection extends ConsumerWidget {
             key: const ValueKey('lyrics-write'),
             text: true,
             // The accent is hard to read on the cover's colours.
-            style: context.isMornye
+            style: context.ismorphie
                 ? TextButton.styleFrom(foregroundColor: colorScheme.onSurface)
                 : null,
             onPressed: () => openLyricsEditor(context, metadata),
@@ -330,7 +330,7 @@ class PlayerLyricsSection extends ConsumerWidget {
             ),
             if (options != null)
               PositionedDirectional(
-                end: context.isMornye ? mornyeLyricsContentInset : 24,
+                end: context.ismorphie ? morphieLyricsContentInset : 24,
                 bottom: 8,
                 child: options!,
               ),
@@ -369,7 +369,7 @@ class PlayerLyricsSection extends ConsumerWidget {
       children: [
         plain,
         PositionedDirectional(
-          end: context.isMornye ? mornyeLyricsContentInset : 24,
+          end: context.ismorphie ? morphieLyricsContentInset : 24,
           bottom: 8,
           child: options!,
         ),

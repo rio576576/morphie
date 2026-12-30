@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/services/outside/notice.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/services/outside/notice.dart';
+import 'package:morphie/utils/logger.dart';
 
 /// Android draws the app's notices and widgets itself, also while no page of
 /// the app is open (OutsideNotices there).
 abstract final class OutsideBridge {
-  static const channel = MethodChannel('com.zarz.mornye/outside');
+  static const channel = MethodChannel('com.zarz.morphie/outside');
   static final _log = AppLogger('Outside');
 
   static bool get _draws =>

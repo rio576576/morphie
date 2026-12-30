@@ -2,35 +2,35 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart'
     show activeRemotePlaybackProvider;
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/services/local_network_access.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/cast_device_picker.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/link/link_devices_sheet.dart'
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/cast_output.dart';
+import 'package:morphie/services/local_network_access.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/cast_device_picker.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/widgets/link/link_devices_sheet.dart'
     show LinkDevicesPage, showLinkDevicesSheet;
-import 'package:mornye/widgets/output_waves_glyph.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/output_waves_glyph.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 
 enum _OutputChoice { system, cast, otherCast, disconnect, linkDevices }
 
 /// The glyph for this device's own outputs: the pointer under rings on iOS
-/// and in the Mornye style, the speaker group in Material on Android.
+/// and in the morphie style, the speaker group in Material on Android.
 Widget systemOutputGlyph(BuildContext context, {double? size, Color? color}) =>
-    defaultTargetPlatform == TargetPlatform.iOS || context.isMornye
+    defaultTargetPlatform == TargetPlatform.iOS || context.ismorphie
     ? OutputWavesGlyph(size: size, color: color)
     : AppIcon(Icons.speaker_group_outlined, size: size, color: color);
 
@@ -70,7 +70,7 @@ class AudioOutputButton extends StatefulWidget {
 }
 
 class _AudioOutputButtonState extends State<AudioOutputButton> {
-  static const _systemChannel = MethodChannel('com.zarz.mornye/audio_output');
+  static const _systemChannel = MethodChannel('com.zarz.morphie/audio_output');
   bool _opening = false;
 
   CastOutput get _output => widget.output ?? CastOutput.instance;

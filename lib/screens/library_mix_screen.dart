@@ -2,77 +2,77 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/collapsing_header_scroll_mixin.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/controllers/selection_mode_mixin.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/home_pin.dart';
-import 'package:mornye/models/library_artist_grouping.dart';
-import 'package:mornye/models/library_database_models.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/controllers/collapsing_header_scroll_mixin.dart';
+import 'package:morphie/controllers/local_track_batch_actions.dart';
+import 'package:morphie/controllers/selection_mode_mixin.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/home_pin.dart';
+import 'package:morphie/models/library_artist_grouping.dart';
+import 'package:morphie/models/library_database_models.dart'
     show LocalLibraryItem;
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/artist_picture_provider.dart';
-import 'package:mornye/providers/library_artist_songs_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/library_song_reads.dart';
-import 'package:mornye/screens/mornye_library_screen.dart'
-    show LibraryBrowseArtwork, MornyeLibraryPage, MornyeLibraryScreen;
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/batch_track_actions.dart';
-import 'package:mornye/services/library_mixes.dart';
-import 'package:mornye/services/local_track_redownload_service.dart';
-import 'package:mornye/services/playable_media.dart' show PlayableMedia;
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/album_quality.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/utils/library_artist_name.dart';
-import 'package:mornye/utils/string_utils.dart' show formatClock;
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/album_related_shelves.dart'
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/artist_picture_provider.dart';
+import 'package:morphie/providers/library_artist_songs_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_genres_provider.dart';
+import 'package:morphie/providers/library_song_reads.dart';
+import 'package:morphie/screens/morphie_library_screen.dart'
+    show LibraryBrowseArtwork, morphieLibraryPage, morphieLibraryScreen;
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/batch_track_actions.dart';
+import 'package:morphie/services/library_mixes.dart';
+import 'package:morphie/services/local_track_redownload_service.dart';
+import 'package:morphie/services/playable_media.dart' show PlayableMedia;
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/album_quality.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/utils/library_artist_name.dart';
+import 'package:morphie/utils/string_utils.dart' show formatClock;
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/album_related_shelves.dart'
     show openLibraryAlbum;
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/collection_hero/album_carousel.dart'
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/collection_hero/album_carousel.dart'
     show CarouselAlbum;
-import 'package:mornye/widgets/collection_hero/album_row.dart';
-import 'package:mornye/widgets/collection_hero/collection_collage.dart';
-import 'package:mornye/widgets/collection_hero/collection_hero.dart';
-import 'package:mornye/widgets/collection_hero/cover_collage.dart';
-import 'package:mornye/widgets/collection_hero/hero_artist_portrait.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/collection_hero/song_columns.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/desktop/artist_album_sections.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/desktop/library_track_menu.dart';
-import 'package:mornye/widgets/desktop/song_drag.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/home_pin_action.dart';
-import 'package:mornye/widgets/library_artist_picture.dart';
-import 'package:mornye/widgets/library_mix_cover.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/library_selection_playback_actions.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/row_player.dart' show RowPlayerHeroes;
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/collection_hero/album_row.dart';
+import 'package:morphie/widgets/collection_hero/collection_collage.dart';
+import 'package:morphie/widgets/collection_hero/collection_hero.dart';
+import 'package:morphie/widgets/collection_hero/cover_collage.dart';
+import 'package:morphie/widgets/collection_hero/hero_artist_portrait.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/collection_hero/song_columns.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/desktop/artist_album_sections.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/detail_header.dart';
+import 'package:morphie/widgets/desktop/library_track_menu.dart';
+import 'package:morphie/widgets/desktop/song_drag.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/home_pin_action.dart';
+import 'package:morphie/widgets/library_artist_picture.dart';
+import 'package:morphie/widgets/library_mix_cover.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/library_selection_playback_actions.dart';
+import 'package:morphie/widgets/library_track_selection_bar.dart';
+import 'package:morphie/widgets/morphie_artist_header.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/row_player.dart' show RowPlayerHeroes;
+import 'package:morphie/widgets/track_card.dart';
 
 /// A mix's name: what it gathers, such as "Hip-Hop Mix".
 String libraryMixTitle(AppLocalizations l10n, LibraryMix mix) =>
@@ -179,7 +179,7 @@ class LibraryMixScreen extends ConsumerStatefulWidget {
        allArtists = false,
        onOpenArtist = null;
 
-  /// Mornye desktop's All Artists beside the artist list: every artist's
+  /// morphie desktop's All Artists beside the artist list: every artist's
   /// albums in turn, each under the artist's name. [onOpenArtist] shows one
   /// artist's own page.
   const LibraryMixScreen.allArtists({
@@ -214,7 +214,7 @@ class LibraryMixScreen extends ConsumerStatefulWidget {
   final String? artist;
   final Widget? toolbar;
 
-  /// Mornye desktop beside the artist list: the artist's name over each
+  /// morphie desktop beside the artist list: the artist's name over each
   /// album's cover and songs, as a desktop music library app lays it out.
   final bool albumSections;
 
@@ -376,8 +376,8 @@ class _LibraryMixScreenState extends ConsumerState<LibraryMixScreen>
       grouping,
     );
     // The album layout keeps the page's own gray, as the album grid did.
-    if (context.isMornye && !widget.albumSections) {
-      return MornyeArtistSurface(
+    if (context.ismorphie && !widget.albumSections) {
+      return morphieArtistSurface(
         imageSource: _summary.cover,
         neutralActions: true,
         child: Builder(builder: _buildPage),
@@ -681,7 +681,7 @@ class _LibraryMixScreenState extends ConsumerState<LibraryMixScreen>
     ];
     return AlbumDetailHeader(
       title: title,
-      immersive: context.isMornye,
+      immersive: context.ismorphie,
       expandedHeight: calculateExpandedHeight(context),
       showTitleInAppBar: false,
       showTitleListenable: showTitleNotifier,
@@ -724,14 +724,14 @@ class _LibraryMixScreenState extends ConsumerState<LibraryMixScreen>
                 libraryMixSubtitle(l10n, mix),
                 style: isDesktopPlatform
                     ? desktopDetailSubtitleStyle(header)
-                    : !context.isMornye
+                    : !context.ismorphie
                     ? materialHeaderSubtitleStyle(header)
                     : TextStyle(
-                        color: context.isMornye
+                        color: context.ismorphie
                             ? colorScheme.primary
                             : HeaderPalette.of(header).onSurfaceVariant,
                         fontSize: context.tokens.headerSubtitleSize,
-                        fontWeight: context.isMornye
+                        fontWeight: context.ismorphie
                             ? FontWeight.w400
                             : FontWeight.w600,
                       ),
@@ -868,8 +868,8 @@ class _LibraryMixScreenState extends ConsumerState<LibraryMixScreen>
                 ? () => pushPage<void>(
                     context,
                     (_) => Scaffold(
-                      body: MornyeLibraryScreen(
-                        page: MornyeLibraryPage.albums,
+                      body: morphieLibraryScreen(
+                        page: morphieLibraryPage.albums,
                         artist: artist,
                         onOpenSection: (_) {},
                       ),

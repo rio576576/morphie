@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -9,9 +9,9 @@ import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
 class AppIconsTest {
-    private val brand = "com.zarz.mornye.MainActivity"
-    private val green = "com.zarz.mornye.AppIconGreen"
-    private val blue = "com.zarz.mornye.AppIconBlue"
+    private val brand = "com.zarz.morphie.MainActivity"
+    private val green = "com.zarz.morphie.AppIconGreen"
+    private val blue = "com.zarz.morphie.AppIconBlue"
 
     @Test
     fun ordinaryLaunchAndRepairWithoutAnIconSkipTheTaskQuery() {
@@ -113,14 +113,14 @@ class AppIconsTest {
             "only aliases may carry the launcher category",
             activities.none { it.categories().contains(LAUNCHER) },
         )
-        assertTrue(activities.any { it.name() == ".MornyeActivity" })
+        assertTrue(activities.any { it.name() == ".morphieActivity" })
         val aliases = manifest.getElementsByTagName("activity-alias").elements()
-            .associateBy { "com.zarz.mornye" + it.name() }
+            .associateBy { "com.zarz.morphie" + it.name() }
         assertEquals(AppIcons.aliases.values.toSet(), aliases.keys)
         for ((id, alias) in AppIcons.aliases) {
             val element = aliases.getValue(alias)
             val isBrand = id == AppIcons.BRAND
-            assertEquals(".MornyeActivity", element.getAttribute("android:targetActivity"))
+            assertEquals(".morphieActivity", element.getAttribute("android:targetActivity"))
             assertTrue(element.categories().contains(LAUNCHER))
             assertEquals(isBrand, element.categories().contains(LEANBACK))
             assertEquals(isBrand, element.getAttribute("android:enabled") != "false")

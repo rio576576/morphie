@@ -6,24 +6,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_checkbox.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/library_view_toggle.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_checkbox.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/library_view_toggle.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -231,7 +231,7 @@ void main() {
     });
 
     testWidgets('a tablet and a computer chip take the phone pill and give; '
-        'Mornye and TV keep their old tree', (tester) async {
+        'morphie and TV keep their old tree', (tester) async {
       addTearDown(() {
         debugDesktopPlatformOverride = null;
         debugAndroidTvOverride = null;
@@ -239,7 +239,7 @@ void main() {
       for (final (name, size, theme, desktop, tv) in [
         ('tablet', _tablet, AppTheme.dark(), false, false),
         ('computer', const Size(1280, 800), AppTheme.dark(), true, false),
-        ('Mornye', _phone, MornyeTheme.build(Brightness.dark), false, false),
+        ('morphie', _phone, morphieTheme.build(Brightness.dark), false, false),
         ('TV', const Size(1280, 720), AppTheme.dark(), false, true),
       ]) {
         debugDesktopPlatformOverride = desktop;
@@ -511,7 +511,7 @@ void main() {
         await tester.pumpAndSettle();
       });
 
-      testWidgets('between lines of a wrap, and in Mornye, the chips '
+      testWidgets('between lines of a wrap, and in morphie, the chips '
           'cross-fade in place', (tester) async {
         _view(tester, _phone);
         // Narrow enough that each chip takes a line of its own.
@@ -531,10 +531,10 @@ void main() {
         expect(fillsOf(tester, 2), contains(chosen));
         expect(fillsOf(tester, 0), isNot(contains(chosen)));
         await tester.pumpWidget(const SizedBox());
-        // Mornye keeps its own chips; the group stays out of them.
+        // morphie keeps its own chips; the group stays out of them.
         pick = await pumpGroup(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
         );
         expect(find.byType(M3EChip), findsNothing);
         expect(find.byType(ExpressivePressable), findsNothing);
@@ -852,11 +852,11 @@ void main() {
       expect(find.byType(AppLoadingIndicator), findsNothing);
     });
 
-    testWidgets('a tablet row box gives too; a Mornye row keeps its old '
+    testWidgets('a tablet row box gives too; a morphie row keeps its old '
         'tree', (tester) async {
       for (final (name, size, theme) in [
         ('tablet', _tablet, AppTheme.dark()),
-        ('Mornye', _phone, MornyeTheme.build(Brightness.dark)),
+        ('morphie', _phone, morphieTheme.build(Brightness.dark)),
       ]) {
         _view(tester, size);
         await tester.pumpWidget(_host(rows(), theme: theme));
@@ -1258,9 +1258,9 @@ void main() {
   });
 
   group('SettingsChoiceChip', () {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('choices side by side share one height, and a wrapped '
-          'label keeps its icon (Mornye: $mornye)', (tester) async {
+          'label keeps its icon (morphie: $morphie)', (tester) async {
         _view(tester, _phone);
         await tester.pumpWidget(
           _host(
@@ -1285,7 +1285,7 @@ void main() {
                 ),
               ),
             ),
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+            theme: morphie ? morphieTheme.build(Brightness.dark) : null,
           ),
         );
         await tester.pumpAndSettle();
@@ -1359,7 +1359,7 @@ void main() {
       expect(_drawnScale(tester, face), 1);
     });
 
-    testWidgets('a tablet and a computer choice ease and give too; Mornye '
+    testWidgets('a tablet and a computer choice ease and give too; morphie '
         'and TV change at once, as before', (tester) async {
       addTearDown(() {
         debugDesktopPlatformOverride = null;
@@ -1368,7 +1368,7 @@ void main() {
       for (final (name, size, theme, desktop, tv) in [
         ('tablet', _tablet, AppTheme.dark(), false, false),
         ('computer', const Size(1280, 800), AppTheme.dark(), true, false),
-        ('Mornye', _phone, MornyeTheme.build(Brightness.dark), false, false),
+        ('morphie', _phone, morphieTheme.build(Brightness.dark), false, false),
         ('TV', const Size(1280, 720), AppTheme.dark(), false, true),
       ]) {
         debugDesktopPlatformOverride = desktop;
@@ -1448,12 +1448,12 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('a tablet row gives too; a Mornye row keeps its old tree', (
+    testWidgets('a tablet row gives too; a morphie row keeps its old tree', (
       tester,
     ) async {
       for (final (name, size, theme) in [
         ('tablet', _tablet, AppTheme.dark()),
-        ('Mornye', _phone, MornyeTheme.build(Brightness.dark)),
+        ('morphie', _phone, morphieTheme.build(Brightness.dark)),
       ]) {
         _view(tester, size);
         await tester.pumpWidget(_host(card(onTap: () {}), theme: theme));
@@ -1501,7 +1501,7 @@ void main() {
       }
     });
 
-    testWidgets('a tablet and a computer button swap too; Mornye and TV '
+    testWidgets('a tablet and a computer button swap too; morphie and TV '
         'keep their old tree', (tester) async {
       addTearDown(() {
         debugDesktopPlatformOverride = null;
@@ -1510,7 +1510,7 @@ void main() {
       for (final (name, size, theme, desktop, tv) in [
         ('tablet', _tablet, AppTheme.dark(), false, false),
         ('computer', const Size(1280, 800), AppTheme.dark(), true, false),
-        ('Mornye', _phone, MornyeTheme.build(Brightness.dark), false, false),
+        ('morphie', _phone, morphieTheme.build(Brightness.dark), false, false),
         ('TV', const Size(1280, 720), AppTheme.dark(), false, true),
       ]) {
         debugDesktopPlatformOverride = desktop;
@@ -1529,7 +1529,7 @@ void main() {
     });
 
     testWidgets('a dense phone button gives under the finger like the bar, '
-        'a disabled one stays, and Mornye keeps the plain button', (
+        'a disabled one stays, and morphie keeps the plain button', (
       tester,
     ) async {
       _view(tester, _phone);
@@ -1562,7 +1562,7 @@ void main() {
       await tester.pumpWidget(
         _host(
           dense(onPressed: () {}),
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
         ),
       );
       expect(
@@ -1904,12 +1904,12 @@ void main() {
       expect(height(tester), closeTo(short + 300, 0.5));
     });
 
-    testWidgets('a Mornye sheet eases as well; on TV it changes at once', (
+    testWidgets('a morphie sheet eases as well; on TV it changes at once', (
       tester,
     ) async {
       addTearDown(() => debugAndroidTvOverride = null);
       for (final (name, size, theme, tv) in [
-        ('Mornye', _phone, MornyeTheme.build(Brightness.dark), false),
+        ('morphie', _phone, morphieTheme.build(Brightness.dark), false),
         ('TV', const Size(1280, 720), AppTheme.dark(), true),
       ]) {
         debugAndroidTvOverride = tv;

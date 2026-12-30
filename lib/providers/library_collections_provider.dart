@@ -3,22 +3,22 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show compute, mapEquals, mergeSort;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/artwork_repair.dart';
-import 'package:mornye/providers/music_player_provider.dart'
+import 'package:morphie/models/library_collections.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/artwork_repair.dart';
+import 'package:morphie/providers/music_player_provider.dart'
     show musicPlayerRuntimeProvider;
-import 'package:mornye/services/autoplay_personalization.dart'
+import 'package:morphie/services/autoplay_personalization.dart'
     show AutoplayFeedbackKind, AutoplayLearningTrack;
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_collections_hydration.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/playlist_sources.dart';
-import 'package:mornye/services/collection_track_batch.dart';
-import 'package:mornye/services/playlist_cover_store.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/library_collections_database.dart';
+import 'package:morphie/services/library_collections_hydration.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/playlist_sources.dart';
+import 'package:morphie/services/collection_track_batch.dart';
+import 'package:morphie/services/playlist_cover_store.dart';
+import 'package:morphie/utils/logger.dart';
 
-export 'package:mornye/models/library_collections.dart';
+export 'package:morphie/models/library_collections.dart';
 
 final _log = AppLogger('LibraryCollections');
 
@@ -1219,7 +1219,7 @@ class LibraryCollectionsNotifier extends Notifier<LibraryCollectionsState> {
         );
       });
 
-  /// Reloads every collection after another writer (Mornye Link sync)
+  /// Reloads every collection after another writer (morphie Link sync)
   /// changed the database. Queued behind pending mutations.
   Future<void> reloadFromDatabase() => _mutate(() async {
     await _load();

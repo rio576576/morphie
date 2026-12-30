@@ -6,27 +6,27 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/track_provider.dart' show ArtistAlbum;
-import 'package:mornye/routes/material_card_route.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/extension_collection_screens.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/playlist_screen.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/widgets/album_track_tile.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/settled_blur.dart';
-import 'package:mornye/widgets/song_details/song_sound.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/track_provider.dart' show ArtistAlbum;
+import 'package:morphie/routes/material_card_route.dart';
+import 'package:morphie/screens/album_screen.dart';
+import 'package:morphie/screens/artist_screen.dart';
+import 'package:morphie/screens/downloaded_album_screen.dart';
+import 'package:morphie/screens/extension_collection_screens.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/screens/playlist_screen.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/widgets/album_track_tile.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/settled_blur.dart';
+import 'package:morphie/widgets/song_details/song_sound.dart';
 
 LocalLibraryItem _track(int number) => LocalLibraryItem(
   id: 'track-$number',
@@ -52,7 +52,7 @@ void main() {
       ProviderScope(
         child: MaterialApp(
           navigatorKey: navigator,
-          theme: theme ?? MornyeTheme.build(Brightness.light),
+          theme: theme ?? morphieTheme.build(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: Text('Library')),
@@ -84,7 +84,7 @@ void main() {
         var statCalls = 0;
         var followUpCalls = 0;
         final delayedStat = Completer<String>();
-        const channel = MethodChannel('com.zarz.mornye/backend');
+        const channel = MethodChannel('com.zarz.morphie/backend');
         final messenger =
             TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
         messenger.setMockMethodCallHandler(channel, (call) async {
@@ -126,7 +126,7 @@ void main() {
       tester,
       theme: ThemeData.dark(useMaterial3: true),
     );
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
@@ -195,7 +195,7 @@ void main() {
     testWidgets('$loaded ignores metadata while sliding back', (tester) async {
       final navigator = await mount(tester);
       final metadata = Completer<String>();
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
         channel,
@@ -233,7 +233,7 @@ void main() {
     });
   }
 
-  testWidgets('a sliding Mornye artist page defers offscreen album covers', (
+  testWidgets('a sliding morphie artist page defers offscreen album covers', (
     tester,
   ) async {
     final navigator = await mount(tester);
@@ -284,11 +284,11 @@ void main() {
   Future<void> checkAlbumCache(
     WidgetTester tester, {
     required bool slide,
-    bool mornye = false,
+    bool morphie = false,
   }) async {
     final navigator = await mount(
       tester,
-      theme: mornye
+      theme: morphie
           ? null
           : AppTheme.dark().copyWith(platform: TargetPlatform.android),
     );
@@ -331,11 +331,11 @@ void main() {
     'a growing album builds visible songs before offscreen songs',
     (tester) => checkAlbumCache(tester, slide: false),
   );
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
       'a sliding album builds visible songs before offscreen songs '
-      '(Mornye: $mornye)',
-      (tester) => checkAlbumCache(tester, slide: true, mornye: mornye),
+      '(morphie: $morphie)',
+      (tester) => checkAlbumCache(tester, slide: true, morphie: morphie),
     );
   }
 

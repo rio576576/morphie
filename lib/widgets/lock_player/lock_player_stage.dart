@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/models/lock_player_state.dart';
-import 'package:mornye/widgets/lock_player/lock_player_view.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/models/lock_player_state.dart';
+import 'package:morphie/widgets/lock_player/lock_player_view.dart';
 import 'package:video_player/video_player.dart';
 
 /// The words of the page in the language [l10n] speaks.

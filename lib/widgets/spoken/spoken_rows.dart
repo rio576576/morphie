@@ -4,18 +4,18 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart'
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart'
     show collectionListMargin;
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/row_player.dart';
-import 'package:mornye/widgets/settings_group.dart' show settingsGroupColor;
-import 'package:mornye/widgets/track_card.dart' show CurrentTrackArtworkTheme;
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/row_player.dart';
+import 'package:morphie/widgets/settings_group.dart' show settingsGroupColor;
+import 'package:morphie/widgets/track_card.dart' show CurrentTrackArtworkTheme;
 
 /// The rows of a book or a show. A finger gets a card for each, joined at
 /// their inner corners; a computer has them on one box, with a highlight that

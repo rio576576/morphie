@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::lyrics::http;
-use mornye_core::lyrics::payloads;
+use morphie_core::lyrics::payloads;
 
 impl BuiltinLyricsClient {
     pub fn lyrics_plus(

@@ -4,29 +4,29 @@ import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/music_player_provider.dart'
+import 'package:morphie/providers/music_player_provider.dart'
     show queueAddedByHand;
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/animation_utils.dart'
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/animation_utils.dart'
     show AnimatedSelectionCheckbox, SelectionCheckSwap;
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/motion/arriving_row.dart';
-import 'package:mornye/widgets/motion/fold_away.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/motion/leaving_rows.dart';
-import 'package:mornye/widgets/motion/queue_added_nudge.dart';
-import 'package:mornye/widgets/motion/rolling_count_text.dart';
-import 'package:mornye/widgets/motion/selected_row_morph.dart';
-import 'package:mornye/widgets/motion/turn_on_change.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/motion/arriving_row.dart';
+import 'package:morphie/widgets/motion/fold_away.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/motion/leaving_rows.dart';
+import 'package:morphie/widgets/motion/queue_added_nudge.dart';
+import 'package:morphie/widgets/motion/rolling_count_text.dart';
+import 'package:morphie/widgets/motion/selected_row_morph.dart';
+import 'package:morphie/widgets/motion/turn_on_change.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
 
 import 'support/painted_objects.dart';
 
-enum _Look { phone, reducedMotion, mornye, tablet, tv }
+enum _Look { phone, reducedMotion, morphie, tablet, tv }
 
 class _RowKey {
   static int hashes = 0;
@@ -67,8 +67,8 @@ Future<ValueNotifier<bool>> _pump(
   await tester.pumpWidget(
     MaterialApp(
       builder: (_, child) => MaterialMotionScope(tier: tier, child: child!),
-      theme: look == _Look.mornye
-          ? MornyeTheme.build(Brightness.dark)
+      theme: look == _Look.morphie
+          ? morphieTheme.build(Brightness.dark)
           : AppTheme.dark(),
       home: Builder(
         builder: (context) => MediaQuery(
@@ -321,7 +321,7 @@ void main() {
       expect(tester.binding.transientCallbackCount, 0);
     });
 
-    for (final look in [_Look.reducedMotion, _Look.mornye, _Look.tv]) {
+    for (final look in [_Look.reducedMotion, _Look.morphie, _Look.tv]) {
       testWidgets('${look.name} swaps at once', (tester) async {
         final flag = await _pump(tester, _playGlyph, look: look);
         flag.value = true;
@@ -484,7 +484,7 @@ void main() {
       expect(find.text('9 selected'), findsOneWidget);
     });
 
-    for (final look in [_Look.reducedMotion, _Look.mornye, _Look.tv]) {
+    for (final look in [_Look.reducedMotion, _Look.morphie, _Look.tv]) {
       testWidgets('${look.name} changes the count in place', (tester) async {
         final flag = await _pump(tester, count, look: look);
         flag.value = true;
@@ -646,7 +646,7 @@ void main() {
       expect(tester.binding.transientCallbackCount, 0);
     });
 
-    for (final look in [_Look.reducedMotion, _Look.mornye, _Look.tv]) {
+    for (final look in [_Look.reducedMotion, _Look.morphie, _Look.tv]) {
       testWidgets('${look.name} does not turn', (tester) async {
         final flag = await _pump(tester, mode, look: look);
         flag.value = true;
@@ -700,7 +700,7 @@ void main() {
       expect(room(tester), 64);
     });
 
-    for (final look in [_Look.reducedMotion, _Look.mornye, _Look.tv]) {
+    for (final look in [_Look.reducedMotion, _Look.morphie, _Look.tv]) {
       testWidgets('${look.name} shows the row at once', (tester) async {
         final flag = await _pump(tester, list, look: look);
         flag.value = true;
@@ -930,7 +930,7 @@ void main() {
       expect(tester.binding.transientCallbackCount, 0);
     });
 
-    for (final look in [_Look.reducedMotion, _Look.mornye, _Look.tv]) {
+    for (final look in [_Look.reducedMotion, _Look.morphie, _Look.tv]) {
       testWidgets('${look.name} drops the row at once', (tester) async {
         final flag = await _pump(tester, list, look: look);
         flag.value = true;
@@ -1070,7 +1070,7 @@ void main() {
       expect(width(), 24);
     });
 
-    for (final look in [_Look.reducedMotion, _Look.mornye, _Look.tv]) {
+    for (final look in [_Look.reducedMotion, _Look.morphie, _Look.tv]) {
       testWidgets('${look.name} shows the check at once', (tester) async {
         final flag = await _pump(tester, cell, look: look);
         flag.value = true;
@@ -1176,7 +1176,7 @@ void main() {
       expect(taps, 1);
     });
 
-    for (final look in [_Look.reducedMotion, _Look.mornye, _Look.tv]) {
+    for (final look in [_Look.reducedMotion, _Look.morphie, _Look.tv]) {
       testWidgets('${look.name} closes it at once', (tester) async {
         final flag = await _pump(tester, column, look: look);
         final shown = rowTop(tester);
@@ -1266,7 +1266,7 @@ void main() {
       expect(tester.getRect(find.byKey(const ValueKey('cover'))), rest);
     });
 
-    for (final look in [_Look.reducedMotion, _Look.mornye, _Look.tv]) {
+    for (final look in [_Look.reducedMotion, _Look.morphie, _Look.tv]) {
       testWidgets('${look.name} keeps the cover still', (tester) async {
         await _pump(tester, cover, look: look);
         queueAddedByHand.value++;
@@ -1301,7 +1301,7 @@ void main() {
       await _settle(tester);
     });
 
-    for (final look in [_Look.reducedMotion, _Look.mornye, _Look.tv]) {
+    for (final look in [_Look.reducedMotion, _Look.morphie, _Look.tv]) {
       testWidgets('${look.name} holds the bars where they are', (tester) async {
         final flag = await _pump(tester, bars, look: look, from: true);
         flag.value = false;
@@ -1358,7 +1358,7 @@ void main() {
       });
     }
 
-    for (final look in [_Look.phone, _Look.mornye, _Look.reducedMotion]) {
+    for (final look in [_Look.phone, _Look.morphie, _Look.reducedMotion]) {
       final fades = look == _Look.phone;
       testWidgets(
         '${look.name} ${fades ? 'fades' : 'swaps'} a new placeholder',

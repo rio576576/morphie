@@ -3,33 +3,33 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoColors, CupertinoDynamicColor, CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart'
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart'
     show desktopInfoNoteStyle;
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton, DesktopHairline, DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/expressive_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/song_leftovers_provider.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/batch_work.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/utils/duplicate_cleanup_policy.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/song_leftovers_provider.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/batch_work.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/utils/duplicate_cleanup_policy.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 
 final duplicateReviewGroupsLoaderProvider =
     Provider<Future<List<IsrcDuplicateGroup>> Function()>(
@@ -349,7 +349,7 @@ class _DuplicateReviewSheetState extends ConsumerState<DuplicateReviewSheet> {
     return FutureBuilder<List<IsrcDuplicateGroup>>(
       future: _groupsFuture,
       builder: (context, snapshot) {
-        if (context.isMornye && isDesktopPlatform) {
+        if (context.ismorphie && isDesktopPlatform) {
           return _desktop(context, snapshot);
         }
         if (snapshot.connectionState != ConnectionState.done &&

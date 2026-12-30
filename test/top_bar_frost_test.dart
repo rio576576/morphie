@@ -4,16 +4,16 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/top_bar_frost.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
 
 Widget _app(
   Widget header, {
@@ -281,7 +281,7 @@ void main() {
     expect(tone!.backgroundColor?.resolve({}), scheme.surfaceContainerHighest);
     expect(tone.foregroundColor?.resolve({}), scheme.onSurface);
 
-    // Mornye keeps its plain glyphs.
+    // morphie keeps its plain glyphs.
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(
       _app(
@@ -295,7 +295,7 @@ void main() {
             ),
           ],
         ),
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
       ),
     );
     expect(find.byType(AppIconButtonTone), findsNothing);
@@ -358,10 +358,10 @@ void main() {
       expect(_frost(tester).progress, 1);
     });
 
-    testWidgets('Mornye and TV keep their $name bar', (tester) async {
+    testWidgets('morphie and TV keep their $name bar', (tester) async {
       _phone(tester);
       await tester.pumpWidget(
-        _app(header, theme: MornyeTheme.build(Brightness.dark)),
+        _app(header, theme: morphieTheme.build(Brightness.dark)),
       );
       expect(find.byType(TopBarFrost), findsNothing);
 

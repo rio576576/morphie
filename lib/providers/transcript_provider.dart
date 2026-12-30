@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/services/local_transcription.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/lyrics_translation_languages.dart';
-import 'package:mornye/services/spoken_transcript.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/services/local_transcription.dart';
+import 'package:morphie/services/lyrics_ai_client.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/services/lyrics_translation_languages.dart';
+import 'package:morphie/services/spoken_transcript.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 
 typedef TranscriptItem = ({String id, String source, bool episode});
 final transcriptStoreProvider = Provider((ref) => TranscriptStore());

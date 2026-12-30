@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/home_layout_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/settings_previews_appearance.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/home_layout_page.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/settings_previews_appearance.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -18,7 +18,7 @@ import 'support/fixed_settings.dart';
 Future<void> _open(
   WidgetTester tester, {
   AppSettings settings = const AppSettings(),
-  bool mornye = false,
+  bool morphie = false,
   Size size = const Size(400, 1600),
 }) async {
   SharedPreferences.setMockInitialValues({});
@@ -32,7 +32,7 @@ Future<void> _open(
         playerUiEnabledProvider.overrideWithValue(true),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const HomeLayoutPage(),
@@ -92,10 +92,10 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye and tablets keep the page without the drawing', (
+  testWidgets('morphie and tablets keep the page without the drawing', (
     tester,
   ) async {
-    await _open(tester, mornye: true);
+    await _open(tester, morphie: true);
     expect(find.byType(HomePreview, skipOffstage: false), findsNothing);
     await tester.pumpWidget(const SizedBox());
     await _open(tester, size: const Size(800, 1200));

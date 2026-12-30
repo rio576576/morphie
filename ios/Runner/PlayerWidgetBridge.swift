@@ -9,7 +9,7 @@ final class PlayerWidgetBridge {
     private var channel: FlutterMethodChannel?
     private var ready = false
     private let requests = FlutterRequests()
-    private let writer = DispatchQueue(label: "com.zarz.mornye.player-widget", qos: .utility)
+    private let writer = DispatchQueue(label: "com.zarz.morphie.player-widget", qos: .utility)
     private var installedWidgetCount: Int?
     private var foregroundObserver: NSObjectProtocol?
     nonisolated(unsafe) private static var cachedState: PlayerWidgetState?
@@ -18,7 +18,7 @@ final class PlayerWidgetBridge {
     nonisolated(unsafe) private static var nextCovers: [String] = []
 
     func attach(_ messenger: FlutterBinaryMessenger) {
-        let channel = FlutterMethodChannel(name: "com.zarz.mornye/player_widget", binaryMessenger: messenger)
+        let channel = FlutterMethodChannel(name: "com.zarz.morphie/player_widget", binaryMessenger: messenger)
         self.channel = channel
         if foregroundObserver == nil {
             foregroundObserver = NotificationCenter.default.addObserver(

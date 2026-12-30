@@ -3,29 +3,29 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/smart_playlist_provider.dart';
-import 'package:mornye/screens/smart_playlist_editor_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/playlist_sources.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/playlist_pocket/new_playlist_sheet.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/smart_playlist_provider.dart';
+import 'package:morphie/screens/smart_playlist_editor_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/playlist_sources.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_folders.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/widgets/playlist_pocket/new_playlist_sheet.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 
 final _log = AppLogger('CreatePlaylist');
 
@@ -97,7 +97,7 @@ Future<void> showCreatePlaylistSheet(
     context: context,
     title: l10n.collectionCreatePlaylist,
     builder: (sheetContext, controller) {
-      if (sheetContext.isMornye && isDesktopPlatform) {
+      if (sheetContext.ismorphie && isDesktopPlatform) {
         return _DesktopSourceList(controller: controller, sources: sources);
       }
       return SingleChildScrollView(
@@ -272,7 +272,7 @@ Future<void> importPlaylistFile(BuildContext context, WidgetRef ref) async {
   );
 }
 
-/// The ways to start a playlist for Mornye on a computer: plain rows with
+/// The ways to start a playlist for morphie on a computer: plain rows with
 /// hairlines under the sheet's title, then Cancel at the bottom end.
 class _DesktopSourceList extends StatelessWidget {
   const _DesktopSourceList({required this.controller, required this.sources});
@@ -297,7 +297,7 @@ class _DesktopSourceList extends StatelessWidget {
         children: [
           for (final (i, (source, icon, title, subtitle)) in sources.indexed)
             DesktopPlainRow(
-              icon: mornyeIconFor(icon),
+              icon: morphieIconFor(icon),
               title: title,
               subtitle: subtitle,
               trailing: chevron,
@@ -385,7 +385,7 @@ class _FolderListState extends State<_FolderList> {
         final folders = snapshot.hasError
             ? const <LibraryFolder>[]
             : snapshot.data;
-        if (context.isMornye && isDesktopPlatform) {
+        if (context.ismorphie && isDesktopPlatform) {
           return _buildDesktop(context, folders);
         }
         if (folders == null) {
@@ -494,7 +494,7 @@ class _FolderListState extends State<_FolderList> {
     );
   }
 
-  /// Mornye on a computer: Browse and the Library's folders as plain rows,
+  /// morphie on a computer: Browse and the Library's folders as plain rows,
   /// a small spinner while they load and a gray line when there are none.
   Widget _buildDesktop(BuildContext context, List<LibraryFolder>? folders) {
     final l10n = context.l10n;

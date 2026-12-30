@@ -2,9 +2,9 @@ import 'package:flutter/rendering.dart'
     show RenderCustomPaint, debugOnProfilePaint;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
 
 void main() {
   testWidgets('the loading morph paints without rebuilding its widgets', (

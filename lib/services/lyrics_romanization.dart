@@ -13,13 +13,13 @@ import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/services.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/lyrics_translation_languages.dart';
-import 'package:mornye/services/romanization/pinyin.dart';
-import 'package:mornye/services/romanization/text_romanizer.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/services/lyrics_translation_languages.dart';
+import 'package:morphie/services/romanization/pinyin.dart';
+import 'package:morphie/services/romanization/text_romanizer.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 
 final _log = AppLogger('LyricsRomanization');
 

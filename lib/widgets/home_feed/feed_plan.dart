@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:mornye/providers/explore_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
 
 /// The form a section takes on the page of a home extension.
 enum FeedForm {

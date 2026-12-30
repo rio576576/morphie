@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/desktop/desktop_wheel_smoother.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/desktop/desktop_wheel_smoother.dart';
 
 /// Scrolls the volume over a speaker or volume slider.
 class DesktopVolumeScroll extends ConsumerWidget {

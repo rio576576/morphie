@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:mornye/services/playback_deck.dart' show playbackSleepGain;
+import 'package:morphie/services/playback_deck.dart' show playbackSleepGain;
 
 /// Moves [playbackSleepGain] for the sleep timer: down over the last minute
 /// before it stops playback, and back up when the timer is moved or turned

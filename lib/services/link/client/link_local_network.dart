@@ -2,14 +2,14 @@ import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/services/connectivity_monitor.dart';
-import 'package:mornye/services/link/client/link_client_session.dart';
+import 'package:morphie/services/connectivity_monitor.dart';
+import 'package:morphie/services/link/client/link_client_session.dart';
 
 /// Android 16 and later report the networks shared by this phone separately
 /// from its internet connection. Older releases close the stream immediately.
 Stream<bool> linkTetheringChanges() => Platform.isAndroid
     ? const EventChannel(
-        'com.zarz.mornye/link_tethering',
+        'com.zarz.morphie/link_tethering',
       ).receiveBroadcastStream().cast<bool>()
     : const Stream.empty();
 

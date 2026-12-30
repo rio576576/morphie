@@ -2,11 +2,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/pump_frames.dart';
@@ -18,7 +18,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.binding.setSurfaceSize(const Size(411, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (call) async {
@@ -37,7 +37,7 @@ void main() {
       ProviderScope(
         child: MaterialApp(
           locale: const Locale('id'),
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const ExtensionPlaylistScreen(

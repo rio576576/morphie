@@ -76,7 +76,7 @@ public class AudioplayersDarwinPlugin: NSObject, FlutterPlugin {
       globalEventChannel: globalEvents)
     registrar.addMethodCallDelegate(instance, channel: methods)
     #if os(macOS)
-      registrar.register(instance.routePickers, withId: "com.zarz.mornye/airplay")
+      registrar.register(instance.routePickers, withId: "com.zarz.morphie/airplay")
     #endif
   }
 

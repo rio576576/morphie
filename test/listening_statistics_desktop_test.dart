@@ -1,19 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_rewind/rewind_card.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/screens/listening_statistics_screen.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart' show SkeletonBox;
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/listening_rewind/rewind_card.dart';
+import 'package:morphie/screens/listening_rewind_screen.dart';
+import 'package:morphie/screens/listening_statistics_screen.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart' show SkeletonBox;
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -58,7 +58,7 @@ Future<void> _pump(
         }),
       ],
       child: MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const ListeningStatisticsScreen(),
@@ -69,7 +69,7 @@ Future<void> _pump(
 }
 
 void main() {
-  testWidgets('Mornye on a computer lists ranked rows without cards', (
+  testWidgets('morphie on a computer lists ranked rows without cards', (
     tester,
   ) async {
     await _pump(tester, desktop: true);
@@ -132,7 +132,7 @@ void main() {
     });
   }
 
-  testWidgets('Mornye on a computer toggles recording with a checkbox', (
+  testWidgets('morphie on a computer toggles recording with a checkbox', (
     tester,
   ) async {
     await _pump(tester, desktop: true);
@@ -145,7 +145,7 @@ void main() {
     expect(container.read(settingsProvider).listeningStatisticsEnabled, false);
   });
 
-  testWidgets('Mornye on a computer switches to a year and back a year', (
+  testWidgets('morphie on a computer switches to a year and back a year', (
     tester,
   ) async {
     final year = DateTime.now().year;
@@ -165,7 +165,7 @@ void main() {
     expect(find.bySemanticsLabel('Previous year'), findsNothing);
   });
 
-  testWidgets('Mornye on a computer says so when nothing was played', (
+  testWidgets('morphie on a computer says so when nothing was played', (
     tester,
   ) async {
     await _pump(tester, desktop: true, summary: const ListeningSummary());
@@ -204,7 +204,7 @@ void main() {
     });
   }
 
-  testWidgets('Mornye off a computer keeps the list tiles', (tester) async {
+  testWidgets('morphie off a computer keeps the list tiles', (tester) async {
     await _pump(tester, desktop: false);
     expect(find.byType(AppContentCard), findsOneWidget);
     expect(find.byType(SettingsSwitchItem), findsOneWidget);

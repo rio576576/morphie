@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/sync/link_history_sync_schema.dart';
-import 'package:mornye/services/link/sync/link_sync_protocol.dart';
-import 'package:mornye/services/link/sync/link_sync_store.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/link/sync/link_history_sync_schema.dart';
+import 'package:morphie/services/link/sync/link_sync_protocol.dart';
+import 'package:morphie/services/link/sync/link_sync_store.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
 
 typedef _EventIdentity = (String origin, String day, String trackKey);
 
-/// Reads and writes listening totals for Mornye Link history sync.
+/// Reads and writes listening totals for morphie Link history sync.
 class LinkHistorySyncStore extends LinkSyncStore<LinkHistoryEvent> {
   LinkHistorySyncStore(super.open)
     : super(

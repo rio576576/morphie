@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/painting.dart' show EdgeInsets;
-import 'package:mornye/models/lock_player_look.dart';
+import 'package:morphie/models/lock_player_look.dart';
 
 double _mix(double a, double b, double t) => a + (b - a) * t;
 

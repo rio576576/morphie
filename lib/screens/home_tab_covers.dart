@@ -780,7 +780,7 @@ class _HomeCoverItemState extends ConsumerState<_HomeCoverItem> {
     final hasMenu = cover.onMenu != null;
     return DesktopContextMenuRegion(
       onContextMenu: hasMenu ? _openMenu : null,
-      child: MornyeZoomSource(
+      child: morphieZoomSource(
         radius: radius,
         child: MouseRegion(
           onEnter: (_) => setState(() => _hovered = true),
@@ -2299,7 +2299,7 @@ _HomeCover _homeSpokenItemCover(
           : book!.coverPath,
       icon: radioTabPageIcon(
         episode != null ? RadioTabPage.podcasts : RadioTabPage.audiobooks,
-        mornye: false,
+        morphie: false,
       ),
       size: size,
     ),
@@ -2321,7 +2321,7 @@ _HomeCover _homeEpisodeCover(WidgetRef ref, PodcastEpisodeView view) {
     label: '${view.episode.title}, ${view.show.title}',
     art: (context, size) => _HomeSpokenCover(
       art: view.episode.imageUrl ?? view.show.imageUrl,
-      icon: radioTabPageIcon(RadioTabPage.podcasts, mornye: false),
+      icon: radioTabPageIcon(RadioTabPage.podcasts, morphie: false),
       size: size,
     ),
     onTap: play,
@@ -2351,7 +2351,7 @@ _HomeCover _homeStationCover(
     label: '${station.name}, $live',
     art: (context, size) => _HomeSpokenCover(
       art: station.artUrl,
-      icon: radioTabPageIcon(RadioTabPage.stations, mornye: false),
+      icon: radioTabPageIcon(RadioTabPage.stations, morphie: false),
       size: size,
     ),
     onTap: play,

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/music_player_provider.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/music_player_provider.dart';
 
 /// Where the current song stands in a page's own track list, or -1. It keeps
 /// the previous song while the next one is looked up, so what follows it

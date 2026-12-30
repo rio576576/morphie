@@ -3,22 +3,22 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/collection_track_sort_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_reorder_sliver.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
-import 'package:mornye/widgets/in_library_badge.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/collection_track_sort_provider.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/library_tracks_folder_screen.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/collection_reorder_sliver.dart';
+import 'package:morphie/widgets/desktop/track_list_table.dart';
+import 'package:morphie/widgets/in_library_badge.dart';
+import 'package:morphie/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -126,7 +126,7 @@ class _Host extends LinkDesktopHost {
 Future<void> _open(
   WidgetTester tester, {
   bool desktop = false,
-  bool mornye = false,
+  bool morphie = false,
   LibraryTracksFolderMode mode = LibraryTracksFolderMode.playlist,
   Provider<bool>? downloaded,
 }) async {
@@ -158,7 +158,7 @@ Future<void> _open(
         ),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: LibraryTracksFolderScreen(
@@ -305,14 +305,14 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'a song taken out of Loved ${mornye ? 'goes at once' : 'closes '
-                'up, the songs after it sliding up'} (Mornye: $mornye)',
+      'a song taken out of Loved ${morphie ? 'goes at once' : 'closes '
+                'up, the songs after it sliding up'} (morphie: $morphie)',
       (tester) async {
         await _open(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           mode: LibraryTracksFolderMode.loved,
         );
         final page = find.byType(LibraryTracksFolderScreen);
@@ -327,7 +327,7 @@ void main() {
 
         collections.unlove('b');
         await tester.pump();
-        if (mornye) {
+        if (morphie) {
           expect(find.text('apple 10'), findsNothing);
           expect(tester.getTopLeft(after).dy, rest - step);
           return;
@@ -347,10 +347,10 @@ void main() {
   }
 
   for (final desktop in [false, true]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('a playlist lists its songs by the chosen sort and keeps '
-          'the choice (desktop: $desktop, Mornye: $mornye)', (tester) async {
-        await _open(tester, desktop: desktop, mornye: mornye);
+          'the choice (desktop: $desktop, morphie: $morphie)', (tester) async {
+        await _open(tester, desktop: desktop, morphie: morphie);
         expect(_shown(tester, desktop: desktop), [
           'Zebra',
           'apple 10',
@@ -429,10 +429,10 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a playlist header on a computer in the Mornye style', (
+  testWidgets('a playlist header on a computer in the morphie style', (
     tester,
   ) async {
-    await _open(tester, desktop: true, mornye: true);
+    await _open(tester, desktop: true, morphie: true);
     double x(Finder finder) => tester.getCenter(finder).dx;
     final shuffle = x(find.byKey(const ValueKey('collection-shuffle')));
     final play = x(find.text('Play'));

@@ -1,26 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/album_track_order.dart';
-import 'package:mornye/models/settings.dart' show AppSettings;
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/utils/audio_quality_badge_policy.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart'
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/album_track_order.dart';
+import 'package:morphie/models/settings.dart' show AppSettings;
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/utils/audio_quality_badge_policy.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart'
     show collectionListInset, collectionSongsTopGap;
-import 'package:mornye/widgets/collection_hero/song_columns.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/disc_separator_chip.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/collection_hero/song_columns.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/disc_separator_chip.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/song_row_tap.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 /// One lazy list for the entire album. A separate sliver per disc would
 /// lay out every disc's first song even when the disc is far off screen.
@@ -71,7 +71,7 @@ Widget buildLibraryAlbumTrackList<T>(
 
 /// Album-style track row: track number, title/subtitle, and a trailing play
 /// button that's hidden once selection mode is active. The Library song tap
-/// setting can swap the tap and the button (see [songRowTap]). A Mornye phone
+/// setting can swap the tap and the button (see [songRowTap]). A morphie phone
 /// or tablet given [onMore] shows a More glyph there instead, as the reference
 /// phone's album rows do; the tap keeps the setting.
 ///
@@ -148,11 +148,11 @@ class AlbumTrackTile extends ConsumerWidget {
     );
     final wide = songColumnsWidth(context) != null;
     final length = time.label(durationSeconds);
-    final onMore = context.isMornye && !isDesktopPlatform ? this.onMore : null;
+    final onMore = context.ismorphie && !isDesktopPlatform ? this.onMore : null;
     // A Material phone also names only artists other than the album's own.
     final omitArtist = onMore != null
         ? albumRowOmitsArtist(context, artist, albumArtist)
-        : !context.isMornye &&
+        : !context.ismorphie &&
               !isDesktopPlatform &&
               albumArtist != null &&
               artist.trim().toLowerCase() == albumArtist!.trim().toLowerCase();
@@ -179,10 +179,10 @@ class AlbumTrackTile extends ConsumerWidget {
         // Takes the row's supporting colour, which follows a current fill.
         child: Text(
           (trackNumber ?? 0) > 0 ? '$trackNumber' : '-',
-          // Material phone numbers take even widths; Mornye keeps its own.
+          // Material phone numbers take even widths; morphie keeps its own.
           style: TextStyle(
             fontWeight: FontWeight.w500,
-            fontFeatures: !context.isMornye && !isDesktopPlatform
+            fontFeatures: !context.ismorphie && !isDesktopPlatform
                 ? const [FontFeature.tabularFigures()]
                 : null,
           ),
@@ -275,7 +275,7 @@ class AlbumTrackPlayButton extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     // A television row ends in a plain icon; the Material style elsewhere
     // keeps the tonal circle.
-    if (!context.isMornye &&
+    if (!context.ismorphie &&
         !isDesktopPlatform &&
         !materialRefreshedLayout(context) &&
         !dense) {
@@ -295,12 +295,12 @@ class AlbumTrackPlayButton extends StatelessWidget {
     }
     // Material draws a filled tonal icon button: a solid role pair rather
     // than a faded primary container. After a tablet's columns it is plain.
-    final plain = context.isMornye || songColumnsWidth(context) != null;
+    final plain = context.ismorphie || songColumnsWidth(context) != null;
     final glyph = Icon(
-      context.isMornye
+      context.ismorphie
           ? (isPlaying ? CupertinoIcons.pause_fill : CupertinoIcons.play_fill)
           : (isPlaying ? Icons.pause : Icons.play_arrow),
-      color: context.isMornye
+      color: context.ismorphie
           ? colorScheme.primary
           : plain
           ? colorScheme.onSurfaceVariant

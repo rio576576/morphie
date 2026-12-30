@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
 
 const _rowHeight = 48.0;
 
@@ -53,13 +53,13 @@ double _screenHeight(WidgetTester tester) =>
     tester.view.physicalSize.height / tester.view.devicePixelRatio;
 
 void main() {
-  for (final (mornye, desktop) in [
+  for (final (morphie, desktop) in [
     (true, false),
     (true, true),
     (false, true),
   ]) {
     testWidgets('late content grows the sheet without a jump '
-        '(Mornye $mornye, computer $desktop)', (tester) async {
+        '(morphie $morphie, computer $desktop)', (tester) async {
       debugDesktopPlatformOverride = desktop;
       addTearDown(() => debugDesktopPlatformOverride = null);
       final body = ValueNotifier(const SizedBox(height: 60));
@@ -73,7 +73,7 @@ void main() {
           builder: (_) =>
               ValueListenableBuilder(valueListenable: body, builder: _same),
         ),
-        theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+        theme: morphie ? morphieTheme.build(Brightness.light) : null,
       );
       // The body is laid out in full, so only what holds it can be measured.
       final sheet = find
@@ -104,9 +104,9 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('content that comes while the sheet rises does not make it '
-        'leap (Mornye $mornye)', (tester) async {
+        'leap (morphie $morphie)', (tester) async {
       final body = ValueNotifier(const SizedBox(height: 60));
       addTearDown(body.dispose);
       await _open(
@@ -117,7 +117,7 @@ void main() {
           builder: (_) =>
               ValueListenableBuilder(valueListenable: body, builder: _same),
         ),
-        theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+        theme: morphie ? morphieTheme.build(Brightness.light) : null,
         settle: false,
       );
       for (var i = 0; i < 10; i++) {
@@ -205,7 +205,7 @@ void main() {
   });
 
   testWidgets(
-    'a Mornye computer never shows a dialog taller than its content',
+    'a morphie computer never shows a dialog taller than its content',
     (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
@@ -214,7 +214,7 @@ void main() {
       await openRows(
         tester,
         rows,
-        theme: MornyeTheme.build(Brightness.light),
+        theme: morphieTheme.build(Brightness.light),
         settle: false,
       );
       await tester.pump();

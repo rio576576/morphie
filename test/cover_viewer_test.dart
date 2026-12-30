@@ -8,18 +8,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/full_size_cover.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/image_cache_utils.dart'
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/services/full_size_cover.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/image_cache_utils.dart'
     show detailHeaderCoverCacheWidth;
-import 'package:mornye/widgets/album_detail_header.dart'
+import 'package:morphie/widgets/album_detail_header.dart'
     show HeaderCircleButton;
-import 'package:mornye/widgets/cached_cover_image.dart' show coverImageProvider;
-import 'package:mornye/widgets/cover_viewer.dart';
-import 'package:mornye/widgets/top_bar_frost.dart';
+import 'package:morphie/widgets/cached_cover_image.dart' show coverImageProvider;
+import 'package:morphie/widgets/cover_viewer.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
 
 import 'support/painted_objects.dart';
 import 'support/tooltip_finder.dart';
@@ -47,7 +47,7 @@ class _Frames extends ImageStreamCompleter {
 /// A page whose cover opens the viewer, as a collection header's does.
 Future<void> _pumpPage(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   String cover = '/no/such/folder/cover.jpg',
   double corner = 0,
 }) async {
@@ -58,7 +58,7 @@ Future<void> _pumpPage(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -158,13 +158,13 @@ void main() {
     expect((small.listeners, large.listeners), (0, 0));
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: a cover opens the viewer with Save and Share', (
       tester,
     ) async {
-      await _pumpPage(tester, mornye: mornye);
+      await _pumpPage(tester, morphie: morphie);
       final l10n = _l10n(tester);
       await _open(tester);
       expect(find.byType(CoverViewer), findsOneWidget);
@@ -177,7 +177,7 @@ void main() {
     testWidgets('$style: Save says why a missing picture was not saved', (
       tester,
     ) async {
-      await _pumpPage(tester, mornye: mornye);
+      await _pumpPage(tester, morphie: morphie);
       final l10n = _l10n(tester);
       await _open(tester);
       await tester.tap(findByTooltip(l10n.coverViewerSave));
@@ -198,7 +198,7 @@ void main() {
     });
 
     testWidgets('$style: the close button closes the viewer', (tester) async {
-      await _pumpPage(tester, mornye: mornye);
+      await _pumpPage(tester, morphie: morphie);
       await _open(tester);
       await tester.tap(findByTooltip('Close'));
       await tester.pumpAndSettle();
@@ -206,7 +206,7 @@ void main() {
     });
 
     testWidgets('$style: Escape closes the viewer', (tester) async {
-      await _pumpPage(tester, mornye: mornye);
+      await _pumpPage(tester, morphie: morphie);
       await _open(tester);
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pumpAndSettle();
@@ -214,7 +214,7 @@ void main() {
     });
 
     testWidgets('$style: a swipe down closes it on a phone', (tester) async {
-      await _pumpPage(tester, mornye: mornye);
+      await _pumpPage(tester, morphie: morphie);
       await _open(tester);
       // A short drag springs back.
       await tester.timedDrag(
@@ -234,7 +234,7 @@ void main() {
     ) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
-      await _pumpPage(tester, mornye: mornye);
+      await _pumpPage(tester, morphie: morphie);
       await _open(tester);
       // On the picture a click does nothing. A click waits out a double
       // click.
@@ -249,7 +249,7 @@ void main() {
     });
 
     testWidgets('$style: a double tap zooms in and back out', (tester) async {
-      await _pumpPage(tester, mornye: mornye);
+      await _pumpPage(tester, morphie: morphie);
       await _open(tester);
       final viewer = find.byType(InteractiveViewer);
       double scale() => tester
@@ -277,7 +277,7 @@ void main() {
     testWidgets('$style: the bar frosts only over a zoomed picture', (
       tester,
     ) async {
-      await _pumpPage(tester, mornye: mornye);
+      await _pumpPage(tester, morphie: morphie);
       await _open(tester);
       final viewer = find.byType(CoverViewer);
       // No gradient scrim: the bar's frost, as over a page.
@@ -315,7 +315,7 @@ void main() {
   testWidgets('a pending preview stays behind when leaving its page', (
     tester,
   ) async {
-    await _pumpPage(tester, mornye: false);
+    await _pumpPage(tester, morphie: false);
     final navigator = Navigator.of(tester.element(find.byKey(_cover)));
     await tester.tap(find.byKey(_cover));
     expect(find.byType(CoverViewer), findsNothing);
@@ -334,7 +334,7 @@ void main() {
   testWidgets('the full cover moves without rebuilding its toolbar', (
     tester,
   ) async {
-    await _pumpPage(tester, mornye: false);
+    await _pumpPage(tester, morphie: false);
     await tester.tap(find.byKey(_cover));
     await tester.pump(const Duration(milliseconds: 300));
     Future<void> checkFlight() async {
@@ -381,7 +381,7 @@ void main() {
       image.dispose();
       file.writeAsBytesSync(data!.buffer.asUint8List());
     });
-    await _pumpPage(tester, mornye: false, cover: file.path, corner: 28);
+    await _pumpPage(tester, morphie: false, cover: file.path, corner: 28);
     final page = tester.element(find.byKey(_cover));
     await tester.runAsync(
       () => precacheImage(
@@ -437,7 +437,7 @@ void main() {
           ? 'reduced motion fades the viewer in without a flight'
           : 'the picture flies out of the tapped cover',
       (tester) async {
-        await _pumpPage(tester, mornye: false);
+        await _pumpPage(tester, morphie: false);
         if (reduced) {
           tester.platformDispatcher.accessibilityFeaturesTestValue =
               const FakeAccessibilityFeatures(disableAnimations: true);

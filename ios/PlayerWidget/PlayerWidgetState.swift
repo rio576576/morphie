@@ -5,7 +5,7 @@ struct PlayerWidgetGroup {
     private let identifiers: [String]
 
     init(info: [String: Any]) {
-        let configured = info["PlayerWidgetAppGroup"] as? String ?? "group.com.zarz.mornye"
+        let configured = info["PlayerWidgetAppGroup"] as? String ?? "group.com.zarz.morphie"
         guard configured.hasPrefix("group."), configured != "group." else {
             identifiers = []
             return
@@ -80,8 +80,8 @@ struct PlayerWidgetState: Codable, Equatable {
     /// The app's cover shape: "shapes", "rounded" or "circle".
     var shape = ""
 
-    static let kind = "MornyePlayer"
-    static let playbackControlKind = "MornyePlayback"
+    static let kind = "morphiePlayer"
+    static let playbackControlKind = "morphiePlayback"
     private static let group = PlayerWidgetGroup(info: Bundle.main.infoDictionary ?? [:])
     static var container: URL? {
         group.container { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0) }

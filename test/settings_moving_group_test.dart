@@ -1,18 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 void main() {
   Future<void> show(
     WidgetTester tester,
     List<String> titles, {
-    bool mornye = true,
+    bool morphie = true,
     bool still = false,
   }) => tester.pumpWidget(
     MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+      theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(disableAnimations: still),
         child: child!,
@@ -39,7 +39,7 @@ void main() {
   double top(WidgetTester tester, String title) =>
       tester.getTopLeft(row(title)).dy;
 
-  testWidgets('a row a Mornye page adds or leaves out moves the ones below', (
+  testWidgets('a row a morphie page adds or leaves out moves the ones below', (
     tester,
   ) async {
     await show(tester, ['On first', 'Off last']);

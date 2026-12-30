@@ -1,23 +1,23 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart' show PhonePressGive;
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart' show PhonePressGive;
 
-/// Under this, a Mornye phone or tablet draws the shared button as an accent
+/// Under this, a morphie phone or tablet draws the shared button as an accent
 /// text action, as the reference app's empty pages offer their next step.
-class MornyePlainActionScope extends InheritedWidget {
-  const MornyePlainActionScope({super.key, required super.child});
+class morphiePlainActionScope extends InheritedWidget {
+  const morphiePlainActionScope({super.key, required super.child});
 
   static bool of(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<MornyePlainActionScope>() != null;
+      context.getInheritedWidgetOfExactType<morphiePlainActionScope>() != null;
 
   @override
-  bool updateShouldNotify(MornyePlainActionScope oldWidget) => false;
+  bool updateShouldNotify(morphiePlainActionScope oldWidget) => false;
 }
 
 /// Expressive actions retain caller colors, disabled states and flexible labels.
@@ -63,7 +63,7 @@ class ExpressiveButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final icon = this.icon == null ? null : symbolIconWidget(this.icon!);
     final style = _inThemeFont(context, this.style);
-    if (context.isMornye) {
+    if (context.ismorphie) {
       // A desktop block that asks for it gets the capsule push button,
       // unless the caller chose the button's colors.
       if (isDesktopPlatform &&
@@ -77,12 +77,12 @@ class ExpressiveButton extends StatelessWidget {
         );
       }
       if (!isDesktopPlatform &&
-          MornyePlainActionScope.of(context) &&
+          morphiePlainActionScope.of(context) &&
           style?.backgroundColor == null &&
           style?.foregroundColor == null) {
-        return _buildMornyePlain(context);
+        return _buildmorphiePlain(context);
       }
-      return _buildMornye(context, icon: icon, style: style);
+      return _buildmorphie(context, icon: icon, style: style);
     }
     final animate = materialExpressiveEnabled(context);
     const target = ButtonStyle(
@@ -124,7 +124,7 @@ class ExpressiveButton extends StatelessWidget {
         : button;
   }
 
-  Widget _buildMornyePlain(BuildContext context) {
+  Widget _buildmorphiePlain(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     return CupertinoButton(
@@ -144,7 +144,7 @@ class ExpressiveButton extends StatelessWidget {
     );
   }
 
-  Widget _buildMornye(
+  Widget _buildmorphie(
     BuildContext context, {
     required Widget? icon,
     required ButtonStyle? style,
@@ -173,7 +173,7 @@ class ExpressiveButton extends StatelessWidget {
     } else if (tonal) {
       background =
           customBg ??
-          MornyeTheme.controlFill(context, enabled: onPressed != null);
+          morphieTheme.controlFill(context, enabled: onPressed != null);
       foreground =
           customFg ??
           (onPressed == null
@@ -183,7 +183,7 @@ class ExpressiveButton extends StatelessWidget {
       background =
           customBg ??
           (onPressed == null
-              ? MornyeTheme.controlFill(context, enabled: false)
+              ? morphieTheme.controlFill(context, enabled: false)
               : scheme.primary);
       foreground =
           customFg ??
@@ -212,7 +212,7 @@ class ExpressiveButton extends StatelessWidget {
       color: background == Colors.transparent ? null : background,
       disabledColor: text || outlined
           ? Colors.transparent
-          : MornyeTheme.controlFill(context, enabled: false),
+          : morphieTheme.controlFill(context, enabled: false),
       padding: padding,
       borderRadius: BorderRadius.circular(radius),
       minimumSize: minSize == null || minSize == Size.zero

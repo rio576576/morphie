@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -15,10 +15,10 @@ import android.os.HandlerThread
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
-import com.mornye.backend.UsbDirectOutput
-import com.mornye.backend.UsbOutputFormat
-import com.mornye.backend.UsbHardwareVolume
-import com.mornye.backend.UsbResampler
+import com.morphie.backend.UsbDirectOutput
+import com.morphie.backend.UsbOutputFormat
+import com.morphie.backend.UsbHardwareVolume
+import com.morphie.backend.UsbResampler
 import com.ryanheise.audioservice.AudioService
 import io.flutter.plugin.common.MethodCall
 import java.io.FileNotFoundException
@@ -29,10 +29,10 @@ import java.nio.ByteBuffer
 internal class UsbDirectPlayback(private val context: Context, private val emit: (Map<String, Any>) -> Unit) {
     private val manager = context.getSystemService(UsbManager::class.java)
     private val main = Handler(Looper.getMainLooper())
-    private val thread = HandlerThread("Mornye-USB-source", android.os.Process.THREAD_PRIORITY_AUDIO).apply { start() }
+    private val thread = HandlerThread("morphie-USB-source", android.os.Process.THREAD_PRIORITY_AUDIO).apply { start() }
     private val worker = Handler(thread.looper)
     private val wakeLock = context.getSystemService(PowerManager::class.java)
-        .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Mornye:UsbDirect")
+        .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "morphie:UsbDirect")
     private val permissionAction = "${context.packageName}.USB_AUDIO_PERMISSION"
     private data class Permission(val device: UsbDevice, val call: MethodCall, val revision: Int, val done: (Any?, String?) -> Unit)
     private var permission: Permission? = null

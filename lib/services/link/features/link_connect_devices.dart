@@ -2,15 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_permissions.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_permissions.dart';
+import 'package:morphie/services/link/link_protocol.dart';
 
-/// How another Mornye computer lists the computer with server ID
-/// [serverId] among its devices (`mornye:<serverId>`, Mornye-Python's
+/// How another morphie computer lists the computer with server ID
+/// [serverId] among its devices (`morphie:<serverId>`, morphie-Python's
 /// `peer_device_id`).
-String linkPeerDeviceId(String serverId) => 'mornye:$serverId';
+String linkPeerDeviceId(String serverId) => 'morphie:$serverId';
 
 /// Whether [device], listed by one host, is another paired computer that
 /// lists its own devices already: [listing] holds the server IDs of the
@@ -18,16 +18,16 @@ String linkPeerDeviceId(String serverId) => 'mornye:$serverId';
 /// list each other, so each showed twice: once by its own devices (its
 /// window) and once as the other host's peer.
 ///
-/// The host names that computer after whichever side paired: `mornye:<id>`
+/// The host names that computer after whichever side paired: `morphie:<id>`
 /// when the host paired with it, `phone:<id>` when that computer paired
-/// with the host and connects to it as a client (Mornye-Python's
-/// `phone_device_id`, still with kind `mornye`).
+/// with the host and connects to it as a client (morphie-Python's
+/// `phone_device_id`, still with kind `morphie`).
 bool linkConnectDeviceListedElsewhere(
   LinkConnectDevice device,
   Set<String> listing,
 ) {
-  if (device.kind != 'mornye') return false;
-  for (final prefix in const ['mornye:', 'phone:']) {
+  if (device.kind != 'morphie') return false;
+  for (final prefix in const ['morphie:', 'phone:']) {
     if (device.id.startsWith(prefix)) {
       return listing.contains(device.id.substring(prefix.length));
     }

@@ -2,17 +2,17 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/settings/profile/profile_motion.dart';
-import 'package:mornye/screens/settings/profile/profile_plan.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/repainting_scale_transition.dart';
-import 'package:mornye/widgets/repainting_slide_transition.dart';
-import 'package:mornye/widgets/transition_tap_guard.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/settings/profile/profile_motion.dart';
+import 'package:morphie/screens/settings/profile/profile_plan.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/repainting_scale_transition.dart';
+import 'package:morphie/widgets/repainting_slide_transition.dart';
+import 'package:morphie/widgets/transition_tap_guard.dart';
 
 /// Editing where the profile stands: the shapes the photo can have take the
 /// place of the ring, and the name is written where it is read.

@@ -3,24 +3,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/app.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/opening/app_opening.dart';
+import 'package:morphie/app.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_shortcuts.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/opening/app_opening.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -38,7 +38,7 @@ class _PlayerUi extends Notifier<bool> {
 
 final _playerUi = NotifierProvider<_PlayerUi, bool>(_PlayerUi.new);
 
-const _window = MethodChannel('com.zarz.mornye/window');
+const _window = MethodChannel('com.zarz.morphie/window');
 
 final _macOS = TargetPlatformVariant.only(TargetPlatform.macOS);
 
@@ -116,7 +116,7 @@ void main() {
     ThemeMode themeMode = ThemeMode.light,
     Locale? locale,
     MaterialMotionTier? motion,
-    bool mornye = false,
+    bool morphie = false,
   }) => ProviderScope(
     overrides: [
       ...overrides,
@@ -124,7 +124,7 @@ void main() {
     ],
     child: MaterialApp(
       navigatorKey: AppNavigationService.rootNavigatorKey,
-      theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+      theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: themeMode,
       themeAnimationDuration: const Duration(milliseconds: 300),
@@ -226,11 +226,11 @@ void main() {
       tester.view.physicalSize = const Size(1200, 800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      Future<void> show(MaterialMotionTier tier, {bool mornye = false}) async {
-        await tester.pumpWidget(app(motion: tier, mornye: mornye));
+      Future<void> show(MaterialMotionTier tier, {bool morphie = false}) async {
+        await tester.pumpWidget(app(motion: tier, morphie: morphie));
         await tester.pumpAndSettle();
         final context = tester.element(find.text('content'));
-        final active = mornye ? MaterialMotionTier.flagship : tier;
+        final active = morphie ? MaterialMotionTier.flagship : tier;
         expect(MaterialMotionScope.of(context), active);
         expect(
           PageScalePolicy.filterFor(context),
@@ -242,7 +242,7 @@ void main() {
       final navigator = AppNavigationService.rootNavigatorKey.currentState!;
       final menu = tester.element(find.byType(PlatformMenuBar));
       await show(MaterialMotionTier.high);
-      await show(MaterialMotionTier.low, mornye: true);
+      await show(MaterialMotionTier.low, morphie: true);
       await show(MaterialMotionTier.low);
       expect(
         AppNavigationService.rootNavigatorKey.currentState,

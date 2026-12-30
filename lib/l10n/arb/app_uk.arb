@@ -130,7 +130,7 @@
       }
     }
   },
-  "mornyeGetInfo": "Інформація",
+  "morphieGetInfo": "Інформація",
   "autoHideLyricsControls": "Автоматичний повноекранний текст",
   "@autoHideLyricsControls": {
     "description": "Playback switch that lets lyrics take more screen space after five idle seconds"
@@ -1837,7 +1837,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "Будь ласка, виберіть файл.mornye-ext",
+  "snackbarSelectExtFile": "Будь ласка, виберіть файл.morphie-ext",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -2829,7 +2829,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "Встановіть файли.mornye-ext, щоб додати нових провайдерів",
+  "extensionsNoExtensionsSubtitle": "Встановіть файли.morphie-ext, щоб додати нових провайдерів",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -8449,8 +8449,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "Пошук",
-  "mornyeContinuePlaying": "Продовжити відтворювання",
+  "morphieSearch": "Пошук",
+  "morphieContinuePlaying": "Продовжити відтворювання",
   "metadataCopyAll": "Копіювати всі метадані",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8463,17 +8463,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "Обране",
-  "mornyeGoToArtist": "Перейти до виконавця",
+  "morphieFavorite": "Обране",
+  "morphieGoToArtist": "Перейти до виконавця",
   "artistInYourLibrary": "У вашій бібліотеці",
   "artistOnline": "Онлайн",
   "artistOnlineHint": "Знайти всі альбоми й пісні",
   "artistOnlineSavedHint": "Сторінка, якою ви бачили її востаннє",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "Додано до обраного",
-  "@mornyeFavorited": {
+  "morphieFavorited": "Додано до обраного",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "Поєднуйте композиції за допомогою синхронізації ритму та зміни темпу зі збереженням висоти тону. Використовує плавний перехід crossfade, якщо синхронізація ритму неможлива.",

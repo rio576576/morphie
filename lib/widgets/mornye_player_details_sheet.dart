@@ -2,19 +2,19 @@ import 'package:audio_service/audio_service.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_metadata_row.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_metadata_row.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
-/// Uses Mornye's TrackInfoView layout: artwork header, then selectable values
+/// Uses morphie's TrackInfoView layout: artwork header, then selectable values
 /// below small labels, separated by thin dividers on one glass surface.
-class MornyePlayerDetailsSheet extends ConsumerWidget {
-  const MornyePlayerDetailsSheet({
+class morphiePlayerDetailsSheet extends ConsumerWidget {
+  const morphiePlayerDetailsSheet({
     super.key,
     required this.rows,
     required this.scrollController,
@@ -33,7 +33,7 @@ class MornyePlayerDetailsSheet extends ConsumerWidget {
   Widget _desktop(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final item = mediaItem;
-    return MornyeGlassPanel.desktopPanel(
+    return morphieGlassPanel.desktopPanel(
       child: Column(
         children: [
           Padding(
@@ -149,8 +149,8 @@ class MornyePlayerDetailsSheet extends ConsumerWidget {
     final artworkCacheWidth =
         (_artworkSize * MediaQuery.devicePixelRatioOf(context)).ceil();
     if (desktopInfoLayout(context)) return _desktop(context, ref);
-    return MornyeGlass.navigation(
-      blurEnabled: ref.watch(mornyeBlurEnabledProvider),
+    return morphieGlass.navigation(
+      blurEnabled: ref.watch(morphieBlurEnabledProvider),
       child: SafeArea(
         top: false,
         child: Column(
@@ -251,7 +251,7 @@ class MornyePlayerDetailsSheet extends ConsumerWidget {
                           itemCount: rows.length,
                           itemBuilder: (context, index) {
                             final (label, value) = rows[index];
-                            return MornyeMetadataRow(
+                            return morphieMetadataRow(
                               label: label,
                               value: value,
                               showDivider: index < rows.length - 1,

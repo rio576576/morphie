@@ -1,14 +1,14 @@
 import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/services/audio_analysis_models.dart';
-import 'package:mornye/services/hires_check_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/hires_report_content.dart';
-import 'package:mornye/widgets/song_details/fact_tile.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/services/audio_analysis_models.dart';
+import 'package:morphie/services/hires_check_service.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/hires_report_content.dart';
+import 'package:morphie/widgets/song_details/fact_tile.dart';
 
 /// What a check says about a song in one sentence.
 @immutable

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/listening_chart.dart';
-import 'package:mornye/services/listening_spans.dart';
-import 'package:mornye/services/listening_statistics.dart';
+import 'package:morphie/services/listening_chart.dart';
+import 'package:morphie/services/listening_spans.dart';
+import 'package:morphie/services/listening_statistics.dart';
 
 final listeningSummaryProvider = FutureProvider.autoDispose
     .family<ListeningSummary, ({int days, int year})>((ref, period) async {

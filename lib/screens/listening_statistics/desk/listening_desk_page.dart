@@ -4,41 +4,41 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/listening_rewind_provider.dart';
-import 'package:mornye/providers/listening_statistics_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_bars.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_choice.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_foot.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_head.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_lists.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_panel.dart';
-import 'package:mornye/screens/listening_statistics/listening_nothing.dart';
-import 'package:mornye/screens/listening_statistics/listening_words.dart';
-import 'package:mornye/screens/listening_statistics/riding_cover.dart';
-import 'package:mornye/services/listening_chart.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_spans.dart';
-import 'package:mornye/utils/adaptive_layout.dart' show detailHeaderEdgeInset;
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/listening_rewind_provider.dart';
+import 'package:morphie/providers/listening_statistics_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_bars.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_choice.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_foot.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_head.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_lists.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_panel.dart';
+import 'package:morphie/screens/listening_statistics/listening_nothing.dart';
+import 'package:morphie/screens/listening_statistics/listening_words.dart';
+import 'package:morphie/screens/listening_statistics/riding_cover.dart';
+import 'package:morphie/services/listening_chart.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_spans.dart';
+import 'package:morphie/utils/adaptive_layout.dart' show detailHeaderEdgeInset;
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart'
     show desktopNarrowBreakpoint;
-import 'package:mornye/widgets/desktop/desktop_selection.dart'
+import 'package:morphie/widgets/desktop/desktop_selection.dart'
     show isContextMenuKey;
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show
         desktopOwnTitleBarFor,
         desktopTitleBarHeightFor,
         desktopTitleBarInContentFor;
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart'
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart'
     show LoadedSliverFadeIn;
-import 'package:mornye/widgets/played_songs_actions.dart';
+import 'package:morphie/widgets/played_songs_actions.dart';
 
 /// Listening statistics on a Material computer: one wide chart is the page,
 /// and the figure, the artists and the songs always speak about what is

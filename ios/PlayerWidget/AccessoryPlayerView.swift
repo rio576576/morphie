@@ -23,7 +23,7 @@ struct AccessoryPlayerView: View {
     var body: some View {
         content
             .containerBackground(for: .widget) { Color.clear }
-            .widgetURL(URL(string: "mornye://player"))
+            .widgetURL(URL(string: "morphie://player"))
     }
 
     @ViewBuilder private var content: some View {
@@ -35,7 +35,7 @@ struct AccessoryPlayerView: View {
                     AccessoryWidgetBackground().clipShape(Circle())
                     if state.canPlay { AccessoryRing(state: state) }
                     if state.playing || knowsSong && !state.canPlay {
-                        MornyeMark().fill(.white).frame(width: 30, height: 30).widgetAccentable()
+                        morphieMark().fill(.white).frame(width: 30, height: 30).widgetAccentable()
                     } else {
                         Image(systemName: symbol).font(.title2.weight(.semibold)).foregroundStyle(.white).widgetAccentable()
                     }

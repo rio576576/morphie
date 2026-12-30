@@ -3,7 +3,7 @@ import 'dart:collection';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
 
 /// Tells whether [child] is on the screen as the page around it scrolls, for
 /// decoration that should stand still while nobody can see it.

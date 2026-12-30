@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:mornye/services/romanization/pinyin.dart';
+import 'package:morphie/services/romanization/pinyin.dart';
 
 /// Builds `assets/romanization/pinyin.bin`, the gzipped data of offline Hanyu
 /// Pinyin for lyrics. The name must not end in `.gz`: the Android build
@@ -124,8 +124,8 @@ Future<void> main(List<String> args) async {
 })
 _parseTextV1(String text) {
   final lines = text.split('\n');
-  if (lines.isEmpty || lines.first != 'mornye-pinyin 1') {
-    throw const FormatException('Expected mornye-pinyin 1 text payload');
+  if (lines.isEmpty || lines.first != 'morphie-pinyin 1') {
+    throw const FormatException('Expected morphie-pinyin 1 text payload');
   }
   final defaults = <int, String>{};
   final phrases = <String, String>{};

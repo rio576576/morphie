@@ -63,7 +63,7 @@
   "@linkFileJobsView": {
     "description": "Snackbar action that opens the file changes list to see which songs failed"
   },
-  "linkFileJobsUnsupported": "このスマートフォンからパソコンの音楽ファイルを管理するには、パソコンのMornyeを更新してください。",
+  "linkFileJobsUnsupported": "このスマートフォンからパソコンの音楽ファイルを管理するには、パソコンのmorphieを更新してください。",
   "linkFileSelectionOneDevice": "一度に選択できるのは、ペアリング済みのパソコン1台の曲だけです（最大100曲）。",
   "linkFileJobProgress": "{finished}/{total}曲",
   "@linkFileJobProgress": {
@@ -178,7 +178,7 @@
   "@networkErrorPermission": {
     "description": "Network access error when the server denies account permissions for a shared folder; distinct from the device's local network permission"
   },
-  "networkErrorLocalPermission": "ローカルネットワークへのアクセスが許可されていません。Androidのアプリ設定でMornyeの「付近のデバイス」を許可してから、もう一度お試しください。",
+  "networkErrorLocalPermission": "ローカルネットワークへのアクセスが許可されていません。Androidのアプリ設定でmorphieの「付近のデバイス」を許可してから、もう一度お試しください。",
   "@networkErrorLocalPermission": {
     "description": "Network access error when Android denies local network permission; Nearby devices is the Android app permission setting"
   },
@@ -337,8 +337,8 @@
   "appearanceAccentPink": "ピンク",
   "appearanceGlassClarity": "ガラスの透明度",
   "appearanceGlassOutlines": "ガラスの輪郭",
-  "appearanceGlassOutlinesSubtitle": "Mornyeガラスの周りに装飾的な縁を表示します。オフにすると、ぼやけて屈折します。",
-  "appearanceGlassClaritySubtitle": "Mornyeメニューとナビゲーションの透明度を調整します。テキストコントラストは保持されます。",
+  "appearanceGlassOutlinesSubtitle": "morphieガラスの周りに装飾的な縁を表示します。オフにすると、ぼやけて屈折します。",
+  "appearanceGlassClaritySubtitle": "morphieメニューとナビゲーションの透明度を調整します。テキストコントラストは保持されます。",
   "appearanceGlassTinted": "色付き",
   "appearanceGlassClear": "消去",
   "appearanceGlassClearPerformance": "Very clear glass may use more power and feel less smooth on older devices. Lower clarity if needed.",
@@ -1509,7 +1509,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": ".mornye-ext ファイルを選択してください",
+  "snackbarSelectExtFile": ".morphie-ext ファイルを選択してください",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -1840,7 +1840,7 @@
   "@updateMacInstallHint": {
     "description": "Update instructions on macOS after the downloaded disk image opens"
   },
-  "updateQuitApp": "Mornyeを終了",
+  "updateQuitApp": "morphieを終了",
   "@updateQuitApp": {
     "description": "Update button on macOS - quit the app so the new version can replace it"
   },
@@ -2499,7 +2499,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "新しいプロバイダーを追加するには .mornye-ext ファイルをインストールします",
+  "extensionsNoExtensionsSubtitle": "新しいプロバイダーを追加するには .morphie-ext ファイルをインストールします",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -4962,7 +4962,7 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "Automatic folder",
-  "storageAutomaticDownloadFolder": "Uses Download/Mornye when writable, otherwise app storage",
+  "storageAutomaticDownloadFolder": "Uses Download/morphie when writable, otherwise app storage",
   "storageSafRecommended": "Choose folder (Recommended)",
   "storageDownloadFolderHint": "In the Android folder picker, open Download and select Morphie. If it does not exist, create it using New folder, then tap Use this folder to grant access.",
   "downloadFolderAccessLostTitle": "Download folder access lost",
@@ -6935,7 +6935,7 @@
   "@libraryBuiltInPreviewPlayer": {
     "description": "Setting option to use the built-in preview player"
   },
-  "libraryBuiltInPreviewPlayerSubtitle": "Mornye内で音楽を再生します。",
+  "libraryBuiltInPreviewPlayerSubtitle": "morphie内で音楽を再生します。",
   "@libraryBuiltInPreviewPlayerSubtitle": {
     "description": "Subtitle for built-in preview player option"
   },
@@ -8118,8 +8118,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "検索",
-  "mornyeContinuePlaying": "Continue Playing",
+  "morphieSearch": "検索",
+  "morphieContinuePlaying": "Continue Playing",
   "metadataCopyAll": "Copy all metadata",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8132,17 +8132,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "お気に入り",
-  "mornyeGoToArtist": "アーティストを開く",
+  "morphieFavorite": "お気に入り",
+  "morphieGoToArtist": "アーティストを開く",
   "artistInYourLibrary": "あなたのライブラリ",
   "artistOnline": "オンライン",
   "artistOnlineHint": "すべてのアルバムと曲を検索",
   "artistOnlineSavedHint": "最後に見たときのページ",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "お気に入り済み",
-  "@mornyeFavorited": {
+  "morphieFavorited": "お気に入り済み",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "Blend songs with beat matching and pitch-preserving tempo adjustment. Uses crossfade when beats cannot be matched.",
@@ -9264,7 +9264,7 @@
   "@desktopDownloadsCancel": {
     "description": "Tooltip of the button that cancels one download in the desktop downloads popover"
   },
-  "linkDesktopSettingsTitle": "スマートフォンのMornye",
+  "linkDesktopSettingsTitle": "スマートフォンのmorphie",
   "@linkDesktopSettingsTitle": {
     "description": "Desktop Settings page that shares this computer's library with the Morphie phone app over the local network"
   },
@@ -9302,7 +9302,7 @@
       }
     }
   },
-  "linkDesktopFirewallHint": "Mornyeへの外部からのネットワーク接続を許可するか、パソコンに確認が表示されることがあります。スマートフォンが接続できるように許可してください。",
+  "linkDesktopFirewallHint": "morphieへの外部からのネットワーク接続を許可するか、パソコンに確認が表示されることがあります。スマートフォンが接続できるように許可してください。",
   "@linkDesktopFirewallHint": {
     "description": "Hint shown while the phone link server is on, about the operating system firewall prompt"
   },
@@ -9465,7 +9465,7 @@
       }
     }
   },
-  "linkDesktopPairInstructions": "スマートフォンでMornyeを開き、このパソコンを選んで、このコードを入力してください。",
+  "linkDesktopPairInstructions": "スマートフォンでmorphieを開き、このパソコンを選んで、このコードを入力してください。",
   "@linkDesktopPairInstructions": {
     "description": "Instructions in the pairing dialog above the code"
   },
@@ -9659,7 +9659,7 @@
   "@desktopShortcutToggleSidebar": {
     "description": "Keyboard Shortcuts row for the shortcut that collapses or expands the desktop sidebar"
   },
-  "linkSettingsTitle": "他のデバイスのMornye",
+  "linkSettingsTitle": "他のデバイスのmorphie",
   "@linkSettingsTitle": {
     "description": "Phone Settings entry that pairs the phone with the Morphie desktop app on the local network"
   },
@@ -9671,7 +9671,7 @@
   "@linkPageTitle": {
     "description": "Title of the page listing computers running Morphie that the phone can pair with; kept short for the large title"
   },
-  "linkPageDescription": "パソコンや別のスマートフォンのMornyeとペアリングすると、そのライブラリをこのスマートフォンで再生したり、相手の再生を操作したりできます。両方のデバイスが同じネットワークにある必要があります。",
+  "linkPageDescription": "パソコンや別のスマートフォンのmorphieとペアリングすると、そのライブラリをこのスマートフォンで再生したり、相手の再生を操作したりできます。両方のデバイスが同じネットワークにある必要があります。",
   "@linkPageDescription": {
     "description": "Introduction at the top of the computers page"
   },
@@ -9727,7 +9727,7 @@
   "@linkManualPort": {
     "description": "Field label for the network port of the Morphie desktop server"
   },
-  "linkManualMessage": "アドレスとポートは、もう1台のデバイスのMornyeで共有をオンにする画面に表示されます。",
+  "linkManualMessage": "アドレスとポートは、もう1台のデバイスのmorphieで共有をオンにする画面に表示されます。",
   "@linkManualMessage": {
     "description": "Explains where to find the address and port to type"
   },
@@ -9794,7 +9794,7 @@
       }
     }
   },
-  "linkPinNotOpen": "ペアリングはまだ始まっていません。もう1台のデバイスのMornyeでペアリングを始めると、PINが表示されます。",
+  "linkPinNotOpen": "ペアリングはまだ始まっていません。もう1台のデバイスのmorphieでペアリングを始めると、PINが表示されます。",
   "@linkPinNotOpen": {
     "description": "Note in the PIN dialog when the computer reports that no pairing window is open"
   },
@@ -10086,11 +10086,11 @@
   "@linkErrorCertificate": {
     "description": "Warning shown when the certificate seen during the connection differs from the computer's reported fingerprint"
   },
-  "linkErrorIncompatible": "そのデバイスのMornyeは、このスマートフォンとペアリングできないバージョンです。両方のデバイスでMornyeを更新してください。",
+  "linkErrorIncompatible": "そのデバイスのmorphieは、このスマートフォンとペアリングできないバージョンです。両方のデバイスでmorphieを更新してください。",
   "@linkErrorIncompatible": {
     "description": "Pairing error when the computer is not a compatible Morphie desktop"
   },
-  "linkErrorUnreachable": "デバイスに接続できませんでした。そのデバイスでMornyeが開いていて、両方が同じネットワークにあることを確認してください。",
+  "linkErrorUnreachable": "デバイスに接続できませんでした。そのデバイスでmorphieが開いていて、両方が同じネットワークにあることを確認してください。",
   "@linkErrorUnreachable": {
     "description": "Pairing error when the computer cannot be reached"
   },
@@ -10110,7 +10110,7 @@
   "@linkLocalNetworkTitle": {
     "description": "Title of the notice shown when the phone is not allowed to use the local network"
   },
-  "linkLocalNetworkMessage": "ほかのデバイスを見つけて接続するには、Mornyeにローカルネットワークへのアクセスを許可してください。",
+  "linkLocalNetworkMessage": "ほかのデバイスを見つけて接続するには、morphieにローカルネットワークへのアクセスを許可してください。",
   "@linkLocalNetworkMessage": {
     "description": "Explains why local network access is needed"
   },
@@ -10135,7 +10135,7 @@
       }
     }
   },
-  "linkIssueCertificate": "{name}のセキュリティ証明書が以前と異なります。そのデバイスでMornyeを再インストールまたはリセットした場合だけ、もう一度ペアリングしてください。",
+  "linkIssueCertificate": "{name}のセキュリティ証明書が以前と異なります。そのデバイスでmorphieを再インストールまたはリセットした場合だけ、もう一度ペアリングしてください。",
   "@linkIssueCertificate": {
     "description": "Warning when a paired computer's certificate changed",
     "placeholders": {
@@ -10144,7 +10144,7 @@
       }
     }
   },
-  "linkIssueIncompatible": "接続するには、このスマートフォンと{name}のMornyeを更新してください。",
+  "linkIssueIncompatible": "接続するには、このスマートフォンと{name}のmorphieを更新してください。",
   "@linkIssueIncompatible": {
     "description": "Notice when the paired computer speaks another protocol version",
     "placeholders": {
@@ -10331,7 +10331,7 @@
   "@recognizePermissionTitle": {
     "description": "Title when microphone permission was denied"
   },
-  "recognizePermissionMessage": "Mornyeがマイクを使うのは、曲を認識している間だけです。",
+  "recognizePermissionMessage": "morphieがマイクを使うのは、曲を認識している間だけです。",
   "@recognizePermissionMessage": {
     "description": "Explanation when microphone permission was denied"
   },
@@ -10339,11 +10339,11 @@
   "@recognizePermissionAllow": {
     "description": "Button that asks for microphone permission again"
   },
-  "recognizePlay": "Mornyeで再生",
+  "recognizePlay": "morphieで再生",
   "@recognizePlay": {
     "description": "Button that plays the identified song from the downloads or library"
   },
-  "recognizeSearch": "Mornyeで検索",
+  "recognizeSearch": "morphieで検索",
   "@recognizeSearch": {
     "description": "Button that searches for the identified song when it is not in the library"
   },
@@ -10561,7 +10561,7 @@
       }
     }
   },
-  "onboardingWelcomeTitle": "Mornyeへ\nようこそ",
+  "onboardingWelcomeTitle": "morphieへ\nようこそ",
   "onboardingWelcomeMessage": "音楽を楽しむ準備をしましょう。",
   "onboardingLanguageTitle": "言語を選択",
   "onboardingLanguageMessage": "あとで設定から変更できます。",
@@ -10593,7 +10593,7 @@
   "onboardingLookMessage": "色を選ぶと、アプリ全体が変わります。",
   "onboardingReadyTitle": "いつでも\nどうぞ",
   "onboardingReadyMessage": "準備ができました。",
-  "onboardingOpenApp": "Mornyeを開く",
+  "onboardingOpenApp": "morphieを開く",
   "onboardingSkip": "スキップ",
   "onboardingFolderChange": "変更",
   "onboardingFolderDropHint": "このウィンドウにフォルダをドロップすることもできます。",
@@ -10703,7 +10703,7 @@
   "linkDeviceKindComputer": "パソコン",
   "linkDeviceKindPhone": "スマートフォン",
   "linkErrorCodeExpired": "このコードはもう使えません。もう1台のデバイスで新しいコードを表示して、読み取ってください。",
-  "linkErrorHostOutdated": "ペアリングするには、もう1台のデバイスに最新のMornyeが必要です。更新してから、もう一度お試しください。",
+  "linkErrorHostOutdated": "ペアリングするには、もう1台のデバイスに最新のmorphieが必要です。更新してから、もう一度お試しください。",
   "linkPairCompareAsking": "{name}に確認しています...",
   "linkPairCompareMatch": "同じコードです",
   "linkPairCompareMessage": "{name}にも同じコードが表示されていることを確認し、そちらでこのスマートフォンを許可してください。",
@@ -10717,9 +10717,9 @@
   "linkPlayTogether": "一緒に再生",
   "linkScanCode": "コードを読み取る",
   "linkScanFailed": "読み取り画面を開けませんでした。もう一度試すか、PINでペアリングしてください。",
-  "linkScanPermission": "Mornyeはカメラを使えません。システムの設定で許可するか、PINでペアリングしてください。",
-  "linkScanUnknown": "ペアリング用のコードではないか、別のバージョンのMornyeのコードです。",
-  "linkScanHint": "もう1台のデバイスのMornyeに表示されたコードにカメラを向けてください",
+  "linkScanPermission": "morphieはカメラを使えません。システムの設定で許可するか、PINでペアリングしてください。",
+  "linkScanUnknown": "ペアリング用のコードではないか、別のバージョンのmorphieのコードです。",
+  "linkScanHint": "もう1台のデバイスのmorphieに表示されたコードにカメラを向けてください",
   "upNextSongCount": "{count}曲",
   "upNextEndsAt": "{songs}、{time}に終了",
   "upNextStopsAt": "{songs}、{time}に停止",
@@ -10814,8 +10814,8 @@
   "linkDeviceWhyTogether": "一緒に再生中です",
   "linkDeviceMoveWaiting": "再生が始まるのを待っています",
   "linkDeviceMoveNoAnswer": "{name}から応答がなかったため、再生は移っていません。",
-  "linkDeviceMoveRefused": "{name}で許可されていません。{name}のMornye Linkで許可できます。",
-  "linkDeviceMoveSourceRefused": "{name}で音楽の移動が許可されていません。{name}のMornye Linkで許可できます。",
+  "linkDeviceMoveRefused": "{name}で許可されていません。{name}のmorphie Linkで許可できます。",
+  "linkDeviceMoveSourceRefused": "{name}で音楽の移動が許可されていません。{name}のmorphie Linkで許可できます。",
   "linkDeviceMoveLocked": "{name}のキューがロックされているため、何も移していません。",
   "linkDeviceMoveAway": "{name}は現在接続されていません。",
   "linkDeviceTakesOver": "{name}から再生を引き継ぎます",
@@ -10829,15 +10829,15 @@
   "linkPlayTogetherLater": "遅く",
   "linkPlayTogetherTimingHint": "Bluetoothなどでこのスマートフォンの音が遅れる場合は、早くしてください",
   "linkPlayTogetherFailed": "{name}と一緒に再生できませんでした",
-  "linkPlayTogetherNeedsUpdate": "一緒に再生するには、{name}のMornyeを更新してください",
-  "linkRefusedPlayer": "{name}では、このデバイスによるプレイヤーの操作が許可されていません。{name}のMornye Linkで許可できます。",
-  "linkRefusedCatalog": "{name}では、このデバイスによるライブラリの閲覧が許可されていません。{name}のMornye Linkで許可できます。",
-  "linkRefusedStream": "{name}では、このデバイスによる曲の再生が許可されていません。{name}のMornye Linkで許可できます。",
-  "linkRefusedTransfers": "{name}では、このデバイスによる曲のコピーが許可されていません。{name}のMornye Linkで許可できます。",
-  "linkRefusedCollections": "{name}では、このデバイスとのプレイリスト、お気に入りの曲、履歴の同期が許可されていません。{name}のMornye Linkで許可できます。",
-  "linkRefusedSettings": "{name}では、このデバイスとの設定の同期が許可されていません。{name}のMornye Linkで許可できます。",
-  "linkRefusedFiles": "{name}では、このデバイスによるファイルの変更と削除が許可されていません。{name}のMornye Linkで許可できます。",
-  "linkRefusedOther": "{name}では、このデバイスによるこの操作が許可されていません。{name}のMornye Linkで許可できます。",
+  "linkPlayTogetherNeedsUpdate": "一緒に再生するには、{name}のmorphieを更新してください",
+  "linkRefusedPlayer": "{name}では、このデバイスによるプレイヤーの操作が許可されていません。{name}のmorphie Linkで許可できます。",
+  "linkRefusedCatalog": "{name}では、このデバイスによるライブラリの閲覧が許可されていません。{name}のmorphie Linkで許可できます。",
+  "linkRefusedStream": "{name}では、このデバイスによる曲の再生が許可されていません。{name}のmorphie Linkで許可できます。",
+  "linkRefusedTransfers": "{name}では、このデバイスによる曲のコピーが許可されていません。{name}のmorphie Linkで許可できます。",
+  "linkRefusedCollections": "{name}では、このデバイスとのプレイリスト、お気に入りの曲、履歴の同期が許可されていません。{name}のmorphie Linkで許可できます。",
+  "linkRefusedSettings": "{name}では、このデバイスとの設定の同期が許可されていません。{name}のmorphie Linkで許可できます。",
+  "linkRefusedFiles": "{name}では、このデバイスによるファイルの変更と削除が許可されていません。{name}のmorphie Linkで許可できます。",
+  "linkRefusedOther": "{name}では、このデバイスによるこの操作が許可されていません。{name}のmorphie Linkで許可できます。",
   "linkRefusedHereTransfers": "このデバイスでは、{name}からの曲のコピーが許可されていません。Morphie Linkの{name}のページで許可できます。",
   "linkRefusedHereOther": "このデバイスでは、{name}によるこの操作が許可されていません。Morphie Linkの{name}のページで許可できます。",
   "linkKeepOnPhone": "このスマートフォンに常に保存",
@@ -10849,7 +10849,7 @@
   "homeSectionAboutLink": "別のデバイスがこのデバイスに接続している間に表示されます",
   "linkPermissionsIntro": "{name}がここでできることです。変更は、接続中でもすぐに反映されます。",
   "linkPermissionsLimited": "アクセス制限あり",
-  "linkPermissionsSubsonicOnly": "Subsonicアプリが使えるのは、ここにある音楽だけです。プレイヤーの操作、曲のコピー、同期はMornyeアプリでのみ使えます。",
+  "linkPermissionsSubsonicOnly": "Subsonicアプリが使えるのは、ここにある音楽だけです。プレイヤーの操作、曲のコピー、同期はmorphieアプリでのみ使えます。",
   "linkPermissionsSectionPlayback": "再生",
   "linkPermissionsSectionLibrary": "ライブラリ",
   "linkPermissionsSectionSync": "同期",
@@ -10896,7 +10896,7 @@
   "linkComputerPermissionTransfersSubtitle": "{name}の曲をこのスマートフォンに保存し、送られてきたリンクを開きます",
   "linkComputerPermissionCollectionsSubtitle": "プレイリスト、お気に入りの曲、お気に入りのアーティスト、再生履歴を、このスマートフォンと{name}で同じ内容に保ちます",
   "linkComputerPermissionSettingsSubtitle": "名前、写真、サウンドとアプリの設定を、このスマートフォンと{name}で同じ内容に保ちます",
-  "linkDesktopPairScan": "または、ペアリングするスマートフォンのMornye Linkで「コードを読み取る」をタップしてください。",
+  "linkDesktopPairScan": "または、ペアリングするスマートフォンのmorphie Linkで「コードを読み取る」をタップしてください。",
   "linkDesktopPairQrLabel": "読み取り用のペアリングコード",
   "linkPhoneQueueChanged": "{name}のキューが変更されました。もう一度お試しください。",
   "linkPhoneNoAnswer": "{name}からまだ応答がありません",
@@ -10937,13 +10937,13 @@
   "dlnaLinkSubtitle": "パソコンやスマートフォンに接続したり、ダウンロードした曲をテレビと共有したりできます",
   "linkPhoneHostSection": "このスマートフォンを共有",
   "linkPhoneHostTitle": "他のスマートフォンとの共有",
-  "linkPhoneHostSubtitle": "Mornyeを開いている間や再生中に、他のスマートフォンから曲を閲覧、再生できます",
+  "linkPhoneHostSubtitle": "morphieを開いている間や再生中に、他のスマートフォンから曲を閲覧、再生できます",
   "linkPhoneHostAndroidSubtitle": "この端末の画面がオフでも、ペア設定済みのスマートフォンから曲を閲覧、再生できます",
   "linkPhoneHostActive": "他のスマートフォンと共有中",
   "linkPhoneHostNameHint": "他のスマートフォンでこのスマートフォンを探すと、この名前で表示されます",
   "linkPhoneHostSecurityCodeHint": "ペアリングのとき、もう1台のスマートフォンにも同じコードが表示されます",
   "linkPhoneHostPairSubtitle": "もう1台のスマートフォンに入力するコードを表示します",
-  "linkPhoneHostPairInstructions": "もう1台のスマートフォンでMornyeを開き、このスマートフォンを選んで、このコードを入力してください。",
+  "linkPhoneHostPairInstructions": "もう1台のスマートフォンでmorphieを開き、このスマートフォンを選んで、このコードを入力してください。",
   "linkPhoneHostPairCheckCode": "もう1台のスマートフォンにセキュリティコード{code}が表示されていることを確認してください。",
   "linkPhoneHostRevokeMessage": "このスマートフォンに再び接続するには、もう一度ペアリングする必要があります。",
   "linkMetadataUpdateTitle": "メタデータを更新",
@@ -10975,7 +10975,7 @@
   "linkPublicUrlError": "https://で始まり、ホスト名の後に何も付かないアドレスを入力してください。",
   "linkStateConnectedInternet": "インターネット経由で接続済み",
   "linkPublicIdentityTitle": "公開アドレスが別のデバイスを指しています",
-  "linkPublicIdentityMessage": "{name}の公開アドレスに別のデバイスが応答しているため、Mornyeは自宅のネットワークを使っています。アドレスを変更するか、削除してください。",
+  "linkPublicIdentityMessage": "{name}の公開アドレスに別のデバイスが応答しているため、morphieは自宅のネットワークを使っています。アドレスを変更するか、削除してください。",
   "linkPublicUrlChange": "アドレスを変更",
   "linkDesktopTrustNetworkTitle": "このネットワークを信頼",
   "linkDesktopTrustNetworkSubtitle": "このネットワークの新しいスマートフォンは、PINも確認もなしでペアリングできます。信頼されるのは、オンにしたときにこのパソコンが接続しているネットワークだけで、他のネットワークでは確認が表示されます。別のネットワークを信頼するには、いったんオフにしてからもう一度オンにしてください。",
@@ -11101,7 +11101,7 @@
   "outsideNotices": "通知する内容",
   "outsideNoticeDownloads": "ダウンロードの完了",
   "outsideNoticeLibrary": "ライブラリの新しい曲",
-  "outsideNoticeVersions": "Mornyeの新しいバージョン",
+  "outsideNoticeVersions": "morphieの新しいバージョン",
   "outsideNoticeVersionsOff": "先に「{setting}」をオンにしてください",
   "outsideWidgets": "ウィジェット",
   "outsideDownloadsWidget": "ダウンロードウィジェットをカスタマイズ",
@@ -11122,8 +11122,8 @@
   "updateStoppedAnew": "最後まで届きませんでした。次は最初からやり直します。",
   "updateReadyTitle": "インストールの準備ができました",
   "updateReadyAndroid": "Androidがもう一度確認します。曲、プレイリスト、設定はそのまま残ります。",
-  "updateReadyComputer": "Mornyeはいったん閉じて、また開きます。曲、プレイリスト、設定はそのまま残ります。",
-  "updateReadyMac": "Mornyeが閉じ、新しいバージョンが別のウィンドウに表示されます。そこで「アプリケーション」にドラッグしてから、Mornyeをもう一度開いてください。",
+  "updateReadyComputer": "morphieはいったん閉じて、また開きます。曲、プレイリスト、設定はそのまま残ります。",
+  "updateReadyMac": "morphieが閉じ、新しいバージョンが別のウィンドウに表示されます。そこで「アプリケーション」にドラッグしてから、morphieをもう一度開いてください。",
   "updateCloseAndInstall": "閉じてインストール",
   "updateNotInstalled": "インストールが始まりませんでした。もう一度お試しください。",
   "updateCatchUpTitle": "そろそろ追いつきましょう",
@@ -11132,17 +11132,17 @@
   "updateMissed": "見逃していた変更",
   "updateMore": "続きを読む",
   "folderLostTitle": "フォルダにアクセスできません",
-  "folderLostText": "Mornyeは{folder}に保存できなくなりました。フォルダを選び直すか、Mornyeのフォルダを使ってください。",
+  "folderLostText": "morphieは{folder}に保存できなくなりました。フォルダを選び直すか、morphieのフォルダを使ってください。",
   "folderChoose": "フォルダを選ぶ",
-  "folderLetChoose": "Mornyeに任せる",
+  "folderLetChoose": "morphieに任せる",
   "folderBackTitle": "元どおりになりました",
   "folderBackText": "ダウンロードは{folder}に保存されます。",
   "folderAgainTitle": "フォルダをもう一度選んでください",
-  "folderAgainText": "Mornyeが使うフォルダを、Androidに一度だけ指定する必要があります。音楽フォルダを選べば、ダウンロードは今までどおり使えます。",
+  "folderAgainText": "morphieが使うフォルダを、Androidに一度だけ指定する必要があります。音楽フォルダを選べば、ダウンロードは今までどおり使えます。",
   "folderAgainDone": "これで完了です",
   "announcementGotIt": "わかりました",
   "verificationTitle": "ブラウザで完了してください",
-  "verificationText": "{extension}が、ロボットでないことを確認しています。ページはブラウザで開いています。Mornyeはここで待っています。",
+  "verificationText": "{extension}が、ロボットでないことを確認しています。ページはブラウザで開いています。morphieはここで待っています。",
   "verificationTextClosed": "{extension}が、ロボットでないことを確認しています。ページが自動で開かなかったため、ここから開くか、リンクをコピーしてください。",
   "verificationPaste": "ブラウザの結果を貼り付け",
   "verificationOpen": "ページを開く",
@@ -11163,7 +11163,7 @@
   "outputUsbDacHint": "Androidのビットパーフェクトミキサーモード。リサンプリングもミックスもなし",
   "outputUsbDacNeedsAndroid": "Android 14以降が必要です",
   "outputUsbDirect": "USB DAC（直接）",
-  "outputUsbDirectHint": "Mornye独自のUSBドライバー。PCM、DoP、ネイティブDSDに対応",
+  "outputUsbDirectHint": "morphie独自のUSBドライバー。PCM、DoP、ネイティブDSDに対応",
   "outputHiResPlayer": "ハイレゾプレーヤー",
   "outputHiResPlayerHint": "AAudio。曲ごとのサンプルレートで開きます",
   "outputConnected": "{name}が接続されています",

@@ -2,7 +2,7 @@ import 'dart:collection';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/pinned_section_sliver_list.dart';
+import 'package:morphie/widgets/pinned_section_sliver_list.dart';
 
 class _CountingHeaders extends UnmodifiableListView<int> {
   _CountingHeaders(super.source);

@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
-import 'package:mornye/screens/listening_statistics/bar_stage.dart'
+import 'package:morphie/screens/listening_statistics/bar_stage.dart'
     show BarPlace;
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/services/listening_chart.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/services/listening_chart.dart';
 
 /// Where the bars of a [window] stand in a chart [width] wide, which keeps
 /// [edge] free on both sides. The first and last bar end at those edges.

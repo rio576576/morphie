@@ -3,30 +3,30 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/screens/downloaded_album_screen.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 
 import 'support/selection_actions.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final downloaded in [false, true]) {
       for (final remove in [false, true]) {
         testWidgets(
-          'ReplayGain survives hiding the album selection (Mornye: $mornye, downloaded: $downloaded, remove: $remove)',
+          'ReplayGain survives hiding the album selection (morphie: $morphie, downloaded: $downloaded, remove: $remove)',
           (tester) async {
             SharedPreferences.setMockInitialValues({});
             var attempts = 0;
@@ -60,8 +60,8 @@ void main() {
                   ).overrideWith((ref) async => [item]),
                 ],
                 child: MaterialApp(
-                  theme: mornye
-                      ? MornyeTheme.build(Brightness.light)
+                  theme: morphie
+                      ? morphieTheme.build(Brightness.light)
                       : AppTheme.light(),
                   localizationsDelegates:
                       AppLocalizations.localizationsDelegates,
@@ -98,14 +98,14 @@ void main() {
               tester.element(find.byType(SelectionBottomBar)),
             );
             // A Material menu asks on a page of its own.
-            final asksInMenu = !mornye;
+            final asksInMenu = !morphie;
             final question = find.byType(
               asksInMenu ? SheetQuestionPage : AppAlertDialog,
             );
             Future<void> openConfirmation() async {
               // The refreshed bar lists it under More, named as a song's
-              // own action; Mornye's panel shows the count.
-              final label = mornye
+              // own action; morphie's panel shows the count.
+              final label = morphie
                   ? remove
                         ? l10n.selectionRemoveReplayGainCount(1)
                         : l10n.selectionReplayGainCount(1)

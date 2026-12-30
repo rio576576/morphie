@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/picture_sheet/sheet_pen.dart';
+import 'package:morphie/widgets/picture_sheet/sheet_pen.dart';
 
 /// The signs a message can carry, by the name the server uses.
 const _newsIcons = {

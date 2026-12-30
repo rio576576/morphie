@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/played_songs_provider.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/played_songs_provider.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
 
 /// What a list of the listening record can do with [shown]: play it from a
 /// song on, or save it as a playlist. Songs no longer in the Library are
@@ -97,14 +97,14 @@ class PlayedSongsButtons extends StatelessWidget {
     children: [
       AppActionButton(
         tonal: true,
-        outlined: context.isMornye,
+        outlined: context.ismorphie,
         onPressed: songs.ready ? songs.playAll : null,
         icon: const Icon(Icons.play_arrow),
         label: Text(context.l10n.tooltipPlay),
       ),
       AppActionButton(
         tonal: true,
-        outlined: context.isMornye,
+        outlined: context.ismorphie,
         onPressed: songs.ready ? () => songs.save(context, playlistName) : null,
         icon: const Icon(Icons.playlist_add),
         label: Text(context.l10n.homeMixSaveAsPlaylist),
@@ -113,7 +113,7 @@ class PlayedSongsButtons extends StatelessWidget {
   );
 }
 
-/// The same two at the end of a Mornye computer's section heading.
+/// The same two at the end of a morphie computer's section heading.
 class DesktopPlayedSongsActions extends StatelessWidget {
   const DesktopPlayedSongsActions({
     super.key,

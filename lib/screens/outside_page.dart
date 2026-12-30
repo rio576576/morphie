@@ -3,29 +3,29 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_list_screens.dart';
-import 'package:mornye/screens/podcasts/podcast_show_screen.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/screens/radio_tab.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/notification_link.dart';
-import 'package:mornye/services/outside/notice.dart';
-import 'package:mornye/services/playable_media.dart' show playableFromLibrary;
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/services/version_memory.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart'
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/podcasts/podcast_list_screens.dart';
+import 'package:morphie/screens/podcasts/podcast_show_screen.dart';
+import 'package:morphie/screens/queue_tab.dart';
+import 'package:morphie/screens/radio_tab.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/notification_link.dart';
+import 'package:morphie/services/outside/notice.dart';
+import 'package:morphie/services/playable_media.dart' show playableFromLibrary;
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/update_checker.dart';
+import 'package:morphie/services/version_memory.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart'
     show desktopMiniPlayerOpen, setDesktopMiniPlayer;
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/update_dialog.dart'
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/update_dialog.dart'
     show installReadyUpdate, showUpdateDialog;
 
 /// Shows [tab] for a request from outside the app and closes what covers it.

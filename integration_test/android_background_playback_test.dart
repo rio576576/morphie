@@ -5,12 +5,12 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/media3_playback_deck.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/playback_deck.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/app_state_database.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/media3_playback_deck.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/playback_deck.dart';
 
 class _SessionStore implements AppStateDatabase {
   @override
@@ -63,8 +63,8 @@ Uint8List _silentWav() {
 
 /// Run with android_background_playback_driver.dart on a dedicated emulator.
 /// The driver backgrounds the activity and turns off the screen using adb.
-/// Use --dart-define=MORNYE_TEST_MEDIA3=true for the new playback engine
-/// or --dart-define=MORNYE_TEST_GAPLESS=false for ordinary track changes.
+/// Use --dart-define=morphie_TEST_MEDIA3=true for the new playback engine
+/// or --dart-define=morphie_TEST_GAPLESS=false for ordinary track changes.
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('local playback survives screen off and background resume', (
@@ -82,9 +82,9 @@ void main() {
     const settings = AppSettings(
       pauseOnMute: false,
       autoplayPersonalization: false,
-      media3Engine: bool.fromEnvironment('MORNYE_TEST_MEDIA3'),
+      media3Engine: bool.fromEnvironment('morphie_TEST_MEDIA3'),
       gaplessPlayback: bool.fromEnvironment(
-        'MORNYE_TEST_GAPLESS',
+        'morphie_TEST_GAPLESS',
         defaultValue: true,
       ),
     );

@@ -4,11 +4,11 @@ import 'package:flutter/rendering.dart' show debugOnProfilePaint;
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/song_sound_check.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/song_details/fact_tile.dart';
-import 'package:mornye/widgets/song_details/sound_picture.dart';
+import 'package:morphie/controllers/song_sound_check.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/song_details/fact_tile.dart';
+import 'package:morphie/widgets/song_details/sound_picture.dart';
 
 const _wave = SoundPicture(kiloHertz: 44.1, map: null, moves: true);
 const _check = SoundPicture(kiloHertz: 44.1, map: null, working: true);

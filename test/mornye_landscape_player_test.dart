@@ -5,10 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_landscape_player.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_landscape_player.dart';
 
 void main() {
   Future<void> pumpPlayer(
@@ -38,7 +38,7 @@ void main() {
             ).copyWith(accessibleNavigation: accessibleNavigation),
             child: Directionality(textDirection: direction, child: child!),
           ),
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -48,7 +48,7 @@ void main() {
               child: RepaintBoundary(
                 key: capture,
                 child: StatefulBuilder(
-                  builder: (context, setState) => MornyeLandscapePlayer(
+                  builder: (context, setState) => morphieLandscapePlayer(
                     page: page,
                     isPlaying: playing,
                     onPageChanged: (value) => setState(() => page = value),

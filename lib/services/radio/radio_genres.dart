@@ -1,4 +1,4 @@
-import 'package:mornye/services/radio/radio_station.dart';
+import 'package:morphie/services/radio/radio_station.dart';
 
 /// Directory tags offered as genres everywhere, the most used ones that
 /// read as one.

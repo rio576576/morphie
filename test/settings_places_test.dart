@@ -5,34 +5,34 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/screens/settings/appearance_settings_page.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_facts.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_facts_provider.dart';
-import 'package:mornye/screens/settings/places/pictures/small_app.dart';
-import 'package:mornye/screens/settings/places/place_motion.dart';
-import 'package:mornye/screens/settings/places/place_parts.dart';
-import 'package:mornye/screens/settings/places/place_tabs.dart';
-import 'package:mornye/screens/settings/places/place_tile.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/places/settings_place_page.dart';
-import 'package:mornye/screens/settings/places/settings_place_route.dart';
-import 'package:mornye/screens/settings/places/settings_place_search.dart';
-import 'package:mornye/screens/settings/places/settings_profile_card.dart';
-import 'package:mornye/screens/settings/profile_settings_page.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_part_scope.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/screens/settings/appearance_settings_page.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_facts.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_facts_provider.dart';
+import 'package:morphie/screens/settings/places/pictures/small_app.dart';
+import 'package:morphie/screens/settings/places/place_motion.dart';
+import 'package:morphie/screens/settings/places/place_parts.dart';
+import 'package:morphie/screens/settings/places/place_tabs.dart';
+import 'package:morphie/screens/settings/places/place_tile.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/places/settings_place_page.dart';
+import 'package:morphie/screens/settings/places/settings_place_route.dart';
+import 'package:morphie/screens/settings/places/settings_place_search.dart';
+import 'package:morphie/screens/settings/places/settings_profile_card.dart';
+import 'package:morphie/screens/settings/profile_settings_page.dart';
+import 'package:morphie/screens/settings/settings_tab.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_part_scope.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/page_back.dart';
@@ -49,7 +49,7 @@ Future<ProviderContainer> _pump(
   Size size = _phone,
   double density = 1,
   AppSettings settings = const AppSettings(),
-  bool mornye = false,
+  bool morphie = false,
   ValueNotifier<bool>? style,
   bool computer = false,
   bool still = true,
@@ -82,14 +82,14 @@ Future<ProviderContainer> _pump(
     ],
   );
   addTearDown(container.dispose);
-  style ??= ValueNotifier(mornye);
+  style ??= ValueNotifier(morphie);
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
       child: ValueListenableBuilder(
         valueListenable: style,
-        builder: (context, mornye, _) => MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        builder: (context, morphie, _) => MaterialApp(
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -171,7 +171,7 @@ SettingsSearchCatalog _catalog({bool computer = false}) =>
       builtInPlayer: true,
       showsRadioTab: true,
       holidaySeason: true,
-      mornye: false,
+      morphie: false,
     );
 
 void main() {
@@ -1990,7 +1990,7 @@ void main() {
                   SettingsPartScope(
                     only: labels.toSet(),
                     found: found,
-                    child: MornyeSettingsTheme(child: settingsPartSliver(part)),
+                    child: morphieSettingsTheme(child: settingsPartSliver(part)),
                   ),
                 ],
               ),
@@ -2049,10 +2049,10 @@ void main() {
   });
 
   for (final size in [_phone, _tablet]) {
-    testWidgets('Mornye keeps its own list at ${size.width.round()}', (
+    testWidgets('morphie keeps its own list at ${size.width.round()}', (
       tester,
     ) async {
-      await _pump(tester, size: size, mornye: true);
+      await _pump(tester, size: size, morphie: true);
       expect(find.byType(PlaceTileBox), findsNothing);
       expect(find.text(_l10n.libraryPlayback), findsWidgets);
       expect(find.byType(TextField), findsOneWidget);

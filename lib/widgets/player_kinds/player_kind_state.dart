@@ -4,18 +4,18 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/services/radio/radio_genres.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/media_chapters.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/music_player_service.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/services/radio/radio_genres.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/media_chapters.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/music_player_service.dart';
 
-export 'package:mornye/services/media_chapters.dart' show MediaChapter;
-export 'package:mornye/services/media_kind.dart';
-export 'package:mornye/services/music_player_service.dart'
+export 'package:morphie/services/media_chapters.dart' show MediaChapter;
+export 'package:morphie/services/media_kind.dart';
+export 'package:morphie/services/music_player_service.dart'
     show SleepTimerMode, SongTempo;
 
 /// The kind of the item the player screens show.

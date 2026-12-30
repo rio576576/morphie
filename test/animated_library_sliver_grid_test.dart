@@ -1,8 +1,8 @@
 import 'package:flutter/rendering.dart' show RenderSliverGrid;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/animated_library_sliver_grid.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/animated_library_sliver_grid.dart';
 
 void main() {
   for (final caption in [null, 40.0]) {
@@ -105,13 +105,13 @@ void main() {
     },
   );
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
       'a changed extent springs without overshoot and an interrupted one '
-      'goes on from the extent on screen (${mornye ? 'Mornye' : 'Material'})',
+      'goes on from the extent on screen (${morphie ? 'morphie' : 'Material'})',
       (tester) async {
         Widget grid(double extent) => MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+          theme: morphie ? morphieTheme.build(Brightness.light) : ThemeData(),
           home: CustomScrollView(
             slivers: [
               AnimatedLibrarySliverGrid(

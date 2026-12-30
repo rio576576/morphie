@@ -4,10 +4,10 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/mini_player_handoff.dart';
-import 'package:mornye/widgets/soft_cover.dart' show RenderSoftClip;
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/mini_player_handoff.dart';
+import 'package:morphie/widgets/soft_cover.dart' show RenderSoftClip;
 
 /// Where a cover is on the screen, and its corner as a share of its width.
 typedef CoverPlace = ({Rect rect, double corner});

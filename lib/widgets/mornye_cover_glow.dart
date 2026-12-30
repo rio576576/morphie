@@ -4,18 +4,18 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/mornye_artwork_contrast.dart'
-    show mornyeLabelBackgroundLuminance;
-import 'package:mornye/widgets/mornye_cover_effect.dart';
-import 'package:mornye/widgets/mornye_motion_glow.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/morphie_artwork_contrast.dart'
+    show morphieLabelBackgroundLuminance;
+import 'package:morphie/widgets/morphie_cover_effect.dart';
+import 'package:morphie/widgets/morphie_motion_glow.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
-/// What a still cover in the Mornye player ends in, the look moving artwork
-/// has ([MornyeMotionGlow]): the cover turns softer and softer where it
+/// What a still cover in the morphie player ends in, the look moving artwork
+/// has ([morphieMotionGlow]): the cover turns softer and softer where it
 /// fades, then settles into one colour taken from its lower edge.
 ///
 /// A cover does not change, so both are drawn once into a small image per
@@ -25,12 +25,12 @@ import 'package:mornye/widgets/player_artwork.dart';
 /// enough that the controls' dark layer still clears white labels on a white
 /// cover.
 ///
-/// It goes over [MornyePlayerBackground] with the same artwork geometry, and
+/// It goes over [morphiePlayerBackground] with the same artwork geometry, and
 /// inside the contrast sample, which then reads the colour the labels really
 /// sit on. Without a cover image it draws nothing and the page keeps its
 /// cover-coloured fade.
-class MornyeCoverGlow extends StatefulWidget {
-  const MornyeCoverGlow({
+class morphieCoverGlow extends StatefulWidget {
+  const morphieCoverGlow({
     super.key,
     required this.artUri,
     required this.visible,
@@ -65,7 +65,7 @@ class MornyeCoverGlow extends StatefulWidget {
     required int width,
     required int height,
     required Size artwork,
-  }) => _MornyeCoverGlowState._lowerEdgeColour(
+  }) => _morphieCoverGlowState._lowerEdgeColour(
     pixels,
     width: width,
     height: height,
@@ -73,21 +73,21 @@ class MornyeCoverGlow extends StatefulWidget {
   );
 
   @override
-  State<MornyeCoverGlow> createState() => _MornyeCoverGlowState();
+  State<morphieCoverGlow> createState() => _morphieCoverGlowState();
 }
 
 /// One drawn glow and where on the page it goes.
 typedef _Glow = ({ui.Image image, double top, double height});
 
-class _MornyeCoverGlowState extends MornyeCoverEffectState<MornyeCoverGlow>
+class _morphieCoverGlowState extends morphieCoverEffectState<morphieCoverGlow>
     with SingleTickerProviderStateMixin {
   /// The lightest the one colour may be: the controls' full dark layer
-  /// ([MornyeControlsDim]) brings it down to the lightest background white
+  /// ([morphieControlsDim]) brings it down to the lightest background white
   /// labels sit on. Black at an opacity scales the encoded values, so the
   /// luminance falls by about that scale to the power 2.2.
   static final _brightest =
-      mornyeLabelBackgroundLuminance /
-      math.pow(1 - mornyeControlsDimAlpha, 2.2);
+      morphieLabelBackgroundLuminance /
+      math.pow(1 - morphieControlsDimAlpha, 2.2);
 
   @override
   String? get coverSource => widget._needsCover ? widget.artUri : null;
@@ -118,7 +118,7 @@ class _MornyeCoverGlowState extends MornyeCoverEffectState<MornyeCoverGlow>
 
   /// The previous cover's glow, which gives way to the new one ([_GlowChange]).
   _Glow? _outgoing;
-  late final _fade = MornyeCoverFade(vsync: this)
+  late final _fade = morphieCoverFade(vsync: this)
     ..addStatusListener((status) {
       if (status.isCompleted && _outgoing != null && mounted) {
         setState(_dropOutgoing);
@@ -138,7 +138,7 @@ class _MornyeCoverGlowState extends MornyeCoverEffectState<MornyeCoverGlow>
   }
 
   @override
-  void didUpdateWidget(MornyeCoverGlow oldWidget) {
+  void didUpdateWidget(morphieCoverGlow oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Keep an existing glow through its fade. A skipped cover is requested
     // if the player switches to still full-screen art on the same song.
@@ -250,7 +250,7 @@ class _MornyeCoverGlowState extends MornyeCoverEffectState<MornyeCoverGlow>
     final left = shown.left.floor().clamp(0, width);
     final right = shown.right.ceil().clamp(left, width);
     final bottom = shown.bottom.ceil().clamp(0, height);
-    final top = (shown.bottom - shown.height * MornyeMotionGlow.colourEdge)
+    final top = (shown.bottom - shown.height * morphieMotionGlow.colourEdge)
         .floor()
         .clamp(0, bottom);
     // The readback is premultiplied, so the alpha weighs each pixel.
@@ -265,7 +265,7 @@ class _MornyeCoverGlowState extends MornyeCoverEffectState<MornyeCoverGlow>
       }
     }
     if (alpha == 0) return const Color(0xff000000);
-    var scale = (1 - MornyeMotionGlow.colourShade) / alpha;
+    var scale = (1 - morphieMotionGlow.colourShade) / alpha;
     Color colour() => Color.from(
       alpha: 1,
       red: (red * scale).clamp(0.0, 1.0),
@@ -326,7 +326,7 @@ class _MornyeCoverGlowState extends MornyeCoverEffectState<MornyeCoverGlow>
       math.min(bounds.bottom, (fade * (1 + _reach)).ceilToDouble()),
     );
     Shader eased(Color from, Color to, double start, double end) =>
-        mornyeEasedGradient(from, to).createShader(
+        morphieEasedGradient(from, to).createShader(
           Rect.fromLTRB(0, start, bounds.right, math.max(start + 1, end)),
         );
     final recorder = ui.PictureRecorder();
@@ -376,7 +376,7 @@ class _MornyeCoverGlowState extends MornyeCoverEffectState<MornyeCoverGlow>
         ..shader = eased(
           colour.withValues(alpha: 0),
           colour,
-          fade * MornyeMotionGlow.colourStart,
+          fade * morphieMotionGlow.colourStart,
           soft.bottom,
         ),
     );
@@ -398,9 +398,9 @@ class _MornyeCoverGlowState extends MornyeCoverEffectState<MornyeCoverGlow>
 
   @override
   Widget build(BuildContext context) {
-    _motion = mornyePlayerPanelMotion(context);
+    _motion = morphiePlayerPanelMotion(context);
     final page = MediaQuery.sizeOf(context);
-    final artworkHeight = mornyeArtworkHeight(
+    final artworkHeight = morphieArtworkHeight(
       page,
       squareArtwork: widget.squareArtwork,
       aspectRatio: widget.artworkAspectRatio,

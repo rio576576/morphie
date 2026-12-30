@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -141,7 +141,7 @@ class NativeDownloadContainerTest {
                     assertEquals(height, bounds.outHeight)
                     assertTrue(descriptor.statSize > 0)
                     if (width == 3000) {
-                        val preview = com.mornye.backend.readLibraryMetadataFromDescriptor(
+                        val preview = com.morphie.backend.readLibraryMetadataFromDescriptor(
                             descriptor.fd, input.name, "2026-10-09T00:00:00Z", true, null,
                         ).coverBytes
                         android.graphics.BitmapFactory.decodeByteArray(preview, 0, preview.size, bounds)

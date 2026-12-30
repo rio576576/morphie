@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 /** Maps Android/OEM foreground-service launch denials to a stable Dart code. */
 object ForegroundServiceStartPolicy {

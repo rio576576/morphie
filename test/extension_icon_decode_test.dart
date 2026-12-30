@@ -7,19 +7,19 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/repo/extension_details_screen.dart';
-import 'package:mornye/screens/settings/extension_detail_page.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/extension_icon_image.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/screens/repo/extension_details_screen.dart';
+import 'package:morphie/screens/settings/extension_detail_page.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_menu_button.dart';
+import 'package:morphie/widgets/extension_icon_image.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -246,7 +246,7 @@ void main() {
             ProviderScope(
               overrides: [repoProvider.overrideWith(_Repo.new)],
               child: MaterialApp(
-                theme: MornyeTheme.build(Brightness.light),
+                theme: morphieTheme.build(Brightness.light),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 builder: (context, child) => MediaQuery(
@@ -301,7 +301,7 @@ void main() {
       final fixture = await tester.runAsync(
         () => _IconFixture.create(const Size(1024, 256), network: false),
       );
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
@@ -330,7 +330,7 @@ void main() {
                   ],
                 ],
                 child: MaterialApp(
-                  theme: home ? null : MornyeTheme.build(Brightness.light),
+                  theme: home ? null : morphieTheme.build(Brightness.light),
                   localizationsDelegates:
                       AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,

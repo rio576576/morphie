@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.EventChannel
@@ -14,9 +14,9 @@ import org.json.JSONObject
 import org.json.JSONTokener
 
 private val DOWNLOAD_PROGRESS_STREAM_CHANNEL =
-    "com.zarz.mornye/download_progress_stream"
+    "com.zarz.morphie/download_progress_stream"
 private val LIBRARY_SCAN_PROGRESS_STREAM_CHANNEL =
-    "com.zarz.mornye/library_scan_progress_stream"
+    "com.zarz.morphie/library_scan_progress_stream"
 // A progress bar can't show sub-second granularity; 400ms halves the
 // disk-read wakeups during a scan vs the previous 200ms.
 private val LIBRARY_SCAN_PROGRESS_STREAM_POLLING_INTERVAL_MS = 400L
@@ -103,7 +103,7 @@ private fun MainActivity.startDownloadProgressStream(sink: EventChannel.EventSin
                     lastDownloadProgressSeq = 0L
                     lastDownloadProgressPayload = null
                     android.util.Log.w(
-                        "Mornye",
+                        "morphie",
                         "Download progress stream poll failed: ${e.message}",
                     )
                     delay(250L)
@@ -140,7 +140,7 @@ private fun MainActivity.startLibraryScanProgressStream(sink: EventChannel.Event
             sink.success(parsedInitial)
         } catch (e: Exception) {
             android.util.Log.w(
-                "Mornye",
+                "morphie",
                 "Library scan progress initial poll failed: ${e.message}",
             )
         }
@@ -158,7 +158,7 @@ private fun MainActivity.startLibraryScanProgressStream(sink: EventChannel.Event
                 }
             } catch (e: Exception) {
                 android.util.Log.w(
-                    "Mornye",
+                    "morphie",
                     "Library scan progress stream poll failed: ${e.message}",
                 )
             }

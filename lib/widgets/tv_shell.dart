@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mini_player.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/mini_player.dart';
 
 /// Remote destinations stay visible while the content and player own focus.
 class TvShell extends StatefulWidget {
@@ -69,8 +69,8 @@ class _TvShellState extends State<TvShell> {
         SizedBox(
           width: 112,
           child: ColoredBox(
-            color: context.isMornye
-                ? MornyeTheme.controlFill(context)
+            color: context.ismorphie
+                ? morphieTheme.controlFill(context)
                 : scheme.surfaceContainer,
             child: ListView(
               padding: const EdgeInsets.all(8),
@@ -113,7 +113,7 @@ class _TvShellState extends State<TvShell> {
         ],
       ),
     );
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return CupertinoButton(
         focusNode: _node(index),
         autofocus: selected,

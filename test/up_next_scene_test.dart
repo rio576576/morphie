@@ -4,9 +4,9 @@ import 'dart:ui' show PictureRecorder;
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/up_next/up_next_page.dart' show UpNextRows;
-import 'package:mornye/widgets/up_next/up_next_scene.dart';
-import 'package:mornye/widgets/up_next/up_next_stage.dart';
+import 'package:morphie/widgets/up_next/up_next_page.dart' show UpNextRows;
+import 'package:morphie/widgets/up_next/up_next_scene.dart';
+import 'package:morphie/widgets/up_next/up_next_stage.dart';
 
 import 'support/queue_player.dart';
 

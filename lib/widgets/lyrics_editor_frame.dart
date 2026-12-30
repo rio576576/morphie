@@ -1,27 +1,27 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/text_direction.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart' show AppSheetHandle;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/text_direction.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart' show AppSheetHandle;
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart'
     show desktopPlainRule;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:morphie/widgets/desktop/desktop_push_button.dart'
     show DesktopPushButton;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/motion/selected_row_morph.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/motion/selected_row_morph.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/sheet_choice_settle.dart' show sheetPageOnShow;
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/sheet_choice_settle.dart' show sheetPageOnShow;
+import 'package:morphie/widgets/sheet_pages.dart';
 
 /// The field and focus stay with their line when it scrolls out of view.
 class LyricsEditorLine {
@@ -58,7 +58,7 @@ class LyricsEditorLine {
     int? translationSegment,
   }) {
     final theme = Theme.of(context);
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     final style = desktop
         ? TextStyle(
             fontFamily: theme.textTheme.bodyMedium?.fontFamily,
@@ -103,7 +103,7 @@ class LyricsEditorLine {
 }
 
 /// Both editors use a connected list, with the chosen line rounded on all
-/// sides, or plain rows with a selection fill on a Mornye computer.
+/// sides, or plain rows with a selection fill on a morphie computer.
 Widget buildLyricsEditorRow(
   BuildContext context, {
   required bool first,
@@ -113,7 +113,7 @@ Widget buildLyricsEditorRow(
   required Widget Function(BuildContext context, Color ink) content,
 }) {
   final scheme = Theme.of(context).colorScheme;
-  if (context.isMornye && isDesktopPlatform) {
+  if (context.ismorphie && isDesktopPlatform) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -156,8 +156,8 @@ Widget buildLyricsEditorRow(
   return Material(
     color: selected
         ? scheme.secondaryContainer
-        : context.isMornye
-        ? MornyeTheme.controlFill(context)
+        : context.ismorphie
+        ? morphieTheme.controlFill(context)
         : scheme.surfaceContainerHighest,
     shape: selected ? chosen : rest,
     clipBehavior: Clip.antiAlias,
@@ -187,8 +187,8 @@ Widget buildLyricsEditorFrame(
   required Key saveKey,
   required VoidCallback? onSave,
 }) {
-  final mornye = context.isMornye;
-  final desktop = mornye && isDesktopPlatform;
+  final morphie = context.ismorphie;
+  final desktop = morphie && isDesktopPlatform;
   final l10n = context.l10n;
   final theme = Theme.of(context);
   final scheme = theme.colorScheme;
@@ -290,7 +290,7 @@ Widget buildLyricsEditorFrame(
           spacing: 8,
           overflowSpacing: 8,
           children: [
-            if (mornye)
+            if (morphie)
               AppActionButton(
                 outlined: true,
                 glass: false,

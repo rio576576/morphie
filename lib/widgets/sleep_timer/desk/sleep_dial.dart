@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/desktop/desktop_wheel_smoother.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_flower.dart';
+import 'package:morphie/widgets/desktop/desktop_wheel_smoother.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_flower.dart';
 
 /// Turns the flower [child] with a pointer: a click means the petal under
 /// it, a drag round follows the hand on past an hour.

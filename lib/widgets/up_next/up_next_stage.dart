@@ -3,9 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/player_title_shade.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/player_title_shade.dart';
 
 /// The parts of the open player that travel into the playing card of Up
 /// next, where they show again.

@@ -10,29 +10,29 @@ import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_selection_pill.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/motion/mark_title_latch.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/top_bar_frost.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_selection_pill.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/motion/mark_title_latch.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/tooltip_finder.dart';
@@ -97,19 +97,19 @@ void main() {
         AppTokens.standard,
       );
       expect(
-        MornyeTheme.build(Brightness.light).extension<AppTokens>(),
-        MornyeTheme.tokens,
+        morphieTheme.build(Brightness.light).extension<AppTokens>(),
+        morphieTheme.tokens,
       );
       expect(
-        MornyeTheme.build(Brightness.dark).colorScheme.primary,
-        MornyeTheme.accentColor(MornyeAccent.blue, Brightness.dark),
+        morphieTheme.build(Brightness.dark).colorScheme.primary,
+        morphieTheme.accentColor(morphieAccent.blue, Brightness.dark),
       );
     });
 
     testWidgets(
-      'Mornye keeps a font family and Cupertino tracking in text roles',
+      'morphie keeps a font family and Cupertino tracking in text roles',
       (tester) async {
-        final theme = MornyeTheme.build(Brightness.light);
+        final theme = morphieTheme.build(Brightness.light);
         final apple = theme.platform == TargetPlatform.iOS;
         for (final role in [
           theme.textTheme.bodyLarge,
@@ -390,16 +390,16 @@ void main() {
     }
 
     testWidgets('a field beside toolbar buttons is as tall as they are in '
-        'Mornye only', (tester) async {
+        'morphie only', (tester) async {
       final controller = TextEditingController();
       addTearDown(controller.dispose);
-      Future<double> height({required bool mornye, required bool beside}) {
+      Future<double> height({required bool morphie, required bool beside}) {
         return tester
             .pumpWidget(
               ProviderScope(
                 child: MaterialApp(
-                  theme: mornye
-                      ? MornyeTheme.build(Brightness.dark)
+                  theme: morphie
+                      ? morphieTheme.build(Brightness.dark)
                       : AppTheme.dark(),
                   home: Scaffold(
                     body: Align(
@@ -421,18 +421,18 @@ void main() {
             .then((_) => tester.getSize(find.byType(AppSearchField)).height);
       }
 
-      final tall = await height(mornye: true, beside: false);
+      final tall = await height(morphie: true, beside: false);
       expect(tall, greaterThan(AppSearchField.toolbarHeight));
       expect(
-        await height(mornye: true, beside: true),
+        await height(morphie: true, beside: true),
         AppSearchField.toolbarHeight,
       );
       // Typed text still fits the lower field.
       await tester.enterText(find.byType(TextField), 'Album');
       await tester.pump();
       expect(tester.takeException(), isNull);
-      final material = await height(mornye: false, beside: false);
-      expect(await height(mornye: false, beside: true), material);
+      final material = await height(morphie: false, beside: false);
+      expect(await height(morphie: false, beside: true), material);
     });
 
     for (final direction in TextDirection.values) {
@@ -443,12 +443,12 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               child: MaterialApp(
-                theme: MornyeTheme.build(Brightness.light),
+                theme: morphieTheme.build(Brightness.light),
                 home: Scaffold(
                   body: Directionality(
                     textDirection: direction,
                     child: StatefulBuilder(
-                      builder: (context, setState) => MornyeSegmentedControl(
+                      builder: (context, setState) => morphieSegmentedControl(
                         labels: const ['System', 'Light', 'Dark'],
                         selectedIndex: selected,
                         onChanged: (index) => setState(() => selected = index),
@@ -482,12 +482,12 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             home: MediaQuery(
               data: const MediaQueryData(disableAnimations: true),
               child: Scaffold(
                 body: StatefulBuilder(
-                  builder: (context, setState) => MornyeSegmentedControl(
+                  builder: (context, setState) => morphieSegmentedControl(
                     labels: const ['System', 'Light', 'Dark'],
                     selectedIndex: selected,
                     onChanged: (index) => setState(() => selected = index),
@@ -498,7 +498,7 @@ void main() {
           ),
         ),
       );
-      expect(find.byType(MornyeSelectionPill), findsOneWidget);
+      expect(find.byType(morphieSelectionPill), findsOneWidget);
       expect(find.text('Dark'), findsOneWidget);
       await tester.tap(find.text('Dark'));
       await tester.pump();
@@ -524,7 +524,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             home: Scaffold(
               body: AppSearchField(
                 controller: controller,
@@ -539,7 +539,7 @@ void main() {
         ),
       );
 
-      expect(find.byType(MornyeGlass), findsOneWidget);
+      expect(find.byType(morphieGlass), findsOneWidget);
       await tester.tap(find.byType(TextField));
       await tester.enterText(find.byType(TextField), 'Album');
       await tester.testTextInput.receiveAction(TextInputAction.search);
@@ -606,7 +606,7 @@ void main() {
       'local cache identity changes when artwork is replaced in place',
       () async {
         final directory = Directory.systemTemp.createTempSync(
-          'mornye-cover-palette-',
+          'morphie-cover-palette-',
         );
         final file = File('${directory.path}/cover.jpg');
         try {
@@ -845,7 +845,7 @@ void main() {
       );
     }
 
-    testWidgets('a Mornye tab root sets its title right under the status bar', (
+    testWidgets('a morphie tab root sets its title right under the status bar', (
       tester,
     ) async {
       const inset = 30.0;
@@ -854,12 +854,12 @@ void main() {
       await tester.binding.setSurfaceSize(const Size(430, 932));
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
-      Future<Rect> titleRect({required bool mornye, List<Widget>? actions}) {
+      Future<Rect> titleRect({required bool morphie, List<Widget>? actions}) {
         return tester
             .pumpWidget(
               MaterialApp(
-                theme: mornye
-                    ? MornyeTheme.build(Brightness.light)
+                theme: morphie
+                    ? morphieTheme.build(Brightness.light)
                     : AppTheme.light(),
                 home: MediaQuery(
                   data: const MediaQueryData(
@@ -887,7 +887,7 @@ void main() {
             .then((_) => tester.getRect(find.text('Home').first));
       }
 
-      final title = await titleRect(mornye: true);
+      final title = await titleRect(morphie: true);
       expect(title.top, greaterThanOrEqualTo(inset));
       expect(title.top, lessThan(inset + 12));
 
@@ -901,7 +901,7 @@ void main() {
       expect(tester.widget<Text>(find.text('Home')), same(titleWidget));
       expect(
         tester.widget<Text>(find.text('Home')).style?.fontSize,
-        MornyeTheme.tokens.headerExpandedTitleSize,
+        morphieTheme.tokens.headerExpandedTitleSize,
       );
       // Then it is gone, and only the status bar's band stays.
       controller.jumpTo(200);
@@ -925,14 +925,14 @@ void main() {
 
       // Buttons in the toolbar row keep that row above the title.
       final belowButtons = await titleRect(
-        mornye: true,
+        morphie: true,
         actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.link))],
       );
       expect(belowButtons.top, greaterThan(inset + kToolbarHeight));
       expect(find.byKey(statusBarFadeKey), findsNothing);
 
       // Material keeps its tall expressive header.
-      final material = await titleRect(mornye: false);
+      final material = await titleRect(morphie: false);
       expect(material.top, greaterThan(inset + kToolbarHeight));
       expect(find.byKey(statusBarFadeKey), findsNothing);
     });
@@ -950,7 +950,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: MornyeTheme.build(
+          theme: morphieTheme.build(
             Brightness.light,
           ).copyWith(platform: TargetPlatform.iOS),
           home: MediaQuery(
@@ -994,7 +994,7 @@ void main() {
       await tester.tap(find.byKey(avatar));
       expect(taps, 1);
 
-      // A Mornye tab's line leaves with the page, button and all.
+      // A morphie tab's line leaves with the page, button and all.
       final atRest = tester.getRect(find.byKey(avatar));
       controller.jumpTo(8);
       await tester.pump();
@@ -1189,11 +1189,11 @@ void main() {
       home: Scaffold(body: child),
     );
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('skipped Library songs keep the row height and text width '
-          '(Mornye: $mornye)', (tester) async {
-        final theme = mornye
-            ? MornyeTheme.build(Brightness.light)
+          '(morphie: $morphie)', (tester) async {
+        final theme = morphie
+            ? morphieTheme.build(Brightness.light)
             : AppTheme.light();
         final tokens = theme.extension<AppTokens>() ?? AppTokens.standard;
         const subtitle = SizedBox(width: double.infinity, height: 64);
@@ -1412,13 +1412,13 @@ void main() {
       expect(taps, 1);
     });
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('grid variant names its song in the main text colour '
-          '(mornye=$mornye)', (tester) async {
+          '(morphie=$morphie)', (tester) async {
         await tester.pumpWidget(
           MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             home: const Scaffold(
               body: SizedBox(
@@ -1476,22 +1476,22 @@ void main() {
       expect(taps, 1);
     });
 
-    for (final (mornye, compact, direction) in [
+    for (final (morphie, compact, direction) in [
       (false, false, TextDirection.ltr),
       (false, false, TextDirection.rtl),
       (false, true, TextDirection.ltr),
       (true, false, TextDirection.ltr),
     ]) {
       testWidgets('grid play action keeps hover and press on its circle '
-          '(Mornye: $mornye, compact: $compact, ${direction.name})', (
+          '(morphie: $morphie, compact: $compact, ${direction.name})', (
         tester,
       ) async {
         final boundary = GlobalKey();
         var taps = 0;
         await tester.pumpWidget(
           MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             home: Directionality(
               textDirection: direction,
@@ -1569,8 +1569,8 @@ void main() {
         await mouse.up();
         await tester.pumpAndSettle();
 
-        // Mornye has no hover fill; both styles show the press.
-        expect(hover, mornye ? rest : isNot(rest));
+        // morphie has no hover fill; both styles show the press.
+        expect(hover, morphie ? rest : isNot(rest));
         expect(press, isNot(rest));
 
         // The hit box reaches past the circle.
@@ -1689,7 +1689,7 @@ void main() {
     });
   });
 
-  testWidgets('the Mornye phone selection bar ends level with the tab bar', (
+  testWidgets('the morphie phone selection bar ends level with the tab bar', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(400, 800);
@@ -1702,7 +1702,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -1724,7 +1724,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final panel = tester.getRect(find.byType(MornyeGlassPanel));
+      final panel = tester.getRect(find.byType(morphieGlassPanel));
       expect(panel.bottom, 800 - margin, reason: 'system inset $inset');
       // The last action keeps the 16 of the sides from the lower edge.
       final action = tester.getRect(find.byKey(const ValueKey('last-action')));

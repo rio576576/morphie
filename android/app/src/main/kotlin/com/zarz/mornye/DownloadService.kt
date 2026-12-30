@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -60,22 +60,22 @@ class DownloadService : Service() {
         private const val COVER_REFRESH_MS = 250L
         internal const val DOWNLOAD_RESULT_NOTIFICATION_ID = DownloadNotices.RESULT_ID
         private const val VERIFICATION_REQUIRED_NOTIFICATION_ID = 4
-        private const val WAKELOCK_TAG = "Mornye:DownloadWakeLock"
-        private const val WIFI_RETURN_WAKELOCK_TAG = "Mornye:DownloadWifiReturn"
+        private const val WAKELOCK_TAG = "morphie:DownloadWakeLock"
+        private const val WIFI_RETURN_WAKELOCK_TAG = "morphie:DownloadWifiReturn"
         private const val WIFI_RETURN_GRACE_MS = 60_000L
 
-        const val ACTION_START = "com.zarz.mornye.action.START_DOWNLOAD"
-        const val ACTION_STOP = "com.zarz.mornye.action.STOP_DOWNLOAD"
-        const val ACTION_UPDATE_PROGRESS = "com.zarz.mornye.action.UPDATE_PROGRESS"
-        const val ACTION_START_NATIVE_QUEUE = "com.zarz.mornye.action.START_NATIVE_QUEUE"
-        const val ACTION_APPEND_NATIVE_QUEUE = "com.zarz.mornye.action.APPEND_NATIVE_QUEUE"
+        const val ACTION_START = "com.zarz.morphie.action.START_DOWNLOAD"
+        const val ACTION_STOP = "com.zarz.morphie.action.STOP_DOWNLOAD"
+        const val ACTION_UPDATE_PROGRESS = "com.zarz.morphie.action.UPDATE_PROGRESS"
+        const val ACTION_START_NATIVE_QUEUE = "com.zarz.morphie.action.START_NATIVE_QUEUE"
+        const val ACTION_APPEND_NATIVE_QUEUE = "com.zarz.morphie.action.APPEND_NATIVE_QUEUE"
         const val ACTION_FINISH_NATIVE_QUEUE_PREPARATION =
-            "com.zarz.mornye.action.FINISH_NATIVE_QUEUE_PREPARATION"
+            "com.zarz.morphie.action.FINISH_NATIVE_QUEUE_PREPARATION"
         const val ACTION_ACKNOWLEDGE_NATIVE_QUEUE_ITEMS =
-            "com.zarz.mornye.action.ACKNOWLEDGE_NATIVE_QUEUE_ITEMS"
-        const val ACTION_PAUSE_NATIVE_QUEUE = "com.zarz.mornye.action.PAUSE_NATIVE_QUEUE"
-        const val ACTION_RESUME_NATIVE_QUEUE = "com.zarz.mornye.action.RESUME_NATIVE_QUEUE"
-        const val ACTION_CANCEL_NATIVE_QUEUE = "com.zarz.mornye.action.CANCEL_NATIVE_QUEUE"
+            "com.zarz.morphie.action.ACKNOWLEDGE_NATIVE_QUEUE_ITEMS"
+        const val ACTION_PAUSE_NATIVE_QUEUE = "com.zarz.morphie.action.PAUSE_NATIVE_QUEUE"
+        const val ACTION_RESUME_NATIVE_QUEUE = "com.zarz.morphie.action.RESUME_NATIVE_QUEUE"
+        const val ACTION_CANCEL_NATIVE_QUEUE = "com.zarz.morphie.action.CANCEL_NATIVE_QUEUE"
 
         const val EXTRA_TRACK_NAME = "track_name"
         const val EXTRA_ARTIST_NAME = "artist_name"
@@ -1649,7 +1649,7 @@ class DownloadService : Service() {
             // resources once for the batch, preserving caches between tracks.
             coreBackend.releaseIdleResources()
         } catch (e: Exception) {
-            android.util.Log.w("Mornye", "Failed to release idle download memory: ${e.message}")
+            android.util.Log.w("morphie", "Failed to release idle download memory: ${e.message}")
         }
     }
 

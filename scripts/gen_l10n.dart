@@ -64,7 +64,7 @@ Future<void> generateCompactL10n({required Directory projectRoot}) async {
   final flutterBin = _findFlutterExecutable();
   final dartBin = Platform.resolvedExecutable;
 
-  final tempRoot = await Directory.systemTemp.createTemp('mornye_l10n_');
+  final tempRoot = await Directory.systemTemp.createTemp('morphie_l10n_');
   try {
     final tempArb = Directory('${tempRoot.path}/arb')..createSync();
     final tempOut = Directory('${tempRoot.path}/out')..createSync();
@@ -72,7 +72,7 @@ Future<void> generateCompactL10n({required Directory projectRoot}) async {
     // Minimal staging project so `flutter gen-l10n` runs cleanly without
     // requiring `generate: true` in the root pubspec.yaml.
     File('${tempRoot.path}/pubspec.yaml').writeAsStringSync(
-      'name: mornye_l10n_gen\n'
+      'name: morphie_l10n_gen\n'
       'environment:\n'
       '  sdk: ^3.10.0\n'
       'flutter:\n'

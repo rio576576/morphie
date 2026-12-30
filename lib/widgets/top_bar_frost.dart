@@ -3,10 +3,10 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopOwnTitleBarFor, desktopTitleBarHeightFor;
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
 
 /// The top counterpart of [FloatingChrome] behind a Material phone's pinned
 /// bar: the page passes under the bar's title and buttons instead of being
@@ -121,7 +121,7 @@ class FrostedBarSpace extends StatelessWidget {
   }
 }
 
-/// The flexible space of a clear Mornye toolbar on a computer: frosted where
+/// The flexible space of a clear morphie toolbar on a computer: frosted where
 /// the row also holds the window buttons, which float on no glass of their
 /// own; null with a native title bar.
 Widget? desktopRowFrost(BuildContext context, {Color? color}) {

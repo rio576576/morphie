@@ -10,7 +10,7 @@ use hmac::{Hmac, KeyInit, Mac};
 use sha2::{Digest, Sha256};
 use spake2::{Ed25519Group, Identity, Password, Spake2};
 
-const VERSION: &str = "mornye-link-pair-v2";
+const VERSION: &str = "morphie-link-pair-v2";
 
 /// Where the shared secret comes from.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

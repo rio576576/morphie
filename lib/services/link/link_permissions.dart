@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_protocol.dart';
 
 /// Per-device permissions (contract section 17). The host feature that says
 /// a host enforces them, and the client feature a `hello` names to hear its
@@ -16,7 +16,7 @@ const linkForbiddenCode = 'forbidden';
 const linkPermissionAll = 'all';
 
 /// `permission` of a refusal for a Subsonic app key outside the Subsonic API.
-const linkPermissionMornyeApi = 'mornye_api';
+const linkPermissionmorphieApi = 'morphie_api';
 
 /// Message types the host sends about permissions.
 abstract final class LinkPermissionMessages {
@@ -144,7 +144,7 @@ class LinkRefused extends LinkException {
     : super(linkForbiddenCode, message);
 
   /// A [LinkPermission] wire name, [linkPermissionAll] or
-  /// [linkPermissionMornyeApi].
+  /// [linkPermissionmorphieApi].
   final String permission;
 
   LinkPermission? get known => LinkPermission.fromWire(permission);

@@ -1,9 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialPhoneLayout;
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialPhoneLayout;
 
 /// Width of the label column of the editor's fields in the desktop info
 /// layout.
@@ -13,7 +13,7 @@ const double metadataEditorLabelWidth = 110;
 const double metadataEditorBoxRadius = 14;
 
 Color metadataEditorFieldFill(BuildContext context, ColorScheme cs) {
-  if (context.isMornye) return Colors.transparent;
+  if (context.ismorphie) return Colors.transparent;
   final isDark = Theme.of(context).brightness == Brightness.dark;
   return isDark
       ? Color.alphaBlend(Colors.white.withValues(alpha: 0.05), cs.surface)
@@ -95,7 +95,7 @@ class MetadataTextField extends StatelessWidget {
       );
     }
     final theme = Theme.of(context);
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Column(
@@ -120,7 +120,7 @@ class MetadataTextField extends StatelessWidget {
           ),
           Semantics(
             label: label,
-            child: mornye
+            child: morphie
                 ? CupertinoTextField(
                     controller: controller,
                     keyboardType: keyboard,
@@ -146,7 +146,7 @@ class MetadataTextField extends StatelessWidget {
                     decoration: _boxDecoration(context),
                   ),
           ),
-          if (mornye) const Divider(height: 0.5),
+          if (morphie) const Divider(height: 0.5),
         ],
       ),
     );

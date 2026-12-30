@@ -2,17 +2,17 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/open_on_platform_sheet.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/error_card.dart' show EmptyState;
+import 'package:morphie/widgets/open_on_platform_sheet.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
     'theme rebuild retains completed lookup; identifiers replace it',
     (tester) async {
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final calls = <MethodCall>[];
       final pending = Completer<Map<String, dynamic>>();
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
@@ -61,7 +61,7 @@ void main() {
   );
 
   testWidgets('a failed lookup says so and retries', (tester) async {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     var calls = 0;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
       call,
@@ -95,7 +95,7 @@ void main() {
   });
 
   testWidgets('a link that does not open says so in the sheet', (tester) async {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     const launcher = MethodChannel('plugins.flutter.io/url_launcher');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
@@ -128,7 +128,7 @@ void main() {
   testWidgets('a Material phone keeps the sheet colour behind the links', (
     tester,
   ) async {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
       channel,
@@ -170,7 +170,7 @@ void main() {
   testWidgets('a Material tablet sheet keeps to its loading and failed rows', (
     tester,
   ) async {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger = tester.binding.defaultBinaryMessenger;
     final answer = Completer<Object?>();
     messenger.setMockMethodCallHandler(channel, (_) => answer.future);

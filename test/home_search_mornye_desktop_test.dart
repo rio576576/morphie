@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/app_shape.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/track_list_table.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/morphie_squircle_border.dart';
 
 import 'support/search_results_fixture.dart';
 import 'support/tooltip_finder.dart';
@@ -69,7 +69,7 @@ bool _onTile(WidgetTester tester, Finder finder) => tester
       final decoration = box.decoration;
       return decoration is ShapeDecoration &&
           (decoration.color?.a ?? 0) > 0 &&
-          decoration.shape is MornyeSquircleBorder;
+          decoration.shape is morphieSquircleBorder;
     });
 
 /// Answers like [SearchFixtureResults], and lets a test set what it holds.
@@ -80,13 +80,13 @@ class _Settable extends SearchFixtureResults {
 }
 
 void main() {
-  testWidgets('Mornye desktop list sets flat rows and the song table', (
+  testWidgets('morphie desktop list sets flat rows and the song table', (
     tester,
   ) async {
     await pumpSearchFixture(
       tester,
       size: _wide,
-      mornye: true,
+      morphie: true,
       desktop: true,
       results: SearchFixtureResults(count: 3, songCount: 4),
       filters: searchFixtureAllFilters,
@@ -117,15 +117,15 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final (style, mornye, desktop) in [
+  for (final (style, morphie, desktop) in [
     ('Material desktop', false, true),
-    ('Mornye tablet', true, false),
+    ('morphie tablet', true, false),
   ]) {
     testWidgets('$style list keeps its rows', (tester) async {
       await pumpSearchFixture(
         tester,
         size: _wide,
-        mornye: mornye,
+        morphie: morphie,
         desktop: desktop,
         results: SearchFixtureResults(count: 3, songCount: 4),
         filters: searchFixtureAllFilters,
@@ -139,11 +139,11 @@ void main() {
     });
   }
 
-  testWidgets('Mornye desktop grid shelves take Home measures', (tester) async {
+  testWidgets('morphie desktop grid shelves take Home measures', (tester) async {
     await pumpSearchFixture(
       tester,
       size: _wide,
-      mornye: true,
+      morphie: true,
       desktop: true,
       settings: _grid,
       results: SearchFixtureResults(count: 3, songCount: 8),
@@ -173,7 +173,7 @@ void main() {
     await pumpSearchFixture(
       tester,
       size: _wide,
-      mornye: true,
+      morphie: true,
       desktop: true,
       settings: _grid,
       results: results,
@@ -208,24 +208,24 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style desktop empty result', (tester) async {
       await pumpSearchFixture(
         tester,
         size: _wide,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         results: _Outcome(),
       );
       expect(find.text('No results'), findsOneWidget);
-      // Mornye on a computer says it in a gray line, no illustration.
+      // morphie on a computer says it in a gray line, no illustration.
       expect(
         find.byType(AppShapeBadge),
-        mornye ? findsNothing : findsOneWidget,
+        morphie ? findsNothing : findsOneWidget,
       );
-      if (mornye) expect(_fontSize(tester, 'No results'), 15);
+      if (morphie) expect(_fontSize(tester, 'No results'), 15);
       expect(tester.takeException(), isNull);
     });
 
@@ -233,11 +233,11 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: _wide,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         results: _Outcome(error: 'boom'),
       );
-      expect(find.byType(ErrorCard), mornye ? findsNothing : findsOneWidget);
+      expect(find.byType(ErrorCard), morphie ? findsNothing : findsOneWidget);
       expect(find.text('Retry'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

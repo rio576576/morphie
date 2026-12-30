@@ -4,15 +4,15 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/mornye_artwork_contrast.dart'
-    show artworkPixelLuminance, mornyeLabelBackgroundLuminance;
-import 'package:mornye/widgets/mornye_cover_effect.dart';
-import 'package:mornye/widgets/mornye_mix_banner.dart';
-import 'package:mornye/widgets/opening/opening_places.dart' show OpeningCard;
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/morphie_artwork_contrast.dart'
+    show artworkPixelLuminance, morphieLabelBackgroundLuminance;
+import 'package:morphie/widgets/morphie_cover_effect.dart';
+import 'package:morphie/widgets/morphie_mix_banner.dart';
+import 'package:morphie/widgets/opening/opening_places.dart' show OpeningCard;
 
 /// A Top Pick that is an album: the cover fills the top of the card, turns
 /// soft toward its lower edge and goes on under the caption as one long blur
@@ -22,8 +22,8 @@ import 'package:mornye/widgets/opening/opening_places.dart' show OpeningCard;
 /// per cover and card width, and no filter runs on the frames after that.
 /// The caption stays white: the blur is darkened only as far as a light
 /// cover needs.
-class MornyeAlbumPick extends StatefulWidget {
-  const MornyeAlbumPick({
+class morphieAlbumPick extends StatefulWidget {
+  const morphieAlbumPick({
     super.key,
     required this.artUri,
     required this.title,
@@ -78,7 +78,7 @@ class MornyeAlbumPick extends StatefulWidget {
     if (count == 0) return leastDim;
     final luminance = sum / count;
     // The small eyebrow needs more than the player's large labels do.
-    const target = mornyeLabelBackgroundLuminance * 0.8;
+    const target = morphieLabelBackgroundLuminance * 0.8;
     if (luminance <= target) return leastDim;
     // Black at an opacity scales the encoded values: about a power of 2.2.
     final needed = 1 - math.pow(target / luminance, 1 / 2.2).toDouble();
@@ -86,7 +86,7 @@ class MornyeAlbumPick extends StatefulWidget {
   }
 
   @override
-  State<MornyeAlbumPick> createState() => _MornyeAlbumPickState();
+  State<morphieAlbumPick> createState() => _morphieAlbumPickState();
 }
 
 /// One drawn soft copy and what it was drawn from.
@@ -94,7 +94,7 @@ typedef _Soft = ({ui.Image image, ui.Image art, double width, double dpr});
 typedef _SoftKey = (String source, int width, int height);
 typedef _Decode = WeakReference<ImageStreamCompleter>;
 
-class _MornyeAlbumPickState extends MornyeCoverEffectState<MornyeAlbumPick> {
+class _morphieAlbumPickState extends morphieCoverEffectState<morphieAlbumPick> {
   /// What a card without a cover, or still waiting for it, is filled with.
   static const _bare = Color(0xff2c2c2e);
   static const _maxSoftCache = 24;
@@ -172,7 +172,7 @@ class _MornyeAlbumPickState extends MornyeCoverEffectState<MornyeAlbumPick> {
   }
 
   @override
-  void didUpdateWidget(MornyeAlbumPick oldWidget) {
+  void didUpdateWidget(morphieAlbumPick oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.artUri != widget.artUri) {
       resolveCover();
@@ -195,7 +195,7 @@ class _MornyeAlbumPickState extends MornyeCoverEffectState<MornyeAlbumPick> {
   /// Asks for the cover again when the card's width in pixels changed; on
   /// desktop in 64 px steps, so a window drag does not decode every frame.
   void _resolveAtWidth() {
-    final cacheWidth = MornyeAlbumPick.coverCacheWidth(context, widget.width);
+    final cacheWidth = morphieAlbumPick.coverCacheWidth(context, widget.width);
     if (cacheWidth == _cacheWidth) return;
     _cacheWidth = cacheWidth;
     resolveCover();
@@ -250,7 +250,7 @@ class _MornyeAlbumPickState extends MornyeCoverEffectState<MornyeAlbumPick> {
             (pixels) => settle(
               pixels == null
                   ? whole
-                  : MornyeAlbumPick.captionDim(
+                  : morphieAlbumPick.captionDim(
                       pixels,
                       width: image.width,
                       height: image.height,
@@ -331,8 +331,8 @@ class _MornyeAlbumPickState extends MornyeCoverEffectState<MornyeAlbumPick> {
   @override
   Widget build(BuildContext context) {
     final width = widget.width;
-    final height = width / MornyeMixBanner.aspectRatio;
-    final softTop = width * MornyeAlbumPick.softStart;
+    final height = width / morphieMixBanner.aspectRatio;
+    final softTop = width * morphieAlbumPick.softStart;
     final info = coverArt;
     final art = info?.image;
     if (info != null && art != null) {

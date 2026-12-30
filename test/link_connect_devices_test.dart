@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/features/link_connect_devices.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:morphie/services/link/features/link_connect_devices.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_protocol.dart';
 
 import 'support/link_fakes.dart';
 
@@ -114,13 +114,13 @@ void main() {
       client.push({
         'type': LinkMessageTypes.devices,
         ..._devices(
-          activeId: 'mornye-1',
+          activeId: 'morphie-1',
           targetId: 'browser-1',
           devices: [
             {
-              'id': 'mornye-1',
-              'name': 'Mornye',
-              'kind': 'mornye',
+              'id': 'morphie-1',
+              'name': 'morphie',
+              'kind': 'morphie',
               'canPlay': true,
               'active': true,
               'self': true,
@@ -131,21 +131,21 @@ void main() {
       state = container.read(
         linkConnectDevicesProvider(linkTestServer.serverId),
       );
-      expect(state.activeId, 'mornye-1');
+      expect(state.activeId, 'morphie-1');
       expect(state.targetId, 'browser-1');
-      expect(state.selectedId, 'mornye-1');
+      expect(state.selectedId, 'morphie-1');
       expect(state.devices.single.self, isTrue);
     });
 
     test('selects the active device when the host has no targetId', () {
       final state = LinkConnectDevicesState.fromJson(
         _devices(
-          activeId: 'mornye-1',
+          activeId: 'morphie-1',
           devices: [
             {
-              'id': 'mornye-1',
-              'name': 'Mornye',
-              'kind': 'mornye',
+              'id': 'morphie-1',
+              'name': 'morphie',
+              'kind': 'morphie',
               'canPlay': true,
               'active': true,
               'self': true,
@@ -156,7 +156,7 @@ void main() {
       )!;
 
       expect(state.targetId, isNull);
-      expect(state.selectedId, 'mornye-1');
+      expect(state.selectedId, 'morphie-1');
     });
 
     test('transfer posts the selected target and stores the reply', () async {
@@ -230,7 +230,7 @@ void main() {
   group('linkConnectDeviceListedElsewhere', () {
     LinkConnectDevice device(String id, String kind) => LinkConnectDevice(
       id: id,
-      name: 'Mornye on Linux',
+      name: 'morphie on Linux',
       kind: kind,
       canPlay: true,
       active: false,
@@ -240,7 +240,7 @@ void main() {
     test('hides a paired computer whose own devices are listed', () {
       expect(
         linkConnectDeviceListedElsewhere(
-          device(linkPeerDeviceId('media'), 'mornye'),
+          device(linkPeerDeviceId('media'), 'morphie'),
           {'mac', 'media'},
         ),
         isTrue,
@@ -249,7 +249,7 @@ void main() {
 
     test('hides a computer that paired with the host as its client', () {
       expect(
-        linkConnectDeviceListedElsewhere(device('phone:media', 'mornye'), {
+        linkConnectDeviceListedElsewhere(device('phone:media', 'morphie'), {
           'mac',
           'media',
         }),
@@ -269,7 +269,7 @@ void main() {
     test('keeps a computer the phone does not list on its own', () {
       expect(
         linkConnectDeviceListedElsewhere(
-          device(linkPeerDeviceId('media'), 'mornye'),
+          device(linkPeerDeviceId('media'), 'morphie'),
           {'mac'},
         ),
         isFalse,

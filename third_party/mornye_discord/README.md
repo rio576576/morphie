@@ -6,7 +6,7 @@ changes the app's audio session. The SDK is initialized only after opt-in.
 
 ## Build setup
 
-Download the C++ Social SDK from the Mornye application's **Social SDK
+Download the C++ Social SDK from the morphie application's **Social SDK
 → Downloads** page in the Discord Developer Portal. Extract it, then run:
 
 ```sh
@@ -32,7 +32,7 @@ in Android assets and iOS resources. Without these files the app still builds, b
 the presence setting reports that the SDK is unavailable. A clean clone alone
 does not produce a Discord-enabled build.
 
-To deliberately omit a staged SDK, set `MORNYE_DISCORD_SDK=0` during Android
+To deliberately omit a staged SDK, set `morphie_DISCORD_SDK=0` during Android
 builds or iOS `pod install` and app builds. `bash scripts/build_android.sh --lite`
 sets this flag for Android. The bridge remains registered and reports presence
 as unavailable; the staged SDK files are retained for subsequent full builds.
@@ -104,5 +104,5 @@ After staging the SDK, run `flutter test integration_test/discord_sdk_test.dart
 -d <device-id>` on an iOS simulator or Android device to test native startup,
 shutdown and restart without linking an account or publishing any activity.
 To test a stalled Discord service on Android without a Discord account, run
-`./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.zarz.mornye.DiscordRpcBindingTest`
+`./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.zarz.morphie.DiscordRpcBindingTest`
 from `android/` with the SDK staged.

@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/song_tempo_estimate.dart';
+import 'package:morphie/services/song_tempo_estimate.dart';
 
 const _samples = songTempoSampleRate * songTempoWindowSeconds;
 

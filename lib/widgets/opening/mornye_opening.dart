@@ -1,11 +1,11 @@
 part of 'app_opening.dart';
 
-/// How the Mornye style opens. The mark's icon lifts off the field and grows
+/// How the morphie style opens. The mark's icon lifts off the field and grows
 /// into the page, as an app grows out of its icon. On Home its covers first
 /// stand in a turned row behind the icon; they turn to the front on the way
 /// to their places.
-class _MornyeOpening extends _Opening {
-  _MornyeOpening(super.icon) : super(quiet: false);
+class _morphieOpening extends _Opening {
+  _morphieOpening(super.icon) : super(quiet: false);
 
   static const _corner = 44.0;
 
@@ -87,10 +87,10 @@ class _MornyeOpening extends _Opening {
       time == null || (_bare ? grown < .5 : ground > .5);
 }
 
-class _MornyeOpeningPainter extends CustomPainter {
-  _MornyeOpeningPainter(this.opening) : super(repaint: opening);
+class _morphieOpeningPainter extends CustomPainter {
+  _morphieOpeningPainter(this.opening) : super(repaint: opening);
 
-  final _MornyeOpening opening;
+  final _morphieOpening opening;
 
   static double get _markHeight => _OpeningPainter._markHeight;
 
@@ -219,7 +219,7 @@ class _MornyeOpeningPainter extends CustomPainter {
     final since = kept != null || opening.kept.isEmpty
         ? opening.circled
         : opening.ready;
-    final out = _MornyeOpening.settle(since - .02 - step * .045, .46);
+    final out = _morphieOpening.settle(since - .02 - step * .045, .46);
     if (out <= 0) return;
     // One that the page does not have goes back behind the icon.
     final stays = cover == null
@@ -231,7 +231,7 @@ class _MornyeOpeningPainter extends CustomPainter {
 
     final wide = size.shortestSide >= 600;
     final side = wide ? 176.0 : 132 * math.min(1.0, size.shortestSide / 393);
-    final icon = _MornyeOpening.iconSide(_markHeight);
+    final icon = _morphieOpening.iconSide(_markHeight);
     final away =
         icon * .5 +
         side * (.3 + step * .42) * (1 + .06 * smooth(opening.circled / 1.4));
@@ -313,6 +313,6 @@ class _MornyeOpeningPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_MornyeOpeningPainter oldDelegate) =>
+  bool shouldRepaint(_morphieOpeningPainter oldDelegate) =>
       opening != oldDelegate.opening;
 }

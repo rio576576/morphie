@@ -906,7 +906,7 @@ impl Actor {
                 None => format!("{} did not answer", self.name),
             });
         }
-        // Mornye owns repeat and queue order. Ask once per session, after
+        // morphie owns repeat and queue order. Ask once per session, after
         // loading our own URI. SetPlayMode is optional on AVTransport.
         if self.item.is_none() && left() > Duration::from_millis(100) {
             let _ = soap::call(

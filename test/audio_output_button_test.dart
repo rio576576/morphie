@@ -5,14 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/audio_output_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/output_waves_glyph.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/services/cast_output.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/audio_output_button.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/output_waves_glyph.dart';
 
 import 'support/link_fakes.dart';
 import 'support/menu_flow.dart';
@@ -20,7 +20,7 @@ import 'support/tooltip_finder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/audio_output');
+  const channel = MethodChannel('com.zarz.morphie/audio_output');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -218,25 +218,25 @@ void main() {
     expect(find.text('Unable to open audio output settings.'), findsOneWidget);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-  testWidgets('Android draws the pointer under rings in Mornye and the '
+  testWidgets('Android draws the pointer under rings in morphie and the '
       'speakers in Material, on the button and its sheet row', (tester) async {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       await tester.pumpWidget(
         ProviderScope(
-          key: ValueKey(mornye),
+          key: ValueKey(morphie),
           child: app(
-            theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+            theme: morphie ? morphieTheme.build(Brightness.light) : null,
           ),
         ),
       );
       final rings = find.byType(OutputWavesGlyph);
-      expect(rings, mornye ? findsOneWidget : findsNothing);
+      expect(rings, morphie ? findsOneWidget : findsNothing);
       await tester.tap(findByTooltip('Audio Output'));
       await tester.pumpAndSettle();
       // The row keeps Android's own words.
       expect(find.text('This device and Bluetooth'), findsOneWidget);
-      expect(rings, mornye ? findsNWidgets(2) : findsNothing);
-      if (mornye) {
+      expect(rings, morphie ? findsNWidgets(2) : findsNothing);
+      if (morphie) {
         // The row's glyph is the size and accent of the rows' other icons.
         final row = tester.widget<OutputWavesGlyph>(rings.last);
         final theme = Theme.of(tester.element(rings.last));
@@ -250,12 +250,12 @@ void main() {
 
   testWidgets('iOS draws the pointer under rings in both styles, never the '
       'glyph with a screen', (tester) async {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       await tester.pumpWidget(
         ProviderScope(
-          key: ValueKey(mornye),
+          key: ValueKey(morphie),
           child: app(
-            theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+            theme: morphie ? morphieTheme.build(Brightness.light) : null,
           ),
         ),
       );
@@ -269,10 +269,10 @@ void main() {
     }
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
-  testWidgets('a failed picker shows the Mornye message look', (tester) async {
+  testWidgets('a failed picker shows the morphie message look', (tester) async {
     messenger.setMockMethodCallHandler(channel, (_) async => false);
     await tester.pumpWidget(
-      ProviderScope(child: app(theme: MornyeTheme.build(Brightness.light))),
+      ProviderScope(child: app(theme: morphieTheme.build(Brightness.light))),
     );
     await tester.tap(findByTooltip('Audio Output'));
     await tester.pumpAndSettle();
@@ -281,7 +281,7 @@ void main() {
     final message = find.text('Unable to open audio output settings.');
     expect(message, findsOneWidget);
     expect(
-      find.ancestor(of: message, matching: find.byType(MornyeGlassPanel)),
+      find.ancestor(of: message, matching: find.byType(morphieGlassPanel)),
       findsOneWidget,
     );
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));

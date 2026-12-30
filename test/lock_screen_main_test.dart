@@ -1,12 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/lock_screen_main.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/models/lock_player_state.dart';
-import 'package:mornye/widgets/lock_player/lock_player_view.dart';
+import 'package:morphie/lock_screen_main.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/models/lock_player_state.dart';
+import 'package:morphie/widgets/lock_player/lock_player_view.dart';
 
-const _channel = MethodChannel('com.zarz.mornye/lock_page');
+const _channel = MethodChannel('com.zarz.morphie/lock_page');
 
 LockPlayerState _song(String title) => LockPlayerState(
   song: LockPlayerSong(id: title, title: title, artist: 'Artist'),

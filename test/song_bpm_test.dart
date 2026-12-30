@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/song_bpm.dart';
-import 'package:mornye/utils/beat_taps.dart';
+import 'package:morphie/services/song_bpm.dart';
+import 'package:morphie/utils/beat_taps.dart';
 
 void main() {
   test('a tapped tempo is stored, and nonsense in the store is not', () async {

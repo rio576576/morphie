@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::lyrics::http;
-use mornye_core::lyrics::payloads;
+use morphie_core::lyrics::payloads;
 use regex::Regex;
 use std::sync::{LazyLock, MutexGuard, TryLockError};
 use std::time::Duration;

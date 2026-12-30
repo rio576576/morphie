@@ -11,63 +11,63 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassBackdropGroup;
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EButton, M3EButtonGroup, M3EButtonGroupType;
-import 'package:mornye/controllers/clickable_metadata.dart'
+import 'package:morphie/controllers/clickable_metadata.dart'
     show ClickableArtistName;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/album_gap_fill_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/services/album_gap_fill.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/folder_playlists_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_counts_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/library_source_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_mix_screen.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/playlist_order_page.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/services/folder_playlists.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/routes/material_card_route.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart'
-    show MornyeActionCapsule;
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/animated_library_sliver_grid.dart';
-import 'package:mornye/widgets/cover_restack.dart';
-import 'package:mornye/widgets/error_card.dart' show StateBadge;
-import 'package:mornye/widgets/desktop/desktop_album_grid.dart';
-import 'package:mornye/widgets/genre_card.dart';
-import 'package:mornye/widgets/library_directory_view.dart';
-import 'package:mornye/widgets/library_fast_scroller.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/library_view_toggle.dart';
-import 'package:mornye/widgets/motion/fold_away.dart';
-import 'package:mornye/widgets/search_tools_row.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/settings_form_choice.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/album_gap_fill_provider.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/services/album_gap_fill.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/folder_playlists_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_counts_provider.dart';
+import 'package:morphie/providers/library_genres_provider.dart';
+import 'package:morphie/providers/library_search_provider.dart';
+import 'package:morphie/providers/library_source_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/library_mix_screen.dart';
+import 'package:morphie/screens/library_tracks_folder_screen.dart';
+import 'package:morphie/screens/playlist_order_page.dart';
+import 'package:morphie/screens/queue_tab.dart';
+import 'package:morphie/services/folder_playlists.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/routes/material_card_route.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart'
+    show morphieActionCapsule;
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/animated_library_sliver_grid.dart';
+import 'package:morphie/widgets/cover_restack.dart';
+import 'package:morphie/widgets/error_card.dart' show StateBadge;
+import 'package:morphie/widgets/desktop/desktop_album_grid.dart';
+import 'package:morphie/widgets/genre_card.dart';
+import 'package:morphie/widgets/library_directory_view.dart';
+import 'package:morphie/widgets/library_fast_scroller.dart';
+import 'package:morphie/widgets/library_track_selection_bar.dart';
+import 'package:morphie/widgets/library_view_toggle.dart';
+import 'package:morphie/widgets/motion/fold_away.dart';
+import 'package:morphie/widgets/search_tools_row.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/settings_form_choice.dart'
     show SettingsFormPopUp;
-import 'package:mornye/widgets/settings_group.dart' show settingsGroupColor;
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/settings_group.dart' show settingsGroupColor;
+import 'package:morphie/widgets/song_row_tap.dart';
+import 'package:morphie/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/empty_library_lyrics.dart';
@@ -135,7 +135,7 @@ class _Collections extends LibraryCollectionsNotifier {
   );
 }
 
-/// The Library's page switch: pills on Material, tabs on Mornye. A wide
+/// The Library's page switch: pills on Material, tabs on morphie. A wide
 /// pill's label carries its count, so look labels up as text it contains.
 final _libraryPages = find.byWidgetPredicate(
   (widget) =>
@@ -197,7 +197,7 @@ void main() {
   Future<void> pumpLibrary(
     WidgetTester tester, {
     bool desktop = false,
-    bool mornye = false,
+    bool morphie = false,
     bool reduceMotion = false,
     List<DateTime>? dates,
     List<String> artists = const ['Artist'],
@@ -212,9 +212,9 @@ void main() {
     LocalLibraryState? local,
     ValueNotifier<bool>? style,
   }) async {
-    // Whether the Mornye style is on; a test may change it while it runs.
-    final mornyeStyle = style ?? ValueNotifier(mornye);
-    if (style == null) addTearDown(mornyeStyle.dispose);
+    // Whether the morphie style is on; a test may change it while it runs.
+    final morphieStyle = style ?? ValueNotifier(morphie);
+    if (style == null) addTearDown(morphieStyle.dispose);
     final preferences = await SharedPreferences.getInstance();
     debugDesktopPlatformOverride = desktop;
     tester.view.physicalSize = size;
@@ -248,10 +248,10 @@ void main() {
           ...overrides,
         ],
         child: ValueListenableBuilder<bool>(
-          valueListenable: mornyeStyle,
-          builder: (context, styleMornye, _) => MaterialApp(
-            theme: styleMornye
-                ? MornyeTheme.build(Brightness.light)
+          valueListenable: morphieStyle,
+          builder: (context, stylemorphie, _) => MaterialApp(
+            theme: stylemorphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -261,10 +261,10 @@ void main() {
               ).copyWith(disableAnimations: reduceMotion),
               child: child!,
             ),
-            // Mornye opens Songs as a section page from its Library root.
+            // morphie opens Songs as a section page from its Library root.
             home: Scaffold(
               body: QueueTab(
-                librarySection: librarySection ?? (mornye ? 'all' : null),
+                librarySection: librarySection ?? (morphie ? 'all' : null),
               ),
             ),
           ),
@@ -281,31 +281,31 @@ void main() {
   AppLocalizations l10nOf(WidgetTester tester) =>
       AppLocalizations.of(tester.element(find.byType(QueueTab)));
 
-  /// What opens the sort choices: Material's Sort tool, Mornye's Filters
+  /// What opens the sort choices: Material's Sort tool, morphie's Filters
   /// button, which on a computer is the toolbar's Filters disc.
   Finder sortMenuButton(
     WidgetTester tester, {
     required bool desktop,
-    required bool mornye,
+    required bool morphie,
   }) {
     final l10n = l10nOf(tester);
-    if (desktop && mornye) {
+    if (desktop && morphie) {
       return findByTooltip(l10n.libraryFilterTitle).hitTestable();
     }
     return find
-        .text(mornye ? l10n.libraryFilterTitle : l10n.libraryFilterSortLatest)
+        .text(morphie ? l10n.libraryFilterTitle : l10n.libraryFilterSortLatest)
         .hitTestable();
   }
 
-  /// Picks a sort choice in the open sheet. Mornye on a computer keeps the
+  /// Picks a sort choice in the open sheet. morphie on a computer keeps the
   /// choices in the filter form's Sort pop-up.
   Future<void> chooseSort(
     WidgetTester tester,
     String label, {
     required bool desktop,
-    required bool mornye,
+    required bool morphie,
   }) async {
-    if (desktop && mornye) {
+    if (desktop && morphie) {
       await tester.tap(
         find.byWidgetPredicate(
           (widget) =>
@@ -339,13 +339,13 @@ void main() {
       )
       .hitTestable();
 
-  testWidgets('Mornye Songs keeps its rows as downloads join the queue', (
+  testWidgets('morphie Songs keeps its rows as downloads join the queue', (
     tester,
   ) async {
     final pending = <DownloadItem>[];
     await pumpLibrary(
       tester,
-      mornye: true,
+      morphie: true,
       size: const Size(412, 915),
       dates: List.filled(90, DateTime(2026, 1, 12)),
       pendingDownloads: pending,
@@ -381,16 +381,16 @@ void main() {
     expect(rebuilds, 0);
   });
 
-  for (final (view, mornye) in [
+  for (final (view, morphie) in [
     ('grid', false),
     ('list', false),
     ('list', true),
   ]) {
     testWidgets('the Library $view keeps its songs when the bottom bar moves '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       await pumpLibrary(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         size: const Size(412, 915),
         dates: List.filled(90, DateTime(2026, 1, 12)),
         settings: AppSettings(
@@ -528,16 +528,16 @@ void main() {
     expect(scroll.innerController.offset, end);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
       'a long jump with larger text reaches the same song as scrolling '
-      '(Mornye: $mornye)',
+      '(morphie: $morphie)',
       (tester) async {
         tester.platformDispatcher.textScaleFactorTestValue = 1.6;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await pumpLibrary(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           size: const Size(540, 915),
           artists: const ['Artist', 'First artist, Second artist', '作曲家'],
           dates: List.generate(
@@ -567,10 +567,10 @@ void main() {
     );
 
     testWidgets('the Library search button skips distant songs '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       await pumpLibrary(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         size: const Size(412, 915),
         dates: List.filled(300, DateTime(2026, 1, 12)),
       );
@@ -607,7 +607,7 @@ void main() {
         // All skipped songs credit the same artist. One layout is enough.
         expect(artistRows, inInclusiveRange(1, retained.length + 2));
         for (final card in retained) {
-          expect(card.leading, mornye ? isA<Hero>() : isA<RestackCover>());
+          expect(card.leading, morphie ? isA<Hero>() : isA<RestackCover>());
           expect(card.onTap, isNotNull);
         }
       }
@@ -641,13 +641,13 @@ void main() {
     });
   }
 
-  testWidgets('Mornye shares toolbar glass without grouping scrolling songs', (
+  testWidgets('morphie shares toolbar glass without grouping scrolling songs', (
     tester,
   ) async {
-    await pumpLibrary(tester, mornye: true);
+    await pumpLibrary(tester, morphie: true);
     final buttons = find.descendant(
       of: find.byType(SliverAppBar),
-      matching: find.byType(MornyeActionCapsule),
+      matching: find.byType(morphieActionCapsule),
     );
     expect(buttons, findsNWidgets(2));
     final back = tester.element(buttons.first);
@@ -750,7 +750,7 @@ void main() {
             expect(
               desktop
                   ? find.byType(AppSearchField)
-                  : toolButton(l10n.mornyeSearch),
+                  : toolButton(l10n.morphieSearch),
               findsOneWidget,
             );
             expect(find.text('Example saved playlist'), findsOneWidget);
@@ -799,7 +799,7 @@ void main() {
       expect(group.type, M3EButtonGroupType.connected);
       // A computer has its search field in the bar.
       expect(group.actions.map((action) => action.tooltip), [
-        if (!desktop) l10n.mornyeSearch,
+        if (!desktop) l10n.morphieSearch,
         l10n.actionShuffle,
         l10n.libraryFilterTitle,
         l10n.appearanceHistoryViewGrid,
@@ -857,13 +857,13 @@ void main() {
   });
 
   for (final desktop in [false, true]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('title sort survives a fresh Library and settings scope '
-          '(desktop: $desktop, Mornye: $mornye)', (tester) async {
-        await pumpLibrary(tester, desktop: desktop, mornye: mornye);
+          '(desktop: $desktop, morphie: $morphie)', (tester) async {
+        await pumpLibrary(tester, desktop: desktop, morphie: morphie);
         final l10n = l10nOf(tester);
         await tester.tap(
-          sortMenuButton(tester, desktop: desktop, mornye: mornye),
+          sortMenuButton(tester, desktop: desktop, morphie: morphie),
         );
         for (var i = 0; i < 10; i++) {
           await tester.pump(const Duration(milliseconds: 50));
@@ -872,9 +872,9 @@ void main() {
           tester,
           l10n.searchSortTitleAZ,
           desktop: desktop,
-          mornye: mornye,
+          morphie: morphie,
         );
-        if (mornye) {
+        if (morphie) {
           await tester.ensureVisible(find.text(l10n.libraryFilterApply));
           await tester.pump(const Duration(milliseconds: 300));
           await tester.tap(find.text(l10n.libraryFilterApply));
@@ -886,7 +886,7 @@ void main() {
         expect(loadBootstrapSettings(preferences).historySortMode, 'a-z');
         await tester.pumpWidget(const SizedBox.shrink());
         queries.clear();
-        await pumpLibrary(tester, desktop: desktop, mornye: mornye);
+        await pumpLibrary(tester, desktop: desktop, morphie: morphie);
         final container = ProviderScope.containerOf(
           tester.element(find.byType(QueueTab)),
         );
@@ -895,7 +895,7 @@ void main() {
           queries.any((sql) => sql.contains('ORDER BY sort_track ASC')),
           isTrue,
         );
-        if (!mornye) {
+        if (!morphie) {
           expect(
             find.text(l10n.searchSortTitleAZ).hitTestable(),
             findsOneWidget,
@@ -906,8 +906,8 @@ void main() {
       });
 
       testWidgets('size sort applies from the Library menu '
-          '(desktop: $desktop, Mornye: $mornye)', (tester) async {
-        await pumpLibrary(tester, desktop: desktop, mornye: mornye);
+          '(desktop: $desktop, morphie: $morphie)', (tester) async {
+        await pumpLibrary(tester, desktop: desktop, morphie: morphie);
         final l10n = l10nOf(tester);
         // The search field scrolls with the page over its plain background.
         expect(
@@ -918,17 +918,17 @@ void main() {
           findsNothing,
         );
         await tester.tap(
-          sortMenuButton(tester, desktop: desktop, mornye: mornye),
+          sortMenuButton(tester, desktop: desktop, morphie: morphie),
         );
         for (var i = 0; i < 10; i++) {
           await tester.pump(const Duration(milliseconds: 50));
         }
-        if (mornye && !desktop) {
+        if (morphie && !desktop) {
           await tester.ensureVisible(
             find.text(l10n.libraryFilterSortSizeLargest),
           );
         }
-        if (!(mornye && desktop)) {
+        if (!(morphie && desktop)) {
           expect(find.text(l10n.libraryFilterSortSizeLargest), findsOneWidget);
           expect(find.text(l10n.libraryFilterSortSizeSmallest), findsOneWidget);
         }
@@ -936,16 +936,16 @@ void main() {
           tester,
           l10n.libraryFilterSortSizeLargest,
           desktop: desktop,
-          mornye: mornye,
+          morphie: morphie,
         );
-        if (mornye) {
+        if (morphie) {
           await tester.ensureVisible(find.text(l10n.libraryFilterApply));
           await tester.tap(find.text(l10n.libraryFilterApply));
         }
         await pumpFrames(tester);
         expect(queries.any((sql) => sql.contains('sort_size DESC')), isTrue);
         expect(find.text(l10n.libraryFilterSortSizeSmallest), findsNothing);
-        if (!mornye) {
+        if (!morphie) {
           await tester.tap(
             find.descendant(
               of: _libraryPages,
@@ -981,7 +981,7 @@ void main() {
       });
 
       testWidgets('album grid preserves year order across local and downloads '
-          '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+          '(desktop: $desktop, morphie: $morphie)', (tester) async {
         albumRows.addAll([
           ['local', 'new|artist', 'New', 'Artist', 2, 1, '/new.flac', 2026],
           [
@@ -1008,7 +1008,7 @@ void main() {
         await pumpLibrary(
           tester,
           desktop: desktop,
-          mornye: mornye,
+          morphie: morphie,
           librarySection: 'albums',
         );
         final container = ProviderScope.containerOf(
@@ -1041,23 +1041,23 @@ void main() {
 
       for (final newest in [false, true]) {
         testWidgets('year sort applies and restores from the Library menu '
-            '(desktop: $desktop, Mornye: $mornye, newest: $newest)', (
+            '(desktop: $desktop, morphie: $morphie, newest: $newest)', (
           tester,
         ) async {
-          await pumpLibrary(tester, desktop: desktop, mornye: mornye);
+          await pumpLibrary(tester, desktop: desktop, morphie: morphie);
           final l10n = l10nOf(tester);
           final label = newest
               ? l10n.libraryFilterSortYearDesc
               : l10n.libraryFilterSortYearAsc;
           final mode = newest ? 'year-desc' : 'year-asc';
           await tester.tap(
-            sortMenuButton(tester, desktop: desktop, mornye: mornye),
+            sortMenuButton(tester, desktop: desktop, morphie: morphie),
           );
           for (var i = 0; i < 10; i++) {
             await tester.pump(const Duration(milliseconds: 50));
           }
-          await chooseSort(tester, label, desktop: desktop, mornye: mornye);
-          if (mornye) {
+          await chooseSort(tester, label, desktop: desktop, morphie: morphie);
+          if (morphie) {
             await tester.ensureVisible(find.text(l10n.libraryFilterApply));
             await tester.pump(const Duration(milliseconds: 300));
             await tester.tap(find.text(l10n.libraryFilterApply));
@@ -1076,7 +1076,7 @@ void main() {
             isTrue,
           );
           await tester.pumpWidget(const SizedBox.shrink());
-          await pumpLibrary(tester, desktop: desktop, mornye: mornye);
+          await pumpLibrary(tester, desktop: desktop, morphie: morphie);
           final container = ProviderScope.containerOf(
             tester.element(find.byType(QueueTab)),
           );
@@ -1114,7 +1114,7 @@ void main() {
 
     // The field opens out of the search tool with the keyboard up.
     expect(field, findsNothing);
-    await tester.tap(toolButton(l10n.mornyeSearch));
+    await tester.tap(toolButton(l10n.morphieSearch));
     await frames();
     final focus = tester.widget<EditableText>(editor).focusNode;
     final page = focus.enclosingScope!;
@@ -1151,7 +1151,7 @@ void main() {
   ) async {
     await pumpLibrary(tester, size: const Size(412, 915));
     final l10n = l10nOf(tester);
-    await tester.tap(toolButton(l10n.mornyeSearch));
+    await tester.tap(toolButton(l10n.morphieSearch));
     await pumpFrames(tester, 20);
     expect(find.byType(AppSearchField), findsOneWidget);
     // Its pages wait while it is open: a tap cannot leave it by accident.
@@ -1162,7 +1162,7 @@ void main() {
     FocusManager.instance.primaryFocus?.unfocus();
     await pumpFrames(tester, 20);
     expect(find.byType(AppSearchField), findsNothing);
-    expect(toolButton(l10n.mornyeSearch), findsOneWidget);
+    expect(toolButton(l10n.morphieSearch), findsOneWidget);
     expect(
       find.byKey(const ValueKey('library-page-pill-1')).hitTestable(),
       findsOneWidget,
@@ -1245,7 +1245,7 @@ void main() {
     await settle();
     expect(page(), 0);
 
-    await tester.tap(toolButton(l10n.mornyeSearch));
+    await tester.tap(toolButton(l10n.morphieSearch));
     await settle();
     final field = find.descendant(
       of: find.byType(AppSearchField),
@@ -1291,7 +1291,7 @@ void main() {
     await settle();
     expect(page(), 1);
 
-    // Mornye shows its own Library root; Material builds its pager anew.
+    // morphie shows its own Library root; Material builds its pager anew.
     style.value = true;
     await settle();
     style.value = false;
@@ -1415,14 +1415,14 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a playlist card names its playlist in the main text colour '
-        '(mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       final now = DateTime(2026);
       await pumpLibrary(
         tester,
-        mornye: mornye,
-        librarySection: mornye ? 'playlists' : null,
+        morphie: morphie,
+        librarySection: morphie ? 'playlists' : null,
         size: const Size(390, 844),
         settings: const AppSettings(
           defaultLibraryView: 'last',
@@ -2077,7 +2077,7 @@ void main() {
       // Search, Shuffle, Filter and the list or grid switch.
       expect(tester.widget<M3EButtonGroup>(group).actions, hasLength(4));
       for (final tooltip in [
-        l10n.mornyeSearch,
+        l10n.morphieSearch,
         l10n.actionShuffle,
         l10n.libraryFilterTitle,
         l10n.appearanceHistoryViewGrid,
@@ -2212,10 +2212,10 @@ void main() {
     });
   }
 
-  testWidgets('a Mornye phone keeps its Library pages and rows', (
+  testWidgets('a morphie phone keeps its Library pages and rows', (
     tester,
   ) async {
-    await pumpLibrary(tester, mornye: true, size: const Size(390, 844));
+    await pumpLibrary(tester, morphie: true, size: const Size(390, 844));
     expect(find.byKey(const ValueKey('library-page-pills')), findsNothing);
     for (final card in tester.widgetList<TrackCard>(find.byType(TrackCard))) {
       expect(card.style, TrackCardStyle.filled);
@@ -2511,9 +2511,9 @@ void main() {
     });
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a searched song plays on into the Songs list in its sort '
-        'and filters (Mornye: $mornye)', (tester) async {
+        'and filters (morphie: $morphie)', (tester) async {
       UnifiedLibraryItem song(String id) => UnifiedLibraryItem.fromLocalLibrary(
         LocalLibraryItem(
           id: id,
@@ -2528,7 +2528,7 @@ void main() {
       final player = LibraryPlaybackRecorder();
       await pumpLibrary(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         overrides: [
           playbackProvider.overrideWith(() => player),
           ...emptyLibraryLyrics,
@@ -2561,7 +2561,7 @@ void main() {
       );
       container.read(settingsProvider.notifier).setHistorySortMode('oldest');
       await tester.tap(
-        mornye
+        morphie
             ? find.text(l10n.libraryFilterTitle).hitTestable()
             : toolButton(l10n.libraryFilterTitle),
       );
@@ -2571,8 +2571,8 @@ void main() {
       await tester.pump();
       await tester.tap(find.text(l10n.libraryFilterApply));
       await pumpFrames(tester);
-      if (!mornye) {
-        await tester.tap(toolButton(l10n.mornyeSearch));
+      if (!morphie) {
+        await tester.tap(toolButton(l10n.morphieSearch));
         await pumpFrames(tester);
       }
 
@@ -2613,14 +2613,14 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('an unsearched song plays on into the loaded Songs list '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final lists = <LibrarySongListRequest>[];
       final player = LibraryPlaybackRecorder();
       await pumpLibrary(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         dates: [DateTime(2026, 1, 12), DateTime(2026, 1, 11), DateTime(2026)],
         overrides: [
           playbackProvider.overrideWith(() => player),
@@ -2645,18 +2645,18 @@ void main() {
     });
   }
 
-  testWidgets('Mornye keeps its filter button', (tester) async {
-    await pumpLibrary(tester, mornye: true);
+  testWidgets('morphie keeps its filter button', (tester) async {
+    await pumpLibrary(tester, morphie: true);
     final l10n = l10nOf(tester);
 
     expect(find.byType(M3EButtonGroup), findsNothing);
     expect(find.text(l10n.libraryFilterTitle), findsOneWidget);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('an empty Playlists page offers Create playlist '
-        '(Mornye: $mornye)', (tester) async {
-      await pumpLibrary(tester, mornye: mornye, librarySection: 'playlists');
+        '(morphie: $morphie)', (tester) async {
+      await pumpLibrary(tester, morphie: morphie, librarySection: 'playlists');
       final l10n = l10nOf(tester);
 
       expect(find.text(l10n.collectionNoPlaylistsYet), findsOneWidget);
@@ -2664,7 +2664,7 @@ void main() {
         find.text(l10n.collectionCreatePlaylist).hitTestable(),
         findsOneWidget,
       );
-      expect(find.text(l10n.mornyeSearch), findsNothing);
+      expect(find.text(l10n.morphieSearch), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
@@ -2676,7 +2676,7 @@ void main() {
     await pumpLibrary(
       tester,
       desktop: true,
-      mornye: true,
+      morphie: true,
       librarySection: 'playlists',
       playlists: [
         UserPlaylistCollection(
@@ -2704,13 +2704,13 @@ void main() {
     expect(find.byType(SelectionBottomBar), findsNothing);
   });
 
-  testWidgets('a Mornye computer searches Playlists from the toolbar', (
+  testWidgets('a morphie computer searches Playlists from the toolbar', (
     tester,
   ) async {
     await pumpLibrary(
       tester,
       desktop: true,
-      mornye: true,
+      morphie: true,
       librarySection: 'playlists',
     );
     final l10n = l10nOf(tester);
@@ -2740,7 +2740,7 @@ void main() {
       if (!desktop) {
         // The phone's: a tool that opens into a field across the row.
         expect(field, findsNothing);
-        await tester.tap(toolButton(l10n.mornyeSearch));
+        await tester.tap(toolButton(l10n.morphieSearch));
         await pumpFrames(tester);
         expect(toolbar, findsNothing);
         expect(find.text(l10n.librarySearchHint), findsOneWidget);
@@ -2749,7 +2749,7 @@ void main() {
       }
       expect(field, findsOneWidget);
       expect(toolbar, findsOneWidget);
-      expect(toolButton(l10n.mornyeSearch), findsNothing);
+      expect(toolButton(l10n.morphieSearch), findsNothing);
       expect(find.text(l10n.librarySearchHint), findsNothing);
       expect(find.text(l10n.libraryFindIn(l10n.navLibrary)), findsOneWidget);
       final rest = tester.getRect(field);
@@ -2786,13 +2786,13 @@ void main() {
   }
 
   for (final desktop in [false, true]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('playlists take an order of their own '
-          '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+          '(desktop: $desktop, morphie: $morphie)', (tester) async {
         await pumpLibrary(
           tester,
           desktop: desktop,
-          mornye: mornye,
+          morphie: morphie,
           size: desktop ? const Size(1280, 900) : const Size(393, 851),
           librarySection: 'playlists',
           playlists: [
@@ -2872,14 +2872,14 @@ void main() {
     }
   }
 
-  testWidgets('a Mornye computer sets playlists in the album grid', (
+  testWidgets('a morphie computer sets playlists in the album grid', (
     tester,
   ) async {
     final now = DateTime(2026);
     await pumpLibrary(
       tester,
       desktop: true,
-      mornye: true,
+      morphie: true,
       librarySection: 'playlists',
       playlists: [
         for (final name in ['First list', 'Second list'])
@@ -2920,7 +2920,7 @@ void main() {
   });
 
   testWidgets(
-    'a Mornye computer keeps Loved with the playlists, not on Songs',
+    'a morphie computer keeps Loved with the playlists, not on Songs',
     (tester) async {
       final now = DateTime(2026);
       final loved = [
@@ -2940,7 +2940,7 @@ void main() {
       await pumpLibrary(
         tester,
         desktop: true,
-        mornye: true,
+        morphie: true,
         librarySection: 'playlists',
         loved: loved,
       );
@@ -2955,7 +2955,7 @@ void main() {
       await pumpLibrary(
         tester,
         desktop: true,
-        mornye: true,
+        morphie: true,
         librarySection: 'songs',
         loved: loved,
       );
@@ -3162,7 +3162,7 @@ void main() {
         folderPlaylistsProvider.overrideWith((ref) => folders.future),
       ],
     );
-    final search = toolButton(l10nOf(tester).mornyeSearch);
+    final search = toolButton(l10nOf(tester).morphieSearch);
     expect(search, findsNothing);
     folders.complete(const [morning]);
     await tester.pumpAndSettle();
@@ -3182,7 +3182,7 @@ void main() {
       ],
     );
     final l10n = l10nOf(tester);
-    await tester.tap(toolButton(l10n.mornyeSearch));
+    await tester.tap(toolButton(l10n.morphieSearch));
     await pumpFrames(tester, 20);
     final editor = find.descendant(
       of: find.byType(AppSearchField),
@@ -3204,12 +3204,12 @@ void main() {
     expect(focus.hasPrimaryFocus, isTrue);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('an empty Library shows a running first scan '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       await pumpLibrary(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         dates: const [],
         withQueueItem: false,
         settings: localLibrarySettings,
@@ -3228,10 +3228,10 @@ void main() {
     });
 
     testWidgets('an empty Library after a failed scan points to the Library '
-        'settings (Mornye: $mornye)', (tester) async {
+        'settings (morphie: $morphie)', (tester) async {
       await pumpLibrary(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         dates: const [],
         withQueueItem: false,
         settings: localLibrarySettings,
@@ -3272,7 +3272,7 @@ void main() {
       expect(find.text(l10n.libraryEmptySongsTitle), findsOneWidget);
       expect(find.text(l10n.libraryEmptySongsMessage), findsOneWidget);
       expect(find.byType(StateBadge).hitTestable(), findsOneWidget);
-      final action = local ? l10n.libraryOpenSettings : l10n.mornyeSearch;
+      final action = local ? l10n.libraryOpenSettings : l10n.morphieSearch;
       expect(find.text(action).hitTestable(), findsOneWidget);
       expect(find.text(l10n.queueEmptyHistory), findsNothing);
       expect(tester.takeException(), isNull);
@@ -3331,18 +3331,18 @@ void main() {
     expect(sections(), same(before));
   });
 
-  for (final (mornye, desktop) in [
+  for (final (morphie, desktop) in [
     (false, false),
     (true, false),
     (true, true),
   ]) {
     testWidgets('Filters offer each Library folder and the search follows '
-        'the one chosen (Mornye: $mornye, desktop: $desktop)', (tester) async {
+        'the one chosen (morphie: $morphie, desktop: $desktop)', (tester) async {
       final searches = <LibrarySearchRequest>[];
       final browses = <LibraryBrowseRequest>[];
       await pumpLibrary(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         desktop: desktop,
         settings: const AppSettings(
           defaultLibraryView: 'all',
@@ -3398,7 +3398,7 @@ void main() {
       }
 
       await tester.tap(
-        !mornye
+        !morphie
             ? toolButton(l10n.libraryFilterTitle)
             : desktop
             ? findByTooltip(l10n.libraryFilterTitle).hitTestable()
@@ -3434,14 +3434,14 @@ void main() {
       await settle();
       expect(container.read(librarySourceProvider), 'folder:studio');
 
-      if (!mornye) {
+      if (!morphie) {
         // Artists has no Filter tool: it follows and says so.
         await tester.tap(find.text(l10n.searchArtists).hitTestable());
         await settle();
         expect(browses.last.artists, isTrue);
         expect(browses.last.source, 'folder:studio');
         expect(find.text(l10n.librarySourceShowing('Studio')), findsOneWidget);
-        await tester.tap(toolButton(l10n.mornyeSearch));
+        await tester.tap(toolButton(l10n.morphieSearch));
         await settle();
       }
 

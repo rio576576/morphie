@@ -1,6 +1,6 @@
 #import "DiscordPresencePlugin.h"
 
-#ifdef MORNYE_DISCORD_SDK
+#ifdef morphie_DISCORD_SDK
 #define DISCORDPP_IMPLEMENTATION
 #include <discord_partner_sdk/discordpp.h>
 #include <memory>
@@ -13,7 +13,7 @@
     CFAbsoluteTime _fastUntil;
     FlutterResult _authResult;
     NSUInteger _generation;
-#ifdef MORNYE_DISCORD_SDK
+#ifdef morphie_DISCORD_SDK
     std::unique_ptr<discordpp::Client> _client;
 #endif
 }
@@ -26,7 +26,7 @@
     _timer = [NSTimer timerWithTimeInterval:interval repeats:YES block:^(NSTimer *) {
         DiscordPresencePlugin *self = weakSelf;
         if (!self) return;
-#ifdef MORNYE_DISCORD_SDK
+#ifdef morphie_DISCORD_SDK
         discordpp::RunCallbacks();
 #endif
         if (self->_timerInterval < 1.0 && CFAbsoluteTimeGetCurrent() >= self->_fastUntil) {
@@ -45,7 +45,7 @@
 
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar> *)registrar {
     DiscordPresencePlugin *plugin = [[DiscordPresencePlugin alloc] init];
-    plugin->_channel = [FlutterMethodChannel methodChannelWithName:@"com.zarz.mornye/discord"
+    plugin->_channel = [FlutterMethodChannel methodChannelWithName:@"com.zarz.morphie/discord"
                                                    binaryMessenger:registrar.messenger];
     [registrar addMethodCallDelegate:plugin channel:plugin->_channel];
 }
@@ -65,7 +65,7 @@
     [self finishAuth:[FlutterError errorWithCode:@"cancelled" message:@"Discord linking cancelled." details:nil]];
     [_timer invalidate];
     _timer = nil;
-#ifdef MORNYE_DISCORD_SDK
+#ifdef morphie_DISCORD_SDK
     if (_client) {
         _client->AbortAuthorize();
         _client->ClearRichPresence();
@@ -77,7 +77,7 @@
 }
 
 - (void)handleMethodCall:(FlutterMethodCall *)call result:(FlutterResult)result {
-#ifndef MORNYE_DISCORD_SDK
+#ifndef morphie_DISCORD_SDK
     result([call.method isEqualToString:@"initialize"] ? @NO : nil);
 #else
     NSDictionary *args = [call.arguments isKindOfClass:[NSDictionary class]] ? call.arguments : @{};
@@ -151,7 +151,7 @@
         result(nil);
     } else if ([call.method isEqualToString:@"update"]) {
         discordpp::Activity activity;
-        activity.SetName("Mornye");
+        activity.SetName("morphie");
         activity.SetType(discordpp::ActivityTypes::Listening);
         activity.SetDetails([args[@"title"] UTF8String]);
         activity.SetState([args[@"state"] UTF8String]);

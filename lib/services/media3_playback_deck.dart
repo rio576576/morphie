@@ -3,15 +3,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/services/channel_playback_deck.dart';
-import 'package:mornye/services/dolby_audio_file.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/services/streaming/stream_relay.dart';
-import 'package:mornye/services/switching_playback_deck.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/channel_playback_deck.dart';
+import 'package:morphie/services/dolby_audio_file.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/services/streaming/stream_relay.dart';
+import 'package:morphie/services/switching_playback_deck.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('Media3Deck');
 
@@ -60,7 +60,7 @@ PlaybackDeckState? _eventState(Object? state) => switch (state) {
 };
 
 /// Android: one media3 ExoPlayer in the app's own plugin
-/// (`com.zarz.mornye/media3_player`), always through the platform mixer with
+/// (`com.zarz.morphie/media3_player`), always through the platform mixer with
 /// offload off. Gapless queues the next song on this same player.
 ///
 /// The native player is created on first use. Each source owns a token, so
@@ -78,7 +78,7 @@ class Media3PlaybackDeck extends ChannelPlaybackDeck
     playbackPitch.addListener(_parametersChanged);
   }
 
-  static const _channel = MethodChannel('com.zarz.mornye/media3_player');
+  static const _channel = MethodChannel('com.zarz.morphie/media3_player');
 
   /// False once the native player turned out to be missing from this build.
   static bool _missing = false;

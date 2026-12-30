@@ -3,20 +3,20 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/nav_destination_icons.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/nav_destination_icons.dart';
 
 void main() {
   Future<void> pumpBadge(
     WidgetTester tester, {
     required int count,
-    bool mornye = false,
+    bool morphie = false,
     bool reducedMotion = false,
   }) => tester.pumpWidget(
     MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+      theme: morphie ? morphieTheme.build(Brightness.light) : ThemeData(),
       home: MediaQuery(
         data: MediaQueryData(disableAnimations: reducedMotion),
         child: Center(
@@ -36,17 +36,17 @@ void main() {
       .scale
       .value;
 
-  for (final (mornye, still) in [
+  for (final (morphie, still) in [
     (false, false),
     (true, false),
     (false, true),
   ]) {
     testWidgets('the first count fades the badge in and the last one out '
-        '(mornye $mornye, reduced motion $still)', (tester) async {
+        '(morphie $morphie, reduced motion $still)', (tester) async {
       Future<void> show(int count) => tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.light) : ThemeData(),
             home: MediaQuery(
               data: MediaQueryData(disableAnimations: still),
               child: Center(
@@ -80,9 +80,9 @@ void main() {
   testWidgets('reduced motion shows a new count without a bump', (
     tester,
   ) async {
-    for (final mornye in [false, true]) {
-      await pumpBadge(tester, count: 1, mornye: mornye, reducedMotion: true);
-      await pumpBadge(tester, count: 2, mornye: mornye, reducedMotion: true);
+    for (final morphie in [false, true]) {
+      await pumpBadge(tester, count: 1, morphie: morphie, reducedMotion: true);
+      await pumpBadge(tester, count: 2, morphie: morphie, reducedMotion: true);
       for (var frame = 0; frame < 30; frame++) {
         expect(scale(tester), 1);
         await tester.pump(const Duration(milliseconds: 16));
@@ -111,14 +111,14 @@ void main() {
     addTearDown(() => MotionPace.speed = 1);
     for (final speed in [0.5, 2.0, 1.0]) {
       MotionPace.speed = speed;
-      for (final mornye in [true, false]) {
-        await pumpBadge(tester, count: 1, mornye: mornye);
-        await pumpBadge(tester, count: 2, mornye: mornye);
+      for (final morphie in [true, false]) {
+        await pumpBadge(tester, count: 1, morphie: morphie);
+        await pumpBadge(tester, count: 2, morphie: morphie);
         final (_, high) = await track(tester);
         expect(
           high,
           closeTo(1 + AnimatedBadge.bumpHeight, 0.01),
-          reason: 'speed $speed, mornye $mornye',
+          reason: 'speed $speed, morphie $morphie',
         );
         await tester.pumpWidget(const SizedBox());
       }
@@ -144,11 +144,11 @@ void main() {
     expect(scale(tester), 1);
   });
 
-  testWidgets('Mornye pushes on its fast spring without a bounce', (
+  testWidgets('morphie pushes on its fast spring without a bounce', (
     tester,
   ) async {
-    await pumpBadge(tester, count: 1, mornye: true);
-    await pumpBadge(tester, count: 2, mornye: true);
+    await pumpBadge(tester, count: 1, morphie: true);
+    await pumpBadge(tester, count: 2, morphie: true);
     expect(scale(tester), 1);
     final (low, high) = await track(tester);
     expect(high, closeTo(1 + AnimatedBadge.bumpHeight, 0.01));
@@ -159,15 +159,15 @@ void main() {
   testWidgets('a count that grows mid-bump goes on from the scale on screen', (
     tester,
   ) async {
-    for (final mornye in [false, true]) {
-      await pumpBadge(tester, count: 1, mornye: mornye);
-      await pumpBadge(tester, count: 2, mornye: mornye);
+    for (final morphie in [false, true]) {
+      await pumpBadge(tester, count: 1, morphie: morphie);
+      await pumpBadge(tester, count: 2, morphie: morphie);
       await tester.pump(const Duration(milliseconds: 16));
       await tester.pump(const Duration(milliseconds: 16));
       final before = scale(tester);
       expect(before, greaterThan(1.05));
 
-      await pumpBadge(tester, count: 3, mornye: mornye);
+      await pumpBadge(tester, count: 3, morphie: morphie);
       expect(scale(tester), before);
       var previous = before;
       for (var frame = 0; frame < 3; frame++) {

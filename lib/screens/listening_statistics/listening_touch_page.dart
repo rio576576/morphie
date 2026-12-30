@@ -3,37 +3,37 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart'
+import 'package:morphie/controllers/clickable_metadata.dart'
     show openLibraryArtist;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/listening_statistics_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/screens/listening_statistics/listening_bars.dart';
-import 'package:mornye/screens/listening_statistics/listening_nothing.dart';
-import 'package:mornye/screens/listening_statistics/listening_words.dart';
-import 'package:mornye/screens/listening_statistics/moving_stack.dart';
-import 'package:mornye/screens/listening_statistics/riding_cover.dart';
-import 'package:mornye/screens/listening_statistics/rolling_time.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/services/listening_chart.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart' show SkeletonBox;
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/listening_statistics_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/listening_rewind_screen.dart';
+import 'package:morphie/screens/listening_statistics/listening_bars.dart';
+import 'package:morphie/screens/listening_statistics/listening_nothing.dart';
+import 'package:morphie/screens/listening_statistics/listening_words.dart';
+import 'package:morphie/screens/listening_statistics/moving_stack.dart';
+import 'package:morphie/screens/listening_statistics/riding_cover.dart';
+import 'package:morphie/screens/listening_statistics/rolling_time.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/services/listening_chart.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/animation_utils.dart' show SkeletonBox;
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart'
     show LoadedSliverFadeIn;
-import 'package:mornye/widgets/played_songs_actions.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart'
+import 'package:morphie/widgets/played_songs_actions.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart'
     show SettingsMovingGroup;
 
 /// Listening statistics on a Material phone or tablet: one chart leads the

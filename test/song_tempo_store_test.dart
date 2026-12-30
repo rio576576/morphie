@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/song_tempo_store.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/song_tempo_store.dart';
 
 const _song = PlayableMedia(
   id: 'song',

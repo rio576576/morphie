@@ -2,19 +2,19 @@ import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/models/lock_player_state.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/cover_files.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/lock_screen_lyrics.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/playback_notification.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/lyrics_timeline.dart';
-import 'package:mornye/utils/playback_artwork.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/models/lock_player_state.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/cover_files.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/lock_screen_lyrics.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/playback_notification.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/utils/lyrics_timeline.dart';
+import 'package:morphie/utils/playback_artwork.dart';
 
 final _log = AppLogger('LockPlayer');
 

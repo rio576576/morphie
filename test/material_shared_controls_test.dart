@@ -4,18 +4,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_checkbox.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_checkbox.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_menu_button.dart';
+import 'package:morphie/widgets/app_text_field.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/painted_objects.dart';
 import 'support/tooltip_finder.dart';
@@ -145,7 +145,7 @@ void main() {
     expect(done, ['share', 'clear']);
   });
 
-  testWidgets('a scrolled Mornye settings group keeps its rows painted', (
+  testWidgets('a scrolled morphie settings group keeps its rows painted', (
     tester,
   ) async {
     _usePhoneView(tester);
@@ -164,7 +164,7 @@ void main() {
               ),
           ],
         ),
-        theme: MornyeTheme.build(Brightness.light),
+        theme: morphieTheme.build(Brightness.light),
       ),
     );
     final page = tester.state<ScrollableState>(find.byType(Scrollable));
@@ -479,14 +479,14 @@ void main() {
     expect(focused(), isTrue);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('an error shown follows the typing (mornye=$mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('an error shown follows the typing (morphie=$morphie)', (
       tester,
     ) async {
       final form = GlobalKey<FormState>();
       await tester.pumpWidget(
         _host(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+          theme: morphie ? morphieTheme.build(Brightness.dark) : null,
           Form(
             key: form,
             child: AppTextField(
@@ -565,7 +565,7 @@ void main() {
     expect(editable.scrollPadding, const EdgeInsets.only(bottom: 120));
   });
 
-  for (final variant in ['expressive', 'reduced', 'mornye']) {
+  for (final variant in ['expressive', 'reduced', 'morphie']) {
     testWidgets(
       'playlist dialog validates and submits with the keyboard ($variant)',
       (tester) async {
@@ -613,8 +613,8 @@ void main() {
                 child: const Text('Open playlist'),
               ),
             ),
-            theme: variant == 'mornye'
-                ? MornyeTheme.build(Brightness.dark)
+            theme: variant == 'morphie'
+                ? morphieTheme.build(Brightness.dark)
                 : null,
             reduceMotion: variant == 'reduced',
           ),
@@ -640,7 +640,7 @@ void main() {
     Widget row(Color color) => _host(
       AppContentCard(
         color: color,
-        mornyeSurface: false,
+        morphieSurface: false,
         expressiveSurface: false,
         child: const SizedBox(height: 60, child: Text('Song')),
       ),
@@ -666,7 +666,7 @@ void main() {
     expect(fill(), after);
   });
 
-  testWidgets('Mornye cards honor explicit margins and press callbacks', (
+  testWidgets('morphie cards honor explicit margins and press callbacks', (
     tester,
   ) async {
     var taps = 0;
@@ -679,7 +679,7 @@ void main() {
           onLongPress: () => longPresses++,
           child: const SizedBox(height: 60, child: Text('Press card')),
         ),
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
       ),
     );
     expect(tester.getSize(find.byType(AppContentCard)).height, 84);

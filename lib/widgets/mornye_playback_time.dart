@@ -1,19 +1,19 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopSoftwareRenderingFor;
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart'
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart'
     show formatPlayerClock;
 
 /// Rolls only the changed digits, keeping the timeline labels steady in width.
 ///
 /// The roll advances on the shared [DecorativePhase] clock, at most 30 times
 /// a second, like the other continuous playback decorations.
-class MornyePlaybackTime extends StatefulWidget {
-  const MornyePlaybackTime({
+class morphiePlaybackTime extends StatefulWidget {
+  const morphiePlaybackTime({
     super.key,
     required this.seconds,
     required this.style,
@@ -29,7 +29,7 @@ class MornyePlaybackTime extends StatefulWidget {
   final bool hours;
 
   @override
-  State<MornyePlaybackTime> createState() => _MornyePlaybackTimeState();
+  State<morphiePlaybackTime> createState() => _morphiePlaybackTimeState();
 }
 
 /// One digit in a slot, moving like an [AnimatedSwitcher] entry: a linear
@@ -52,7 +52,7 @@ class _RollingDigit {
       entering ? math.min(1, from + rolls) : math.max(0, from - rolls);
 }
 
-class _MornyePlaybackTimeState extends State<MornyePlaybackTime> {
+class _morphiePlaybackTimeState extends State<morphiePlaybackTime> {
   static const _roll = Duration(milliseconds: 280);
 
   // Measures roll time; a loop far longer than a roll never wraps within one.
@@ -82,7 +82,7 @@ class _MornyePlaybackTimeState extends State<MornyePlaybackTime> {
   }
 
   @override
-  void didUpdateWidget(MornyePlaybackTime oldWidget) {
+  void didUpdateWidget(morphiePlaybackTime oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.seconds != oldWidget.seconds) {
       _increasing = widget.seconds > oldWidget.seconds;

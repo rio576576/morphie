@@ -7,47 +7,47 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart'
     show PipelineOwner, RenderProxySliver, RenderTransform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/utils/album_quality.dart';
-import 'package:mornye/widgets/animation_utils.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/utils/album_quality.dart';
+import 'package:morphie/widgets/animation_utils.dart'
     show ShimmerLoading, SkeletonBox;
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_glass_press.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/collection_hero/collection_hero.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenuPress;
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/mornye_bar_anchor.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/motion/rolling_count_text.dart';
-import 'package:mornye/widgets/separated_wrap.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_glass_press.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/collection_hero/collection_hero.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_button_group.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/compact_menu.dart' show CompactMenuPress;
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/detail_header.dart';
+import 'package:morphie/widgets/morphie_bar_anchor.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/motion/rolling_count_text.dart';
+import 'package:morphie/widgets/separated_wrap.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/settled_blur.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/top_bar_frost.dart';
+import 'package:morphie/widgets/settled_blur.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
 
 /// Material phone header: gap between the cover and the title, and the room
 /// under the actions before the list starts.
@@ -66,13 +66,13 @@ double collectionHeaderRoom(BuildContext context) {
 double materialHeaderCoverSize(double width) =>
     (width * 0.5).clamp(200.0, 240.0);
 
-/// The side of a Mornye phone album's centered cover, 253 pt on a 390 pt
+/// The side of a morphie phone album's centered cover, 253 pt on a 390 pt
 /// screen as on the reference phone.
-double mornyeCenteredCoverSize(double width) => math.min(width * 0.65, 280);
+double morphieCenteredCoverSize(double width) => math.min(width * 0.65, 280);
 
 /// How far a page with that cover scrolls before its title has left.
-double mornyeCenteredTitleOffset(BuildContext context) =>
-    mornyeCenteredCoverSize(MediaQuery.widthOf(context)) + 62;
+double morphieCenteredTitleOffset(BuildContext context) =>
+    morphieCenteredCoverSize(MediaQuery.widthOf(context)) + 62;
 
 /// Collapsing album-detail header shared by the album, local-album, and
 /// downloaded-album screens: full-bleed [background] (optionally blurred and
@@ -149,10 +149,10 @@ class AlbumDetailHeader extends StatelessWidget {
   /// Off where the opener readies the artwork before the push.
   final bool awaitArtwork;
 
-  /// Mornye on a computer: a smaller header with the cover at this side.
+  /// morphie on a computer: a smaller header with the cover at this side.
   final double? desktopCompactArtworkSize;
 
-  /// Mornye on a computer: notes over the actions, as an album's.
+  /// morphie on a computer: notes over the actions, as an album's.
   final Widget? desktopDescription;
 
   /// Desktop only: page actions behind a "More" button in the toolbar.
@@ -305,7 +305,7 @@ class AlbumDetailHeader extends StatelessWidget {
       );
     }
     if (isDesktopPlatform ||
-        (context.isMornye && (coverBuilder != null || immersive))) {
+        (context.ismorphie && (coverBuilder != null || immersive))) {
       final scheme = Theme.of(context).colorScheme;
       return HeaderPalette(
         scheme: scheme,
@@ -337,7 +337,7 @@ class AlbumDetailHeader extends StatelessWidget {
   List<Widget> buildSlivers(BuildContext context) {
     if (hero != null && collectionHeroLayout(context)) return [this];
     if (isDesktopPlatform) return _buildDesktopSlivers(context);
-    if (!context.isMornye || (coverBuilder == null && !immersive)) {
+    if (!context.ismorphie || (coverBuilder == null && !immersive)) {
       return [this];
     }
     final scheme = Theme.of(context).colorScheme;
@@ -353,11 +353,11 @@ class AlbumDetailHeader extends StatelessWidget {
           : screenSize.width,
       math.max(240.0, screenSize.height * 0.55),
     );
-    final details = _buildMornyeDetails(context);
+    final details = _buildmorphieDetails(context);
     // Built once, so toolbar rebuilds keep the same glass button element.
     final back = Padding(
       padding: EdgeInsetsDirectional.only(start: edgeInset),
-      child: MornyeBarAnchor(
+      child: morphieBarAnchor(
         child:
             leading ??
             HeaderCircleButton(
@@ -496,7 +496,7 @@ class AlbumDetailHeader extends StatelessWidget {
 
   // A centered cover's details sit as tight as the platform's and close with
   // a line over the first song.
-  Widget _buildMornyeDetails(BuildContext context) => Padding(
+  Widget _buildmorphieDetails(BuildContext context) => Padding(
     padding: EdgeInsets.fromLTRB(
       20,
       immersive ? 0 : 12,
@@ -508,7 +508,7 @@ class AlbumDetailHeader extends StatelessWidget {
         if (!immersive)
           ConstrainedBox(
             constraints: BoxConstraints(
-              maxWidth: mornyeCenteredCoverSize(MediaQuery.widthOf(context)),
+              maxWidth: morphieCenteredCoverSize(MediaQuery.widthOf(context)),
             ),
             child: AspectRatio(
               aspectRatio: 1,
@@ -574,8 +574,8 @@ class AlbumDetailHeader extends StatelessWidget {
     double width,
   ) {
     final tokens = context.tokens;
-    final material = !context.isMornye;
-    final plainArtworkHeader = context.isMornye && coverBuilder != null;
+    final material = !context.ismorphie;
+    final plainArtworkHeader = context.ismorphie && coverBuilder != null;
     // Material: the backdrop fades into the page, and the list starts on it
     // with no raised band.
     final contentBottom = material ? _materialContentBottom : 40.0;
@@ -1002,7 +1002,7 @@ class _AlbumHeaderBody extends StatefulWidget {
   final Color titleColor;
   final double titleFontSize;
 
-  /// The Material title and spacing; null keeps the Mornye ones.
+  /// The Material title and spacing; null keeps the morphie ones.
   final TextStyle? materialTitleStyle;
   final Widget? subtitle;
   final Widget? meta;
@@ -1050,7 +1050,7 @@ class _AlbumHeaderBodyState extends State<_AlbumHeaderBody> {
     final materialTitle = widget.materialTitleStyle;
     final material = materialTitle != null;
     // Material: the large quiet-card corner and a soft, low shadow.
-    final coverRadius = context.isMornye ? tokens.radiusControl : 24.0;
+    final coverRadius = context.ismorphie ? tokens.radiusControl : 24.0;
     final beside = widget.beside;
     final cover = widget.coverBuilder == null
         ? null
@@ -1160,9 +1160,9 @@ class HeaderActionGroup extends InheritedWidget {
       extent != oldWidget.extent;
 }
 
-/// Mornye page actions grouped in one glass capsule.
-class MornyeActionCapsule extends ConsumerWidget {
-  const MornyeActionCapsule({
+/// morphie page actions grouped in one glass capsule.
+class morphieActionCapsule extends ConsumerWidget {
+  const morphieActionCapsule({
     super.key,
     this.extent,
     this.inset = 2,
@@ -1184,16 +1184,16 @@ class MornyeActionCapsule extends ConsumerWidget {
     return Center(
       widthFactor: 1,
       // Stays put while its page slides, as the system's bar does.
-      child: MornyeBarAnchor(
+      child: morphieBarAnchor(
         // On a computer only the button under the pointer lights, at once.
-        child: MornyeGlassPress(
+        child: morphieGlassPress(
           radius: radius,
           enabled: !isDesktopPlatform,
-          child: MornyeGlass.navigation(
+          child: morphieGlass.navigation(
             radius: radius,
             tintColor: dark ? Colors.black : Colors.white,
             tintOpacity: dark ? 0.45 : 0.55,
-            blurEnabled: ref.watch(mornyeBlurEnabledProvider),
+            blurEnabled: ref.watch(morphieBlurEnabledProvider),
             child: HeaderActionGroup(
               extent: extent,
               child: Padding(
@@ -1204,7 +1204,7 @@ class MornyeActionCapsule extends ConsumerWidget {
                     // The capsule is not round, so a button's menu has no
                     // round drop: it presses the glyph back instead.
                     for (final child in children)
-                      MornyeMenuReturn(child: child),
+                      morphieMenuReturn(child: child),
                   ],
                 ),
               ),
@@ -1355,7 +1355,7 @@ class AlbumPlayActions extends StatelessWidget {
   final bool showShuffle;
   final bool isPlaying;
 
-  /// Mornye and desktop: a round "+" after Play that adds the songs to a
+  /// morphie and desktop: a round "+" after Play that adds the songs to a
   /// playlist.
   final VoidCallback? onAddToPlaylist;
   final VoidCallback? onDownload;
@@ -1368,7 +1368,7 @@ class AlbumPlayActions extends StatelessWidget {
     if (isDesktopPlatform && heroScope == null) {
       return _buildDesktop(context, scheme);
     }
-    if (context.isMornye) {
+    if (context.ismorphie) {
       // The reference phone's row: round buttons either side of a 160 pt
       // Play capsule.
       Widget round(IconData icon, String tooltip, VoidCallback onPressed) =>
@@ -1491,11 +1491,11 @@ class AlbumPlayActions extends StatelessWidget {
 
   /// Shuffle, Play and "+" at their own widths along the artwork's bottom
   /// edge: shuffle, the high-contrast Play capsule, then download and "+" as
-  /// round buttons in Mornye; a filled Play button with tonal icon buttons
+  /// round buttons in morphie; a filled Play button with tonal icon buttons
   /// in Material.
   Widget _buildDesktop(BuildContext context, ColorScheme scheme) {
     final addLabel = context.l10n.collectionAddToPlaylist;
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return Row(
         mainAxisSize: MainAxisSize.min,
         spacing: 12,
@@ -1507,7 +1507,7 @@ class AlbumPlayActions extends StatelessWidget {
               tonal: true,
               onPressed: onShuffle,
             ),
-          _MornyeHeaderButton(
+          _morphieHeaderButton(
             icon: isPlaying
                 ? CupertinoIcons.pause_fill
                 : CupertinoIcons.play_fill,
@@ -1603,9 +1603,9 @@ class HeaderFilledButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final scheme = HeaderPalette.of(context);
-    if (context.isMornye) {
-      return _MornyeHeaderButton(
-        icon: mornyeIconFor(icon),
+    if (context.ismorphie) {
+      return _morphieHeaderButton(
+        icon: morphieIconFor(icon),
         label: label,
         onPressed: onPressed,
         prominent: !tonal,
@@ -1702,7 +1702,7 @@ class HeaderCircleButton extends ConsumerWidget {
 
   /// Makes the Material button a toggle: it morphs its shape on the
   /// expressive toggle springs and crossfades a changed [icon]. Null keeps
-  /// a plain action. Mornye ignores it.
+  /// a plain action. morphie ignores it.
   final bool? selected;
 
   /// Uses the same translucent fill as the local album's Play/Shuffle pills.
@@ -1721,21 +1721,21 @@ class HeaderCircleButton extends ConsumerWidget {
     // Desktop headers use pointer-sized controls.
     final desktop = isDesktopPlatform;
     // Tonal circles stay level with the action pills beside them.
-    final toolbarGlass = context.isMornye && !tonal;
+    final toolbarGlass = context.ismorphie && !tonal;
     final buttonSize =
         this.buttonSize ??
-        (desktop ? (context.isMornye ? (tonal ? 36.0 : 44.0) : 40.0) : null);
+        (desktop ? (context.ismorphie ? (tonal ? 36.0 : 44.0) : 40.0) : null);
     final iconSize = desktop && this.iconSize == 22 && !toolbarGlass
         ? 18.0
         : this.iconSize;
-    if (context.isMornye && HeaderActionGroup.of(context)) {
+    if (context.ismorphie && HeaderActionGroup.of(context)) {
       // A shorter capsule sizes its buttons and glyphs to match.
       final extent = HeaderActionGroup.extentOf(context);
       return IconButton(
         onPressed: onPressed,
         tooltip: tooltip,
         icon: AppIcon(
-          mornyeIconFor(icon),
+          morphieIconFor(icon),
           size: extent != null && this.iconSize == 22 ? 18 : iconSize,
         ),
         style: (desktop ? _desktopCircleHover(scheme) : const ButtonStyle())
@@ -1755,7 +1755,7 @@ class HeaderCircleButton extends ConsumerWidget {
             ),
       );
     }
-    if (context.isMornye) {
+    if (context.ismorphie) {
       if (tonal) {
         final dark = scheme.brightness == Brightness.dark;
         // On a dark desktop page a press lights the fill (42 to 60 on a 30
@@ -1773,7 +1773,7 @@ class HeaderCircleButton extends ConsumerWidget {
           ),
           onPressed: onPressed,
           child: AppIcon(
-            mornyeIconFor(icon),
+            morphieIconFor(icon),
             size: iconSize,
             color: onPressed == null
                 ? scheme.onSurfaceVariant
@@ -1788,7 +1788,7 @@ class HeaderCircleButton extends ConsumerWidget {
           child: SizedBox.square(
             dimension: buttonSize ?? 44,
             // The reference app's circle does not change under the pointer.
-            child: MornyeGlassPress(
+            child: morphieGlassPress(
               radius: (buttonSize ?? 44) / 2,
               enabled: onPressed != null && !desktop,
               child: desktop
@@ -1811,7 +1811,7 @@ class HeaderCircleButton extends ConsumerWidget {
           ),
         );
       }
-      final blurEnabled = ref.watch(mornyeBlurEnabledProvider);
+      final blurEnabled = ref.watch(morphieBlurEnabledProvider);
       var style = IconButton.styleFrom(
         minimumSize: Size.square(buttonSize ?? 44),
         // Keep the glass circle at the button's size for the pointer.
@@ -1822,15 +1822,15 @@ class HeaderCircleButton extends ConsumerWidget {
       final button = IconButton(
         onPressed: onPressed,
         tooltip: tooltip,
-        icon: AppIcon(mornyeIconFor(icon), size: iconSize),
+        icon: AppIcon(morphieIconFor(icon), size: iconSize),
         style: style,
       );
       return Center(
         widthFactor: 1,
-        child: MornyeGlassPress(
+        child: morphieGlassPress(
           radius: (buttonSize ?? 48) / 2,
           enabled: onPressed != null && !desktop,
-          child: MornyeGlass.navigation(
+          child: morphieGlass.navigation(
             radius: (buttonSize ?? 48) / 2,
             tintColor:
                 glassTintColor ??
@@ -1926,15 +1926,15 @@ class HeaderMoreButton extends StatelessWidget {
       subject: subject,
     ),
     builder: (context, onPressed) => HeaderCircleButton(
-      icon: context.isMornye ? CupertinoIcons.ellipsis : Icons.more_horiz,
+      icon: context.ismorphie ? CupertinoIcons.ellipsis : Icons.more_horiz,
       tooltip: MaterialLocalizations.of(context).showMenuTooltip,
       onPressed: onPressed,
     ),
   );
 }
 
-class _MornyeHeaderButton extends StatelessWidget {
-  const _MornyeHeaderButton({
+class _morphieHeaderButton extends StatelessWidget {
+  const _morphieHeaderButton({
     required this.icon,
     required this.label,
     required this.onPressed,
@@ -1969,7 +1969,7 @@ class _MornyeHeaderButton extends StatelessWidget {
           : const BoxConstraints(minHeight: 50),
       // The reference app's desktop pill neither dims nor swells under a
       // press.
-      child: MornyeGlassPress(
+      child: morphieGlassPress(
         radius: desktop ? 18 : 28,
         enabled: onPressed != null && !desktop,
         child: CupertinoButton(
@@ -2097,11 +2097,11 @@ class HeaderMetaRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = HeaderPalette.of(context);
-    // Mornye desktop joins its details with a middle dot, and so do a
+    // morphie desktop joins its details with a middle dot, and so do a
     // Material phone and a large cover's page, in their supporting text.
     final large = HeroScope.placeOf(context) != null;
-    final material = !context.isMornye && (!isDesktopPlatform || large);
-    final dot = (isDesktopPlatform && context.isMornye) || material;
+    final material = !context.ismorphie && (!isDesktopPlatform || large);
+    final dot = (isDesktopPlatform && context.ismorphie) || material;
     // No dot is left hanging where the details break onto a second line.
     return SeparatedWrap(
       center: !isDesktopPlatform && !large,
@@ -2129,7 +2129,7 @@ class HeaderMetaRow extends StatelessWidget {
 /// Read the desktop artwork palette inside the header.
 Widget libraryAlbumSubtitle(BuildContext context, String artist) => Builder(
   builder: (header) =>
-      !context.isMornye &&
+      !context.ismorphie &&
           (!isDesktopPlatform || HeroScope.placeOf(header) != null)
       ? ClickableArtistName(
           artistName: artist,
@@ -2157,8 +2157,8 @@ HeaderMetaRow libraryAlbumDetailsMeta(
   required String countLabel,
 }) {
   final (:minutes, :genre, :releaseDate, :quality) = details;
-  // Mornye desktop lists the counts under the songs instead.
-  if (!isDesktopPlatform || !context.isMornye) {
+  // morphie desktop lists the counts under the songs instead.
+  if (!isDesktopPlatform || !context.ismorphie) {
     return HeaderMetaRow(
       items: [
         HeaderMetaItem(countLabel),
@@ -2237,7 +2237,7 @@ class HeaderMetaItem extends StatelessWidget {
     final plain = !desktop || HeroScope.placeOf(context) != null;
     // A Material phone shows its details as plain supporting text, and so
     // does a large cover's page.
-    if (!context.isMornye && plain && label.isNotEmpty) {
+    if (!context.ismorphie && plain && label.isNotEmpty) {
       // A count that changes, as songs leave a playlist, rolls.
       return RollingCountText(
         label,
@@ -2246,12 +2246,12 @@ class HeaderMetaItem extends StatelessWidget {
         ).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
       );
     }
-    // A Mornye computer sets the details in 12pt, as the reference.
+    // A morphie computer sets the details in 12pt, as the reference.
     final textStyle = TextStyle(
-      color: context.isMornye || desktop
+      color: context.ismorphie || desktop
           ? scheme.onSurfaceVariant
           : scheme.onSurface,
-      fontSize: context.isMornye && desktop ? 12 : 13,
+      fontSize: context.ismorphie && desktop ? 12 : 13,
       fontWeight: desktop ? FontWeight.w600 : FontWeight.w500,
     );
     if (icon == null) return Text(label, style: textStyle);

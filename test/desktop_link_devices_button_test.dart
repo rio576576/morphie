@@ -1,28 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/desktop/link_phone_playback.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/link/desktop/link_player.dart';
-import 'package:mornye/services/link/link_permissions.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_link_devices_button.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/link/link_devices_sheet.dart';
-import 'package:mornye/widgets/link/link_refusal_notices.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/desktop/link_phone_playback.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/link/desktop/link_player.dart';
+import 'package:morphie/services/link/link_permissions.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/link/link_transfers.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_link_devices_button.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/link/link_devices_sheet.dart';
+import 'package:morphie/widgets/link/link_refusal_notices.dart';
+import 'package:morphie/widgets/link/link_transfers_view.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/link_desktop_fakes.dart';
@@ -65,7 +65,7 @@ void main() {
   Finder button() => find.byKey(const ValueKey('desktop-link-devices-button'));
   Finder sheet() => find.byKey(const ValueKey('desktop-link-devices-sheet'));
   Finder phone() => find.byKey(const ValueKey('link-device-phone-p1'));
-  // Mornye on a computer draws plain rows; Material keeps settings rows.
+  // morphie on a computer draws plain rows; Material keeps settings rows.
   bool? selected(WidgetTester tester, Finder finder) =>
       switch (tester.widget(finder)) {
         SettingsItem(:final selected) => selected,
@@ -75,7 +75,7 @@ void main() {
 
   Future<void> pumpButton(
     WidgetTester tester, {
-    bool mornye = false,
+    bool morphie = false,
     bool enabled = true,
     bool refusalNotices = false,
   }) async {
@@ -107,8 +107,8 @@ void main() {
             navigatorKey: refusalNotices
                 ? AppNavigationService.rootNavigatorKey
                 : null,
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -192,13 +192,13 @@ void main() {
     expect(button(), findsNothing);
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: device choices replace the phone command menu', (
       tester,
     ) async {
-      await pumpButton(tester, mornye: mornye);
+      await pumpButton(tester, morphie: morphie);
       await connectPhone(tester);
       await tester.tap(button());
       await settle(tester);
@@ -237,7 +237,7 @@ void main() {
     testWidgets('$style: This computer requests the phone current queue', (
       tester,
     ) async {
-      await pumpButton(tester, mornye: mornye);
+      await pumpButton(tester, morphie: morphie);
       await connectPhone(tester, playing: true);
       expect(find.text('Playing on Pixel'), findsOneWidget);
       await tester.tap(button());
@@ -262,7 +262,7 @@ void main() {
     testWidgets('$style: File changes opens the activity sheet', (
       tester,
     ) async {
-      await pumpButton(tester, mornye: mornye);
+      await pumpButton(tester, morphie: morphie);
       await connectPhone(tester);
       await tester.tap(button());
       await settle(tester);
@@ -276,7 +276,7 @@ void main() {
     testWidgets('$style: transfer ring keeps its size and opens Transfers', (
       tester,
     ) async {
-      await pumpButton(tester, mornye: mornye);
+      await pumpButton(tester, morphie: morphie);
       await connectPhone(tester);
       final size = tester.getSize(button());
       final store = ProviderScope.containerOf(
@@ -322,7 +322,7 @@ void main() {
           platform: 'android',
         ),
       ];
-      await pumpButton(tester, mornye: mornye);
+      await pumpButton(tester, morphie: morphie);
       await connectPhone(tester);
       announce('p1');
       await settle(tester);
@@ -382,7 +382,7 @@ void main() {
     testWidgets('$style: a chosen phone that has not answered says so', (
       tester,
     ) async {
-      await pumpButton(tester, mornye: mornye);
+      await pumpButton(tester, morphie: morphie);
       await connectPhone(tester);
       announce('p1');
       await settle(tester);
@@ -432,7 +432,7 @@ void main() {
           },
         ),
       ];
-      await pumpButton(tester, mornye: mornye);
+      await pumpButton(tester, morphie: morphie);
       await connectPhone(tester, playing: true);
       announce('p1');
       await settle(tester);
@@ -467,7 +467,7 @@ void main() {
           permissions: LinkPermission.all,
         ),
       ];
-      await pumpButton(tester, mornye: mornye, refusalNotices: true);
+      await pumpButton(tester, morphie: morphie, refusalNotices: true);
       await connectPhone(tester);
       announce('p1');
       await settle(tester);
@@ -493,7 +493,7 @@ void main() {
       expect(
         find.text(
           'Pixel does not allow this device to control its player. You can '
-          'allow it in Mornye Link on Pixel.',
+          'allow it in morphie Link on Pixel.',
         ),
         findsOneWidget,
       );
@@ -511,7 +511,7 @@ void main() {
     testWidgets('$style: a phone without a name says so in its row', (
       tester,
     ) async {
-      await pumpButton(tester, mornye: mornye);
+      await pumpButton(tester, morphie: morphie);
       backend.connect([
         const LinkClientInfo(deviceId: 'p9', name: '', platform: 'android'),
       ]);
@@ -525,7 +525,7 @@ void main() {
     testWidgets('$style: two phones with one name are two choices', (
       tester,
     ) async {
-      await pumpButton(tester, mornye: mornye);
+      await pumpButton(tester, morphie: morphie);
       backend.connect([
         _phone,
         const LinkClientInfo(
@@ -565,7 +565,7 @@ void main() {
         'waits in its row; an old phone says why it cannot take it', (
       tester,
     ) async {
-      await pumpButton(tester, mornye: mornye);
+      await pumpButton(tester, morphie: morphie);
       backend.connect(const [
         _phone,
         LinkClientInfo(deviceId: 'p2', name: 'Tablet', platform: 'android'),
@@ -646,7 +646,7 @@ void main() {
       expect(sheet(), findsNothing);
       expect(
         find.text(
-          "Tablet doesn't allow this. It can be allowed in Mornye Link on "
+          "Tablet doesn't allow this. It can be allowed in morphie Link on "
           'Tablet.',
         ),
         findsOneWidget,
@@ -683,7 +683,7 @@ void main() {
       await settle(tester);
       expect(
         find.text(
-          "Pixel doesn't let its music move. It can be allowed in Mornye "
+          "Pixel doesn't let its music move. It can be allowed in morphie "
           'Link on Pixel.',
         ),
         findsOneWidget,

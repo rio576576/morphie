@@ -4,21 +4,21 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/listening_rewind_provider.dart';
-import 'package:mornye/screens/listening_rewind/rewind_page.dart';
-import 'package:mornye/screens/listening_rewind/rewind_route.dart';
-import 'package:mornye/screens/listening_rewind/rewind_share.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/listening_rewind_provider.dart';
+import 'package:morphie/screens/listening_rewind/rewind_page.dart';
+import 'package:morphie/screens/listening_rewind/rewind_route.dart';
+import 'package:morphie/screens/listening_rewind/rewind_share.dart'
     show periodWord;
-import 'package:mornye/screens/listening_rewind/rewind_story.dart'
+import 'package:morphie/screens/listening_rewind/rewind_story.dart'
     show listeningRewindPeriodLabel;
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/on_screen_listener.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart'
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/on_screen_listener.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart'
     show SettingsRevealSlot;
 
 /// How a Rewind's card is set.
@@ -342,7 +342,7 @@ class _RewindCardState extends ConsumerState<RewindCard>
     final theme = Theme.of(context).textTheme;
     _stage
       ..still = MediaQuery.disableAnimationsOf(context)
-      ..mornye = context.isMornye
+      ..morphie = context.ismorphie
       ..rtl = Directionality.of(context) == TextDirection.rtl
       ..textScale = (MediaQuery.textScalerOf(context).scale(16) / 16).clamp(
         .9,
@@ -352,7 +352,7 @@ class _RewindCardState extends ConsumerState<RewindCard>
     final before = _automatic;
     _automatic =
         TickerMode.valuesOf(context).enabled &&
-        (_stage.mornye ||
+        (_stage.morphie ||
             MaterialMotionScope.of(context).atLeast(MaterialMotionTier.mid));
     if (_stage.still || before && !_automatic) _settle();
     _scheduleTurns();
@@ -560,19 +560,19 @@ class _RewindCardState extends ConsumerState<RewindCard>
   void _paint(Canvas canvas, Size size) {
     final brush = RewindBrush(canvas, _stage..size = size);
     final l10n = context.l10n;
-    final mornye = _stage.mornye;
-    final ink = mornye ? const Color(0xFFFFFFFF) : _look.ink;
+    final morphie = _stage.morphie;
+    final ink = morphie ? const Color(0xFFFFFFFF) : _look.ink;
     final layout = _layout;
     final digits = _number.digits;
     canvas.save();
-    if (mornye) {
+    if (morphie) {
       canvas.clipRRect(widget.corners.toRRect(Offset.zero & size));
       brush.backdrop(_covers?.firstOrNull, RewindLook.dark);
     }
     final empty = Color.lerp(
-      mornye ? RewindLook.dark : _look.color,
-      mornye ? _look.color : ink,
-      mornye ? .75 : .28,
+      morphie ? RewindLook.dark : _look.color,
+      morphie ? _look.color : ink,
+      morphie ? .75 : .28,
     )!;
     for (final (i, digit) in digits.indexed) {
       var at = _placeOf(i, size.width);
@@ -665,11 +665,11 @@ class _RewindCardState extends ConsumerState<RewindCard>
           width: play.width,
           height: play.height,
         );
-        final on = mornye ? const Color(0xFFFFFFFF) : _look.color;
+        final on = morphie ? const Color(0xFFFFFFFF) : _look.color;
         brush.box(
           body,
           play.height / 2,
-          mornye ? const Color(0x33FFFFFF) : ink,
+          morphie ? const Color(0x33FFFFFF) : ink,
         );
         final label = layout.playLabel && play.width > play.height * 1.6
             ? _stage.text(
@@ -750,7 +750,7 @@ class _RewindCardState extends ConsumerState<RewindCard>
       _turned = _number.digits.length;
       _scheduleTurns();
     }
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
@@ -778,7 +778,7 @@ class _RewindCardState extends ConsumerState<RewindCard>
               onPointerCancel: (event) => _leave(),
               child: ExpressivePressable(
                 onTap: _open,
-                color: mornye ? RewindLook.dark : _look.color,
+                color: morphie ? RewindLook.dark : _look.color,
                 shape: RoundedRectangleBorder(borderRadius: widget.corners),
                 child: OnScreenListener(
                   onChanged: _inView,
@@ -812,7 +812,7 @@ class ListeningRewindBanner extends ConsumerWidget {
     // Which card the year gets is known before one shows.
     final shown = spotlight != null && (!yearly || !watched.isLoading);
     final corners = BorderRadius.circular(
-      context.isMornye
+      context.ismorphie
           ? 22
           : yearly
           ? 30
@@ -834,7 +834,7 @@ class ListeningRewindBanner extends ConsumerWidget {
           )
         : const SizedBox(width: double.infinity);
     // Growing this banner lays out the rest of the Library on every tick.
-    if (!context.isMornye &&
+    if (!context.ismorphie &&
         MaterialMotionScope.of(context) == MaterialMotionTier.low) {
       return card;
     }
@@ -844,7 +844,7 @@ class ListeningRewindBanner extends ConsumerWidget {
     final grow = AppMotion.spatial(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.standard,
+      morphie: morphieMotion.standard,
     );
     if (grow.duration == Duration.zero) return card;
     return _GrowIn(shown: shown, motion: grow, child: card);
@@ -900,7 +900,7 @@ class ListeningRewindStrip extends ConsumerWidget {
   }
 
   Widget _cards(BuildContext context, List<ListeningRewindPeriod> periods) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     return Padding(
       padding: margin ?? EdgeInsets.zero,
       child: Column(
@@ -913,7 +913,7 @@ class ListeningRewindStrip extends ConsumerWidget {
               form: periods.single == ListeningRewindPeriod.year
                   ? RewindCardForm.slim
                   : RewindCardForm.low,
-              corners: BorderRadius.circular(mornye ? 18 : 28),
+              corners: BorderRadius.circular(morphie ? 18 : 28),
             )
           else
             LayoutBuilder(
@@ -952,7 +952,7 @@ class ListeningRewindStrip extends ConsumerWidget {
                           form: RewindCardForm.tile,
                           strip: width,
                           late: i * .16,
-                          corners: mornye
+                          corners: morphie
                               ? BorderRadius.circular(18)
                               : BorderRadiusDirectional.horizontal(
                                   start: i == 0 ? outer : inner,

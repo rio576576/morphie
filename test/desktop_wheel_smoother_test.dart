@@ -2,8 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/desktop/desktop_wheel_smoother.dart';
-import 'package:mornye/widgets/desktop/sliver_wheel_zoom.dart';
+import 'package:morphie/widgets/desktop/desktop_wheel_smoother.dart';
+import 'package:morphie/widgets/desktop/sliver_wheel_zoom.dart';
 
 class _FakeWheel {
   bool reduced = false;

@@ -2,23 +2,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/screens/repo/extension_details_screen.dart';
-import 'package:mornye/screens/repo/repositories_screen.dart';
-import 'package:mornye/screens/repo/shelf/shelf_repositories.dart';
-import 'package:mornye/screens/repo_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/screens/repo/extension_details_screen.dart';
+import 'package:morphie/screens/repo/repositories_screen.dart';
+import 'package:morphie/screens/repo/shelf/shelf_repositories.dart';
+import 'package:morphie/screens/repo_tab.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton;
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/extension_repo_card.dart';
-import 'package:mornye/widgets/extension_row.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/extension_repo_card.dart';
+import 'package:morphie/widgets/extension_row.dart';
+import 'package:morphie/widgets/profile_avatar.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/menu_flow.dart';
 import 'support/pump_frames.dart';
@@ -175,13 +175,13 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     Widget app(_Repo repo, Widget home) => ProviderScope(
       overrides: [repoProvider.overrideWith(() => repo)],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -236,7 +236,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
-    if (!mornye) {
+    if (!morphie) {
       testWidgets('the sheet of repositories asks to remove one itself', (
         tester,
       ) async {
@@ -275,7 +275,7 @@ void main() {
     }
 
     testWidgets('$style repositories on a computer are plain rows only in '
-        'Mornye', (tester) async {
+        'morphie', (tester) async {
       debugDesktopPlatformOverride = true;
       tester.view.physicalSize = const Size(1100, 760);
       tester.view.devicePixelRatio = 1;
@@ -287,7 +287,7 @@ void main() {
       await tester.pumpWidget(app(repo, const RepositoriesScreen()));
       await _settle(tester);
 
-      if (!mornye) {
+      if (!morphie) {
         expect(find.byType(DesktopPlainRow), findsNothing);
         expect(find.byType(SettingsGroup), findsWidgets);
         await tester.pumpWidget(const SizedBox.shrink());
@@ -436,7 +436,7 @@ void main() {
     });
 
     // The Material pages have tests of their own.
-    if (!mornye) continue;
+    if (!morphie) continue;
 
     for (final succeeds in [true, false]) {
       testWidgets('$style store page uninstall '
@@ -454,7 +454,7 @@ void main() {
               extensionProvider.overrideWith(() => extensions),
             ],
             child: MaterialApp(
-              theme: MornyeTheme.build(Brightness.light),
+              theme: morphieTheme.build(Brightness.light),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(
@@ -549,7 +549,7 @@ void main() {
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
         paths,
-        (_) async => '/tmp/mornye-repo-test',
+        (_) async => '/tmp/morphie-repo-test',
       );
       addTearDown(() => messenger.setMockMethodCallHandler(paths, null));
       final repo = _Repo(urls: const []);
@@ -600,7 +600,7 @@ void main() {
             TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
         messenger.setMockMethodCallHandler(
           paths,
-          (_) async => '/tmp/mornye-repo-test',
+          (_) async => '/tmp/morphie-repo-test',
         );
         addTearDown(() => messenger.setMockMethodCallHandler(paths, null));
         final repo = _Repo(urls: urls);
@@ -649,7 +649,7 @@ void main() {
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
         paths,
-        (_) async => '/tmp/mornye-repo-test',
+        (_) async => '/tmp/morphie-repo-test',
       );
       addTearDown(() => messenger.setMockMethodCallHandler(paths, null));
       final repo = _Repo(loading: true);

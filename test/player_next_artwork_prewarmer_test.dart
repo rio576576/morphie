@@ -6,15 +6,15 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/player_artwork_video_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/player_next_artwork_prewarmer.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/player_artwork_video_provider.dart';
+import 'package:morphie/providers/player_motion_artwork_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/motion_artwork_store.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/player_next_artwork_prewarmer.dart';
 import 'package:video_player/video_player.dart';
 
 import 'support/fixed_settings.dart';
@@ -72,7 +72,7 @@ void main() {
           ),
           playbackStateProvider.overrideWith((ref) => const Stream.empty()),
           playQueueProvider.overrideWith((ref) => Stream.value(queue)),
-          mornyeLiquidGlassProvider.overrideWithValue(effects),
+          morphieLiquidGlassProvider.overrideWithValue(effects),
           settingsProvider.overrideWith(() => FixedSettingsNotifier(settings)),
           playerMotionArtworkProvider.overrideWith(
             (ref, album) async => MotionArtwork(_video(album.album)),

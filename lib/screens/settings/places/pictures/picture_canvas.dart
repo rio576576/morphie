@@ -2,19 +2,19 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_facts.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_look.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_piece.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_type.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/account_logo.dart';
-import 'package:mornye/widgets/home_stage/stage_layout.dart';
-import 'package:mornye/widgets/motion/brand_mark.dart';
-import 'package:mornye/widgets/soft_cover_path.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_facts.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_look.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_piece.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_type.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/account_logo.dart';
+import 'package:morphie/widgets/home_stage/stage_layout.dart';
+import 'package:morphie/widgets/motion/brand_mark.dart';
+import 'package:morphie/widgets/soft_cover_path.dart';
 
-export 'package:mornye/screens/settings/places/pictures/picture_piece.dart';
+export 'package:morphie/screens/settings/places/pictures/picture_piece.dart';
 
 class _RollingText {
   _RollingText(this.text) : before = text;

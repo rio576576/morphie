@@ -3,26 +3,26 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/desktop/link_phone_playback.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_link_library_jobs_view.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/link/link_play_together.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/desktop/link_phone_playback.dart';
+import 'package:morphie/services/link/link_library_jobs.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/link/link_transfers.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_link_library_jobs_view.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/link/link_actions.dart';
+import 'package:morphie/widgets/link/link_play_together.dart';
+import 'package:morphie/widgets/link/link_transfers_view.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// The message a [LinkPhoneNotice] shows.
 String linkPhoneNoticeText(AppLocalizations l10n, LinkPhoneNotice notice) {
@@ -317,7 +317,7 @@ class DesktopLinkDevicesSheet extends ConsumerWidget {
         : selected == phone.deviceId
         ? check
         : null;
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _DesktopDevicesList(
         scrollController: scrollController,
         computerSubtitle: computerSubtitle,
@@ -414,7 +414,7 @@ class DesktopLinkDevicesSheet extends ConsumerWidget {
 /// A phone in the Devices choices: a connected one, or the chosen one away.
 typedef _PhoneRow = ({String deviceId, String name, bool connected});
 
-/// The Devices sheet for Mornye on a computer: plain rows with hairlines
+/// The Devices sheet for morphie on a computer: plain rows with hairlines
 /// and an accent checkmark on the device that plays, no cards.
 class _DesktopDevicesList extends StatelessWidget {
   const _DesktopDevicesList({

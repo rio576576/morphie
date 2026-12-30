@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/lyric_blur.dart';
+import 'package:morphie/widgets/lyric_blur.dart';
 
 import 'support/blur_snapshot.dart';
 

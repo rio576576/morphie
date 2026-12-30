@@ -5,23 +5,23 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations_en.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/search_sleeves/sleeve_button.dart';
-import 'package:mornye/widgets/search_sleeves/sleeve_face.dart';
-import 'package:mornye/widgets/search_sleeves/sleeve_stack.dart';
+import 'package:morphie/l10n/app_localizations_en.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_shape.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/search_sleeves/sleeve_button.dart';
+import 'package:morphie/widgets/search_sleeves/sleeve_face.dart';
+import 'package:morphie/widgets/search_sleeves/sleeve_stack.dart';
 
 import 'support/search_results_fixture.dart';
 import 'support/tooltip_finder.dart';
@@ -155,7 +155,7 @@ Future<_Queue> _pump(
   WidgetTester tester, {
   Size size = _phone,
   bool desktop = false,
-  bool mornye = false,
+  bool morphie = false,
   bool search = true,
   AppSettings settings = _settings,
   SearchFixtureResults? results,
@@ -164,7 +164,7 @@ Future<_Queue> _pump(
   await pumpSearchFixture(
     tester,
     size: size,
-    mornye: mornye,
+    morphie: morphie,
     desktop: desktop,
     settings: settings,
     results: results ?? SearchFixtureResults(songCount: 6),
@@ -252,7 +252,7 @@ void main() {
     tester,
   ) async {
     await _pump(tester, search: false);
-    expect(find.text(_l10n.mornyeSearch), findsOneWidget);
+    expect(find.text(_l10n.morphieSearch), findsOneWidget);
     expect(find.text('First visit'), findsOneWidget);
     final resting = tester.getRect(find.byType(TextField));
 
@@ -856,14 +856,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('without the setting, and in Mornye, there are no sleeves', (
+  testWidgets('without the setting, and in morphie, there are no sleeves', (
     tester,
   ) async {
     await _pump(tester, settings: _settings.copyWith(coverSearch: false));
     expect(find.byType(SleeveStack), findsNothing);
     expect(find.textContaining('Found'), findsWidgets);
 
-    await _pump(tester, mornye: true);
+    await _pump(tester, morphie: true);
     expect(find.byType(SleeveStack), findsNothing);
     expect(find.textContaining('Found'), findsWidgets);
   });

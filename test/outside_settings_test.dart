@@ -3,23 +3,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/outside_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/notification_permission.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/outside_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/notification_permission.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
 
 import 'support/settings_part_page.dart';
 
 Future<ProviderContainer> _pump(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   bool computer = false,
   AppSettings settings = const AppSettings(),
   bool permission = true,
@@ -45,11 +45,11 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: mornye
-            ? const MornyeSettingsTheme(child: OutsideSettingsPage())
+        home: morphie
+            ? const morphieSettingsTheme(child: OutsideSettingsPage())
             : const SettingsPartPage(SettingsPart.outside),
       ),
     ),
@@ -68,11 +68,11 @@ Future<void> _tap(WidgetTester tester, String text) async {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('every choice is kept ($style)', (tester) async {
-      final container = await _pump(tester, mornye: mornye);
+      final container = await _pump(tester, morphie: morphie);
       OutsideLook look() => container.read(settingsProvider).outsideLook;
       expect(look(), const OutsideLook());
       expect(look().cut, OutsideShape.shapes);
@@ -85,7 +85,7 @@ void main() {
       await _tap(tester, 'Covers in notifications');
       await _tap(tester, 'Finished downloads');
       await _tap(tester, 'New songs in the Library');
-      await _tap(tester, 'New versions of Mornye');
+      await _tap(tester, 'New versions of morphie');
       expect(
         look(),
         const OutsideLook(
@@ -107,7 +107,7 @@ void main() {
       final asked = <String>[];
       final container = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         permission: false,
         asked: asked,
       );
@@ -119,7 +119,7 @@ void main() {
     });
 
     testWidgets('the widgets open their own editors ($style)', (tester) async {
-      const backend = MethodChannel('com.zarz.mornye/backend');
+      const backend = MethodChannel('com.zarz.morphie/backend');
       final messenger = tester.binding.defaultBinaryMessenger;
       final opened = <Object?>[];
       messenger.setMockMethodCallHandler(backend, (call) async {
@@ -128,7 +128,7 @@ void main() {
         return opened.length < 3;
       });
       addTearDown(() => messenger.setMockMethodCallHandler(backend, null));
-      await _pump(tester, mornye: mornye);
+      await _pump(tester, morphie: morphie);
       await _tap(tester, 'Customize player widget');
       await _tap(tester, 'Customize downloads widget');
       expect(opened, [false, true]);
@@ -157,14 +157,14 @@ void main() {
       settings: const AppSettings(checkForUpdates: false),
     );
     expect(find.text('Turn on “Check for Updates” first'), findsOneWidget);
-    await _tap(tester, 'New versions of Mornye');
+    await _tap(tester, 'New versions of morphie');
     expect(container.read(settingsProvider).outsideLook.versions, isTrue);
   });
 
   testWidgets('an iPhone has no notice of versions and edits its widgets '
       'where they stand', (tester) async {
     await _pump(tester);
-    expect(find.text('New versions of Mornye'), findsNothing);
+    expect(find.text('New versions of morphie'), findsNothing);
     expect(find.text('Widgets'), findsNothing);
     expect(find.text('In the Dynamic Island'), findsOneWidget);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
@@ -175,7 +175,7 @@ void main() {
     await _pump(tester, computer: true);
     expect(find.text('Count while downloading'), findsNothing);
     expect(find.text('Widgets'), findsNothing);
-    expect(find.text('New versions of Mornye'), findsOneWidget);
+    expect(find.text('New versions of morphie'), findsOneWidget);
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
   testWidgets('without the own player its rows are gone', (tester) async {

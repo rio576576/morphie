@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -15,7 +15,7 @@ internal class NativeQueueCancelReceiver(
     private val context: Context,
     private val enqueue: (String) -> Unit,
 ) : BroadcastReceiver() {
-    private val thread = HandlerThread("Mornye-download-controls")
+    private val thread = HandlerThread("morphie-download-controls")
 
     fun register() {
         thread.start()
@@ -59,7 +59,7 @@ internal class NativeQueueCancelReceiver(
     }
 
     private companion object {
-        const val ACTION = "com.zarz.mornye.action.CANCEL_RUNNING_DOWNLOADS"
-        const val SCHEME = "mornye-download-run"
+        const val ACTION = "com.zarz.morphie.action.CANCEL_RUNNING_DOWNLOADS"
+        const val SCHEME = "morphie-download-run"
     }
 }

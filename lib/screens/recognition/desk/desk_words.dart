@@ -2,11 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/onboarding/desk/desk_step.dart' show DeskButton;
-import 'package:mornye/screens/recognition/desk/desk_layout.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/expressive_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/onboarding/desk/desk_step.dart' show DeskButton;
+import 'package:morphie/screens/recognition/desk/desk_layout.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/expressive_actions.dart';
 
 /// A name longer than this is cut.
 const deskMostLines = 4;

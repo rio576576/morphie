@@ -2,7 +2,7 @@ import ActivityKit
 import UIKit
 
 /// The app's own Live Activities for downloads, actions on many songs and
-/// Mornye Link transfers, where iOS shows none itself (see ContinuedWorkTask).
+/// morphie Link transfers, where iOS shows none itself (see ContinuedWorkTask).
 @available(iOS 17.0, *)
 @MainActor
 final class WorkActivities {
@@ -123,7 +123,7 @@ final class WorkActivities {
             loadCovers(kind)
             return true
         } catch {
-            NSLog("Mornye: no Live Activity for %@: %@", kind, error.localizedDescription)
+            NSLog("morphie: no Live Activity for %@: %@", kind, error.localizedDescription)
             return false
         }
     }

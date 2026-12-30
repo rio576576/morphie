@@ -1,115 +1,115 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:mornye/controllers/clickable_metadata.dart' show pushPage;
-import 'package:mornye/controllers/open_audio_controller.dart';
-import 'package:mornye/services/audio_file_open_service.dart';
+import 'package:morphie/controllers/clickable_metadata.dart' show pushPage;
+import 'package:morphie/controllers/open_audio_controller.dart';
+import 'package:morphie/services/audio_file_open_service.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:flutter/gestures.dart' show GestureBinding;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/saf_migration_prompt_store.dart';
-import 'package:mornye/providers/app_backup_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/lock_screen_lyrics_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/providers/media_kinds_wiring.dart' show podcastFeedLink;
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_show_screen.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/version_watch_provider.dart';
-import 'package:mornye/providers/playback_notification_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/providers/preview_player_provider.dart';
-import 'package:mornye/routes/player_morph.dart' show playerMorphsParts;
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/library_directory_screen.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/listening_statistics_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/screens/settings/donate_page.dart';
-import 'package:mornye/screens/settings/places/place_parts.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/saf_migration_prompt_store.dart';
+import 'package:morphie/providers/app_backup_provider.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/lock_screen_lyrics_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/network_upload_provider.dart';
+import 'package:morphie/providers/media_kinds_wiring.dart' show podcastFeedLink;
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/screens/podcasts/podcast_show_screen.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/version_watch_provider.dart';
+import 'package:morphie/providers/playback_notification_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/providers/preview_player_provider.dart';
+import 'package:morphie/routes/player_morph.dart' show playerMorphsParts;
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/screens/library_directory_screen.dart';
+import 'package:morphie/screens/library_tracks_folder_screen.dart';
+import 'package:morphie/screens/listening_statistics_screen.dart';
+import 'package:morphie/screens/morphie_library_screen.dart';
+import 'package:morphie/screens/queue_tab.dart';
+import 'package:morphie/screens/settings/donate_page.dart';
+import 'package:morphie/screens/settings/places/place_parts.dart'
     show settingsPartPage;
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/places/settings_place_route.dart';
-import 'package:mornye/screens/settings/profile_settings_page.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/share_intent_service.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/desktop_icon_progress.dart';
-import 'package:mornye/services/discord_presence_service.dart';
-import 'package:mornye/services/app_actions.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/services/version_memory.dart';
-import 'package:mornye/widgets/app_announcement_dialog.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/download_queue_feedback.dart';
-import 'package:mornye/widgets/folder_sheet.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart'
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/places/settings_place_route.dart';
+import 'package:morphie/screens/settings/profile_settings_page.dart';
+import 'package:morphie/screens/settings/settings_tab.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/share_intent_service.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/desktop_icon_progress.dart';
+import 'package:morphie/services/discord_presence_service.dart';
+import 'package:morphie/services/app_actions.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/services/update_checker.dart';
+import 'package:morphie/services/version_memory.dart';
+import 'package:morphie/widgets/app_announcement_dialog.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/download_queue_feedback.dart';
+import 'package:morphie/widgets/folder_sheet.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart'
     show showPictureSheet;
-import 'package:mornye/widgets/open_audio_button.dart';
-import 'package:mornye/widgets/opening/opening_places.dart';
-import 'package:mornye/widgets/update_dialog.dart';
-import 'package:mornye/widgets/nav_destination_icons.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/page_ground.dart';
-import 'package:mornye/widgets/player_underlay.dart';
-import 'package:mornye/widgets/row_player.dart';
-import 'package:mornye/widgets/tablet_navigation_bar.dart';
-import 'package:mornye/widgets/tv_shell.dart';
-import 'package:mornye/widgets/lazy_tab_view.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/screens/radio_tab.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/floating_chrome_row.dart';
-import 'package:mornye/widgets/holiday_snow.dart';
-import 'package:mornye/widgets/mornye_bottom_bar.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_page_sheet.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/search_moved_hint.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_link_transfer_actions.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart'
+import 'package:morphie/widgets/open_audio_button.dart';
+import 'package:morphie/widgets/opening/opening_places.dart';
+import 'package:morphie/widgets/update_dialog.dart';
+import 'package:morphie/widgets/nav_destination_icons.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/page_ground.dart';
+import 'package:morphie/widgets/player_underlay.dart';
+import 'package:morphie/widgets/row_player.dart';
+import 'package:morphie/widgets/tablet_navigation_bar.dart';
+import 'package:morphie/widgets/tv_shell.dart';
+import 'package:morphie/widgets/lazy_tab_view.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/screens/radio_tab.dart';
+import 'package:morphie/widgets/link/link_actions.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/floating_chrome_row.dart';
+import 'package:morphie/widgets/holiday_snow.dart';
+import 'package:morphie/widgets/morphie_bottom_bar.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_page_sheet.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/search_moved_hint.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_link_transfer_actions.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart'
     show
         DesktopPlayerBar,
         desktopMiniPlayerOpen,
         desktopPlayerTucked,
         setDesktopMiniPlayer;
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/saf_download_tree.dart';
-import 'package:mornye/utils/tab_return.dart';
-import 'package:mornye/utils/user_facing_error.dart' show isRateLimitMessage;
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/saf_download_tree.dart';
+import 'package:morphie/utils/tab_return.dart';
+import 'package:morphie/utils/user_facing_error.dart' show isRateLimitMessage;
 
 part 'main_shell_startup_prompts.dart';
 
@@ -141,7 +141,7 @@ class _MainShellState extends ConsumerState<MainShell>
         builder: (_, index, _) => build(index),
       );
 
-  final _mornyeChrome = MornyeChromeController();
+  final _morphieChrome = morphieChromeController();
   // Preserves the tab view element (and its kept-alive tabs) when the body
   // structure swaps between rail and bottom-bar layouts on rotation.
   final GlobalKey _pageViewKey = GlobalKey();
@@ -205,7 +205,7 @@ class _MainShellState extends ConsumerState<MainShell>
   late final _PreviewStopNavigatorObserver _libraryPreviewStopObserver;
   late final _PreviewStopNavigatorObserver _searchPreviewStopObserver;
 
-  /// Whether Library shows its root page, so the Mornye sidebar returns to
+  /// Whether Library shows its root page, so the morphie sidebar returns to
   /// the Library root's link, and the Material rail and a tablet's bar to
   /// Library.
   late final _libraryDepthObserver = _PageDepthObserver(
@@ -217,18 +217,18 @@ class _MainShellState extends ConsumerState<MainShell>
   ]);
 
   /// The style the current tab index was chosen under.
-  bool? _indexStyleMornye;
+  bool? _indexStylemorphie;
 
   /// A style change keeps the tab. Material builds its pager anew, and a
   /// pager opens on the page its controller started with: give it one that
   /// starts on the current tab.
   void _keepTabAcrossStyles() {
-    final mornye = context.isMornye;
-    final previous = _indexStyleMornye;
-    _indexStyleMornye = mornye;
-    if (previous == null || previous == mornye) return;
+    final morphie = context.ismorphie;
+    final previous = _indexStylemorphie;
+    _indexStylemorphie = morphie;
+    if (previous == null || previous == morphie) return;
     _followTabOrder(_tabs);
-    if (mornye) return;
+    if (morphie) return;
     final stale = _pageController;
     _pageController = PageController(initialPage: _currentIndex);
     WidgetsBinding.instance.addPostFrameCallback((_) => stale.dispose());
@@ -276,7 +276,7 @@ class _MainShellState extends ConsumerState<MainShell>
   /// it as a page. Reads the style noted in [didChangeDependencies], since
   /// tab requests also arrive outside a build.
   bool get _settingsTab => shellSettingsIsTab(
-    mornye: _indexStyleMornye ?? false,
+    morphie: _indexStylemorphie ?? false,
     showRadio: ref.read(settingsProvider).showsRadioTab,
   );
 
@@ -490,7 +490,7 @@ class _MainShellState extends ConsumerState<MainShell>
   void _prepareLibraryWhenIdle(Duration start, [int part = 0]) {
     if (!mounted) return;
     final binding = WidgetsBinding.instance;
-    if (context.isMornye ||
+    if (context.ismorphie ||
         _currentIndex != 0 ||
         _tabLeaving ||
         !_pageController.hasClients ||
@@ -737,7 +737,7 @@ class _MainShellState extends ConsumerState<MainShell>
     _tabJumpScaleCurve.dispose();
     _tabJumpTransitionController.dispose();
     _tabExitController.dispose();
-    _mornyeChrome.dispose();
+    _morphieChrome.dispose();
     _libraryDepthObserver.dispose();
     super.dispose();
   }
@@ -759,7 +759,7 @@ class _MainShellState extends ConsumerState<MainShell>
     ref.read(trackProvider.notifier).clear();
   }
 
-  /// The Mornye bar's search button opens Search on its feed; pressed there,
+  /// The morphie bar's search button opens Search on its feed; pressed there,
   /// or with no feed to open on, it goes to the field.
   void _openSearchFromBar() {
     final index = _indexOf(ShellTab.search)!;
@@ -790,14 +790,14 @@ class _MainShellState extends ConsumerState<MainShell>
   bool _settingsPageOpen = false;
   final _settingsSlide = ValueNotifier<Animation<double>?>(null);
 
-  /// Settings on a phone or tablet: Mornye's page sheet, or a Material page.
+  /// Settings on a phone or tablet: morphie's page sheet, or a Material page.
   Future<void> _openProfileSettings() async {
     if (_settingsPageOpen) return;
     _settingsPageOpen = true;
     FocusManager.instance.primaryFocus?.unfocus();
     ref.read(previewPlayerProvider.notifier).stop();
     try {
-      if (context.isMornye) {
+      if (context.ismorphie) {
         await showSettingsSheet(
           context,
           onSlide: (slide) {
@@ -821,7 +821,7 @@ class _MainShellState extends ConsumerState<MainShell>
   /// its first page, then to the top of that page; a request from elsewhere
   /// for the open tab leaves it where it is.
   void _onNavTap(int index, {bool resetHome = true, bool tapped = true}) {
-    _mornyeChrome.expand();
+    _morphieChrome.expand();
     if (tapped && index == _currentIndex && _tabAt(index) != ShellTab.search) {
       ref.read(previewPlayerProvider.notifier).stop();
       FocusManager.instance.primaryFocus?.unfocus();
@@ -831,7 +831,7 @@ class _MainShellState extends ConsumerState<MainShell>
       }
       return;
     }
-    if (index == 0 && resetHome && (context.isMornye || _currentIndex == 0)) {
+    if (index == 0 && resetHome && (context.ismorphie || _currentIndex == 0)) {
       _resetHomeToMain();
     }
     if (index == 0 && _currentIndex == 0) {
@@ -862,7 +862,7 @@ class _MainShellState extends ConsumerState<MainShell>
         tabs: _tabs,
       );
       if (!isAndroidTv) FocusManager.instance.primaryFocus?.unfocus();
-      if (context.isMornye || isAndroidTv) {
+      if (context.ismorphie || isAndroidTv) {
         // The glass pill owns the tab transition. Sliding/fading the whole
         // page at the same time continuously invalidates its live backdrop.
         _tabJumpTransitionController.value = 1;
@@ -994,7 +994,7 @@ class _MainShellState extends ConsumerState<MainShell>
 
   void _onPageChanged(int index) {
     if (_jumpingToPage) return;
-    _mornyeChrome.expand();
+    _morphieChrome.expand();
     if (_currentIndex != index) {
       ref.read(previewPlayerProvider.notifier).stop();
       _tabLeftBehind = null;
@@ -1014,10 +1014,10 @@ class _MainShellState extends ConsumerState<MainShell>
     return media.data.viewInsets.bottom > 0;
   }
 
-  /// Whether scrolling may collapse the Mornye tab bar at [width].
+  /// Whether scrolling may collapse the morphie tab bar at [width].
   bool _canMinimizeChromeAt(double width, TextScaler textScaler) =>
       !isDesktopPlatform &&
-      context.isMornye &&
+      context.ismorphie &&
       !useNavigationRailForWidth(width) &&
       textScaler.scale(15) <= 20;
 
@@ -1130,48 +1130,48 @@ class _MainShellState extends ConsumerState<MainShell>
 
   List<DesktopDestination> _desktopDestinations(List<ShellTab> tabs) {
     final l10n = context.l10n;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     return [
       for (final tab in tabs)
         switch (tab) {
           ShellTab.home => DesktopDestination(
             tab: tab,
-            icon: mornye ? CupertinoIcons.house : Icons.home_outlined,
-            selectedIcon: mornye ? CupertinoIcons.house_fill : Icons.home,
+            icon: morphie ? CupertinoIcons.house : Icons.home_outlined,
+            selectedIcon: morphie ? CupertinoIcons.house_fill : Icons.home,
             label: l10n.navHome,
           ),
           ShellTab.library => DesktopDestination(
             tab: tab,
-            icon: mornye
+            icon: morphie
                 ? CupertinoIcons.square_stack
                 : Icons.library_music_outlined,
-            selectedIcon: mornye
+            selectedIcon: morphie
                 ? CupertinoIcons.square_stack_fill
                 : Icons.library_music,
             label: l10n.navLibrary,
-            // Mornye shows the queue on its Downloads link instead.
-            watchCount: mornye ? null : _watchQueuedCount,
+            // morphie shows the queue on its Downloads link instead.
+            watchCount: morphie ? null : _watchQueuedCount,
           ),
           ShellTab.radio => DesktopDestination(
             tab: tab,
-            icon: mornye
+            icon: morphie
                 ? CupertinoIcons.dot_radiowaves_left_right
                 : Icons.radio_outlined,
-            selectedIcon: mornye
+            selectedIcon: morphie
                 ? CupertinoIcons.dot_radiowaves_left_right
                 : Icons.radio,
             label: l10n.navRadio,
           ),
           ShellTab.search => DesktopDestination(
             tab: tab,
-            icon: mornye ? CupertinoIcons.search : Icons.search,
-            selectedIcon: mornye ? CupertinoIcons.search : Icons.search,
-            label: l10n.mornyeSearch,
+            icon: morphie ? CupertinoIcons.search : Icons.search,
+            selectedIcon: morphie ? CupertinoIcons.search : Icons.search,
+            label: l10n.morphieSearch,
           ),
           ShellTab.settings => DesktopDestination(
             tab: tab,
-            icon: mornye ? CupertinoIcons.gear_alt : Icons.settings_outlined,
-            selectedIcon: mornye
+            icon: morphie ? CupertinoIcons.gear_alt : Icons.settings_outlined,
+            selectedIcon: morphie
                 ? CupertinoIcons.gear_alt_fill
                 : Icons.settings,
             label: l10n.navSettings,
@@ -1180,7 +1180,7 @@ class _MainShellState extends ConsumerState<MainShell>
     ];
   }
 
-  /// The pages under the Mornye desktop sidebar's Library heading.
+  /// The pages under the morphie desktop sidebar's Library heading.
   /// Recently Added is the Library root.
   List<DesktopSidebarLink> _desktopLibraryLinks() {
     final l10n = context.l10n;
@@ -1236,21 +1236,21 @@ class _MainShellState extends ConsumerState<MainShell>
     // Only the Library root links to sections from its own page.
     return switch (id) {
       'artists' => Scaffold(
-        body: MornyeLibraryScreen(
-          page: MornyeLibraryPage.artists,
+        body: morphieLibraryScreen(
+          page: morphieLibraryPage.artists,
           onOpenSection: (_) {},
         ),
       ),
       'albums' => Scaffold(
-        body: MornyeLibraryScreen(
-          page: MornyeLibraryPage.albums,
+        body: morphieLibraryScreen(
+          page: morphieLibraryPage.albums,
           onOpenSection: (_) {},
         ),
       ),
       'songs' => const Scaffold(body: QueueTab(librarySection: 'all')),
       'genres' => Scaffold(
-        body: MornyeLibraryScreen(
-          page: MornyeLibraryPage.genres,
+        body: morphieLibraryScreen(
+          page: morphieLibraryPage.genres,
           onOpenSection: (_) {},
         ),
       ),
@@ -1267,14 +1267,14 @@ class _MainShellState extends ConsumerState<MainShell>
 
   static const _linkExit = AppMotionSpec(Duration.zero, Curves.linear);
 
-  /// Shows a Library page or playlist picked in the Mornye desktop sidebar,
+  /// Shows a Library page or playlist picked in the morphie desktop sidebar,
   /// or a playlist picked in the Material rail or a tablet's bar, in the
   /// Library tab, in place of the page it showed.
   void _openDesktopLibraryLink(String id) {
     final page = _desktopLibraryPage(id);
     // A link replaces the Library page at once, as in a source list, so the
     // Library root never shows on the way from another tab. Material fades
-    // the new page in like a destination change; Mornye cuts.
+    // the new page in like a destination change; morphie cuts.
     void show(NavigatorState navigator) {
       navigator.popUntil((route) => route.isFirst);
       if (page != null) {
@@ -1297,7 +1297,7 @@ class _MainShellState extends ConsumerState<MainShell>
         );
       }
       desktopSidebarLink.value = page == null ? null : id;
-      if (!context.isMornye) _playTabFadeThrough();
+      if (!context.ismorphie) _playTabFadeThrough();
     }
 
     final navigator = _libraryTabNavigatorKey.currentState;
@@ -1312,15 +1312,15 @@ class _MainShellState extends ConsumerState<MainShell>
     WidgetsBinding.instance.ensureVisualUpdate();
   }
 
-  /// Only the Mornye desktop sidebar has Library links; Material keeps a
+  /// Only the morphie desktop sidebar has Library links; Material keeps a
   /// plain Library tab request.
   bool _requestDesktopLibraryLink(String id) {
-    if (!mounted || !isDesktopPlatform || !context.isMornye) return false;
+    if (!mounted || !isDesktopPlatform || !context.ismorphie) return false;
     _openDesktopLibraryLink(id);
     return true;
   }
 
-  /// Opens the profile from the Mornye desktop sidebar's account row: in
+  /// Opens the profile from the morphie desktop sidebar's account row: in
   /// the Settings detail pane, or as a page when Settings shows only its
   /// list.
   void _openDesktopProfile() {
@@ -1335,7 +1335,7 @@ class _MainShellState extends ConsumerState<MainShell>
       unawaited(
         navigator.push(
           SteadyPageRoute<void>(
-            builder: (_) => MornyeSettingsTheme(
+            builder: (_) => morphieSettingsTheme(
               child: ProfileSettingsPage(profile: profile),
             ),
           ),
@@ -1391,7 +1391,7 @@ class _MainShellState extends ConsumerState<MainShell>
       settingsProvider.select((s) => s.heroAnimationsEnabled),
     );
     final settingsTab = shellSettingsIsTab(
-      mornye: context.isMornye,
+      morphie: context.ismorphie,
       showRadio: showRadio,
     );
     final order = shellTabOrder(
@@ -1471,16 +1471,16 @@ class _MainShellState extends ConsumerState<MainShell>
             if (_canMinimizeChrome &&
                 index == _currentIndex &&
                 !_keyboardVisible) {
-              return _mornyeChrome.handleScroll(notification);
+              return _morphieChrome.handleScroll(notification);
             }
             return false;
           },
           child: child,
         );
 
-    final stacked = context.isMornye || isAndroidTv;
+    final stacked = context.ismorphie || isAndroidTv;
     final cacheLeaving =
-        context.isMornye &&
+        context.ismorphie &&
         !isDesktopPlatform &&
         !isAndroidTv &&
         ref.watch(lowEndDeviceProvider);
@@ -1503,11 +1503,11 @@ class _MainShellState extends ConsumerState<MainShell>
                     : {const ValueKey('tab-search')},
                 // A phone cross-fades its tabs as the platform's music app
                 // does, briefly, so the glass bar's backdrop settles soon.
-                fade: context.isMornye && !isDesktopPlatform && !isAndroidTv
+                fade: context.ismorphie && !isDesktopPlatform && !isAndroidTv
                     ? AppMotion.effectsFast(
                         context,
                         const AppMotionSpec(Duration.zero, Curves.linear),
-                        mornye: MornyeMotion.effectsFast,
+                        morphie: morphieMotion.effectsFast,
                       )
                     : null,
                 children: pages,
@@ -1572,13 +1572,13 @@ class _MainShellState extends ConsumerState<MainShell>
     }
 
     if (isDesktopPlatform) {
-      // Desktop windows: a rail (Material) or source-list sidebar (Mornye)
+      // Desktop windows: a rail (Material) or source-list sidebar (morphie)
       // with a persistent player; no bottom tabs or touch gestures.
-      final mornye = context.isMornye;
+      final morphie = context.ismorphie;
       // The selection bar floats over the pages, not the sidebar.
       final body = SelectionOverlayHost(child: pageView);
       final destinations = _desktopDestinations(order);
-      final links = mornye
+      final links = morphie
           ? _desktopLibraryLinks()
           : const <DesktopSidebarLink>[];
       return DownloadQueueFeedback(
@@ -1589,8 +1589,8 @@ class _MainShellState extends ConsumerState<MainShell>
               start: pane.start,
               end: pane.end,
               maxWidth:
-                  (mornye
-                      ? DesktopPlayerBar.mornyeWidth
+                  (morphie
+                      ? DesktopPlayerBar.morphieWidth
                       : FloatingChrome.computerWidth) +
                   2 * FloatingChrome.sideMargin,
               child: child!,
@@ -1603,7 +1603,7 @@ class _MainShellState extends ConsumerState<MainShell>
                   onSelected: (tab) => _onShellTabRequested(tab, tapped: true),
                   libraryLinks: links,
                   onOpenLibraryLink: _openDesktopLibraryLink,
-                  onOpenProfile: mornye ? _openDesktopProfile : null,
+                  onOpenProfile: morphie ? _openDesktopProfile : null,
                   body: body,
                 ),
               ),
@@ -1632,11 +1632,11 @@ class _MainShellState extends ConsumerState<MainShell>
         ),
       ),
     );
-    // Mornye holds its glass bar still. Material does the same only under a
+    // morphie holds its glass bar still. Material does the same only under a
     // player that grows part by part: a larger one flies its cover out of
     // the live page. Its sheets keep the page live.
     final filterUnderlay =
-        !context.isMornye &&
+        !context.ismorphie &&
         Theme.of(context).platform == TargetPlatform.android;
     return DownloadQueueFeedback(
       child: ValueListenableBuilder<Animation<double>?>(
@@ -1645,13 +1645,13 @@ class _MainShellState extends ConsumerState<MainShell>
           clipBehavior: slide == null ? Clip.none : Clip.hardEdge,
           clipper: slide == null
               ? null
-              : MornyeSheetBackdropClipper(context, slide),
+              : morphieSheetBackdropClipper(context, slide),
           child: child,
         ),
         // Follows the window's size alone, without building the shell again.
         child: Builder(
           builder: (context) => PlayerUnderlay(
-            enabled: context.isMornye,
+            enabled: context.ismorphie,
             picturesPlayer: playerMorphsParts(context),
             motionFilterQuality: filterUnderlay
                 ? PageScalePolicy.filterFor(context)
@@ -1667,20 +1667,20 @@ class _MainShellState extends ConsumerState<MainShell>
   /// count on Library.
   List<NavigationDestination> _navigationDestinations(List<ShellTab> tabs) {
     final l10n = context.l10n;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final destinations = <NavigationDestination>[
       for (final tab in tabs)
         switch (tab) {
           ShellTab.home => NavigationDestination(
             icon: AppIcon(
-              mornye ? CupertinoIcons.house_fill : Icons.home_outlined,
+              morphie ? CupertinoIcons.house_fill : Icons.home_outlined,
             ),
             selectedIcon: BouncingIcon(child: const AppIcon(Icons.home)),
             label: l10n.navHome,
           ),
           ShellTab.library => NavigationDestination(
-            icon: mornye
-                ? const MornyeNavigationIcon(
+            icon: morphie
+                ? const morphieNavigationIcon(
                     icon: CupertinoIcons.square_stack_fill,
                     watchCount: _watchQueuedCount,
                   )
@@ -1698,7 +1698,7 @@ class _MainShellState extends ConsumerState<MainShell>
           ),
           ShellTab.radio => NavigationDestination(
             icon: AppIcon(
-              mornye
+              morphie
                   ? CupertinoIcons.dot_radiowaves_left_right
                   : Icons.radio_outlined,
             ),
@@ -1706,10 +1706,10 @@ class _MainShellState extends ConsumerState<MainShell>
             label: l10n.navRadio,
           ),
           ShellTab.search =>
-            mornye
+            morphie
                 ? NavigationDestination(
                     icon: const Icon(CupertinoIcons.search),
-                    label: l10n.mornyeSearch,
+                    label: l10n.morphieSearch,
                   )
                 : NavigationDestination(
                     // Home's search field moved here; people who had it are
@@ -1720,12 +1720,12 @@ class _MainShellState extends ConsumerState<MainShell>
                     selectedIcon: BouncingIcon(
                       child: const AppIcon(Icons.search),
                     ),
-                    label: l10n.mornyeSearch,
+                    label: l10n.morphieSearch,
                   ),
           // TV lists Settings here, Material in Radio's place; else Home's
           // profile button opens it.
           ShellTab.settings =>
-            mornye
+            morphie
                 ? NavigationDestination(
                     icon: const Icon(CupertinoIcons.gear_alt),
                     label: l10n.navSettings,
@@ -1739,7 +1739,7 @@ class _MainShellState extends ConsumerState<MainShell>
                   ),
         },
     ];
-    if (mornye) return destinations;
+    if (morphie) return destinations;
     return [
       for (final destination in destinations)
         NavigationDestination(
@@ -1766,18 +1766,18 @@ class _MainShellState extends ConsumerState<MainShell>
     final screenSize = MediaQuery.sizeOf(context);
     final phone = shellPhoneLayout(screenSize);
     // A Material tablet: the phone's floating chrome at a tablet's width.
-    final wide = !context.isMornye && !phone;
+    final wide = !context.ismorphie && !phone;
     // Material follows its expanded window class: landscape tablets get the
-    // rail, portrait tablets keep the bottom bar. Mornye keeps a bottom tab
+    // rail, portrait tablets keep the bottom bar. morphie keeps a bottom tab
     // bar on tablets, compact and centered once the window is expanded, and
     // reserves the rail for desktop-width windows.
-    final useNavigationRail = context.isMornye
+    final useNavigationRail = context.ismorphie
         ? useNavigationRailForWidth(screenSize.width)
         : useMaterialNavigationRailForWidth(screenSize.width);
     // The window's class at the default Interface size, so a larger size
     // keeps an expanded window's compact chrome.
-    final compactMornyeChrome =
-        context.isMornye &&
+    final compactmorphieChrome =
+        context.ismorphie &&
         screenSize.width * AdaptiveUiScale.userOf(context) >=
             expandedLayoutBreakpoint;
     final canMinimizeChrome = _canMinimizeChromeAt(
@@ -1791,7 +1791,7 @@ class _MainShellState extends ConsumerState<MainShell>
     // beside the rail they float over the pane alone. An upright tablet lays
     // them on one row.
     var chromeStart = 0.0;
-    if (!context.isMornye && useNavigationRail) {
+    if (!context.ismorphie && useNavigationRail) {
       final padding = MediaQuery.paddingOf(context);
       final rtl = Directionality.of(context) == TextDirection.rtl;
       chromeStart =
@@ -1799,7 +1799,7 @@ class _MainShellState extends ConsumerState<MainShell>
           (wide ? 0 : 1) +
           (rtl ? padding.right : padding.left);
     }
-    final chromeMaxWidth = context.isMornye
+    final chromeMaxWidth = context.ismorphie
         ? null
         : _wideChromeWidth + 2 * FloatingChrome.sideMargin;
 
@@ -1843,7 +1843,7 @@ class _MainShellState extends ConsumerState<MainShell>
                           );
                           // A fixed width, so the floating chrome knows where
                           // the pane beside it starts.
-                          return !context.isMornye
+                          return !context.ismorphie
                               ? SizedBox(
                                   width: ExpressiveNavigationRail.width,
                                   child: rail,
@@ -1884,17 +1884,17 @@ class _MainShellState extends ConsumerState<MainShell>
       bottomNavigationBar: Builder(
         key: _bottomBarKey,
         builder: (context) {
-          if (context.isMornye) {
-            final mornyeBlurEnabled =
-                ref.watch(mornyeBlurEnabledProvider) ||
-                (usesMornyePhoneGlassSettings &&
+          if (context.ismorphie) {
+            final morphieBlurEnabled =
+                ref.watch(morphieBlurEnabledProvider) ||
+                (usesmorphiePhoneGlassSettings &&
                     !ref.watch(lowEndDeviceProvider));
             return ListenableBuilder(
               listenable: _chromeSurfaceListenable,
               builder: (context, child) => Theme(
                 data: ShellNavigationService.chromeBrightness.value == null
                     ? Theme.of(context)
-                    : MornyeTheme.fromContext(
+                    : morphieTheme.fromContext(
                         context,
                         brightness:
                             ShellNavigationService.chromeBrightness.value!,
@@ -1912,27 +1912,27 @@ class _MainShellState extends ConsumerState<MainShell>
                   heightFactor: 1,
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
-                      maxWidth: compactMornyeChrome ? 600 : double.infinity,
+                      maxWidth: compactmorphieChrome ? 600 : double.infinity,
                     ),
                     child: useNavigationRail
                         ? const MiniPlayer()
                         : _KeyboardOpenProvider(
                             child: ListenableBuilder(
                               listenable: Listenable.merge([
-                                _mornyeChrome,
+                                _morphieChrome,
                                 _selection,
                               ]),
-                              builder: (context, _) => MornyeBottomBar(
+                              builder: (context, _) => morphieBottomBar(
                                 collapsed:
                                     canMinimizeChrome &&
-                                    _mornyeChrome.value &&
+                                    _morphieChrome.value &&
                                     !_KeyboardOpenScope.of(context),
                                 destinations: destinations,
                                 selectedIndex: _currentIndex.clamp(0, maxIndex),
                                 onSelected: _onNavTap,
                                 onHome: () => _onNavTap(0),
                                 onSearch: _openSearchFromBar,
-                                blurEnabled: mornyeBlurEnabled,
+                                blurEnabled: morphieBlurEnabled,
                               ),
                             ),
                           ),
@@ -2152,7 +2152,7 @@ class _MainShellState extends ConsumerState<MainShell>
   }
 }
 
-/// Tells the Mornye bottom bar only whether the keyboard is open, so the
+/// Tells the morphie bottom bar only whether the keyboard is open, so the
 /// frames of the keyboard's own animation do not rebuild the bar.
 class _KeyboardOpenProvider extends StatelessWidget {
   const _KeyboardOpenProvider({required this.child});

@@ -4,16 +4,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_filter_text.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/equalizer_screen.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_switch.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/equalizer_filter_text.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/equalizer_screen.dart';
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_switch.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -296,9 +296,9 @@ void main() {
     );
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a full filter list says why Add filter is off '
-        '(Mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       tester.view.physicalSize = const Size(420, 4000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -308,8 +308,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -336,7 +336,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      if (!mornye) {
+      if (!morphie) {
         // Material keeps the button and answers its press.
         await tester.ensureVisible(find.text('Add filter'));
         await tester.pumpAndSettle();
@@ -349,7 +349,7 @@ void main() {
       await tester.pump(const Duration(seconds: 6));
     });
 
-    testWidgets('the page edits filters (Mornye=$mornye)', (tester) async {
+    testWidgets('the page edits filters (morphie=$morphie)', (tester) async {
       tester.view.physicalSize = const Size(420, 2600);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -359,8 +359,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -373,15 +373,15 @@ void main() {
           container.read(equalizerProvider).settings;
 
       // Material sets the sound on its shape, with no words over the parts.
-      final words = mornye ? findsOneWidget : findsNothing;
+      final words = morphie ? findsOneWidget : findsNothing;
       expect(find.text('Bands'), words);
-      if (mornye) expect(find.text('Bass'), findsOneWidget);
+      if (morphie) expect(find.text('Bass'), findsOneWidget);
       // A Material segment lays its label out twice.
       await tester.tap(find.text('Parametric').first);
       await tester.pumpAndSettle();
       expect(settings().parametric, isTrue);
       expect(find.text('Filters'), words);
-      if (mornye) expect(find.text('Bass'), findsNothing);
+      if (morphie) expect(find.text('Bass'), findsNothing);
       expect(find.text('Treble'), findsNothing);
       expect(find.text('Balance'), findsOneWidget);
       expect(find.textContaining('No filters yet'), findsOneWidget);
@@ -397,7 +397,7 @@ void main() {
       await tester.tap(find.text('Add filter'));
       await tester.pumpAndSettle();
       expect(settings().filters, hasLength(1));
-      if (mornye) {
+      if (morphie) {
         // Material puts it in the widest gap on its shape.
         expect(settings().filters.single, const EqualizerFilter());
         expect(find.text('Filter 1'), findsOneWidget);
@@ -434,7 +434,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('105.5 Hz'), findsWidgets);
 
-      if (mornye) {
+      if (morphie) {
         await tester.tapAt(const Offset(10, 10));
         await tester.pumpAndSettle();
         expect(
@@ -455,7 +455,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(settings().filters.single.enabled, isFalse);
 
-      if (mornye) {
+      if (morphie) {
         await tester.tap(find.text('105.5 Hz'));
         await tester.pumpAndSettle();
       }
@@ -463,10 +463,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(settings().filters, isEmpty);
 
-      await tester.tap(find.text(mornye ? 'Graphic' : '10').first);
+      await tester.tap(find.text(morphie ? 'Graphic' : '10').first);
       await tester.pumpAndSettle();
       expect(settings().parametric, isFalse);
-      if (mornye) expect(find.text('Bass'), findsOneWidget);
+      if (morphie) expect(find.text('Bass'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

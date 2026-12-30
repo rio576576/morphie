@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/home_pin.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/collection_queue_actions.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
-import 'package:mornye/widgets/home_pin_action.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/home_pin.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/collection_queue_actions.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/hover_play_button.dart';
+import 'package:morphie/widgets/home_pin_action.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
 
 /// Opens the menu of [playlist] in the sidebar at [position]: play,
 /// shuffle and queue, then open, rename and pin, then delete. [onDeleted] runs

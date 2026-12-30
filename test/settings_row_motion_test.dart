@@ -1,7 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/settings_part_scope.dart';
+import 'package:morphie/widgets/settings_part_scope.dart';
 
 class _Words extends CustomPainter {
   int paints = 0;

@@ -336,8 +336,8 @@ class _ReorganizePlan extends StatelessWidget {
                   children: [
                     // Mirrors in right-to-left layouts, unlike a text arrow.
                     AppIcon(
-                      context.isMornye
-                          ? mornyeArrowForward
+                      context.ismorphie
+                          ? morphieArrowForward
                           : Icons.arrow_forward_rounded,
                       size: arrowSize,
                       color: colorScheme.primary,

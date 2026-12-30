@@ -5,89 +5,89 @@ import 'package:flutter/services.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/open_audio_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/home_pin.dart';
-import 'package:mornye/models/library_layout.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/models/library_source.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/library_source_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/widgets/album_gap_fill_sheet.dart';
-import 'package:mornye/widgets/album_related_shelves.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/controllers/open_audio_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/home_pin.dart';
+import 'package:morphie/models/library_layout.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/models/library_source.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_genres_provider.dart';
+import 'package:morphie/providers/library_source_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/widgets/album_gap_fill_sheet.dart';
+import 'package:morphie/widgets/album_related_shelves.dart'
     show openLibraryAlbum;
-import 'package:mornye/providers/library_song_reads.dart';
-import 'package:mornye/screens/library_artist_screen.dart';
-import 'package:mornye/screens/library_directory_screen.dart';
-import 'package:mornye/screens/library_mix_screen.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/services/album_completeness.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/library_artist_name.dart';
-import 'package:mornye/utils/library_source_options.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/open_audio_button.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_album_grid.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart'
+import 'package:morphie/providers/library_song_reads.dart';
+import 'package:morphie/screens/library_artist_screen.dart';
+import 'package:morphie/screens/library_directory_screen.dart';
+import 'package:morphie/screens/library_mix_screen.dart';
+import 'package:morphie/screens/listening_rewind_screen.dart';
+import 'package:morphie/services/album_completeness.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/library_artist_name.dart';
+import 'package:morphie/utils/library_source_options.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/open_audio_button.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_album_grid.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart'
     show DesktopWindowButtonRoom;
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopTitleBarHeightFor;
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
-import 'package:mornye/widgets/desktop/track_table.dart'
+import 'package:morphie/widgets/desktop/hover_play_button.dart';
+import 'package:morphie/widgets/desktop/track_table.dart'
     show albumRowSelectionColor;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/home_pin_action.dart';
-import 'package:mornye/widgets/library_artist_picture.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/local_library_artwork_builder.dart';
-import 'package:mornye/widgets/library_search_results.dart';
-import 'package:mornye/widgets/library_source_note.dart';
-import 'package:mornye/widgets/library_selection_playback_actions.dart'
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/home_pin_action.dart';
+import 'package:morphie/widgets/library_artist_picture.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/widgets/local_library_artwork_builder.dart';
+import 'package:morphie/widgets/library_search_results.dart';
+import 'package:morphie/widgets/library_source_note.dart';
+import 'package:morphie/widgets/library_selection_playback_actions.dart'
     show enqueueLibraryItemsWithFeedback;
-import 'package:mornye/widgets/motion/room_switcher.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/song_share_sheet.dart' show showSongShare;
-import 'package:mornye/widgets/mornye_library_sections.dart';
-import 'package:mornye/widgets/scaled_drag_proxy.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/motion/room_switcher.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/widgets/song_share_sheet.dart' show showSongShare;
+import 'package:morphie/widgets/morphie_library_sections.dart';
+import 'package:morphie/widgets/scaled_drag_proxy.dart';
+import 'package:morphie/widgets/shelf_tile_ink.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 /// [recent] is the desktop's Library root: albums by when they were added,
 /// in periods, as the reference app's Recently Added.
-enum MornyeLibraryPage { overview, albums, artists, genres, recent }
+enum morphieLibraryPage { overview, albums, artists, genres, recent }
 
 /// One of Recently Added's periods and its albums, newest first.
 typedef _AddedPeriod = ({String name, List<LibraryBrowseEntry> rows});
 
-class MornyeLibraryScreen extends ConsumerStatefulWidget {
-  const MornyeLibraryScreen({
+class morphieLibraryScreen extends ConsumerStatefulWidget {
+  const morphieLibraryScreen({
     super.key,
     required this.onOpenSection,
-    this.page = MornyeLibraryPage.overview,
+    this.page = morphieLibraryPage.overview,
     this.artist,
     this.toolbar,
     this.embedded = false,
@@ -95,7 +95,7 @@ class MornyeLibraryScreen extends ConsumerStatefulWidget {
   });
 
   final ValueChanged<String> onOpenSection;
-  final MornyeLibraryPage page;
+  final morphieLibraryPage page;
   final String? artist;
 
   /// Shown above the albums of [artist] in place of the Artist Page link.
@@ -109,11 +109,11 @@ class MornyeLibraryScreen extends ConsumerStatefulWidget {
   final Widget? toolbarSearch;
 
   @override
-  ConsumerState<MornyeLibraryScreen> createState() =>
-      _MornyeLibraryScreenState();
+  ConsumerState<morphieLibraryScreen> createState() =>
+      _morphieLibraryScreenState();
 }
 
-class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
+class _morphieLibraryScreenState extends ConsumerState<morphieLibraryScreen>
     with TickerProviderStateMixin {
   final _scroll = ScrollController();
   final _search = TextEditingController();
@@ -171,9 +171,9 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
   /// The split list's shown row, kept in view as the arrow keys move it.
   final _shownRowKey = GlobalKey();
 
-  /// Mornye's split list starts with All Artists, which shows every
+  /// morphie's split list starts with All Artists, which shows every
   /// artist's albums in turn until a click chooses one artist.
-  bool _hasAllArtists(BuildContext context) => _artistSplit && context.isMornye;
+  bool _hasAllArtists(BuildContext context) => _artistSplit && context.ismorphie;
 
   /// The artist the split's detail pane shows: the chosen one, else the
   /// first; null on All Artists.
@@ -194,10 +194,10 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
     );
   }
 
-  bool get _overview => widget.page == MornyeLibraryPage.overview;
-  bool get _artists => widget.page == MornyeLibraryPage.artists;
-  bool get _genres => widget.page == MornyeLibraryPage.genres;
-  bool get _recent => widget.page == MornyeLibraryPage.recent;
+  bool get _overview => widget.page == morphieLibraryPage.overview;
+  bool get _artists => widget.page == morphieLibraryPage.artists;
+  bool get _genres => widget.page == morphieLibraryPage.genres;
+  bool get _recent => widget.page == morphieLibraryPage.recent;
 
   /// Recently Added's period headings after the first, whose name the
   /// toolbar shows; [_topPeriod] is the one scrolled under the toolbar.
@@ -216,7 +216,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
   /// own albums, Recently Added and the overview's shelf show every source.
   bool get _followsSource =>
       widget.artist == null &&
-      (_artists || widget.page == MornyeLibraryPage.albums);
+      (_artists || widget.page == morphieLibraryPage.albums);
   String? get _source =>
       _followsSource ? ref.read(librarySourceProvider) : null;
   LibraryBrowseRequest get _request => (
@@ -312,8 +312,8 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
     final target = editing ? 1.0 : 0.0;
     final still = MediaQuery.disableAnimationsOf(context);
     for (final (controller, spring) in [
-      (_edit, MornyeMotion.standardSpring),
-      (_editHeader, MornyeMotion.glassMorphSpring),
+      (_edit, morphieMotion.standardSpring),
+      (_editHeader, morphieMotion.glassMorphSpring),
     ]) {
       if (still) {
         controller.value = target;
@@ -393,10 +393,10 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
 
   void _openSection(LibrarySection section) => switch (section) {
     LibrarySection.playlists => widget.onOpenSection('playlists'),
-    LibrarySection.artists => _openPage(MornyeLibraryPage.artists),
-    LibrarySection.albums => _openPage(MornyeLibraryPage.albums),
+    LibrarySection.artists => _openPage(morphieLibraryPage.artists),
+    LibrarySection.albums => _openPage(morphieLibraryPage.albums),
     LibrarySection.songs => widget.onOpenSection('all'),
-    LibrarySection.genres => _openPage(MornyeLibraryPage.genres),
+    LibrarySection.genres => _openPage(morphieLibraryPage.genres),
     LibrarySection.folders => unawaited(
       pushPage<void>(context, (_) => const LibraryDirectoryScreen()),
     ),
@@ -411,7 +411,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
     final sections = _editShown ? layout.sections : layout.shownSections;
     final padding = EdgeInsets.symmetric(
       horizontal:
-          mornyePageMargin() - MornyeLibrarySectionRow.padding + listInset,
+          morphiePageMargin() - morphieLibrarySectionRow.padding + listInset,
     );
     return [
       SliverPadding(
@@ -431,7 +431,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
           itemBuilder: (context, index) {
             final section = sections[index];
             final (icon, label) = _sectionLook(section);
-            Widget row({int badge = 0}) => MornyeLibrarySectionRow(
+            Widget row({int badge = 0}) => morphieLibrarySectionRow(
               index: index,
               icon: icon,
               label: label,
@@ -467,7 +467,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
         padding: padding.copyWith(bottom: 20),
         sliver: SliverToBoxAdapter(
           child: Consumer(
-            builder: (rowContext, ref, _) => MornyeLibrarySectionRow(
+            builder: (rowContext, ref, _) => morphieLibrarySectionRow(
               index: 0,
               icon: Icons.folder_open_outlined,
               label: context.l10n.openAudio,
@@ -506,11 +506,11 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
     });
   }
 
-  void _openPage(MornyeLibraryPage page) {
+  void _openPage(morphieLibraryPage page) {
     pushPage<void>(
       context,
       (_) => Scaffold(
-        body: MornyeLibraryScreen(
+        body: morphieLibraryScreen(
           page: page,
           onOpenSection: widget.onOpenSection,
         ),
@@ -528,11 +528,11 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
     setState(() => _selectedArtist = artist);
   }
 
-  /// The split list's shown row in Mornye: accent and white text while the
+  /// The split list's shown row in morphie: accent and white text while the
   /// list has the keyboard in the front window, else gray (white 12% on the
   /// dark page, as measured) under the usual text.
   bool _shownRowEmphasized(BuildContext context) {
-    if (!context.isMornye) return true;
+    if (!context.ismorphie) return true;
     final lifecycle = WidgetsBinding.instance.lifecycleState;
     return _artistListFocus.hasFocus &&
         (lifecycle == null || lifecycle == AppLifecycleState.resumed);
@@ -1102,7 +1102,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
   bool get _materialTouch =>
       materialRefreshedLayout(context) && !isDesktopPlatform;
 
-  double get _touchMargin => _materialTouch ? 16 : mornyePageMargin();
+  double get _touchMargin => _materialTouch ? 16 : morphiePageMargin();
 
   double _materialCaptionHeight(BuildContext context) {
     final text = Theme.of(context).textTheme;
@@ -1326,14 +1326,14 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
             if (_phoneOverview)
               AppSliverHeader.tabRoot(
                 title: title,
-                titleTrailing: MornyeLibraryHeaderControls(
+                titleTrailing: morphieLibraryHeaderControls(
                   swap: _editHeader,
                   editing: _editing,
                   onSearch: _toggleSearch,
                   onEdit: () => _setEditing(true),
                   onDone: () => _setEditing(false),
                 ),
-                titleTrailingWidth: MornyeLibraryHeaderControls.width,
+                titleTrailingWidth: morphieLibraryHeaderControls.width,
                 alignToContent: true,
               )
             else if (_overview)
@@ -1381,9 +1381,9 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
               SliverToBoxAdapter(
                 child: LibrarySourceNote(
                   padding: EdgeInsets.fromLTRB(
-                    mornyePageMargin() + listInset,
+                    morphiePageMargin() + listInset,
                     0,
-                    mornyePageMargin() + listInset - 8,
+                    morphiePageMargin() + listInset - 8,
                     4,
                   ),
                 ),
@@ -1424,9 +1424,9 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
                       SliverPadding(
                         // Rows center at the reading width on tablets.
                         padding: EdgeInsets.fromLTRB(
-                          mornyePageMargin() + listInset,
+                          morphiePageMargin() + listInset,
                           0,
-                          mornyePageMargin() + listInset,
+                          morphiePageMargin() + listInset,
                           20,
                         ),
                         sliver: SliverList.list(
@@ -1440,12 +1440,12 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
                               (
                                 Icons.mic_none,
                                 context.l10n.searchArtists,
-                                () => _openPage(MornyeLibraryPage.artists),
+                                () => _openPage(morphieLibraryPage.artists),
                               ),
                               (
                                 Icons.album_outlined,
                                 context.l10n.searchAlbums,
-                                () => _openPage(MornyeLibraryPage.albums),
+                                () => _openPage(morphieLibraryPage.albums),
                               ),
                               (
                                 Icons.music_note_outlined,
@@ -1455,7 +1455,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
                               (
                                 Icons.category_outlined,
                                 context.l10n.libraryGenres,
-                                () => _openPage(MornyeLibraryPage.genres),
+                                () => _openPage(morphieLibraryPage.genres),
                               ),
                               (
                                 Icons.folder_outlined,
@@ -1508,9 +1508,9 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
                         SliverToBoxAdapter(
                           child: ListeningRewindBanner(
                             margin: EdgeInsets.fromLTRB(
-                              mornyePageMargin() + listInset,
+                              morphiePageMargin() + listInset,
                               0,
-                              mornyePageMargin() + listInset,
+                              morphiePageMargin() + listInset,
                               16,
                             ),
                           ),
@@ -1521,9 +1521,9 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
                         SliverToBoxAdapter(
                           child: Padding(
                             padding: EdgeInsets.fromLTRB(
-                              mornyePageMargin() + listInset,
+                              morphiePageMargin() + listInset,
                               8,
-                              mornyePageMargin() + listInset,
+                              morphiePageMargin() + listInset,
                               16,
                             ),
                             child: Semantics(
@@ -1746,7 +1746,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
                                                 contentPadding:
                                                     EdgeInsets.symmetric(
                                                       horizontal:
-                                                          mornyePageMargin() +
+                                                          morphiePageMargin() +
                                                           listInset,
                                                       vertical: 8,
                                                     ),
@@ -1777,7 +1777,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
                                         endIndent:
                                             (desktop
                                                 ? 19
-                                                : mornyePageMargin()) +
+                                                : morphiePageMargin()) +
                                             listInset,
                                       ),
                                     ],
@@ -1944,7 +1944,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
     return Center(
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: mornyePageMargin() + wideListInset(context),
+          horizontal: morphiePageMargin() + wideListInset(context),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -2108,7 +2108,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
     final theme = Theme.of(context);
     final radius = BorderRadius.circular(materialTileCoverRadius);
     final completeness = entry.completeness;
-    return MornyeZoomSource(
+    return morphieZoomSource(
       radius: materialTileCoverRadius,
       child: Semantics(
         button: true,
@@ -2190,7 +2190,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
     if (_materialTouch) {
       return _materialAlbumTile(entry, open, coverExtent: coverExtent);
     }
-    return MornyeZoomSource(
+    return morphieZoomSource(
       radius: 8,
       child: Semantics(
         button: true,

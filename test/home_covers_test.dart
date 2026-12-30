@@ -6,55 +6,55 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/home_pin.dart';
-import 'package:mornye/models/home_shortcut.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_context_provider.dart';
-import 'package:mornye/providers/home_pins_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_status_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/home_unfinished_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_first/desk/home_first_desk.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/library_mixes.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/home_feed/feed_preview.dart';
-import 'package:mornye/widgets/home_stage/cover_kick.dart';
-import 'package:mornye/widgets/home_stage/home_stage.dart';
-import 'package:mornye/widgets/progress_wave.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/models/home_pin.dart';
+import 'package:morphie/models/home_shortcut.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/home_context_provider.dart';
+import 'package:morphie/providers/home_pins_provider.dart';
+import 'package:morphie/providers/home_recommendations_provider.dart';
+import 'package:morphie/providers/home_status_provider.dart';
+import 'package:morphie/providers/home_top_picks_provider.dart';
+import 'package:morphie/providers/home_unfinished_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/screens/home_first/desk/home_first_desk.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/library_mixes.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/home_feed/feed_preview.dart';
+import 'package:morphie/widgets/home_stage/cover_kick.dart';
+import 'package:morphie/widgets/home_stage/home_stage.dart';
+import 'package:morphie/widgets/progress_wave.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/library_playback_recorder.dart';
@@ -299,7 +299,7 @@ Future<_Home> _open(
   double height = 2400,
   double scale = 1,
   bool desktop = true,
-  bool mornye = false,
+  bool morphie = false,
   bool player = true,
   ThemeData? theme,
   HomeLayout layout = const HomeLayout(),
@@ -472,8 +472,8 @@ Future<_Home> _open(
         playbackProvider.overrideWith(() => home.playback),
       ],
       child: MaterialApp(
-        theme: mornye
-            ? MornyeTheme.build(Brightness.dark)
+        theme: morphie
+            ? morphieTheme.build(Brightness.dark)
             : theme ?? AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -1363,11 +1363,11 @@ void main() {
   });
 
   group('other devices keep their Home', () {
-    for (final (name, size, desktop, mornye) in [
+    for (final (name, size, desktop, morphie) in [
       ('a phone', const Size(400, 2400), false, false),
       ('a tablet', const Size(1000, 2400), false, false),
-      ('a Mornye computer', const Size(1280, 2400), true, true),
-      ('a Mornye phone', const Size(400, 2400), false, true),
+      ('a morphie computer', const Size(1280, 2400), true, true),
+      ('a morphie phone', const Size(400, 2400), false, true),
     ]) {
       testWidgets(name, (tester) async {
         await _open(
@@ -1375,13 +1375,13 @@ void main() {
           width: size.width,
           height: size.height,
           desktop: desktop,
-          mornye: mornye,
+          morphie: morphie,
         );
         expect(tester.takeException(), isNull);
         expect(_key('home-shortcut-chips'), findsNothing);
         expect(find.text('Quick play'), findsOneWidget);
         expect(
-          mornye ? find.text('Top Picks for You') : find.byType(HomeStage),
+          morphie ? find.text('Top Picks for You') : find.byType(HomeStage),
           findsOneWidget,
         );
       });

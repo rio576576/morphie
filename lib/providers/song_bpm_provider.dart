@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/song_bpm.dart';
-import 'package:mornye/services/song_tempo_store.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/song_bpm.dart';
+import 'package:morphie/services/song_tempo_store.dart';
 
 final songBpmStoreProvider = Provider<SongBpmStore>(
   (ref) => SongBpmStore.instance,

@@ -4,38 +4,38 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/home_feed/feed_button.dart';
-import 'package:mornye/widgets/home_feed/feed_mosaic.dart';
-import 'package:mornye/widgets/home_feed/feed_opening.dart';
-import 'package:mornye/widgets/home_feed/feed_page.dart';
-import 'package:mornye/widgets/home_feed/feed_plan.dart';
-import 'package:mornye/widgets/home_feed/feed_sections.dart';
-import 'package:mornye/widgets/home_feed/feed_shelves.dart';
-import 'package:mornye/widgets/home_feed/feed_skeleton.dart';
-import 'package:mornye/widgets/home_feed/feed_songs.dart';
-import 'package:mornye/widgets/home_feed/feed_tone.dart';
-import 'package:mornye/widgets/home_feed/feed_wall.dart';
-import 'package:mornye/widgets/home_stage/home_stage.dart';
-import 'package:mornye/widgets/search_sleeves/sleeve_button.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/home_feed/feed_button.dart';
+import 'package:morphie/widgets/home_feed/feed_mosaic.dart';
+import 'package:morphie/widgets/home_feed/feed_opening.dart';
+import 'package:morphie/widgets/home_feed/feed_page.dart';
+import 'package:morphie/widgets/home_feed/feed_plan.dart';
+import 'package:morphie/widgets/home_feed/feed_sections.dart';
+import 'package:morphie/widgets/home_feed/feed_shelves.dart';
+import 'package:morphie/widgets/home_feed/feed_skeleton.dart';
+import 'package:morphie/widgets/home_feed/feed_songs.dart';
+import 'package:morphie/widgets/home_feed/feed_tone.dart';
+import 'package:morphie/widgets/home_feed/feed_wall.dart';
+import 'package:morphie/widgets/home_stage/home_stage.dart';
+import 'package:morphie/widgets/search_sleeves/sleeve_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -202,7 +202,7 @@ Future<ProviderContainer> _pump(
   WidgetTester tester,
   List<ExploreSection> sections, {
   Size size = const Size(393, 852),
-  bool mornye = false,
+  bool morphie = false,
   bool directional = false,
   int extensions = 1,
   bool covers = false,
@@ -242,7 +242,7 @@ Future<ProviderContainer> _pump(
         trackProvider.overrideWith(SearchFixtureResults.new),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: directional
@@ -283,7 +283,7 @@ List<Map<String, dynamic>> _answerFeed(
   WidgetTester tester,
   Map<String, dynamic> Function(String? section) answer,
 ) {
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   final sent = <Map<String, dynamic>>[];
   final messenger = tester.binding.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(channel, (call) async {
@@ -1026,15 +1026,15 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final (name, mornye, directional) in [
-    ('Mornye', true, false),
+  for (final (name, morphie, directional) in [
+    ('morphie', true, false),
     ('a remote control', false, true),
   ]) {
     testWidgets('$name keeps its own feed, without moods', (tester) async {
       await _pump(
         tester,
         [_read(_section('Records', 'album', 6)), _read(_moods)],
-        mornye: mornye,
+        morphie: morphie,
         directional: directional,
       );
       expect(find.byType(FeedSectionsSliver), findsNothing);

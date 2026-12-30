@@ -1,6 +1,6 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
-import com.zarz.mornye.MainThreadStall.Step
+import com.zarz.morphie.MainThreadStall.Step
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

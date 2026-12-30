@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/sqlite_helpers.dart' show normalizeLookupText;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/library_artist_picture.dart';
-import 'package:mornye/widgets/library_mix_cover.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/services/sqlite_helpers.dart' show normalizeLookupText;
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/library_artist_picture.dart';
+import 'package:morphie/widgets/library_mix_cover.dart';
 
 /// Where each circle of a station sits on its square: the center's share
 /// of the width and height, and the diameter's share of the width.

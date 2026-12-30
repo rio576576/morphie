@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/shared_axis_page_switch.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/shared_axis_page_switch.dart';
 
 const _motion = AppMotionSpec(Duration(milliseconds: 300), Curves.easeOut);
 

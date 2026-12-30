@@ -7,23 +7,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/player_morph.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/material_player_layout.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_underlay.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/routes/player_morph.dart';
+import 'package:morphie/screens/now_playing_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/expressive_playback_transport.dart';
+import 'package:morphie/widgets/material_player_layout.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/player_underlay.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/painted_objects.dart';
@@ -92,7 +92,7 @@ Widget _app(
     playbackPositionProvider.overrideWithValue(const Duration(seconds: 42)),
     activeRemotePlaybackProvider.overrideWithValue(null),
     musicPlayerControllerProvider.overrideWithValue(_Player()),
-    mornyeLiquidGlassProvider.overrideWithValue(false),
+    morphieLiquidGlassProvider.overrideWithValue(false),
     backdropBlurEnabledProvider.overrideWithValue(false),
     downloadHistoryProvider.overrideWith(_History.new),
     libraryCollectionsProvider.overrideWith(_Collections.new),

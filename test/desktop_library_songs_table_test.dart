@@ -7,44 +7,44 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/controllers/queue_library_pager.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart'
+import 'package:morphie/controllers/queue_library_pager.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart'
     show LocalLibraryItem;
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/page_choices.dart';
-import 'package:mornye/widgets/animation_utils.dart'
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/morphie_library_screen.dart';
+import 'package:morphie/screens/queue_tab.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/page_choices.dart';
+import 'package:morphie/widgets/animation_utils.dart'
     show AnimatedSelectionCheckbox;
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/cover_restack.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenu;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/desktop_table_columns.dart';
-import 'package:mornye/widgets/desktop/sliver_wheel_zoom.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/settings_form_choice.dart'
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/cover_restack.dart';
+import 'package:morphie/widgets/desktop/compact_menu.dart' show CompactMenu;
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/desktop_table_columns.dart';
+import 'package:morphie/widgets/desktop/sliver_wheel_zoom.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/library_track_selection_bar.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/settings_form_choice.dart'
     show SettingsFormPopUp;
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/song_row_tap.dart';
+import 'package:morphie/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/app_icon_finder.dart';
@@ -231,7 +231,7 @@ void main() {
   Future<void> pumpLibrary(
     WidgetTester tester, {
     required bool desktop,
-    bool mornye = false,
+    bool morphie = false,
     String viewMode = 'list',
     String filterMode = 'all',
     bool withPlaylistTracks = false,
@@ -285,8 +285,8 @@ void main() {
           librarySongTapPlaysProvider.overrideWithValue(tapPlays ?? true),
         ],
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -294,14 +294,14 @@ void main() {
               ? null
               : (context, child) =>
                     AdaptiveUiScaler(userScale: interfaceSize, child: child!),
-          // Mornye opens Songs as a section page from its Library root.
+          // morphie opens Songs as a section page from its Library root.
           home: Scaffold(
-            body: QueueTab(librarySection: mornye && !root ? filterMode : null),
+            body: QueueTab(librarySection: morphie && !root ? filterMode : null),
           ),
         ),
       ),
     );
-    // The app's player bar keeps the current item loaded, which Mornye rows
+    // The app's player bar keeps the current item loaded, which morphie rows
     // do not watch themselves.
     ProviderScope.containerOf(
       tester.element(find.byType(QueueTab)),
@@ -329,14 +329,14 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('Songs widths survive a narrow pane (mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Songs widths survive a narrow pane (morphie: $morphie)', (
       tester,
     ) async {
-      final widths = mornye ? desktopSongsWidths : desktopSongsListWidths;
+      final widths = morphie ? desktopSongsWidths : desktopSongsListWidths;
       addTearDown(() => widths.value = const {});
       widths.value = {'title': 500, 'artist': 260};
-      await pumpLibrary(tester, desktop: true, mornye: mornye);
+      await pumpLibrary(tester, desktop: true, morphie: morphie);
       final edge = find.byKey(const ValueKey('resize-title'));
       final before = tester.getCenter(edge);
       tester.view.physicalSize = const Size(390, 900);
@@ -349,12 +349,12 @@ void main() {
       expect(widths.value, {'title': 500, 'artist': 260});
     });
 
-    testWidgets('Songs divider resizes and restores (mornye: $mornye)', (
+    testWidgets('Songs divider resizes and restores (morphie: $morphie)', (
       tester,
     ) async {
-      final widths = mornye ? desktopSongsWidths : desktopSongsListWidths;
+      final widths = morphie ? desktopSongsWidths : desktopSongsListWidths;
       addTearDown(() => widths.value = const {});
-      await pumpLibrary(tester, desktop: true, mornye: mornye);
+      await pumpLibrary(tester, desktop: true, morphie: morphie);
       final edge = find.byKey(const ValueKey('resize-title'));
       final initial = tester.getCenter(edge);
       final album = tester.getTopLeft(find.text('Album 0')).dx;
@@ -395,10 +395,10 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('desktop Songs list is the songs table (mornye: $mornye)', (
+    testWidgets('desktop Songs list is the songs table (morphie: $morphie)', (
       tester,
     ) async {
-      await pumpLibrary(tester, desktop: true, mornye: mornye);
+      await pumpLibrary(tester, desktop: true, morphie: morphie);
       expect(find.byType(SliverTrackTable), findsOneWidget);
       expect(find.byType(TrackCard), findsNothing);
       expect(find.text('Alpha'), findsOneWidget);
@@ -413,18 +413,18 @@ void main() {
     });
   }
 
-  // Material: Mornye's striped table marks a row on a click instead and has
+  // Material: morphie's striped table marks a row on a click instead and has
   // no row buttons; see its own tests below.
-  for (final mornye in const [false]) {
+  for (final morphie in const [false]) {
     testWidgets(
       'list play button starts the full queue without opening details '
-      '(mornye: $mornye)',
+      '(morphie: $morphie)',
       (tester) async {
         final playback = LibraryPlaybackRecorder();
         await pumpLibrary(
           tester,
           desktop: true,
-          mornye: mornye,
+          morphie: morphie,
           playback: playback,
           tapPlays: false,
         );
@@ -457,13 +457,13 @@ void main() {
 
     for (final playing in [false, true]) {
       testWidgets('current list play button toggles playback in place '
-          '(mornye: $mornye, playing: $playing)', (tester) async {
+          '(morphie: $morphie, playing: $playing)', (tester) async {
         final playback = LibraryPlaybackRecorder();
         final player = _Player();
         await pumpLibrary(
           tester,
           desktop: true,
-          mornye: mornye,
+          morphie: morphie,
           playback: playback,
           player: player,
           currentItem: const MediaItem(
@@ -490,12 +490,12 @@ void main() {
     }
 
     testWidgets('current list play button is disabled while loading '
-        '(mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final player = _Player();
       await pumpLibrary(
         tester,
         desktop: true,
-        mornye: mornye,
+        morphie: morphie,
         player: player,
         currentItem: const MediaItem(
           id: '/music/Alpha.flac',
@@ -519,12 +519,12 @@ void main() {
     // By default a click plays as the Play button does, and the button
     // opens the details instead.
     testWidgets('a click plays the full queue; the info button opens the '
-        'details (mornye: $mornye)', (tester) async {
+        'details (morphie: $morphie)', (tester) async {
       final playback = LibraryPlaybackRecorder();
       await pumpLibrary(
         tester,
         desktop: true,
-        mornye: mornye,
+        morphie: morphie,
         playback: playback,
       );
       final l10n = AppLocalizations.of(tester.element(find.byType(QueueTab)));
@@ -546,8 +546,8 @@ void main() {
       expect(find.byType(LibraryTrackSelectionBar), findsNothing);
 
       // Material extracts the embedded cover before the details open, which
-      // this host test cannot do, so only Mornye follows the route.
-      if (!mornye) return;
+      // this host test cannot do, so only morphie follows the route.
+      if (!morphie) return;
       await tester.tap(findByTooltip('Show details').first);
       await _settleDetails(tester);
       expect(find.byType(TrackMetadataScreen), findsOneWidget);
@@ -555,12 +555,12 @@ void main() {
     });
 
     testWidgets('with the details setting a click opens the details '
-        '(mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final playback = LibraryPlaybackRecorder();
       await pumpLibrary(
         tester,
         desktop: true,
-        mornye: mornye,
+        morphie: morphie,
         playback: playback,
         tapPlays: false,
       );
@@ -568,19 +568,19 @@ void main() {
       await tester.tap(find.text('Alpha'));
       await _settleDetails(tester);
       // See above: Material stops at the cover extraction.
-      if (mornye) expectAlphaDetails(tester);
+      if (morphie) expectAlphaDetails(tester);
       expect(playback.paths, isEmpty);
     });
 
     for (final playing in [false, true]) {
       testWidgets('a click on the current song toggles playback in place '
-          '(mornye: $mornye, playing: $playing)', (tester) async {
+          '(morphie: $morphie, playing: $playing)', (tester) async {
         final playback = LibraryPlaybackRecorder();
         final player = _Player();
         await pumpLibrary(
           tester,
           desktop: true,
-          mornye: mornye,
+          morphie: morphie,
           playback: playback,
           player: player,
           currentItem: const MediaItem(
@@ -600,13 +600,13 @@ void main() {
     }
 
     testWidgets('a click on the current song does nothing while it loads '
-        '(mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final playback = LibraryPlaybackRecorder();
       final player = _Player();
       await pumpLibrary(
         tester,
         desktop: true,
-        mornye: mornye,
+        morphie: morphie,
         playback: playback,
         player: player,
         currentItem: const MediaItem(
@@ -624,14 +624,14 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a Shift-click still selects instead of playing '
-        '(mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final playback = LibraryPlaybackRecorder();
       await pumpLibrary(
         tester,
         desktop: true,
-        mornye: mornye,
+        morphie: morphie,
         playback: playback,
       );
       await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
@@ -644,18 +644,18 @@ void main() {
     });
 
     testWidgets('a right-click menu leaves the selection toolbar closed '
-        '(mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final playback = LibraryPlaybackRecorder();
       await pumpLibrary(
         tester,
         desktop: true,
-        mornye: mornye,
+        morphie: morphie,
         playback: playback,
       );
       final toolbar = find.byType(LibraryTrackSelectionBar);
       Finder menuRow(String label) => find.descendant(
-        of: mornye
-            ? find.byType(MornyeContextMenu)
+        of: morphie
+            ? find.byType(morphieContextMenu)
             : find.byKey(const ValueKey('song-menu')),
         matching: find.text(label),
       );
@@ -675,7 +675,7 @@ void main() {
 
       await _rightClick(tester, find.text('Alpha'));
       await tester.tap(
-        mornye ? menuRow('Play') : find.byKey(const ValueKey('song-menu-play')),
+        morphie ? menuRow('Play') : find.byKey(const ValueKey('song-menu-play')),
       );
       await _settle(tester);
       expect(playback.paths, ['/music/Alpha.flac']);
@@ -688,7 +688,7 @@ void main() {
       await _settle(tester);
       await tester.tap(menuRow('Delete 1 song'));
       await _settle(tester);
-      if (!mornye) {
+      if (!morphie) {
         // The question stands in the menu: back out of it, then close.
         await tester.sendKeyEvent(LogicalKeyboardKey.escape);
         await _settle(tester);
@@ -700,7 +700,7 @@ void main() {
     });
   }
 
-  group('Mornye desktop striped table', () {
+  group('morphie desktop striped table', () {
     const menu = DefaultMaterialLocalizations();
     Finder row(String title) => find
         .ancestor(of: find.text(title), matching: find.byType(InkWell))
@@ -726,7 +726,7 @@ void main() {
     testWidgets('a button switches Songs between covers and the table', (
       tester,
     ) async {
-      await pumpLibrary(tester, desktop: true, mornye: true);
+      await pumpLibrary(tester, desktop: true, morphie: true);
       SliverTrackTable table() =>
           tester.widget<SliverTrackTable>(find.byType(SliverTrackTable));
       final toggle = find.byKey(const ValueKey('songs-view-switch'));
@@ -748,7 +748,7 @@ void main() {
     testWidgets('a narrow pane lists covers and keeps the titles whole', (
       tester,
     ) async {
-      await pumpLibrary(tester, desktop: true, mornye: true);
+      await pumpLibrary(tester, desktop: true, morphie: true);
       for (final width in [460.0, 400.0, 360.0]) {
         tester.view.physicalSize = Size(width, 640);
         await _settle(tester);
@@ -772,7 +772,7 @@ void main() {
     testWidgets('the row under the pointer lights up on either stripe', (
       tester,
     ) async {
-      await pumpLibrary(tester, desktop: true, mornye: true);
+      await pumpLibrary(tester, desktop: true, morphie: true);
       final hover = schemeOf(tester).onSurface.withValues(alpha: 0.13);
       final before = {
         for (final title in ['Bravo', 'Alpha']) title: fillColor(tester, title),
@@ -792,7 +792,7 @@ void main() {
 
     testWidgets('a 23 pt header and 22 pt striped rows in the reference '
         'column order', (tester) async {
-      await pumpLibrary(tester, desktop: true, mornye: true);
+      await pumpLibrary(tester, desktop: true, morphie: true);
       final scheme = schemeOf(tester);
       final table = tester.widget<SliverTrackTable>(
         find.byType(SliverTrackTable),
@@ -860,7 +860,7 @@ void main() {
         await pumpLibrary(
           tester,
           desktop: true,
-          mornye: true,
+          morphie: true,
           currentItem: const MediaItem(
             id: '/music/Alpha.flac',
             title: 'Alpha',
@@ -894,7 +894,7 @@ void main() {
     testWidgets('the toolbar holds More, Filters and the search field', (
       tester,
     ) async {
-      await pumpLibrary(tester, desktop: true, mornye: true);
+      await pumpLibrary(tester, desktop: true, morphie: true);
       final l10n = AppLocalizations.of(tester.element(find.byType(QueueTab)));
       // No band of tools over the table.
       expect(find.text(l10n.actionShuffle), findsNothing);
@@ -935,7 +935,7 @@ void main() {
     testWidgets('the filters are a form of pop-ups with capsule buttons', (
       tester,
     ) async {
-      await pumpLibrary(tester, desktop: true, mornye: true);
+      await pumpLibrary(tester, desktop: true, morphie: true);
       final l10n = AppLocalizations.of(tester.element(find.byType(QueueTab)));
       await click(tester, findByTooltip(l10n.libraryFilterTitle));
       expect(
@@ -989,7 +989,7 @@ void main() {
       await pumpLibrary(
         tester,
         desktop: true,
-        mornye: true,
+        morphie: true,
         playback: playback,
       );
       final scheme = schemeOf(tester);
@@ -1025,7 +1025,7 @@ void main() {
     testWidgets('the mark turns gray while the table does not take the keys', (
       tester,
     ) async {
-      await pumpLibrary(tester, desktop: true, mornye: true);
+      await pumpLibrary(tester, desktop: true, morphie: true);
       final scheme = schemeOf(tester);
       final gray = desktopRowSelectionColor(scheme, focused: false);
       expect(gray, isNot(albumRowSelectionColor(scheme)));
@@ -1050,7 +1050,7 @@ void main() {
     });
 
     testWidgets('a right-click marks the row under its menu', (tester) async {
-      await pumpLibrary(tester, desktop: true, mornye: true);
+      await pumpLibrary(tester, desktop: true, morphie: true);
       final scheme = schemeOf(tester);
       await _rightClick(tester, find.text('Bravo'));
       expect(find.text('Play next'), findsOneWidget);
@@ -1068,7 +1068,7 @@ void main() {
       (TrackTableColumn.quality, 'Quality'),
     ]) {
       testWidgets('Songs header sorts by $label', (tester) async {
-        await pumpLibrary(tester, desktop: true, mornye: true);
+        await pumpLibrary(tester, desktop: true, morphie: true);
         final header = column == TrackTableColumn.favorite
             ? findAppIcon(Icons.star_border)
             : find.text(label);
@@ -1088,7 +1088,7 @@ void main() {
       await pumpLibrary(
         tester,
         desktop: true,
-        mornye: true,
+        morphie: true,
         pageObserver: observer,
       );
       final container = ProviderScope.containerOf(
@@ -1119,7 +1119,7 @@ void main() {
       });
       desktopSongsHiddenColumns.value = {'genre'};
       desktopSongsWidths.value = {'genre': 123};
-      await pumpLibrary(tester, desktop: true, mornye: true);
+      await pumpLibrary(tester, desktop: true, morphie: true);
       await _rightClick(tester, find.text('Title'));
       await tester.tap(find.text('Auto-fit All Columns'));
       await _settle(tester);
@@ -1139,7 +1139,7 @@ void main() {
       tester,
     ) async {
       addTearDown(() => desktopSongsHiddenColumns.value = const {});
-      await pumpLibrary(tester, desktop: true, mornye: true);
+      await pumpLibrary(tester, desktop: true, morphie: true);
       Finder inMenu(String label) => find.descendant(
         of: find.byType(CompactMenu),
         matching: find.text(label),
@@ -1181,7 +1181,7 @@ void main() {
       await pumpLibrary(
         tester,
         desktop: true,
-        mornye: true,
+        morphie: true,
         lovedKeys: {'example-provider:song-1'},
       );
       Finder star(String title, IconData icon) =>
@@ -1220,7 +1220,7 @@ void main() {
     testWidgets('turned off in Appearance, Songs is the earlier list', (
       tester,
     ) async {
-      await pumpLibrary(tester, desktop: true, mornye: true, songsTable: false);
+      await pumpLibrary(tester, desktop: true, morphie: true, songsTable: false);
       final table = tester.widget<SliverTrackTable>(
         find.byType(SliverTrackTable),
       );
@@ -1243,9 +1243,9 @@ void main() {
     expect(find.text('Alpha'), findsOneWidget);
   });
 
-  for (final (look, desktop, mornye) in [
+  for (final (look, desktop, morphie) in [
     ('Material computer', true, false),
-    ('Mornye computer', true, true),
+    ('morphie computer', true, true),
     ('tablet', false, false),
   ]) {
     testWidgets('Ctrl and the wheel size the Songs grid ($look)', (
@@ -1256,7 +1256,7 @@ void main() {
       await pumpLibrary(
         tester,
         desktop: desktop,
-        mornye: mornye,
+        morphie: morphie,
         viewMode: 'grid',
       );
       if (!desktop) {
@@ -1266,20 +1266,20 @@ void main() {
       }
       // The two songs sit side by side, a cell's width apart. The smallest
       // covers have no name under them.
-      final cover = mornye
+      final cover = morphie
           ? find.text('Alpha')
           : find.byType(RestackCover).first;
-      final other = mornye
+      final other = morphie
           ? find.text('Bravo')
           : find.byType(RestackCover).last;
       double width() =>
           (tester.getTopLeft(cover).dx - tester.getTopLeft(other).dx).abs();
       final before = width();
-      // Mornye's computer Songs page is a list here.
-      if (!mornye) expect(before, greaterThan(100));
+      // morphie's computer Songs page is a list here.
+      if (!morphie) expect(before, greaterThan(100));
       expect(
         find.byType(SliverWheelZoom),
-        desktop && !mornye ? findsOneWidget : findsNothing,
+        desktop && !morphie ? findsOneWidget : findsNothing,
       );
       Future<void> wheel(double dy) async {
         await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
@@ -1295,7 +1295,7 @@ void main() {
 
       // Up for larger covers, within the pinch's range.
       await wheel(-100);
-      if (desktop && !mornye) {
+      if (desktop && !morphie) {
         expect(width(), greaterThan(before + 10));
         for (var i = 0; i < 12; i++) {
           await wheel(100);
@@ -1317,7 +1317,7 @@ void main() {
         await pumpLibrary(
           tester,
           desktop: desktop,
-          mornye: mornye,
+          morphie: morphie,
           viewMode: 'grid',
         );
         expect(width(), smallest);
@@ -1396,7 +1396,7 @@ void main() {
     expect(find.textContaining('January'), findsOneWidget);
   });
 
-  for (final (mornye, view) in [
+  for (final (morphie, view) in [
     (false, 'list'),
     (false, 'grid'),
     (true, 'list'),
@@ -1406,12 +1406,12 @@ void main() {
     final card = grid ? ExpressivePressable : TrackCard;
     for (final tapPlays in [true, false]) {
       testWidgets('a phone Songs row ${tapPlays ? 'plays' : 'opens details'} '
-          'on a tap (mornye: $mornye, $view)', (tester) async {
+          'on a tap (morphie: $morphie, $view)', (tester) async {
         final playback = LibraryPlaybackRecorder();
         await pumpLibrary(
           tester,
           desktop: false,
-          mornye: mornye,
+          morphie: morphie,
           viewMode: view,
           playback: playback,
           // Null keeps the default setting.
@@ -1445,7 +1445,7 @@ void main() {
         } else {
           expect(playback.paths, isEmpty);
           // Material extracts the embedded cover first; see the desktop test.
-          if (mornye) {
+          if (morphie) {
             expectAlphaDetails(tester);
           }
         }
@@ -1453,16 +1453,16 @@ void main() {
     }
 
     testWidgets('a phone Songs row keeps toggling selection on a tap '
-        '(mornye: $mornye, $view)', (tester) async {
+        '(morphie: $morphie, $view)', (tester) async {
       final playback = LibraryPlaybackRecorder();
       await pumpLibrary(
         tester,
         desktop: false,
-        mornye: mornye,
+        morphie: morphie,
         viewMode: view,
         playback: playback,
       );
-      // The test font wraps the Mornye panel's labels: keep the rows clear.
+      // The test font wraps the morphie panel's labels: keep the rows clear.
       tester.view.physicalSize = const Size(390, 1200);
       await _settle(tester);
       await tester.longPress(find.text('Alpha'));
@@ -1499,8 +1499,8 @@ void main() {
   testWidgets('a phone Songs row whose file is missing keeps opening its '
       'details', (tester) async {
     final playback = LibraryPlaybackRecorder();
-    // Mornye, which opens the details without extracting a cover first.
-    await pumpLibrary(tester, desktop: false, mornye: true, playback: playback);
+    // morphie, which opens the details without extracting a cover first.
+    await pumpLibrary(tester, desktop: false, morphie: true, playback: playback);
     // The test songs have no files; the Library confirms the miss after its
     // retries.
     for (var i = 0; i < 14; i++) {
@@ -1527,26 +1527,26 @@ void main() {
   });
 
   for (final desktop in [false, true]) {
-    for (final mornye in [false, true]) {
-      for (final viewMode in mornye ? ['list'] : ['list', 'grid']) {
+    for (final morphie in [false, true]) {
+      for (final viewMode in morphie ? ['list'] : ['list', 'grid']) {
         for (final mode in ['all', 'singles']) {
           testWidgets(
             'playlist members remain visible '
-            '(desktop: $desktop, mornye: $mornye, view: $viewMode, mode: $mode)',
+            '(desktop: $desktop, morphie: $morphie, view: $viewMode, mode: $mode)',
             (tester) async {
               await pumpLibrary(
                 tester,
                 desktop: desktop,
-                mornye: mornye,
+                morphie: morphie,
                 viewMode: viewMode,
                 filterMode: mode,
                 withPlaylistTracks: true,
               );
-              // The playlist's row and the song count: Mornye's table on a
+              // The playlist's row and the song count: morphie's table on a
               // computer lists songs alone and has neither.
               expect(
                 find.text('2 songs'),
-                desktop && mornye ? findsNothing : findsWidgets,
+                desktop && morphie ? findsNothing : findsWidgets,
               );
               expect(find.text('Alpha'), findsOneWidget);
               expect(find.text('Bravo'), findsOneWidget);
@@ -1559,23 +1559,23 @@ void main() {
   }
 
   testWidgets(
-    'switching from Mornye to Material keeps playlist songs visible',
+    'switching from morphie to Material keeps playlist songs visible',
     (tester) async {
       await pumpLibrary(
         tester,
         desktop: false,
-        mornye: true,
+        morphie: true,
         root: true,
         withPlaylistTracks: true,
       );
-      expect(find.byType(MornyeLibraryScreen), findsOneWidget);
+      expect(find.byType(morphieLibraryScreen), findsOneWidget);
       await pumpLibrary(
         tester,
         desktop: false,
         viewMode: 'grid',
         withPlaylistTracks: true,
       );
-      expect(find.byType(MornyeLibraryScreen), findsNothing);
+      expect(find.byType(morphieLibraryScreen), findsNothing);
       expect(find.text('2 songs'), findsOneWidget);
       expect(find.text('Alpha'), findsOneWidget);
       expect(find.text('Bravo'), findsOneWidget);

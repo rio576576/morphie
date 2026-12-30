@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/song_tempo_store.dart';
-import 'package:mornye/services/song_value_store.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/song_tempo_store.dart';
+import 'package:morphie/services/song_value_store.dart';
 
 /// The songs, shows and books that keep their own gain, in dB.
 class SongGainStore extends SongValueStore<double> {

@@ -4,13 +4,13 @@ import MediaPlayer
 import UIKit
 
 /// iOS owns the lock-screen layout, transport glyphs and AirPlay button.
-/// Supply its favorite command with the same state/action as the Mornye player.
+/// Supply its favorite command with the same state/action as the morphie player.
 final class PlaybackNotificationBridge {
     private let channel: FlutterMethodChannel
     private var target: Any?
 
     init(messenger: FlutterBinaryMessenger) {
-        channel = FlutterMethodChannel(name: "com.zarz.mornye/playback_notification", binaryMessenger: messenger)
+        channel = FlutterMethodChannel(name: "com.zarz.morphie/playback_notification", binaryMessenger: messenger)
         let command = MPRemoteCommandCenter.shared().likeCommand
         target = command.addTarget { [weak self] _ in
             guard let self else { return .commandFailed }
@@ -41,7 +41,7 @@ final class AudioRouteInfoBridge {
     private let channel: FlutterMethodChannel
 
     init(messenger: FlutterBinaryMessenger) {
-        channel = FlutterMethodChannel(name: "com.zarz.mornye/audio_route", binaryMessenger: messenger)
+        channel = FlutterMethodChannel(name: "com.zarz.morphie/audio_route", binaryMessenger: messenger)
         channel.setMethodCallHandler { call, result in
             guard call.method == "read" else {
                 result(FlutterMethodNotImplemented)
@@ -124,7 +124,7 @@ final class AudioRouteInfoBridge {
     }
 }
 
-/// `com.zarz.mornye/spatial_audio`: whether the current output port has
+/// `com.zarz.morphie/spatial_audio`: whether the current output port has
 /// spatial audio enabled, on listen and on every route or spatial capability
 /// change (spatial audio turned on or off in Control Center). Read-only.
 final class SpatialAudioBridge: NSObject, FlutterStreamHandler {
@@ -133,7 +133,7 @@ final class SpatialAudioBridge: NSObject, FlutterStreamHandler {
     private var observers: [NSObjectProtocol] = []
 
     init(messenger: FlutterBinaryMessenger) {
-        channel = FlutterEventChannel(name: "com.zarz.mornye/spatial_audio", binaryMessenger: messenger)
+        channel = FlutterEventChannel(name: "com.zarz.morphie/spatial_audio", binaryMessenger: messenger)
         super.init()
         channel.setStreamHandler(self)
     }
@@ -183,7 +183,7 @@ final class AudioOutputBridge: NSObject, AVRoutePickerViewDelegate {
     private var pending: FlutterResult?
 
     init(messenger: FlutterBinaryMessenger, window: @escaping () -> UIWindow?) {
-        channel = FlutterMethodChannel(name: "com.zarz.mornye/audio_output", binaryMessenger: messenger)
+        channel = FlutterMethodChannel(name: "com.zarz.morphie/audio_output", binaryMessenger: messenger)
         self.window = window
         super.init()
         channel.setMethodCallHandler { [weak self] call, result in

@@ -731,8 +731,8 @@ class _HomeQuickTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
-    final radius = BorderRadius.circular(mornye ? 10 : 12);
+    final morphie = context.ismorphie;
+    final radius = BorderRadius.circular(morphie ? 10 : 12);
     return Semantics(
       button: true,
       label: context.l10n.a11yOpenTrackByArtist(
@@ -776,7 +776,7 @@ class _HomeQuickTile extends StatelessWidget {
                     color: Colors.white,
                     fontSize: 13,
                     height: 1.2,
-                    fontWeight: mornye ? FontWeight.w600 : null,
+                    fontWeight: morphie ? FontWeight.w600 : null,
                   ),
                 ),
               ),

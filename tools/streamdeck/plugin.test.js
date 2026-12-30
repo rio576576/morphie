@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { setTimeout: delay } = require('node:timers/promises');
-const { connect, choice, title } = require('./com.zarz.mornye.sdPlugin/plugin');
+const { connect, choice, title } = require('./com.zarz.morphie.sdPlugin/plugin');
 
 class Deck extends EventTarget {
   readyState = 1;

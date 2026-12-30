@@ -8,71 +8,71 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart'
+import 'package:morphie/controllers/clickable_metadata.dart'
     show pushViaPreferredNavigator;
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/controllers/player_track_navigation.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart'
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/controllers/player_track_navigation.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart'
     show lowEndDeviceProvider;
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/screens/equalizer_screen.dart';
-import 'package:mornye/screens/lyrics_share_screen.dart';
-import 'package:mornye/services/playback_deck.dart' show playbackTempoSupport;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart' show CoverSourceColorBuilder;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/cover_viewer.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart'
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/screens/equalizer_screen.dart';
+import 'package:morphie/screens/lyrics_share_screen.dart';
+import 'package:morphie/services/playback_deck.dart' show playbackTempoSupport;
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart' show CoverSourceColorBuilder;
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/cover_viewer.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart'
     show toggleDesktopMiniPlayer;
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/desktop/playing_song_file_actions.dart';
-import 'package:mornye/widgets/lyrics_options_button.dart';
-import 'package:mornye/widgets/material_player_backdrop.dart';
-import 'package:mornye/widgets/mini_player_glyph.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_moving_backdrop.dart';
-import 'package:mornye/widgets/mornye_playback_button.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/no_scrollbars.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_collection_actions.dart';
-import 'package:mornye/widgets/player_details_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_actions.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_widgets.dart';
-import 'package:mornye/widgets/player_kinds/player_sleep_timer.dart';
-import 'package:mornye/widgets/player_kinds/player_transcript.dart';
-import 'package:mornye/widgets/player_lyrics_section.dart';
-import 'package:mornye/widgets/player_metadata_title.dart';
-import 'package:mornye/widgets/player_next_artwork_prewarmer.dart';
-import 'package:mornye/widgets/playback_source_label.dart';
-import 'package:mornye/widgets/playback_gain_sheet.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
-import 'package:mornye/widgets/player_track_crossfade.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
-import 'package:mornye/widgets/sleep_timer/desk/page_sleep_timer.dart';
-import 'package:mornye/widgets/sleep_timer/desk/sleep_timer_host.dart';
-import 'package:mornye/widgets/song_share_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/desktop/playing_song_file_actions.dart';
+import 'package:morphie/widgets/lyrics_options_button.dart';
+import 'package:morphie/widgets/material_player_backdrop.dart';
+import 'package:morphie/widgets/mini_player_glyph.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_moving_backdrop.dart';
+import 'package:morphie/widgets/morphie_playback_button.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
+import 'package:morphie/widgets/morphie_player_queue.dart';
+import 'package:morphie/widgets/no_scrollbars.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/player_collection_actions.dart';
+import 'package:morphie/widgets/player_details_sheet.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_actions.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_widgets.dart';
+import 'package:morphie/widgets/player_kinds/player_sleep_timer.dart';
+import 'package:morphie/widgets/player_kinds/player_transcript.dart';
+import 'package:morphie/widgets/player_lyrics_section.dart';
+import 'package:morphie/widgets/player_metadata_title.dart';
+import 'package:morphie/widgets/player_next_artwork_prewarmer.dart';
+import 'package:morphie/widgets/playback_source_label.dart';
+import 'package:morphie/widgets/playback_gain_sheet.dart';
+import 'package:morphie/widgets/playback_tempo_sheet.dart';
+import 'package:morphie/widgets/player_playback_controls.dart';
+import 'package:morphie/widgets/player_track_crossfade.dart';
+import 'package:morphie/widgets/player_volume_control.dart';
+import 'package:morphie/widgets/sleep_timer/desk/page_sleep_timer.dart';
+import 'package:morphie/widgets/sleep_timer/desk/sleep_timer_host.dart';
+import 'package:morphie/widgets/song_share_sheet.dart';
 
 /// Now Playing covers the desktop window: cover, title and transport on the
 /// leading side, lyrics or Up Next ([desktopInspectorPanel]) on the trailing
 /// side, the volume at the top and the panel toggles at the bottom. With no
 /// panel chosen, Material rests on the panel last shown (Up Next at first,
 /// lyrics only while the song has them) until Up Next is hidden, and
-/// Mornye's cover column stands alone in the middle. A Material window too
+/// morphie's cover column stands alone in the middle. A Material window too
 /// small for both panes shows one at a time. Close or Escape return to the
 /// shell ([desktopNowPlayingOpen]).
 class DesktopNowPlaying extends ConsumerStatefulWidget {
@@ -81,8 +81,8 @@ class DesktopNowPlaying extends ConsumerStatefulWidget {
   final PlayerMetadataController Function()? metadataControllerFactory;
 
   static const _controlsStart = 20.0;
-  static double _volumeEnd(bool mornye) => mornye ? 8.5 : 20;
-  static double _volumeWidth(bool mornye) => mornye ? 179 : 260;
+  static double _volumeEnd(bool morphie) => morphie ? 8.5 : 20;
+  static double _volumeWidth(bool morphie) => morphie ? 179 : 260;
 
   /// Center the floating controls until they would overlap the volume.
   /// At the smallest sizes, fit them between the two player controls.
@@ -90,9 +90,9 @@ class DesktopNowPlaying extends ConsumerStatefulWidget {
     BuildContext context,
     double width,
   ) {
-    final mornye = context.isMornye;
-    final start = _controlsStart + (mornye ? 75 : 48);
-    final end = _volumeEnd(mornye) + _volumeWidth(mornye);
+    final morphie = context.ismorphie;
+    final start = _controlsStart + (morphie ? 75 : 48);
+    final end = _volumeEnd(morphie) + _volumeWidth(morphie);
     final remaining = MediaQuery.sizeOf(context).width - width - end;
     return EdgeInsetsDirectional.only(
       start: remaining.clamp(start, end),
@@ -239,7 +239,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
     BuildContext context,
     MediaItem? mediaItem,
   ) {
-    if (context.isMornye) return null;
+    if (context.ismorphie) return null;
     if (_restingPanel.value == DesktopInspectorPanel.lyrics &&
         mediaKindOf(mediaItem).isSong &&
         _songMayHaveLyrics.value) {
@@ -326,13 +326,13 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
 
   static double _volumeEnd(BuildContext context) => _besideWindowButtons(
     DesktopWindowButtonRoom.trailingOf(context),
-    DesktopNowPlaying._volumeEnd(context.isMornye),
+    DesktopNowPlaying._volumeEnd(context.ismorphie),
   );
 
   /// The volume's width: what a narrow window leaves of it beside the close
   /// button, or 0 where the slider would be too short to set.
   static double _volumeWidth(BuildContext context) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final start =
         (desktopTitleBarInContentFor(context)
             ? desktopWindowControlsWidthFor(context) + 23
@@ -340,29 +340,29 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                 DesktopWindowButtonRoom.leadingOf(context),
                 DesktopNowPlaying._controlsStart,
               )) +
-        (mornye ? 75 : 48);
+        (morphie ? 75 : 48);
     final room =
         MediaQuery.sizeOf(context).width - start - 12 - _volumeEnd(context);
-    return room < (mornye ? 120 : 190)
+    return room < (morphie ? 120 : 190)
         ? 0
-        : math.min(room, DesktopNowPlaying._volumeWidth(mornye));
+        : math.min(room, DesktopNowPlaying._volumeWidth(morphie));
   }
 
-  static Widget _closeButton(BuildContext context, bool mornye) => _RoundButton(
+  static Widget _closeButton(BuildContext context, bool morphie) => _RoundButton(
     key: const ValueKey('desktop-now-playing-close'),
     tooltip: desktopTooltip(
       context,
       MaterialLocalizations.of(context).closeButtonTooltip,
       DesktopCommand.dismiss,
     ),
-    icon: mornye ? CupertinoIcons.xmark : Icons.close,
+    icon: morphie ? CupertinoIcons.xmark : Icons.close,
     onPressed: closeDesktopNowPlaying,
   );
 
   @override
   Widget build(BuildContext context) {
     final mediaItem = ref.watch(currentMediaItemProvider).value;
-    if (context.isMornye) {
+    if (context.ismorphie) {
       final player = _buildPlayer(context, mediaItem);
       if (!desktopTitleBarColorFollowed) return player;
       // The top of the window takes the color the page's gradient starts on.
@@ -371,7 +371,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
         keepsLast: true,
         builder: (context, sourceColor) => DesktopTitleBarColor(
           layer: 2,
-          color: mornyePlayerGradient(
+          color: morphiePlayerGradient(
             sourceColor,
             fullBleed: false,
           ).colors.first,
@@ -396,9 +396,9 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
   }
 
   Widget _buildPlayer(BuildContext context, MediaItem? mediaItem) {
-    final mornye = context.isMornye;
-    final theme = mornye
-        ? MornyeTheme.fromContext(context, brightness: Brightness.dark)
+    final morphie = context.ismorphie;
+    final theme = morphie
+        ? morphieTheme.fromContext(context, brightness: Brightness.dark)
         : Theme.of(context);
     final colorScheme = theme.colorScheme;
     DesktopInspectorPanel? shownPanel(BuildContext context) =>
@@ -410,8 +410,8 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            if (mornye) ...[
-              MornyePlayerBackground(artUri: mediaItem?.artUri),
+            if (morphie) ...[
+              morphiePlayerBackground(artUri: mediaItem?.artUri),
               // Opt-in, as on the phone; the reference app's page always
               // drifts. Watched here, so play and pause do not rebuild it.
               Consumer(
@@ -420,7 +420,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                       settingsProvider.select((s) => s.playerMovingBackground),
                     )
                     ? const SizedBox.shrink()
-                    : MornyeMovingBackdrop(
+                    : morphieMovingBackdrop(
                         key: const ValueKey('desktop-now-playing-drift'),
                         artUri: mediaItem?.artUri?.toString(),
                         visible: true,
@@ -477,21 +477,21 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                 top: _controlsTop(context),
                 start: desktopTitleBarInContentFor(context) && !fullScreen
                     ? desktopWindowControlsWidthFor(context) +
-                          (mornye ? 23 : 12)
+                          (morphie ? 23 : 12)
                     : _besideWindowButtons(
                         DesktopWindowButtonRoom.leadingOf(context),
                         DesktopNowPlaying._controlsStart,
                       ),
                 child: button!,
               ),
-              child: mornye
+              child: morphie
                   // As in the reference app, the mini player sits beside
                   // close in one capsule.
                   ? _Capsule(
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          _closeButton(context, mornye),
+                          _closeButton(context, morphie),
                           _RoundButton(
                             tooltip: desktopTooltip(
                               context,
@@ -507,7 +507,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                         ],
                       ),
                     )
-                  : _closeButton(context, mornye),
+                  : _closeButton(context, morphie),
             ),
             // Reads the window's width on its own, so a resize leaves the
             // rest of the page built.
@@ -522,10 +522,10 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                       ? const SizedBox.shrink()
                       : _Capsule(
                           child: PlayerVolumeControl(
-                            foreground: mornye
+                            foreground: morphie
                                 ? Colors.white
                                 : colorScheme.onSurface,
-                            compact: mornye,
+                            compact: morphie,
                             // No room above the title bar row for the level.
                             levelBelow: true,
                           ),
@@ -534,8 +534,8 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
               },
             ),
             PositionedDirectional(
-              bottom: mornye ? 11 : 20,
-              end: mornye ? 10 : 20,
+              bottom: morphie ? 11 : 20,
+              end: morphie ? 10 : 20,
               child: ListenableBuilder(
                 listenable: _panelChanges,
                 builder: (context, _) => _withSleepTimer(
@@ -546,12 +546,12 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                       final kind = ref.watch(playerMediaKindProvider);
                       // The test [_shownPanel] makes, for the shortcuts.
                       _pageRests =
-                          !mornye &&
+                          !morphie &&
                           _holdsBothPanes(MediaQuery.sizeOf(context));
                       return Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          if (!mornye && mediaItem != null)
+                          if (!morphie && mediaItem != null)
                             PageSleepTimerButton(
                               pillUp: _sleepPillUp,
                               button: _RoundButton(
@@ -564,10 +564,10 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                                     SleepCardOrigin.page,
                               ),
                             ),
-                          // Mornye reaches Speed and pitch from its More
+                          // morphie reaches Speed and pitch from its More
                           // menu; the Material player has no More menu. A
                           // station has no speed to set.
-                          if (!mornye && !kind.isLive) ...[
+                          if (!morphie && !kind.isLive) ...[
                             _RoundButton(
                               key: const ValueKey('desktop-now-playing-tempo'),
                               tooltip: context.l10n.playbackTempoTitle,
@@ -589,7 +589,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                             ),
                             const SizedBox(width: 4),
                           ],
-                          if (!mornye) ...[
+                          if (!morphie) ...[
                             _RoundButton(
                               key: const ValueKey('desktop-now-playing-gain'),
                               tooltip: context.l10n.playbackGainTitle,
@@ -616,10 +616,10 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                                     )
                                   : context.l10n.nowPlayingTranscript,
                               icon: !kind.isSong
-                                  ? (mornye
+                                  ? (morphie
                                         ? CupertinoIcons.quote_bubble
                                         : Icons.subtitles_outlined)
-                                  : mornye
+                                  : morphie
                                   ? CupertinoIcons.quote_bubble
                                   : Icons.lyrics_outlined,
                               selected:
@@ -628,7 +628,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                               onPressed: () =>
                                   _toggleLyrics(shownPanel(context)),
                             ),
-                            SizedBox(width: mornye ? 1.5 : 4),
+                            SizedBox(width: morphie ? 1.5 : 4),
                           ],
                           upNext!,
                         ],
@@ -640,7 +640,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                         context.l10n.nowPlayingUpNext,
                         DesktopCommand.upNext,
                       ),
-                      icon: mornye
+                      icon: morphie
                           ? CupertinoIcons.list_bullet
                           : Icons.queue_music,
                       selected:
@@ -665,7 +665,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
     required Widget child,
   }) {
     final controls = _Capsule(child: child);
-    if (context.isMornye || mediaItem == null) return controls;
+    if (context.ismorphie || mediaItem == null) return controls;
     final window = MediaQuery.sizeOf(context);
     // Beside a lone cover column the pill has no room next to the buttons.
     final side =
@@ -701,7 +701,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
     final candidate = chosen ?? resting;
     if (candidate != null) _lastPanel = candidate;
     final reduce = MediaQuery.disableAnimationsOf(context);
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final panels = _panels(
       context,
       colorScheme,
@@ -710,14 +710,14 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
     return LayoutBuilder(
       builder: (context, constraints) {
         // A window too small for both panes shows one at a time.
-        final single = mornye
+        final single = morphie
             ? constraints.maxWidth < desktopNarrowBreakpoint
             : !_holdsBothPanes(constraints.biggest);
         final panel = chosen ?? (single ? null : resting);
         _publishShown(panel);
         // Opening follows the inspector's motion; closing matches its exit
-        // (the same timed curve in Mornye, M3 accelerate in Material).
-        final motion = panel != null || mornye
+        // (the same timed curve in morphie, M3 accelerate in Material).
+        final motion = panel != null || morphie
             ? desktopInspectorMotion(context)
             : AppMotionSpec(
                 MotionPace.duration(const Duration(milliseconds: 220)),
@@ -824,10 +824,10 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
   }) {
     final width = constraints.maxWidth;
     final size = progress.clamp(0.0, 1.0);
-    final mornye = context.isMornye;
-    // Mornye keeps the reference app's column: 28% of the window, at least
+    final morphie = context.ismorphie;
+    // morphie keeps the reference app's column: 28% of the window, at least
     // 360, and beside the trailing half 20 in from each side of its own.
-    final mornyeColumn = math.min(
+    final morphieColumn = math.min(
       math.max(360.0, width * 0.28),
       math.max(0.0, width - 40),
     );
@@ -838,17 +838,17 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
     final openColumnWidth = single
         ? restingColumnWidth
         : _columnWidthFor(constraints, math.min(440.0, width * 0.34));
-    final columnWidth = mornye
+    final columnWidth = morphie
         ? lerpDouble(
-            mornyeColumn,
-            single ? mornyeColumn : math.min(mornyeColumn, width / 2 - 40),
+            morphieColumn,
+            single ? morphieColumn : math.min(morphieColumn, width / 2 - 40),
             size,
           )!
         : lerpDouble(restingColumnWidth, openColumnWidth, size)!;
     // A narrow window gives the panel less, never the column's margins.
     final leading = single
-        ? (mornye ? 0.0 : 48.0)
-        : mornye
+        ? (morphie ? 0.0 : 48.0)
+        : morphie
         ? width / 2
         : math.max(width * 5 / 11, openColumnWidth + 48);
     final centerX = single
@@ -857,7 +857,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
     // Without room at its side the panel buttons stand under the transport,
     // which moves up a little for them.
     final overButtons =
-        !mornye && single && (width - columnWidth) / 2 < _panelButtonsWidth;
+        !morphie && single && (width - columnWidth) / 2 < _panelButtonsWidth;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     // Whole device pixels, so the fading lyrics never land between pixels
     // and shimmer as they slide.
@@ -928,7 +928,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
         : AppMotion.effects(
             context,
             const AppMotionSpec(Duration.zero, Curves.linear),
-            mornye: MornyeMotion.effects,
+            morphie: morphieMotion.effects,
           );
     final switchDuration = crossFade.duration;
     return Padding(
@@ -989,7 +989,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                   ? KeyedSubtree(
                       key: const ValueKey('desktop-now-playing-upNext'),
                       child: NoScrollbars(
-                        child: context.isMornye
+                        child: context.ismorphie
                             // The reference app's mode buttons start 89.5
                             // pt down, 70 pt in from the window's end.
                             ? Padding(
@@ -997,7 +997,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                                   top: 17.5,
                                   end: 12,
                                 ),
-                                child: MornyePlayerQueue(
+                                child: morphiePlayerQueue(
                                   colorScheme: colorScheme,
                                   panel: true,
                                   modeLabels: true,
@@ -1033,8 +1033,8 @@ class _PlayerColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mornye = context.isMornye;
-    final corners = BorderRadius.circular(mornye ? 12 : 28);
+    final morphie = context.ismorphie;
+    final corners = BorderRadius.circular(morphie ? 12 : 28);
     final coverWidth = (decodeSize * MediaQuery.devicePixelRatioOf(context))
         .round();
     final artwork = PlayerArtwork(
@@ -1056,7 +1056,7 @@ class _PlayerColumn extends StatelessWidget {
           ),
         ],
       ),
-      child: mornye
+      child: morphie
           ? ClipRSuperellipse(borderRadius: corners, child: artwork)
           : ClipRRect(borderRadius: corners, child: artwork),
     );
@@ -1070,7 +1070,7 @@ class _PlayerColumn extends StatelessWidget {
         ...details,
       ],
     );
-    if (!mornye) {
+    if (!morphie) {
       // A short window shrinks the cover inside the column, which keeps the
       // transport's width, on the title's leading edge.
       return LayoutBuilder(
@@ -1091,7 +1091,7 @@ class _PlayerColumn extends StatelessWidget {
         },
       );
     }
-    final scaled = _MornyeCoverScale(child: cover);
+    final scaled = _morphieCoverScale(child: cover);
     // A short window shrinks the cover, not the column, keeping room for
     // the title and transport below. The rest is built once, outside.
     return LayoutBuilder(
@@ -1111,23 +1111,23 @@ class _PlayerColumn extends StatelessWidget {
 
   /// The title row and transport under the cover.
   List<Widget> _details(BuildContext context) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final textTheme = Theme.of(context).textTheme;
     final kind = mediaKindOf(mediaItem);
     final subtitle = [
       mediaItem.artist,
       mediaItem.album,
     ].whereType<String>().where((part) => part.trim().isNotEmpty).join(' · ');
-    // Mornye's title is fully white and its subtitle white at 56%, as the
+    // morphie's title is fully white and its subtitle white at 56%, as the
     // reference app's measure over the artwork.
-    final subtitleStyle = mornye
+    final subtitleStyle = morphie
         ? textTheme.bodyMedium?.copyWith(
             fontSize: 13,
             color: colorScheme.onSurface.withValues(alpha: 0.56),
           )
         : textTheme.titleSmall?.copyWith(color: colorScheme.onSurfaceVariant);
     return [
-      SizedBox(height: mornye ? 19 : 28),
+      SizedBox(height: morphie ? 19 : 28),
       Row(
         children: [
           Expanded(
@@ -1141,7 +1141,7 @@ class _PlayerColumn extends StatelessWidget {
                     mediaItem: mediaItem,
                     metadata: metadata,
                     style:
-                        (mornye
+                        (morphie
                                 ? textTheme.titleMedium?.copyWith(fontSize: 15)
                                 : textTheme.titleLarge)
                             ?.copyWith(
@@ -1171,7 +1171,7 @@ class _PlayerColumn extends StatelessWidget {
               ),
             ),
           ),
-          if (mornye) ...[
+          if (morphie) ...[
             // Talk has no star to give.
             if (!kind.isSpoken) ...[
               const SizedBox(width: 8),
@@ -1213,18 +1213,18 @@ class _PlayerColumn extends StatelessWidget {
 const _actionIconSize = 14.0;
 const _actionPadding = EdgeInsets.all(6);
 
-/// Mornye's cover steps back while paused, as the reference app's does,
+/// morphie's cover steps back while paused, as the reference app's does,
 /// and springs on from where it is when playback flips.
-class _MornyeCoverScale extends ConsumerStatefulWidget {
-  const _MornyeCoverScale({required this.child});
+class _morphieCoverScale extends ConsumerStatefulWidget {
+  const _morphieCoverScale({required this.child});
 
   final Widget child;
 
   @override
-  ConsumerState<_MornyeCoverScale> createState() => _MornyeCoverScaleState();
+  ConsumerState<_morphieCoverScale> createState() => _morphieCoverScaleState();
 }
 
-class _MornyeCoverScaleState extends ConsumerState<_MornyeCoverScale>
+class _morphieCoverScaleState extends ConsumerState<_morphieCoverScale>
     with SingleTickerProviderStateMixin {
   static const _pausedScale = 0.73;
 
@@ -1249,7 +1249,7 @@ class _MornyeCoverScaleState extends ConsumerState<_MornyeCoverScale>
       }
       _scale.animateWith(
         SpringSimulation(
-          MornyeMotion.slowSpring,
+          morphieMotion.slowSpring,
           _scale.value,
           target,
           _scale.velocity,
@@ -1346,7 +1346,7 @@ Future<void> showDesktopPlayerMoreMenu(
   final l10n = context.l10n;
   final loved = readPlayerItemLoved(ref, mediaItem);
   BuildContext? menu;
-  MornyeMenuAction row(
+  morphieMenuAction row(
     BuildContext menuContext,
     String value,
     String label, {
@@ -1357,7 +1357,7 @@ Future<void> showDesktopPlayerMoreMenu(
     bool destructive = false,
   }) {
     menu = menuContext;
-    return MornyeMenuAction(
+    return morphieMenuAction(
       icon: icon,
       label: label,
       subtitle: subtitle,
@@ -1368,7 +1368,7 @@ Future<void> showDesktopPlayerMoreMenu(
     );
   }
 
-  final menuAnchor = anchor ?? mornyeMenuAnchor(context);
+  final menuAnchor = anchor ?? morphieMenuAnchor(context);
   // Its actions name this song, so the menu closes when the song changes.
   final songChange = ref.listenManual(currentMediaItemProvider, (_, next) {
     final menuContext = menu;
@@ -1391,13 +1391,13 @@ Future<void> showDesktopPlayerMoreMenu(
   final player = ref.read(musicPlayerControllerProvider);
   final sleepAvailable = ref.read(sleepTimerAvailableProvider);
   // The sleep timer, with when it stops playback while one runs.
-  MornyeMenuAction sleepRow(BuildContext menuContext) => row(
+  morphieMenuAction sleepRow(BuildContext menuContext) => row(
     menuContext,
     'sleep',
     l10n.nowPlayingSleepTimer,
     subtitle: playerSleepTimerSubtitle(context, player, kind: kind),
   );
-  MornyeMenuAction gainRow(BuildContext menuContext) => row(
+  morphieMenuAction gainRow(BuildContext menuContext) => row(
     menuContext,
     'gain',
     l10n.playbackGainTitle,
@@ -1407,13 +1407,13 @@ Future<void> showDesktopPlayerMoreMenu(
       own: ref.read(playerOwnGainProvider),
     ),
   );
-  List<MornyeMenuAction> extraGroup(BuildContext menuContext) => [
+  List<morphieMenuAction> extraGroup(BuildContext menuContext) => [
     for (final (index, extra) in extras.indexed)
       row(menuContext, 'extra:$index', extra.label),
   ];
   // A station, episode or book file: its own actions and the playback
   // ones that apply, none of a song's.
-  List<List<MornyeMenuAction>> kindGroups(BuildContext menuContext) => [
+  List<List<morphieMenuAction>> kindGroups(BuildContext menuContext) => [
     [
       if (kind.isLive)
         row(
@@ -1448,12 +1448,12 @@ Future<void> showDesktopPlayerMoreMenu(
     ],
     if (extras.isNotEmpty) extraGroup(menuContext),
   ];
-  final action = await showMornyeContextMenu<String>(
+  final action = await showmorphieContextMenu<String>(
     context: context,
     anchor: menuAnchor,
     preferAbove: true,
     maxWidth: 240,
-    builder: (menuContext) => MornyeContextMenu(
+    builder: (menuContext) => morphieContextMenu(
       dense: true,
       groups: !kind.isSong
           ? kindGroups(menuContext)
@@ -1467,13 +1467,13 @@ Future<void> showDesktopPlayerMoreMenu(
                 ),
               ],
               [
-                row(menuContext, 'details', l10n.mornyeGetInfo),
+                row(menuContext, 'details', l10n.morphieGetInfo),
                 if (mediaItem.artUri != null)
                   row(menuContext, 'viewCover', l10n.coverViewerOpen),
                 row(
                   menuContext,
                   'favorite',
-                  loved ? l10n.mornyeFavorited : l10n.mornyeFavorite,
+                  loved ? l10n.morphieFavorited : l10n.morphieFavorite,
                   selected: loved,
                 ),
                 row(menuContext, 'equalizer', l10n.equalizerTitle),
@@ -1495,7 +1495,7 @@ Future<void> showDesktopPlayerMoreMenu(
                 if ((mediaItem.album ?? '').trim().isNotEmpty)
                   row(menuContext, 'album', l10n.homeGoToAlbum),
                 if ((mediaItem.artist ?? '').trim().isNotEmpty)
-                  row(menuContext, 'artist', l10n.mornyeGoToArtist),
+                  row(menuContext, 'artist', l10n.morphieGoToArtist),
               ],
               [
                 row(
@@ -1618,7 +1618,7 @@ class _PlayerMoreButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Builder(
-    builder: (buttonContext) => MornyePlaybackButton(
+    builder: (buttonContext) => morphiePlaybackButton(
       icon: CupertinoIcons.ellipsis,
       tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
       color: colorScheme.onSurface,
@@ -1643,22 +1643,22 @@ class _Capsule extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
-    final fill = mornye
+    final morphie = context.ismorphie;
+    final fill = morphie
         ? Colors.white.withValues(alpha: 0.14)
         : scheme.surfaceContainerHigh.withValues(alpha: 0.72);
-    // Mornye's capsule is 36 pt tall with a glass rim, its buttons plain
+    // morphie's capsule is 36 pt tall with a glass rim, its buttons plain
     // glyphs 35 pt apart.
     final capsule = DecoratedBox(
       decoration: ShapeDecoration(color: fill, shape: const StadiumBorder()),
       child: Padding(
-        padding: mornye
+        padding: morphie
             ? const EdgeInsets.symmetric(horizontal: 2.5, vertical: 0.5)
             : const EdgeInsets.all(4),
         child: child,
       ),
     );
-    return mornye
+    return morphie
         ? CustomPaint(
             foregroundPainter: const _GlassRimPainter(),
             child: capsule,
@@ -1737,13 +1737,13 @@ class _RoundButton extends StatelessWidget {
   final VoidCallback onPressed;
   final bool selected;
 
-  /// Mornye only: a drawn glyph in place of [icon].
+  /// morphie only: a drawn glyph in place of [icon].
   final Widget? glyph;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return Tooltip(
         message: tooltip,
         child: Semantics(

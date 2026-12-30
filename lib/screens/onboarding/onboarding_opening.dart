@@ -4,10 +4,10 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
 
 /// The last picture of the first run, above the app. Growing shapes cut it
 /// away and show the app below.

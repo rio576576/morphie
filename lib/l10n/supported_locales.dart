@@ -6,7 +6,7 @@
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/l10n/app_localizations.dart';
+import 'package:morphie/l10n/app_localizations.dart';
 
 /// Locales offered in setup and settings.
 const List<Locale> filteredSupportedLocales = <Locale>[

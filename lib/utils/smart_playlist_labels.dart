@@ -1,5 +1,5 @@
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/smart_playlist.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/smart_playlist.dart';
 
 /// The name of a rule field, or null for one the editor does not know.
 String? smartRuleFieldLabel(AppLocalizations l10n, String id) => switch (id) {

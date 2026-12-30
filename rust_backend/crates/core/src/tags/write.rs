@@ -387,7 +387,7 @@ fn flac_header(
     let (vendor, mut comments) = if let Some(index) = index {
         parse_comments(&blocks[index].1)?
     } else {
-        (b"Mornye".to_vec(), Vec::new())
+        (b"morphie".to_vec(), Vec::new())
     };
     if let Some(embedding) = embed_mode {
         if matches!(embedding, FlacEmbed::Download(_)) {

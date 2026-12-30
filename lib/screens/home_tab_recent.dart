@@ -4,9 +4,9 @@ part of 'home_tab.dart';
 enum _RecentLayout { card, connected, row }
 
 extension _HomeTabRecentUI on _HomeTabState {
-  /// The Mornye desktop Search page lays recents out as a horizontal card shelf.
+  /// The morphie desktop Search page lays recents out as a horizontal card shelf.
   bool get _recentAccessAsCards =>
-      context.isMornye &&
+      context.ismorphie &&
       isDesktopPlatform &&
       widget.mode == HomeTabMode.search;
 
@@ -413,14 +413,14 @@ extension _HomeTabRecentUI on _HomeTabState {
         title: item.name,
         subtitle: subtitle,
         onTap: open,
-        onMenu: (anchor) => showMornyeContextMenu<void>(
+        onMenu: (anchor) => showmorphieContextMenu<void>(
           context: context,
           anchor: anchor,
-          builder: (menuContext) => MornyeContextMenu(
+          builder: (menuContext) => morphieContextMenu(
             dense: true,
             groups: [
               [
-                MornyeMenuAction(
+                morphieMenuAction(
                   icon: null,
                   label: menuContext.l10n.dialogRemove,
                   destructive: true,

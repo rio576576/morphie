@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.media.audiofx.AudioEffect
 import android.os.Handler
@@ -759,6 +759,6 @@ class Media3PlayerPluginTest {
 
     private companion object {
         const val TAG = "Media3Test"
-        const val CHANNEL = "com.zarz.mornye/media3_player"
+        const val CHANNEL = "com.zarz.morphie/media3_player"
     }
 }

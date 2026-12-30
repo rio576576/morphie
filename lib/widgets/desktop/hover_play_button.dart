@@ -3,22 +3,22 @@ import 'dart:math' show Random, max, min;
 import 'package:flutter/gestures.dart' show kPrimaryButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/album_track_order.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/collection_track_sort_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/library_song_reads.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/playing_playlist_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/control_cursor.dart';
+import 'package:morphie/models/album_track_order.dart';
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/collection_track_sort_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/library_song_reads.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/playing_playlist_provider.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/control_cursor.dart';
 
 /// A play button that appears over artwork while the pointer is on it, on
 /// desktop, over the [DesktopCoverHover] feedback. Place it in the
@@ -42,8 +42,8 @@ class DesktopHoverPlayButton extends StatelessWidget {
 }
 
 /// Hover feedback for a clickable cover on desktop: the arrow on Material
-/// and the hand on Mornye, an 8% state layer on Material (10% while pressed)
-/// or a dimming scrim on Mornye,
+/// and the hand on morphie, an 8% state layer on Material (10% while pressed)
+/// or a dimming scrim on morphie,
 /// and a Play button in the bottom-leading corner when [onPlay] is set.
 /// Place it in the cover's [Stack], after the artwork; it fills the stack and
 /// lets clicks through to the tile. [borderRadius] matches the cover's
@@ -63,15 +63,15 @@ class DesktopCoverHover extends StatefulWidget {
 
   /// Visible circle; the pointer target is [_target].
   static const double _diameter = 36;
-  static const double _mornyeDiameter = 30;
+  static const double _morphieDiameter = 30;
   static const double _target = 40;
 
-  /// Dims the artwork behind the Mornye button, a little more while pressed.
-  static const Color _mornyeScrim = Color(0x4D333333);
-  static const Color _mornyePressedScrim = Color(0x66333333);
+  /// Dims the artwork behind the morphie button, a little more while pressed.
+  static const Color _morphieScrim = Color(0x4D333333);
+  static const Color _morphiePressedScrim = Color(0x66333333);
 
   /// Corner radius of the Library grid tiles in each style.
-  static const double _mornyeRadius = 8;
+  static const double _morphieRadius = 8;
   static const double _materialRadius = 12;
 
   @override
@@ -111,14 +111,14 @@ class _DesktopCoverHoverState extends State<DesktopCoverHover> {
   Widget build(BuildContext context) {
     if (!isDesktopPlatform) return const SizedBox.shrink();
     final colorScheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final visible = _hovered || _focused;
     final pressed = _pressed && _hovered;
     final radius =
         widget.borderRadius ??
         BorderRadius.circular(
-          mornye
-              ? DesktopCoverHover._mornyeRadius
+          morphie
+              ? DesktopCoverHover._morphieRadius
               : DesktopCoverHover._materialRadius,
         );
     // Hover feedback stays quick: the fast effects spring of the style.
@@ -126,7 +126,7 @@ class _DesktopCoverHoverState extends State<DesktopCoverHover> {
       context,
       const AppMotionSpec(Duration(milliseconds: 100), Curves.easeOut),
     );
-    final Widget layer = mornye
+    final Widget layer = morphie
         ? AnimatedOpacity(
             key: const ValueKey('desktop-hover-scrim'),
             opacity: visible ? 1 : 0,
@@ -137,8 +137,8 @@ class _DesktopCoverHoverState extends State<DesktopCoverHover> {
               curve: fade.curve,
               decoration: BoxDecoration(
                 color: pressed
-                    ? DesktopCoverHover._mornyePressedScrim
-                    : DesktopCoverHover._mornyeScrim,
+                    ? DesktopCoverHover._morphiePressedScrim
+                    : DesktopCoverHover._morphieScrim,
                 borderRadius: radius,
               ),
             ),
@@ -193,17 +193,17 @@ class _DesktopCoverHoverState extends State<DesktopCoverHover> {
 
   Widget _playButton(BuildContext context, bool visible) {
     final colorScheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
-    // Mornye emphasizes primary actions with accent color; Material uses its
+    final morphie = context.ismorphie;
+    // morphie emphasizes primary actions with accent color; Material uses its
     // primary container.
-    final background = mornye
+    final background = morphie
         ? colorScheme.primary
         : colorScheme.primaryContainer;
-    final foreground = mornye
+    final foreground = morphie
         ? colorScheme.onPrimary
         : colorScheme.onPrimaryContainer;
-    final diameter = mornye
-        ? DesktopCoverHover._mornyeDiameter
+    final diameter = morphie
+        ? DesktopCoverHover._morphieDiameter
         : DesktopCoverHover._diameter;
     final fade = AppMotion.effectsFast(
       context,
@@ -212,9 +212,9 @@ class _DesktopCoverHoverState extends State<DesktopCoverHover> {
     return Align(
       alignment: AlignmentDirectional.bottomStart,
       child: Padding(
-        // The visible circle sits 10 from the Mornye artwork's corner; the
+        // The visible circle sits 10 from the morphie artwork's corner; the
         // target around it is larger.
-        padding: EdgeInsets.all(mornye ? 5 : 6),
+        padding: EdgeInsets.all(morphie ? 5 : 6),
         child: AnimatedOpacity(
           opacity: visible ? 1 : 0,
           duration: fade.duration,
@@ -258,10 +258,10 @@ class _DesktopCoverHoverState extends State<DesktopCoverHover> {
                           ],
                         ),
                         child: Icon(
-                          mornye
-                              ? mornyeIconFor(Icons.play_arrow)
+                          morphie
+                              ? morphieIconFor(Icons.play_arrow)
                               : Icons.play_arrow_rounded,
-                          size: mornye ? 16 : 22,
+                          size: morphie ? 16 : 22,
                           color: foreground,
                         ),
                       ),

@@ -5,28 +5,28 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/screens/playlist_screen.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/animation_utils.dart' show SkeletonBox;
-import 'package:mornye/widgets/collection_header_actions.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/album_screen.dart';
+import 'package:morphie/screens/artist_screen.dart';
+import 'package:morphie/screens/playlist_screen.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/animation_utils.dart' show SkeletonBox;
+import 'package:morphie/widgets/collection_header_actions.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
 
 void main() {
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('the albums and songs of an artist dissolve in '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       SharedPreferences.setMockInitialValues({});
-      const backend = MethodChannel('com.zarz.mornye/backend');
+      const backend = MethodChannel('com.zarz.morphie/backend');
       final messenger = tester.binding.defaultBinaryMessenger;
       final answer = Completer<String>();
       messenger.setMockMethodCallHandler(
@@ -42,14 +42,14 @@ void main() {
         ProviderScope(
           overrides: [settingsProvider.overrideWith(FixedSettingsNotifier.new)],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: ArtistScreen(
               extensionId: 'example-metadata',
-              artistId: 'arrival-$mornye',
+              artistId: 'arrival-$morphie',
               artistName: 'Example Artist',
             ),
           ),
@@ -90,7 +90,7 @@ void main() {
 
     for (final album in [false, true]) {
       testWidgets('the songs of ${album ? 'an album' : 'a playlist'} dissolve '
-          'in and leave the header where it is (Mornye: $mornye)', (
+          'in and leave the header where it is (morphie: $morphie)', (
         tester,
       ) async {
         SharedPreferences.setMockInitialValues({});
@@ -98,7 +98,7 @@ void main() {
           ..devicePixelRatio = 1
           ..physicalSize = const Size(390, 920);
         addTearDown(tester.view.reset);
-        const backend = MethodChannel('com.zarz.mornye/backend');
+        const backend = MethodChannel('com.zarz.morphie/backend');
         final messenger = tester.binding.defaultBinaryMessenger;
         final answer = Completer<String>();
         messenger.setMockMethodCallHandler(
@@ -116,15 +116,15 @@ void main() {
               settingsProvider.overrideWith(FixedSettingsNotifier.new),
             ],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: album
                   ? AlbumScreen(
                       extensionId: 'example-metadata',
-                      albumId: 'arrival-$mornye',
+                      albumId: 'arrival-$morphie',
                       albumName: 'Example Album',
                     )
                   : const PlaylistScreen(
@@ -173,7 +173,7 @@ void main() {
           ],
         ];
         final off = tones();
-        expect(off, mornye ? isEmpty : isNotEmpty);
+        expect(off, morphie ? isEmpty : isNotEmpty);
 
         final info = {'name': 'Example Album', 'release_date': '2025-01-02'};
         answer.complete(

@@ -27,14 +27,14 @@ report on the host, run the suite through
 `integration_test/performance_driver.dart`:
 
 ```bash
-MORNYE_PERFORMANCE_REPORT=build/perf/mornye.json \
+morphie_PERFORMANCE_REPORT=build/perf/morphie.json \
   flutter drive --profile --keep-app-running -d emulator-5554 \
   --driver=integration_test/performance_driver.dart \
-  --target=integration_test/mornye_performance_test.dart
+  --target=integration_test/morphie_performance_test.dart
 ```
 
-- `MORNYE_PERFORMANCE_REPORT` (host environment variable) selects the
-  JSON output; the default is `/tmp/mornye-performance.json`.
+- `morphie_PERFORMANCE_REPORT` (host environment variable) selects the
+  JSON output; the default is `/tmp/morphie-performance.json`.
   Screenshots are written as PNG files beside it.
 - Use `--profile` on Android and `--debug` on iOS simulators.
 - Pass `--keep-app-running`; otherwise `flutter drive` uninstalls the app
@@ -45,14 +45,14 @@ MORNYE_PERFORMANCE_REPORT=build/perf/mornye.json \
   to each budget; they do not claim the display actually ran at all those rates.
 - Run `material_performance_test.dart` through the same driver for Material
   lyrics and artwork transitions with the same fixtures and gestures as the
-  Mornye suites, plus seek playback, dragging and paused idle in both styles.
+  morphie suites, plus seek playback, dragging and paused idle in both styles.
 - Use `player_performance_test.dart` to compare lyrics, artwork and seek in
   both styles in a single build.
 - Use `pipeline_performance_test.dart` on an isolated macOS profile build
   for Library, download, playback and both lyrics styles with synthetic files and
   local HTTP fixtures. Its stage timelines include persistence and idle
   work; each report states which setup and platform features are excluded.
-  Use a separate bundle identifier while another Mornye copy is running.
+  Use a separate bundle identifier while another morphie copy is running.
   Keep the measured window visible and avoid accessibility inspection during
   the run, which can change semantics work and invalidate the test teardown.
 
@@ -64,7 +64,7 @@ MORNYE_PERFORMANCE_REPORT=build/perf/mornye.json \
   `python3 scripts/smb3_fixture_server.py` (Samba 4, port 1445 by default) or
   `scripts/smb2_fixture_server.py` (impacket). See `NETWORK_STORAGE.md`.
 - `discord_sdk_test.dart` needs the staged Discord Social SDK
-  (`third_party/mornye_discord/README.md`).
+  (`third_party/morphie_discord/README.md`).
 - `download_queue_access_failure_test.dart` uses SAF storage on Android and
   app storage on iOS.
 
@@ -76,16 +76,16 @@ MORNYE_PERFORMANCE_REPORT=build/perf/mornye.json \
 | `SMB_TEST_URL` | `network_audio_analysis_test.dart` | Analyse a file on SMB; when empty, a local FFmpeg-made FLAC is used |
 | `TEST_SMB_ADDRESS` | `network_smb_file_actions_test.dart` | SMB address of `smb2_fixture_server.py --deletion`; skipped when empty |
 | `REPLAYGAIN_COMPLETION_BASELINE` | `album_replaygain_completion_test.dart` | Records a baseline run and skips the album-gain assertions |
-| `GLASS_PREVIEW` | `mornye_liquid_glass_test.dart` | Holds the Home screen for 25 s for manual viewing |
-| `MORNYE_GLASS_FOCUS` | `mornye_rendering_performance_test.dart` | Measures the default 75% and 100% clarity |
-| `MORNYE_GLASS_FLAT_BACKDROP` | `mornye_glass_visual_test.dart` | Flat surfaces instead of the generated stripes and grid |
-| `MORNYE_GLASS_FOLD_VISUAL_ONLY` | `mornye_glass_visual_test.dart` | Capture the adaptive blur default and full glass preference in both themes, including matching adaptive positions in motion and at rest |
-| `MORNYE_GLASS_ANDROID_TIER` | `mornye_glass_visual_test.dart` | Use `high`, `standard`, or `low` to check both materials across Android profiles |
-| `DOWNLOAD_GLASS_LEVEL` | `mornye_download_picker_test.dart` | Forces `flat`, `frosted` or `liquid` |
-| `DOWNLOAD_BRIGHTNESS` | `mornye_download_picker_test.dart` | Runs only `light` or `dark` |
-| `DOWNLOAD_QUALITY_COUNT` | `mornye_download_picker_test.dart` | Number of fixture quality options (default 16) |
-| `DOWNLOAD_PRELOAD_GLASS`, `DOWNLOAD_WARMUP_GLASS` (default true), `DOWNLOAD_SHELL_GLASS` | `mornye_download_picker_test.dart` | Glass preload, warm-up and shell glass toggles |
-| `DOWNLOAD_TRACE_FIRST_OPEN`, `DOWNLOAD_FIRST_OPEN_ONLY` | `mornye_download_picker_test.dart` | Trace the first opening; stop after it |
+| `GLASS_PREVIEW` | `morphie_liquid_glass_test.dart` | Holds the Home screen for 25 s for manual viewing |
+| `morphie_GLASS_FOCUS` | `morphie_rendering_performance_test.dart` | Measures the default 75% and 100% clarity |
+| `morphie_GLASS_FLAT_BACKDROP` | `morphie_glass_visual_test.dart` | Flat surfaces instead of the generated stripes and grid |
+| `morphie_GLASS_FOLD_VISUAL_ONLY` | `morphie_glass_visual_test.dart` | Capture the adaptive blur default and full glass preference in both themes, including matching adaptive positions in motion and at rest |
+| `morphie_GLASS_ANDROID_TIER` | `morphie_glass_visual_test.dart` | Use `high`, `standard`, or `low` to check both materials across Android profiles |
+| `DOWNLOAD_GLASS_LEVEL` | `morphie_download_picker_test.dart` | Forces `flat`, `frosted` or `liquid` |
+| `DOWNLOAD_BRIGHTNESS` | `morphie_download_picker_test.dart` | Runs only `light` or `dark` |
+| `DOWNLOAD_QUALITY_COUNT` | `morphie_download_picker_test.dart` | Number of fixture quality options (default 16) |
+| `DOWNLOAD_PRELOAD_GLASS`, `DOWNLOAD_WARMUP_GLASS` (default true), `DOWNLOAD_SHELL_GLASS` | `morphie_download_picker_test.dart` | Glass preload, warm-up and shell glass toggles |
+| `DOWNLOAD_TRACE_FIRST_OPEN`, `DOWNLOAD_FIRST_OPEN_ONLY` | `morphie_download_picker_test.dart` | Trace the first opening; stop after it |
 
 ## Suite Index
 
@@ -94,9 +94,9 @@ Aggregates (each runs other suites as groups):
 | File | Runs |
 | --- | --- |
 | `collection_batch_write_test.dart` | `playlist_batch_write_test.dart`, `loved_batch_write_test.dart` |
-| `mornye_performance_test.dart` | The rendering, screens, artwork and lyrics Mornye performance suites; driver target |
+| `morphie_performance_test.dart` | The rendering, screens, artwork and lyrics morphie performance suites; driver target |
 | `material_performance_test.dart` | Material lyrics/artwork and shared seek scenarios in both styles; driver target |
-| `player_performance_test.dart` | Shared lyrics, artwork and seek scenarios for Material and Mornye; driver target |
+| `player_performance_test.dart` | Shared lyrics, artwork and seek scenarios for Material and morphie; driver target |
 | `pipeline_performance_test.dart` | Library, foreground download, native playback and both lyrics styles with isolated fixtures; macOS profile driver target |
 | `remaining_optimization_test.dart` | Collection restore, history staging, library staging, cache maintenance, collection workers, queue workers, backup archive |
 
@@ -134,14 +134,14 @@ Suites:
 | `loved_batch_write_test.dart` | Love All add and remove on real SQLite |
 | `lyrics_file_access_test.dart` | Embedding, sidecar and export of lyrics outside Downloads |
 | `lyrics_timing_test.dart` | Native lyrics parser timing cases |
-| `mornye_artwork_performance_test.dart` | Mornye player panel transitions and artwork cache (performance) |
-| `mornye_download_picker_test.dart` | Mornye download picker glass and queue feedback (performance) |
-| `mornye_glass_visual_test.dart` | Native Mornye glass poses and layers, with screenshots |
-| `mornye_liquid_glass_test.dart` | Liquid glass lens and drag behavior |
-| `mornye_lyrics_performance_test.dart` | Word-synced lyrics and manual scrolling (performance) |
-| `mornye_menu_presentation_test.dart` | Anchored glass menu presentation (performance) |
-| `mornye_rendering_performance_test.dart` | Mornye rendering at several glass clarities (performance) |
-| `mornye_screens_performance_test.dart` | Mornye screens with 2000-track data (performance) |
+| `morphie_artwork_performance_test.dart` | morphie player panel transitions and artwork cache (performance) |
+| `morphie_download_picker_test.dart` | morphie download picker glass and queue feedback (performance) |
+| `morphie_glass_visual_test.dart` | Native morphie glass poses and layers, with screenshots |
+| `morphie_liquid_glass_test.dart` | Liquid glass lens and drag behavior |
+| `morphie_lyrics_performance_test.dart` | Word-synced lyrics and manual scrolling (performance) |
+| `morphie_menu_presentation_test.dart` | Anchored glass menu presentation (performance) |
+| `morphie_rendering_performance_test.dart` | morphie rendering at several glass clarities (performance) |
+| `morphie_screens_performance_test.dart` | morphie screens with 2000-track data (performance) |
 | `native_backup_archive_test.dart` | Native ZIP backup routes, old archive formats, compression parity |
 | `native_cache_maintenance_test.dart` | Native cover cache budget, pruning and sweep |
 | `native_collection_restore_test.dart` | Native collection restore, exact rows, atomic rejection |

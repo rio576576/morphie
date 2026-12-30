@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart' show mix;
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart'
+import 'package:morphie/screens/onboarding/onboarding_motion.dart' show mix;
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart'
     show SoftShape;
 
 /// Where a picture of the stage stands, measured from the stage's leading

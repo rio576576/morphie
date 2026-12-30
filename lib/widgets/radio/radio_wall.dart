@@ -4,23 +4,23 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/screens/radio/radio_browse_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/browse_widgets.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/radio/media_wall.dart';
-import 'package:mornye/widgets/radio/radio_common.dart';
-import 'package:mornye/widgets/radio/radio_country.dart';
-import 'package:mornye/widgets/radio/radio_paged_stations.dart';
-import 'package:mornye/widgets/radio/radio_services.dart';
-import 'package:mornye/widgets/radio/radio_station_cards.dart';
-import 'package:mornye/widgets/radio/radio_station_logo.dart';
-import 'package:mornye/widgets/radio/radio_station_tile.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/screens/radio/radio_browse_screen.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/browse_widgets.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/radio/media_wall.dart';
+import 'package:morphie/widgets/radio/radio_common.dart';
+import 'package:morphie/widgets/radio/radio_country.dart';
+import 'package:morphie/widgets/radio/radio_paged_stations.dart';
+import 'package:morphie/widgets/radio/radio_services.dart';
+import 'package:morphie/widgets/radio/radio_station_cards.dart';
+import 'package:morphie/widgets/radio/radio_station_logo.dart';
+import 'package:morphie/widgets/radio/radio_station_tile.dart';
 
 /// What the wall shows: the listener's stations, the ones played lately, or
 /// the chosen country's popular ones of a genre (all of them when [genre]
@@ -138,7 +138,7 @@ class _RadioWallState extends ConsumerState<RadioWall> {
         inset: inset,
         leading: Semantics(
           hint: context.l10n.radioChangeCountry,
-          child: context.isMornye
+          child: context.ismorphie
               ? const _CountryButton(compact: true)
               : RadioCountryPill(
                   label: radioCountryLabel(context, ref),
@@ -399,31 +399,31 @@ class _CountryButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     void choose() => unawaited(chooseRadioCountry(context, ref));
     final label = Text(
       radioCountryLabel(context, ref),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: theme.textTheme.labelLarge?.copyWith(
-        fontSize: mornye ? 13 : 14,
+        fontSize: morphie ? 13 : 14,
         fontWeight: FontWeight.w500,
         color: colors.onSurface,
       ),
     );
     final content = Padding(
       padding: EdgeInsetsDirectional.only(
-        start: mornye ? 10 : 16,
-        end: mornye ? 9 : 12,
+        start: morphie ? 10 : 16,
+        end: morphie ? 9 : 12,
       ),
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: mornye ? 30 : 44),
+        constraints: BoxConstraints(minHeight: morphie ? 30 : 44),
         child: Row(
           mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
           children: [
             if (compact) Flexible(child: label) else Expanded(child: label),
             const SizedBox(width: 8),
-            if (mornye)
+            if (morphie)
               Icon(
                 CupertinoIcons.chevron_up_chevron_down,
                 size: 11,
@@ -442,9 +442,9 @@ class _CountryButton extends ConsumerWidget {
     return Semantics(
       button: true,
       hint: context.l10n.radioChangeCountry,
-      child: mornye
-          ? MornyeRowSurface(
-              fill: MornyeTheme.controlFill(context),
+      child: morphie
+          ? morphieRowSurface(
+              fill: morphieTheme.controlFill(context),
               onTap: choose,
               child: content,
             )

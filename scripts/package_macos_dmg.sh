@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Package the macOS release app into a compressed, read-only disk image.
 #
-# Usage: bash scripts/package_macos_dmg.sh <Mornye.app> <output.dmg>
+# Usage: bash scripts/package_macos_dmg.sh <morphie.app> <output.dmg>
 #
 # The image holds the app and an Applications symlink (no background or
 # window layout). The app is re-signed inside out with the stable self-signed
@@ -12,14 +12,14 @@
 # and checks its contents, the universal binaries and the signature.
 #
 # Environment:
-#   MORNYE_DMG_VOLUME_NAME     volume name (default: Mornye)
-#   MORNYE_CODE_SIGN_IDENTITY  signing identity (default: - for ad hoc)
-#   MORNYE_MACOS_ARCH          arm64, x86_64/x64, or universal (default: universal)
+#   morphie_DMG_VOLUME_NAME     volume name (default: morphie)
+#   morphie_CODE_SIGN_IDENTITY  signing identity (default: - for ad hoc)
+#   morphie_MACOS_ARCH          arm64, x86_64/x64, or universal (default: universal)
 
 set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
-  echo "Usage: bash scripts/package_macos_dmg.sh <Mornye.app> <output.dmg>" >&2
+  echo "Usage: bash scripts/package_macos_dmg.sh <morphie.app> <output.dmg>" >&2
   exit 1
 fi
 if [[ "$(uname -s)" != "Darwin" ]]; then
@@ -29,15 +29,15 @@ fi
 
 APP_SOURCE="${1%/}"
 OUTPUT="$2"
-VOLUME_NAME="${MORNYE_DMG_VOLUME_NAME:-Mornye}"
-SIGN_IDENTITY="${MORNYE_CODE_SIGN_IDENTITY:--}"
+VOLUME_NAME="${morphie_DMG_VOLUME_NAME:-morphie}"
+SIGN_IDENTITY="${morphie_CODE_SIGN_IDENTITY:--}"
 APP_NAME="$(basename "$APP_SOURCE")"
-case "${MORNYE_MACOS_ARCH:-universal}" in
+case "${morphie_MACOS_ARCH:-universal}" in
   arm64) TARGET_ARCH="arm64"; VERIFY_ARCHS=(arm64) ;;
   x86_64|x64) TARGET_ARCH="x86_64"; VERIFY_ARCHS=(x86_64) ;;
   universal) TARGET_ARCH="universal"; VERIFY_ARCHS=(arm64 x86_64) ;;
   *)
-    echo "Error: MORNYE_MACOS_ARCH must be arm64, x86_64, x64, or universal." >&2
+    echo "Error: morphie_MACOS_ARCH must be arm64, x86_64, x64, or universal." >&2
     exit 1
     ;;
 esac
@@ -52,7 +52,7 @@ case "$OUTPUT" in
   *) echo "Error: the output must end in .dmg." >&2; exit 1 ;;
 esac
 
-WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/mornye-dmg.XXXXXX")"
+WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/morphie-dmg.XXXXXX")"
 MOUNT_POINT="$WORK_DIR/mount"
 MOUNTED=0
 cleanup() {
@@ -153,7 +153,7 @@ codesign --verify --deep --strict "$STAGED_APP"
 mkdir -p "$(dirname "$OUTPUT")"
 rm -f "$OUTPUT"
 echo "Creating $OUTPUT"
-# ULMO (LZMA) is natively supported since macOS 10.15; Mornye targets 12.0+.
+# ULMO (LZMA) is natively supported since macOS 10.15; morphie targets 12.0+.
 hdiutil create \
   -volname "$VOLUME_NAME" \
   -srcfolder "$STAGE_DIR" \
@@ -173,7 +173,7 @@ test -L "$MOUNT_POINT/Applications"
 test "$(readlink "$MOUNT_POINT/Applications")" = "/Applications"
 codesign --verify --deep --strict "$MOUNTED_APP"
 for binary in "$MOUNTED_APP/Contents/MacOS/$EXECUTABLE" \
-  "$MOUNTED_APP/Contents/Frameworks/libmornye_desktop.dylib"; do
+  "$MOUNTED_APP/Contents/Frameworks/libmorphie_desktop.dylib"; do
   [[ -f "$binary" ]] || continue
   # One architecture per call: some lipo builds reject several at once.
   for arch in "${VERIFY_ARCHS[@]}"; do

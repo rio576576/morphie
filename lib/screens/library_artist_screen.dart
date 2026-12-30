@@ -1,18 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_mix_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/library_view_toggle.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/library_mix_screen.dart';
+import 'package:morphie/screens/morphie_library_screen.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/library_view_toggle.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// A Library artist: their albums, or every song of theirs, whichever view
@@ -49,9 +49,9 @@ class LibraryArtistScreen extends ConsumerWidget {
       context,
       const AppMotionSpec(Duration(milliseconds: 200), Curves.easeOut),
     );
-    // Beside the Mornye desktop artist list, the albums view lists each
+    // Beside the morphie desktop artist list, the albums view lists each
     // album with its songs; the switch and the link move to its More menu.
-    final albumSections = embedded && isDesktopPlatform && context.isMornye;
+    final albumSections = embedded && isDesktopPlatform && context.ismorphie;
     final l10n = context.l10n;
     return AnimatedSwitcher(
       duration: motion.duration,
@@ -97,8 +97,8 @@ class LibraryArtistScreen extends ConsumerWidget {
             )
           : Scaffold(
               key: const ValueKey('library-artist-albums'),
-              body: MornyeLibraryScreen(
-                page: MornyeLibraryPage.albums,
+              body: morphieLibraryScreen(
+                page: morphieLibraryPage.albums,
                 artist: artist,
                 toolbar: toolbar,
                 embedded: embedded,
@@ -110,7 +110,7 @@ class LibraryArtistScreen extends ConsumerWidget {
   }
 }
 
-/// The Albums | Songs switch of a Library artist in Mornye, with the link to
+/// The Albums | Songs switch of a Library artist in morphie, with the link to
 /// the artist's page.
 class _ArtistToolbar extends ConsumerWidget {
   const _ArtistToolbar({required this.artist, required this.songs});

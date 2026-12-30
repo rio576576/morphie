@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/providers/artist_picture_provider.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/late_part.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/providers/artist_picture_provider.dart';
+import 'package:morphie/utils/artist_utils.dart';
+import 'package:morphie/widgets/app_shape.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/late_part.dart';
 
 /// The artist's portrait beside their name under a wide cover. It takes no
 /// room while no picture of them is known.

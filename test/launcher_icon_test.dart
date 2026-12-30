@@ -6,18 +6,18 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/app_icon_variant.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/app_icon_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/services/app_icon_service.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
+import 'package:morphie/models/app_icon_variant.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/app_icon_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/services/app_icon_service.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const _channel = MethodChannel('com.zarz.mornye/app_icon');
+const _channel = MethodChannel('com.zarz.morphie/app_icon');
 
 /// A fake platform side: remembers the chosen icon and every call.
 class _Platform {
@@ -107,13 +107,13 @@ void main() {
       }
     });
 
-    test('each Mornye accent has its own icon, teal the brand one', () {
+    test('each morphie accent has its own icon, teal the brand one', () {
       expect({
-        for (final accent in MornyeAccent.values) appIconForAccent(accent),
-      }, hasLength(MornyeAccent.values.length));
-      expect(appIconForAccent(MornyeAccent.teal), AppIconVariant.brand);
-      expect(appIconForAccent(MornyeAccent.pink), AppIconVariant.pink);
-      expect(appIconForAccent(MornyeAccent.red), AppIconVariant.red);
+        for (final accent in morphieAccent.values) appIconForAccent(accent),
+      }, hasLength(morphieAccent.values.length));
+      expect(appIconForAccent(morphieAccent.teal), AppIconVariant.brand);
+      expect(appIconForAccent(morphieAccent.pink), AppIconVariant.pink);
+      expect(appIconForAccent(morphieAccent.red), AppIconVariant.red);
     });
 
     test('a custom colour takes the nearest hue, a grey the Ink icon', () {
@@ -158,12 +158,12 @@ void main() {
       );
       // No wallpaper colours (Android 11 and older): the seed, as the theme.
       expect(matchingAppIcon(dynamic), AppIconVariant.blue);
-      final mornye = dynamic.copyWith(
-        style: AppThemeStyle.mornye,
-        mornyeAccent: MornyeAccent.orange,
+      final morphie = dynamic.copyWith(
+        style: AppThemeStyle.morphie,
+        morphieAccent: morphieAccent.orange,
       );
       expect(
-        matchingAppIcon(mornye, dynamicPrimary: purple),
+        matchingAppIcon(morphie, dynamicPrimary: purple),
         AppIconVariant.orange,
       );
     });
@@ -335,12 +335,12 @@ void main() {
       expect(platform.chosen, [settings.icon.id]);
     });
 
-    test('the Mornye style follows its accent', () async {
+    test('the morphie style follows its accent', () async {
       final platform = _Platform()..install();
       final container = await _container(
         prefs: {
-          kThemeStyleKey: 'mornye',
-          kMornyeAccentKey: 'pink',
+          kThemeStyleKey: 'morphie',
+          kmorphieAccentKey: 'pink',
           kAppIconMatchColorKey: true,
         },
       );
@@ -423,10 +423,10 @@ void main() {
       final platform = _Platform()..install();
       var today = season;
       final container = await _container(
-        prefs: {kThemeStyleKey: 'mornye'},
+        prefs: {kThemeStyleKey: 'morphie'},
         today: () => today,
       );
-      // It does not snow in the Mornye style, so nothing changes by itself.
+      // It does not snow in the morphie style, so nothing changes by itself.
       expect((await _settle(container)).icon, AppIconVariant.brand);
       await container.read(appIconProvider.notifier).choose(christmas);
       today = after;

@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/library_source.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/widgets/network_offline_actions.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/library_source.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/widgets/network_offline_actions.dart'
     show offlineDeviceFilterLabel;
 
 class LibrarySourceOption {

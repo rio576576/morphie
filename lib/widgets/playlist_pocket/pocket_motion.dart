@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/models/library_collections.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
 
 /// The side of a pocket's front in the units every other measure is in.
 const double pocketUnits = 120;

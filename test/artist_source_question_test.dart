@@ -7,22 +7,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/player_track_navigation.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_artist_songs_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/screens/extension_collection_screens.dart';
-import 'package:mornye/screens/library_artist_screen.dart';
-import 'package:mornye/services/artist_snapshot_store.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/controllers/player_track_navigation.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_artist_songs_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/artist_screen.dart';
+import 'package:morphie/screens/extension_collection_screens.dart';
+import 'package:morphie/screens/library_artist_screen.dart';
+import 'package:morphie/services/artist_snapshot_store.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -80,13 +80,13 @@ Future<void> _settle(WidgetTester tester) async {
 Future<List<String>> _open(
   WidgetTester tester, {
   required void Function(BuildContext, WidgetRef) onPressed,
-  bool mornye = false,
+  bool morphie = false,
 }) async {
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final asked = <String>[];
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(backend, (call) async {
@@ -120,7 +120,7 @@ Future<List<String>> _open(
         ),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+        theme: morphie ? morphieTheme.build(Brightness.dark) : null,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Consumer(
@@ -142,12 +142,12 @@ Future<List<String>> _open(
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('an artist in the Library asks before anything is looked up '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
       final asked = await _open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         onPressed: (context, _) => navigateToArtist(context, artistName: 'Ana'),
       );
       expect(find.text('Ana'), findsOneWidget);

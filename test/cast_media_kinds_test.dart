@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/services/cast_playback_deck.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/playback_deck.dart';
+import 'package:morphie/services/cast_output.dart';
+import 'package:morphie/services/cast_playback_deck.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/playback_deck.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

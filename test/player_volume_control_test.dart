@@ -8,19 +8,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3ESliderThumb, M3ESliderValueIndicator;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_output_volume.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/services/system_volume_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_output_volume.dart';
+import 'package:morphie/services/remote_playback.dart';
+import 'package:morphie/services/system_volume_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/player_volume_control.dart';
 
 /// Another device at 80% volume.
 class _Remote extends Fake implements RemotePlayback {
@@ -81,7 +81,7 @@ void main() {
     expect(calls, isEmpty);
   });
 
-  testWidgets('the compact Mornye capsule fits 35 pt and draws a knob', (
+  testWidgets('the compact morphie capsule fits 35 pt and draws a knob', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -90,7 +90,7 @@ void main() {
           systemVolumeProvider.overrideWith((ref) => Stream.value(1.0)),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(
@@ -161,8 +161,8 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          // The Mornye glass slider, which reports drag start itself.
-          theme: MornyeTheme.build(Brightness.dark),
+          // The morphie glass slider, which reports drag start itself.
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: PlayerVolumeControl()),
@@ -209,9 +209,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'Desktop wheel adjusts volume without scrolling the page ($mornye)',
+      'Desktop wheel adjusts volume without scrolling the page ($morphie)',
       (tester) async {
         PlaybackOutputVolumeStore.debugReset();
         debugDesktopPlatformOverride = true;
@@ -231,7 +231,7 @@ void main() {
               ),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
@@ -248,7 +248,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         final icon = find.byIcon(
-          mornye ? CupertinoIcons.speaker_3_fill : Icons.volume_up_rounded,
+          morphie ? CupertinoIcons.speaker_3_fill : Icons.volume_up_rounded,
         );
         final position = tester.getCenter(icon);
         void wheel(Offset delta) => tester.binding.handlePointerEvent(

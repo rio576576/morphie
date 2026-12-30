@@ -9,25 +9,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_counts_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/profile_overview_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/screens/settings/profile_edit_page.dart';
-import 'package:mornye/screens/settings/profile_share_screen.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/library_counts_provider.dart';
+import 'package:morphie/providers/library_genres_provider.dart';
+import 'package:morphie/providers/profile_overview_provider.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/screens/settings/profile_edit_page.dart';
+import 'package:morphie/screens/settings/profile_share_screen.dart'
     show profileDuration;
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/services/backup_service.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/screens/settings/settings_tab.dart';
+import 'package:morphie/services/backup_service.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/user_profile_store.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/profile_avatar.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/page_back.dart';
 import 'support/tooltip_finder.dart';
@@ -366,7 +366,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const Scaffold(body: SettingsTab()),
@@ -440,7 +440,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: SettingsTab()),
@@ -474,7 +474,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: SettingsTab()),
@@ -497,8 +497,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('leaving Edit profile with changes asks first ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('leaving Edit profile with changes asks first ($morphie)', (
       tester,
     ) async {
       final container = ProviderContainer(
@@ -509,7 +509,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Builder(

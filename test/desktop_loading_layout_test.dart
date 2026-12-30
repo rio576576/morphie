@@ -5,19 +5,19 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/extension_collection_screens.dart';
-import 'package:mornye/services/backend/native_backend_transport.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/collection_hero/album_row.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/error_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/extension_collection_screens.dart';
+import 'package:morphie/services/backend/native_backend_transport.dart';
+import 'package:morphie/services/backend/rust_ffi_backend.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/collection_hero/album_row.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/error_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _PendingMetadata implements NativeBackendTransport {
@@ -60,7 +60,7 @@ void main() {
 
   Future<void> mount(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     required double width,
     required Widget child,
     double textScale = 1,
@@ -71,7 +71,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Align(
@@ -95,19 +95,19 @@ void main() {
     await tester.pump(const Duration(milliseconds: 16));
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final width in [600.0, 1100.0, 1800.0]) {
       for (final view in ['songs', 'catalog album', 'library album']) {
         testWidgets(
-          'desktop loading matches the $view row geometry at $width, Mornye=$mornye',
+          'desktop loading matches the $view row geometry at $width, morphie=$morphie',
           (tester) async {
             final album = view != 'songs';
             final showArtistLine = view == 'library album';
-            final albumLayout = album && mornye;
+            final albumLayout = album && morphie;
             final textScale = width == 600 ? 2.0 : 1.0;
             await mount(
               tester,
-              mornye: mornye,
+              morphie: morphie,
               width: width,
               textScale: textScale,
               child: Builder(
@@ -168,7 +168,7 @@ void main() {
 
             await mount(
               tester,
-              mornye: mornye,
+              morphie: morphie,
               width: width,
               textScale: textScale,
               child: album
@@ -207,19 +207,19 @@ void main() {
         );
       }
 
-      testWidgets('artist loading fits scaled text at $width, Mornye=$mornye', (
+      testWidgets('artist loading fits scaled text at $width, morphie=$morphie', (
         tester,
       ) async {
         await mount(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           width: width,
           textScale: 2,
           child: const ArtistScreenSkeleton(showCoverHeader: false),
         );
         final context = tester.element(find.byType(ArtistScreenSkeleton));
         // Material opens with the row whose album in turn is the largest.
-        final side = mornye
+        final side = morphie
             ? artistAlbumTileSize(context)
             : AlbumRow.sideFor(width - 2 * PageColumn.marginOf(context));
         final covers = find.byWidgetPredicate(
@@ -237,7 +237,7 @@ void main() {
 
     for (final title in ['Album', '']) {
       testWidgets(
-        'collection loading keeps one desktop header, Mornye=$mornye, title="$title"',
+        'collection loading keeps one desktop header, morphie=$morphie, title="$title"',
         (tester) async {
           final pending = _PendingMetadata();
           RustFfiBackend.debugShared = RustFfiBackend(
@@ -251,11 +251,11 @@ void main() {
           await PlatformBridge.clearTrackCache();
           await mount(
             tester,
-            mornye: mornye,
+            morphie: morphie,
             width: 900,
             child: ExtensionAlbumScreen(
               extensionId: 'example-metadata',
-              albumId: 'loading-$mornye-$title',
+              albumId: 'loading-$morphie-$title',
               albumName: title,
             ),
           );
@@ -281,7 +281,7 @@ void main() {
       );
     }
 
-    testWidgets('a collection that fails says so, Mornye=$mornye', (
+    testWidgets('a collection that fails says so, morphie=$morphie', (
       tester,
     ) async {
       final pending = _PendingMetadata();
@@ -296,11 +296,11 @@ void main() {
       await PlatformBridge.clearTrackCache();
       await mount(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         width: 900,
         child: ExtensionAlbumScreen(
           extensionId: 'example-metadata',
-          albumId: 'failed-$mornye',
+          albumId: 'failed-$morphie',
           albumName: 'Album',
         ),
       );
@@ -310,8 +310,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.text('No songs found'), findsOneWidget);
       expect(find.text('Retry'), findsOneWidget);
-      // A Mornye computer says it in a gray line, not a red card.
-      expect(find.byType(ErrorCard), mornye ? findsNothing : findsOneWidget);
+      // A morphie computer says it in a gray line, not a red card.
+      expect(find.byType(ErrorCard), morphie ? findsNothing : findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 1));

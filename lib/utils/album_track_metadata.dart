@@ -1,5 +1,5 @@
-import 'package:mornye/models/track.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/utils/string_utils.dart';
 
 /// Go to Album can start with only an ID. A song can also belong to a
 /// different edition, so only borrow its album name when the IDs match.

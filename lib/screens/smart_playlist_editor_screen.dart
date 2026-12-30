@@ -2,25 +2,25 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart' show pushPage;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/smart_playlist.dart';
-import 'package:mornye/providers/smart_playlist_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/smart_playlist_labels.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/discard_changes_dialog.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/smart_rule_sheet.dart';
+import 'package:morphie/controllers/clickable_metadata.dart' show pushPage;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/smart_playlist.dart';
+import 'package:morphie/providers/smart_playlist_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/utils/smart_playlist_labels.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/discard_changes_dialog.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/smart_rule_sheet.dart';
 
 final _log = AppLogger('SmartPlaylistEditor');
 
@@ -185,7 +185,7 @@ class _SmartPlaylistEditorScreenState
         _rules.isNotEmpty &&
         issues.isEmpty;
 
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: PopScope(
         canPop: !_busy && !_hasChanges,
         onPopInvokedWithResult: (didPop, _) {
@@ -300,7 +300,7 @@ class _SmartPlaylistEditorScreenState
                             child: SettingsItem(
                               key: const ValueKey('smart-rule-add'),
                               icon: Icons.add,
-                              showIconInMornye: true,
+                              showIconInmorphie: true,
                               title: l10n.smartPlaylistAddRule,
                               trailing: const SizedBox.shrink(),
                               onTap: canEdit ? () => _editRule(fields) : null,

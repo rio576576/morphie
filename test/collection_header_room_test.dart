@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/collection_header_actions.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/collection_header_actions.dart';
 
 const _cover = ValueKey('cover');
 const _actions = ValueKey('actions');
@@ -61,7 +61,7 @@ Future<void> _pump(
   Size size, {
   bool computer = false,
   bool coverless = false,
-  bool mornye = false,
+  bool morphie = false,
 }) {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -73,7 +73,7 @@ Future<void> _pump(
     ProviderScope(
       overrides: [libraryCollectionsProvider.overrideWith(_Collections.new)],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -239,12 +239,12 @@ void main() {
   // The pane of the smallest window at the default size, then at the
   // largest interface size.
   for (final (width, below) in [(592.0, false), (519.0, true)]) {
-    testWidgets('a Mornye computer header ${below ? 'sets its actions under '
+    testWidgets('a morphie computer header ${below ? 'sets its actions under '
                   'the cover' : 'keeps its actions beside the cover'} '
         '($width dp pane)', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
-      await _pump(tester, Size(width, 461), computer: true, mornye: true);
+      await _pump(tester, Size(width, 461), computer: true, morphie: true);
       await tester.pump();
       expect(tester.takeException(), isNull);
       final cover = tester.getRect(find.byKey(_cover));

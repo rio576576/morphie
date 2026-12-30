@@ -1,22 +1,22 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/library_artist_grouping.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart'
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/library_artist_grouping.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/download_queue_provider.dart'
     show downloadQueueProvider;
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/media_library_browser.dart';
-import 'package:mornye/services/system_search_index.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/cached_cover_image.dart'
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/services/media_library_browser.dart';
+import 'package:morphie/services/system_search_index.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/cached_cover_image.dart'
     show coverFilePath, isHttpCoverUrl;
 import 'package:path_provider/path_provider.dart';
 

@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
-import 'package:mornye/services/audiobooks/audiobook_probe.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/spoken_transcript.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/services/audiobooks/audiobook_probe.dart';
+import 'package:morphie/services/ffmpeg_support.dart';
+import 'package:morphie/services/spoken_transcript.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:whisper_ggml_plus/whisper_ggml_plus.dart';
 
@@ -200,7 +200,7 @@ class LocalTranscription {
       throw const FormatException('Missing audio duration');
     }
     final seconds = (total.inMilliseconds / 1000).ceil();
-    final temp = await (await _temp()).createTemp('mornye-speech-');
+    final temp = await (await _temp()).createTemp('morphie-speech-');
     final audio = File('${temp.path}/speech.wav');
     final lines = <LyricLine>[];
     final checkpoints = <String>[];

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/link/features/link_downloads.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/link/features/link_downloads.dart';
+import 'package:morphie/services/link/link_protocol.dart';
 
 import 'support/link_fakes.dart';
 
@@ -31,7 +31,7 @@ void main() {
   });
 
   test('a track leaves out the fields it does not know', () {
-    // Mornye-Python refuses a null `isrc`, `genre`, `composer`, `copyright`
+    // morphie-Python refuses a null `isrc`, `genre`, `composer`, `copyright`
     // or `upc` as "Malformed track".
     const bare = Track(
       id: 'provider:2',

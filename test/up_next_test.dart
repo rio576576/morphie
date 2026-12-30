@@ -11,21 +11,21 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/expressive_seek_track.dart';
-import 'package:mornye/widgets/player_gesture_regions.dart';
-import 'package:mornye/widgets/player_playback_controls.dart'
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/expressive_seek_track.dart';
+import 'package:morphie/widgets/player_gesture_regions.dart';
+import 'package:morphie/widgets/player_playback_controls.dart'
     show PlayerPlaybackModeToolbar;
-import 'package:mornye/widgets/player_queue_sheet.dart';
-import 'package:mornye/widgets/up_next/up_next_covers.dart';
-import 'package:mornye/widgets/up_next/up_next_look.dart' show inkOn;
-import 'package:mornye/widgets/up_next/up_next_page.dart';
-import 'package:mornye/widgets/up_next/up_next_scene.dart';
-import 'package:mornye/widgets/up_next/up_next_stage.dart';
+import 'package:morphie/widgets/player_queue_sheet.dart';
+import 'package:morphie/widgets/up_next/up_next_covers.dart';
+import 'package:morphie/widgets/up_next/up_next_look.dart' show inkOn;
+import 'package:morphie/widgets/up_next/up_next_page.dart';
+import 'package:morphie/widgets/up_next/up_next_scene.dart';
+import 'package:morphie/widgets/up_next/up_next_stage.dart';
 
 import 'support/animated_cover.dart';
 import 'support/queue_player.dart';

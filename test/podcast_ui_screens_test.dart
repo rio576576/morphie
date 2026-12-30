@@ -4,33 +4,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_list_screens.dart';
-import 'package:mornye/screens/podcasts/podcast_show_screen.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart' show ExplicitCutMark;
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/desktop/desktop_row_grid.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/podcasts/podcast_episode_row.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/podcasts/podcast_list_screens.dart';
+import 'package:morphie/screens/podcasts/podcast_show_screen.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart' show ExplicitCutMark;
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/desktop/desktop_row_grid.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/podcasts/podcast_common.dart';
+import 'package:morphie/widgets/podcasts/podcast_episode_row.dart'
     show PodcastEpisodeGridCell, PodcastEpisodeRow;
-import 'package:mornye/widgets/podcasts/podcast_shelves.dart';
-import 'package:mornye/widgets/podcasts/podcasts_view.dart';
-import 'package:mornye/widgets/podcasts/show_placeholder.dart';
-import 'package:mornye/widgets/radio/media_wall.dart';
-import 'package:mornye/widgets/spoken/spoken_parts.dart';
+import 'package:morphie/widgets/podcasts/podcast_shelves.dart';
+import 'package:morphie/widgets/podcasts/podcasts_view.dart';
+import 'package:morphie/widgets/podcasts/show_placeholder.dart';
+import 'package:morphie/widgets/radio/media_wall.dart';
+import 'package:morphie/widgets/spoken/spoken_parts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -240,7 +240,7 @@ const _showPhone = Size(480, 844);
 Future<void> _pump(
   WidgetTester tester,
   _World world, {
-  required bool mornye,
+  required bool morphie,
   required Widget home,
   Size size = const Size(390, 844),
   bool settle = true,
@@ -253,7 +253,7 @@ Future<void> _pump(
     ProviderScope(
       overrides: world.overrides,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -279,7 +279,7 @@ double _top(WidgetTester tester, String text) =>
 
 /// The show page's Play: a button with [label], which Material sets on the
 /// corner of the cover as a glyph.
-Finder _play(String label, {required bool mornye}) => mornye
+Finder _play(String label, {required bool morphie}) => morphie
     ? find.text(label)
     : find.byWidgetPredicate(
         (widget) => widget is HeroMainButton && widget.label == label,
@@ -298,20 +298,20 @@ void main() {
     expect(looksLikeFeedLink('spotify:track:$id'), isFalse);
   });
 
-  for (final mornye in [false, true]) {
-    group(mornye ? 'Mornye' : 'Material', () {
+  for (final morphie in [false, true]) {
+    group(morphie ? 'morphie' : 'Material', () {
       testWidgets('an empty main view starts with the popular shows', (
         tester,
       ) async {
-        await _pump(tester, _World(), mornye: mornye, home: _mainView());
+        await _pump(tester, _World(), morphie: morphie, home: _mainView());
 
         expect(find.text('Podcasts'), findsWidgets);
         // A Material phone's search waits behind its button.
         expect(
           find.text('Search shows or paste a feed link'),
-          mornye ? findsOneWidget : findsNothing,
+          morphie ? findsOneWidget : findsNothing,
         );
-        if (!mornye) {
+        if (!morphie) {
           expect(
             findByTooltip('Search shows or paste a feed link'),
             findsOneWidget,
@@ -345,7 +345,7 @@ void main() {
             '1487': [history],
           },
         );
-        await _pump(tester, world, mornye: mornye, home: _mainView());
+        await _pump(tester, world, morphie: morphie, home: _mainView());
 
         // A category with a chart is a shelf, one without takes no room.
         expect(find.text('Funny show'), findsOneWidget);
@@ -379,7 +379,7 @@ void main() {
             ],
           ),
         );
-        await _pump(tester, world, mornye: mornye, home: _mainView());
+        await _pump(tester, world, morphie: morphie, home: _mainView());
         expect(find.text('Show 1'), findsOneWidget);
         // The shelf scrolls sideways, so the last show is not built yet.
         expect(find.text('Show 6'), findsNothing);
@@ -414,7 +414,7 @@ void main() {
             ),
           ],
         );
-        await _pump(tester, world, mornye: mornye, home: _mainView());
+        await _pump(tester, world, morphie: morphie, home: _mainView());
 
         expect(find.text('Show 1'), findsOneWidget);
         expect(find.text('2 new'), findsOneWidget);
@@ -428,7 +428,7 @@ void main() {
         expect(find.text('Episode 2'), findsOneWidget);
         // Opening the show clears its new marks, which the page keeps.
         expect(world.podcasts.seen, [show.id]);
-        expect(find.textContaining(mornye ? 'New ·' : 'New  '), findsOneWidget);
+        expect(find.textContaining(morphie ? 'New ·' : 'New  '), findsOneWidget);
       });
 
       testWidgets('the shelves wait for the episodes to go on with', (
@@ -446,7 +446,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: _mainView(),
           settle: false,
         );
@@ -473,7 +473,7 @@ void main() {
             show.id: [_view(show, 1)],
           },
         );
-        await _pump(tester, world, mornye: mornye, home: _mainView());
+        await _pump(tester, world, morphie: morphie, home: _mainView());
         expect(world.episodeReads, 0);
         final finger = await tester.startGesture(
           tester.getCenter(find.text('Show 1')),
@@ -505,7 +505,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: _showPage(1),
           size: _showPhone,
         );
@@ -538,7 +538,7 @@ void main() {
           preview: PodcastFeed(show: show, episodes: [_episode(show, 1)]),
           wait: const Duration(seconds: 2),
         );
-        await _pump(tester, world, mornye: mornye, home: _mainView());
+        await _pump(tester, world, morphie: morphie, home: _mainView());
         await tester.tap(find.text('Show 5').first);
         await _arrive(tester);
         final page = find.byType(PodcastShowScreen);
@@ -572,7 +572,7 @@ void main() {
             _view(second, 7, position: const Duration(minutes: 25)),
           ],
         );
-        await _pump(tester, world, mornye: mornye, home: _mainView());
+        await _pump(tester, world, morphie: morphie, home: _mainView());
 
         expect(find.text('Continue listening'), findsOneWidget);
         expect(find.textContaining('20 min left'), findsOneWidget);
@@ -605,14 +605,14 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: _showPage(1),
           size: _showPhone,
         );
 
         expect(find.text('Show 1'), findsWidgets);
         expect(find.text('Host 1'), findsOneWidget);
-        if (mornye) {
+        if (morphie) {
           expect(find.text('3 episodes'), findsOneWidget);
         } else {
           expect(find.text('3'), findsOneWidget);
@@ -621,7 +621,7 @@ void main() {
         expect(find.text('Following'), findsOneWidget);
         expect(find.textContaining('Played'), findsOneWidget);
 
-        await tester.tap(_play('Play', mornye: mornye));
+        await tester.tap(_play('Play', morphie: morphie));
         await tester.pump();
         expect(world.player!.plays.single.$2, 1);
         expect(world.player!.plays.single.$1[1], _episode(show, 2).id);
@@ -641,9 +641,9 @@ void main() {
             ],
           },
         );
-        await _pump(tester, world, mornye: mornye, home: _showPage(1));
+        await _pump(tester, world, morphie: morphie, home: _showPage(1));
 
-        await tester.tap(_play('Resume', mornye: mornye));
+        await tester.tap(_play('Resume', morphie: morphie));
         await tester.pump();
         expect(world.player!.plays.single.$2, 1);
       });
@@ -661,7 +661,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: _showPage(5),
           size: _showPhone,
         );
@@ -693,7 +693,7 @@ void main() {
             ],
           },
         );
-        await _pump(tester, world, mornye: mornye, home: _showPage(1));
+        await _pump(tester, world, morphie: morphie, home: _showPage(1));
         expect(_top(tester, 'Episode 3'), lessThan(_top(tester, 'Episode 1')));
 
         await _openMenu(tester);
@@ -718,7 +718,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(
           find.text(
-            mornye
+            morphie
                 ? 'No downloaded episodes'
                 : 'Episodes you download show up here.',
           ),
@@ -742,7 +742,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: _showPage(1),
           size: _showPhone,
         );
@@ -773,7 +773,7 @@ void main() {
           ),
           episodes: episodes,
         );
-        await _pump(tester, world, mornye: mornye, home: _showPage(1));
+        await _pump(tester, world, morphie: morphie, home: _showPage(1));
         expect(world.podcasts.seen, [show.id]);
 
         episodes[show.id] = [_view(show, 2, isNew: true), _view(show, 1)];
@@ -781,7 +781,7 @@ void main() {
           tester.element(find.byType(PodcastShowScreen)),
         ).invalidate(podcastEpisodesProvider);
         await tester.pumpAndSettle();
-        expect(find.textContaining(mornye ? 'New' : 'New  '), findsNWidgets(2));
+        expect(find.textContaining(morphie ? 'New' : 'New  '), findsNWidgets(2));
         expect(world.podcasts.seen, [show.id, show.id]);
       });
 
@@ -795,7 +795,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: const PodcastLatestScreen(),
         );
         await tester
@@ -811,13 +811,13 @@ void main() {
         final world = _World(
           preview: PodcastFeed(show: show, episodes: [_episode(show, 1)]),
         );
-        await _pump(tester, world, mornye: mornye, home: _mainView());
+        await _pump(tester, world, morphie: morphie, home: _mainView());
 
         await _openMenu(tester);
         await tester.tap(find.text('Add by link'));
         await tester.pumpAndSettle();
         expect(openSurfaces(), 1);
-        if (!mornye) {
+        if (!morphie) {
           await tester.tap(backButton());
           await tester.pumpAndSettle();
           await tester.tap(find.text('Add by link'));
@@ -850,7 +850,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: _showPage(1),
           size: _showPhone,
         );
@@ -873,7 +873,7 @@ void main() {
             Uri.parse('https://example.org/show'),
           ),
         );
-        await _pump(tester, world, mornye: mornye, home: _showPage(9));
+        await _pump(tester, world, morphie: morphie, home: _showPage(9));
         expect(find.text('Example show'), findsOneWidget);
         expect(find.text('Open website'), findsOneWidget);
         expect(find.text('Follow'), findsNothing);
@@ -897,7 +897,7 @@ void main() {
           await _pump(
             tester,
             world,
-            mornye: mornye,
+            morphie: morphie,
             home: const PodcastShowScreen(
               feedUrl: 'https://example.org/episode/1',
             ),
@@ -917,7 +917,7 @@ void main() {
               tester.getTopLeft(find.text('Episode 1')).dy,
               lessThan(tester.getTopLeft(find.text('Episode 2')).dy),
             );
-            await tester.tap(_play('Play', mornye: mornye));
+            await tester.tap(_play('Play', morphie: morphie));
             await tester.pump();
             final (queue, index) = world.player!.plays.last;
             expect(queue, [linked.id, _episode(show, 2).id]);
@@ -943,7 +943,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: const PodcastShowScreen(feedUrl: 'https://example.org/show'),
           size: _showPhone,
         );
@@ -957,7 +957,7 @@ void main() {
         final world = _World(
           previewError: const PodcastFeedException(PodcastFeedError.notAFeed),
         );
-        await _pump(tester, world, mornye: mornye, home: _showPage(9));
+        await _pump(tester, world, morphie: morphie, home: _showPage(9));
 
         expect(find.text("Couldn't open this show"), findsOneWidget);
         expect(
@@ -974,7 +974,7 @@ void main() {
   }
 
   testWidgets('a link in the search field offers to open it', (tester) async {
-    await _pump(tester, _World(), mornye: false, home: _mainView());
+    await _pump(tester, _World(), morphie: false, home: _mainView());
 
     await tester.tap(findByTooltip('Search shows or paste a feed link'));
     await tester.pumpAndSettle();
@@ -992,7 +992,7 @@ void main() {
     expect(find.text('Open this feed'), findsNothing);
   });
 
-  group('Mornye computer', () {
+  group('morphie computer', () {
     setUp(() => debugDesktopPlatformOverride = true);
     tearDown(() => debugDesktopPlatformOverride = null);
 
@@ -1011,7 +1011,7 @@ void main() {
       await _pump(
         tester,
         world,
-        mornye: true,
+        morphie: true,
         home: _mainView(),
         size: const Size(1000, 1400),
       );
@@ -1093,7 +1093,7 @@ void main() {
       await _pump(
         tester,
         world(),
-        mornye: false,
+        morphie: false,
         home: _mainView(),
         size: const Size(1000, 1400),
       );
@@ -1128,7 +1128,7 @@ void main() {
     });
 
     testWidgets('a phone keeps one column and its counts', (tester) async {
-      await _pump(tester, world(), mornye: false, home: _mainView());
+      await _pump(tester, world(), morphie: false, home: _mainView());
       expect(find.text('Episode 13'), findsOneWidget);
       expect(find.text('Episode 14'), findsNothing);
       await tester.scrollUntilVisible(
@@ -1151,7 +1151,7 @@ void main() {
       await _pump(
         tester,
         podcasts,
-        mornye: false,
+        morphie: false,
         home: _mainView(),
         size: const Size(1200, 1400),
       );
@@ -1177,8 +1177,8 @@ void main() {
     });
   });
 
-  for (final mornye in [false, true]) {
-    group('${mornye ? 'Mornye' : 'Material'} computer wall', () {
+  for (final morphie in [false, true]) {
+    group('${morphie ? 'morphie' : 'Material'} computer wall', () {
       setUp(() => debugDesktopPlatformOverride = true);
       tearDown(() => debugDesktopPlatformOverride = null);
 
@@ -1206,7 +1206,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: _mainView(),
           size: const Size(1200, 900),
         );
@@ -1240,7 +1240,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: _mainView(),
           size: const Size(1200, 900),
         );
@@ -1287,7 +1287,7 @@ void main() {
       await _pump(
         tester,
         world,
-        mornye: false,
+        morphie: false,
         home: _showPage(5),
         size: const Size(300, 844),
       );
@@ -1309,7 +1309,7 @@ void main() {
       await _pump(
         tester,
         world(),
-        mornye: false,
+        morphie: false,
         home: _showPage(1),
         size: _showPhone,
       );
@@ -1332,7 +1332,7 @@ void main() {
       await _pump(
         tester,
         world(episodes: [_view(show, 1, finished: true)]),
-        mornye: false,
+        morphie: false,
         home: _showPage(1),
         size: _showPhone,
       );
@@ -1348,7 +1348,7 @@ void main() {
       await _pump(
         tester,
         played,
-        mornye: false,
+        morphie: false,
         home: _showPage(1),
         size: _showPhone,
       );
@@ -1400,7 +1400,7 @@ void main() {
       await _pump(
         tester,
         world(),
-        mornye: false,
+        morphie: false,
         home: _showPage(1),
         size: _showPhone,
       );
@@ -1412,7 +1412,7 @@ void main() {
       await _pump(
         tester,
         played,
-        mornye: false,
+        morphie: false,
         home: _showPage(1),
         size: _showPhone,
       );

@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/media_chapters.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/media_chapters.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
 
 /// The speed a show or book keeps for itself, or null for the app's.
 final _keptSpeedProvider = FutureProvider.autoDispose.family<double?, String>((

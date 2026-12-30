@@ -5,11 +5,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/lyric_supplement_transition.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/lyric_supplement_transition.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
 
 LyricLine _line(int second, String text, {required bool translated}) =>
     LyricLine(
@@ -35,10 +35,10 @@ void main() {
     expect(curve.transform(0.5), greaterThan(0.5));
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final translated in [false, true]) {
       testWidgets('a word-timed line changes without a flash '
-          '(Mornye: $mornye, translated: $translated)', (tester) async {
+          '(morphie: $morphie, translated: $translated)', (tester) async {
         tester.view.physicalSize = const Size(400, 900);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
@@ -46,8 +46,8 @@ void main() {
           const Duration(milliseconds: 5990),
         );
         addTearDown(preview.dispose);
-        final theme = mornye
-            ? MornyeTheme.build(Brightness.dark)
+        final theme = morphie
+            ? morphieTheme.build(Brightness.dark)
             : ThemeData.dark();
         final page = GlobalKey();
         await tester.pumpWidget(

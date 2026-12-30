@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.media.AudioAttributes
@@ -40,12 +40,12 @@ class UsbBitPerfectPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Even
     private val main = Handler(Looper.getMainLooper())
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
-        methods = MethodChannel(binding.binaryMessenger, "com.zarz.mornye/usb_pcm")
-        events = EventChannel(binding.binaryMessenger, "com.zarz.mornye/usb_pcm/events")
+        methods = MethodChannel(binding.binaryMessenger, "com.zarz.morphie/usb_pcm")
+        events = EventChannel(binding.binaryMessenger, "com.zarz.morphie/usb_pcm/events")
         methods.setMethodCallHandler(this)
         events.setStreamHandler(this)
         appContext = binding.applicationContext
-        route = MethodChannel(binding.binaryMessenger, "com.zarz.mornye/audio_route")
+        route = MethodChannel(binding.binaryMessenger, "com.zarz.morphie/audio_route")
         route.setMethodCallHandler { call, result ->
             if (call.method != "read") return@setMethodCallHandler result.notImplemented()
             val path = call.argument<String>("path")
@@ -58,9 +58,9 @@ class UsbBitPerfectPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Even
                 }
             }.start()
         }
-        spatialAudio = EventChannel(binding.binaryMessenger, "com.zarz.mornye/spatial_audio")
+        spatialAudio = EventChannel(binding.binaryMessenger, "com.zarz.morphie/spatial_audio")
         spatialAudio.setStreamHandler(SpatialAudioEvents(appContext).also { spatialAudioEvents = it })
-        usbOutput = EventChannel(binding.binaryMessenger, "com.zarz.mornye/usb_output")
+        usbOutput = EventChannel(binding.binaryMessenger, "com.zarz.morphie/usb_output")
         usbOutput.setStreamHandler(UsbOutputEvents(appContext).also { usbOutputEvents = it })
     }
 
@@ -162,10 +162,10 @@ class UsbBitPerfectPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Even
 @RequiresApi(34)
 private class UsbPcmPlayback(context: Context, private val emit: (Map<String, Any>) -> Unit) {
     private val manager = context.getSystemService(AudioManager::class.java)
-    private val thread = HandlerThread("Mornye-USB-PCM").apply { start() }
+    private val thread = HandlerThread("morphie-USB-PCM").apply { start() }
     private val worker = Handler(thread.looper)
     private val wakeLock = context.getSystemService(PowerManager::class.java)
-        .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Mornye:UsbPcm")
+        .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "morphie:UsbPcm")
     private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
     private var source: UsbPcmSource? = null

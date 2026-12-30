@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
 
 /// Only a local AVPlayer can be routed. The exclusive output uses libmpv,
 /// and controlling a paired phone must not change this Mac's output.
@@ -37,7 +37,7 @@ class DesktopAirPlayMenu {
   void open() => _anchor?._call('open');
 }
 
-/// The Mornye capsule's button, which is the system's own.
+/// The morphie capsule's button, which is the system's own.
 class DesktopAirPlayButton extends StatelessWidget {
   const DesktopAirPlayButton({super.key, required this.playerId});
 
@@ -163,7 +163,7 @@ class DesktopAirPlayAnchor extends StatefulWidget {
 }
 
 class _DesktopAirPlayAnchorState extends State<DesktopAirPlayAnchor> {
-  static const _viewType = 'com.zarz.mornye/airplay';
+  static const _viewType = 'com.zarz.morphie/airplay';
   MethodChannel? _channel;
   bool _presenting = false;
 

@@ -52,7 +52,7 @@ The player bar passes the active music player's ID. The picker binds to
 that player's `AVPlayer` and hides if the player is unavailable. This leaves
 the system output and other players alone. The registration is per engine.
 
-Each view has a channel, `com.zarz.mornye/airplay/<id>`. The view sends
+Each view has a channel, `com.zarz.morphie/airplay/<id>`. The view sends
 `presenting` as its list opens and closes. The app sends `update` with the
 creation arguments (`playerId`, `dark` and the optional ARGB `color` and
 `active`) and `open` to show the list. With a `color` the app draws the
@@ -69,8 +69,8 @@ from tens of seconds earlier or later. This affects both macOS and iOS,
 including lyric taps and timeline scrubbing. Preparing a variable-bitrate
 network asset can take longer because its timing must be indexed.
 
-A URL with the fragment `#mornye-arriving` is the exception: the app marks
-a song a paired phone is still sending (Mornye Link), served over loopback
+A URL with the fragment `#morphie-arriving` is the exception: the app marks
+a song a paired phone is still sending (morphie Link), served over loopback
 HTTP while it is written. Indexing reads to the end of the file, which
 stalls until the upload ends, and AVPlayer fails with a request timeout
 when the upload is slower than about 2 MB/s. Such an asset is created
@@ -132,7 +132,7 @@ per player. A missing value returns a `DarwinAudioError`. A player starts at
 Upstream sets `player.rate`. On macOS that holds the item's clock while
 the audio restarts at the new rate: every change, with every time pitch
 algorithm and also between two rates other than 1, left the song 21 to 26 ms
-further behind its clock, so small repeated changes (Mornye Link Play
+further behind its clock, so small repeated changes (morphie Link Play
 together nudges 1.02 and back) never closed a gap. `setPlaybackRate` on a
 playing item now pins the item time at the current host instant with
 `setRate(_:time:atHostTime:)`, read from the item's own timebase, turning
@@ -257,7 +257,7 @@ swiftc darwin/audioplayers_darwin/Sources/audioplayers_darwin/{WrappedMediaPlaye
 ```
 
 Optional URL arguments also exercise real AVPlayer HTTP preparation. From the
-application root, set `MORNYE_DARWIN_SOURCE_TEST` to that compiled binary and run
+application root, set `morphie_DARWIN_SOURCE_TEST` to that compiled binary and run
 `flutter test test/network_storage_darwin_test.dart` to check the complete NAS
 proxy route. The fixture serves generated WAV audio as generic bytes and checks
 that the native player can prepare it through the proxy with byte-range reads.

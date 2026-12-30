@@ -5,29 +5,29 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/home_stage/home_stage.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mini_player_handoff.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/home_stage/home_stage.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/mini_player_handoff.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -82,7 +82,7 @@ Widget _shell(
     playbackLoadingProvider.overrideWithValue(false),
     playbackPositionProvider.overrideWithValue(Duration.zero),
     activeRemotePlaybackProvider.overrideWithValue(null),
-    mornyeLiquidGlassProvider.overrideWithValue(false),
+    morphieLiquidGlassProvider.overrideWithValue(false),
     backdropBlurEnabledProvider.overrideWithValue(false),
     homeNewReleasesProvider.overrideWith(
       (ref) => Stream.value(const <WeeklyRelease>[]),
@@ -382,7 +382,7 @@ void main() {
     expect(_miniCoverOpacity(tester), 1);
   });
 
-  testWidgets('nothing is carried on Mornye or a tablet', (tester) async {
+  testWidgets('nothing is carried on morphie or a tablet', (tester) async {
     final source = GlobalKey();
     // A new tree each time: a theme change would animate.
     Widget page(ThemeData theme) => ProviderScope(
@@ -391,7 +391,7 @@ void main() {
         currentMediaItemProvider.overrideWithBuild(
           (ref, notifier) => const Stream.empty(),
         ),
-        mornyeLiquidGlassProvider.overrideWithValue(false),
+        morphieLiquidGlassProvider.overrideWithValue(false),
         backdropBlurEnabledProvider.overrideWithValue(false),
         playerUiEnabledProvider.overrideWithValue(true),
       ],
@@ -417,7 +417,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     tester.view.physicalSize = const Size(412, 892);
-    await tester.pumpWidget(page(MornyeTheme.build(Brightness.dark)));
+    await tester.pumpWidget(page(morphieTheme.build(Brightness.dark)));
     expect(begin(), isNull);
 
     tester.view.physicalSize = const Size(1024, 1366);

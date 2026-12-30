@@ -3,11 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart' show debugAndroidTvOverride;
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_search_field.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart' show debugAndroidTvOverride;
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_search_field.dart';
 
 const _scale = 3.0;
 const _app = Key('app');
@@ -60,7 +60,7 @@ Future<_Frame> _frame(WidgetTester tester) async {
 
 Future<TextEditingController> _host(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   bool reducedMotion = false,
   String text = '',
   FocusNode? focus,
@@ -76,8 +76,8 @@ Future<TextEditingController> _host(
       child: RepaintBoundary(
         key: _app,
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(
@@ -131,11 +131,11 @@ Future<(List<int>, int)> _typeAndWatch(
 void main() {
   tearDown(() => debugAndroidTvOverride = null);
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      '${mornye ? 'Mornye' : 'Material'} keeps Clear while typing and selecting',
+      '${morphie ? 'morphie' : 'Material'} keeps Clear while typing and selecting',
       (tester) async {
-        final controller = await _host(tester, mornye: mornye, text: 'a');
+        final controller = await _host(tester, morphie: morphie, text: 'a');
         await tester.showKeyboard(find.byType(EditableText));
         await tester.pumpAndSettle();
         final field = tester.widget<TextField>(find.byType(TextField));
@@ -226,8 +226,8 @@ void main() {
     expect((await _frame(tester)).ink(box), first);
   });
 
-  for (final (name, mornye, tv, still) in [
-    ('Mornye', true, false, false),
+  for (final (name, morphie, tv, still) in [
+    ('morphie', true, false, false),
     ('TV', false, true, false),
     ('reduced motion', false, false, true),
   ]) {
@@ -235,7 +235,7 @@ void main() {
       debugAndroidTvOverride = tv;
       final controller = await _host(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         reducedMotion: still,
       );
       final (frames, settled) = await _typeAndWatch(tester, controller);

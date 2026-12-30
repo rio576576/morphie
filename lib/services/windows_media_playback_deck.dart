@@ -3,14 +3,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/services/channel_playback_deck.dart';
-import 'package:mornye/services/dolby_audio_file.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/services/switching_playback_deck.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/channel_playback_deck.dart';
+import 'package:morphie/services/dolby_audio_file.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/services/switching_playback_deck.dart';
+import 'package:morphie/utils/logger.dart';
 
-export 'package:mornye/services/dolby_audio_file.dart'
+export 'package:morphie/services/dolby_audio_file.dart'
     show DolbyCodec, dolbyCodecOf, isDolbyAudioFile, mayHoldDolbyAudio;
 
 final _log = AppLogger('WindowsMediaDeck');
@@ -59,17 +59,17 @@ class WindowsDolbySupport {
   /// rendered rather than only the channel mix.
   final bool spatialSound;
 
-  /// Mornye sets how loud the E-AC-3 decoder plays (Dolby loudness).
+  /// morphie sets how loud the E-AC-3 decoder plays (Dolby loudness).
   final bool dolbyDigitalPlusLoudness;
 
-  /// Mornye sets how loud the AC-4 decoder plays (Dolby loudness).
+  /// morphie sets how loud the AC-4 decoder plays (Dolby loudness).
   final bool ac4Loudness;
 
   /// Dolby loudness applies to at least one format.
   bool get loudness => dolbyDigitalPlusLoudness || ac4Loudness;
 
   /// Whether songs in [codec] play at the Dolby loudness level: this PC has
-  /// the decoder and Mornye sets its level. Otherwise the decoder plays at
+  /// the decoder and morphie sets its level. Otherwise the decoder plays at
   /// its own level.
   bool levelled(DolbyCodec codec) => switch (codec) {
     DolbyCodec.eac3 => dolbyDigitalPlus && dolbyDigitalPlusLoudness,
@@ -265,7 +265,7 @@ PlaybackDeckState? _eventState(Object? state) => switch (state) {
 
 /// Windows: one Media Foundation media engine in the runner
 /// (`windows/runner/dolby_media_player.cpp`, channel
-/// `com.zarz.mornye/windows_media_player`). Windows decodes the song with
+/// `com.zarz.morphie/windows_media_player`). Windows decodes the song with
 /// its own Dolby decoders and renders Dolby Atmos through the spatial sound
 /// format chosen in the sound settings (Dolby Atmos for headphones, for
 /// speakers, or for home theater).
@@ -281,7 +281,7 @@ class WindowsMediaPlaybackDeck extends ChannelPlaybackDeck {
     _equalizerChanged();
   }
 
-  static const _channel = MethodChannel('com.zarz.mornye/windows_media_player');
+  static const _channel = MethodChannel('com.zarz.morphie/windows_media_player');
 
   /// False once the native player turned out to be missing or unusable.
   static bool _missing = false;

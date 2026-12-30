@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/listening_rewind/rewind_page.dart';
-import 'package:mornye/services/listening_rewind.dart';
+import 'package:morphie/screens/listening_rewind/rewind_page.dart';
+import 'package:morphie/services/listening_rewind.dart';
 
 /// Where the digits of the card that opened the story stood, in stage units.
 typedef DigitPlace = ({Offset at, double size});
@@ -259,7 +259,7 @@ class MinutesPage extends RewindPage with RewindHeading {
   static const _water = Color(0xFF0B6FD0);
 
   /// What becomes the next page.
-  Color get water => stage.mornye ? const Color(0xFF0A5CAD) : _water;
+  Color get water => stage.morphie ? const Color(0xFF0A5CAD) : _water;
   static const _onWater = Color(0xFFEAF4FF);
 
   late final int _minutes = rewind.minutes;

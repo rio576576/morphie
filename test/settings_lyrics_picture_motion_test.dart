@@ -2,9 +2,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/settings/places/pictures/lyrics_pictures.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_canvas.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_facts.dart';
+import 'package:morphie/screens/settings/places/pictures/lyrics_pictures.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_canvas.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_facts.dart';
 
 typedef _Mark = ({String word, Offset at, double size, double ink});
 

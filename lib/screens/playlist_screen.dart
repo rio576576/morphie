@@ -1,48 +1,48 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/catalog_track_selection.dart';
-import 'package:mornye/controllers/track_history_snapshot.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/device_transfer_sheet.dart';
-import 'package:mornye/widgets/song_share_sheet.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/collection_find.dart';
-import 'package:mornye/widgets/collection_header_actions.dart';
-import 'package:mornye/widgets/collection_hero/collection_hero.dart';
-import 'package:mornye/controllers/selection_mode_mixin.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
+import 'package:morphie/controllers/catalog_track_selection.dart';
+import 'package:morphie/controllers/track_history_snapshot.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/device_transfer_sheet.dart';
+import 'package:morphie/widgets/song_share_sheet.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/collection_find.dart';
+import 'package:morphie/widgets/collection_header_actions.dart';
+import 'package:morphie/widgets/collection_hero/collection_hero.dart';
+import 'package:morphie/controllers/selection_mode_mixin.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/provider_resource_ids.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/cover_stand_in.dart';
-import 'package:mornye/widgets/cover_viewer.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/motion_header_banner.dart';
-import 'package:mornye/widgets/row_player.dart' show RowPlayerHeroes;
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/track_list_tile.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
-import 'package:mornye/controllers/collapsing_header_scroll_mixin.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/collection_suggestions_section.dart';
-import 'package:mornye/widgets/downloadable_cover.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/utils/cover_art_utils.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/provider_resource_ids.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/cover_stand_in.dart';
+import 'package:morphie/widgets/cover_viewer.dart';
+import 'package:morphie/widgets/link/link_actions.dart';
+import 'package:morphie/widgets/motion_header_banner.dart';
+import 'package:morphie/widgets/row_player.dart' show RowPlayerHeroes;
+import 'package:morphie/widgets/track_card.dart';
+import 'package:morphie/widgets/track_list_tile.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/track_list_table.dart';
+import 'package:morphie/widgets/track_detail_actions.dart';
+import 'package:morphie/controllers/collapsing_header_scroll_mixin.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/collection_suggestions_section.dart';
+import 'package:morphie/widgets/downloadable_cover.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_artist_header.dart';
 
 class PlaylistScreen extends ConsumerStatefulWidget implements WideContentPage {
   final String playlistName;
@@ -124,9 +124,9 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
     return (bottomPadding) => buildSelectionBar(
       ids: ids,
       bottomPadding: bottomPadding,
-      // A Mornye computer keeps the capsule at its own width.
+      // A morphie computer keeps the capsule at its own width.
       children: [
-        if (context.isMornye && isDesktopPlatform)
+        if (context.ismorphie && isDesktopPlatform)
           SelectionActionGrid(children: [?transfer, download])
         else ...[
           if (transfer != null) ...[
@@ -293,8 +293,8 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye) {
-      return MornyeArtistSurface(
+    if (context.ismorphie) {
+      return morphieArtistSurface(
         imageSource: _coverUrl,
         neutralActions: true,
         child: Builder(builder: _buildPage),
@@ -387,21 +387,21 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
         motionUrl != null &&
         motionUrl.trim().isNotEmpty &&
         Uri.tryParse(motionUrl)?.hasAuthority == true;
-    final bgCacheWidth = context.isMornye
+    final bgCacheWidth = context.ismorphie
         ? cacheWidth
         : hasMotion
         ? coverCacheWidthForViewport(context)
         : metadataBackdropCacheExtent(context);
-    // A Mornye computer sets this header as the album pages': the style's
+    // A morphie computer sets this header as the album pages': the style's
     // own glyph on an empty cover, a plain song count, and Download as the
     // one bright capsule.
-    final plain = isDesktopPlatform && context.isMornye;
+    final plain = isDesktopPlatform && context.ismorphie;
     Widget playlistPlaceholder({double? size}) {
       return Container(
         color: colorScheme.surfaceContainerHighest,
         child: Icon(
           plain
-              ? mornyeIconFor(Icons.queue_music_rounded)
+              ? morphieIconFor(Icons.queue_music_rounded)
               : Icons.playlist_play,
           size: size ?? 80,
           color: colorScheme.onSurfaceVariant,
@@ -451,15 +451,15 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
 
     return AlbumDetailHeader(
       title: _playlistName,
-      immersive: context.isMornye,
+      immersive: context.ismorphie,
       squareArtwork: !hasMotion,
       expandedHeight: expandedHeight,
       showTitleInAppBar: false,
       showTitleListenable: showTitleNotifier,
       background: hasMotion
           ? MotionHeaderBanner(videoUrl: motionUrl, fallback: coverImage)
-          // A Mornye phone shows the cover across the top instead.
-          : context.isMornye && !isDesktopPlatform
+          // A morphie phone shows the cover across the top instead.
+          : context.ismorphie && !isDesktopPlatform
           ? CoverViewerTap(
               cover: highResCoverUrl(_coverUrl) ?? _coverUrl,
               title: _playlistName,

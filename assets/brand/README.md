@@ -1,6 +1,6 @@
-# Mornye branding
+# morphie branding
 
-Use the artwork supplied in `mornye-brand-kit.zip` for all new Mornye
+Use the artwork supplied in `morphie-brand-kit.zip` for all new morphie
 branding, including the app, Reddit community, and Telegram community and
 updates channel. The original vector and raster logo variants are in `logo/`.
 

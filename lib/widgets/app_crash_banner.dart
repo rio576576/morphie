@@ -2,23 +2,23 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/app_crash_report.dart';
-import 'package:mornye/providers/app_crash_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/app_crash_report.dart';
+import 'package:morphie/providers/app_crash_provider.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart'
     show HeaderFilledButton;
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/error_card.dart' show StateBadge;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/error_card.dart' show StateBadge;
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialPhoneLayout, settingsGroupColor;
 
 /// Home notice for a crash saved by the previous session. Styled like
@@ -59,7 +59,7 @@ class _AppCrashBannerState extends ConsumerState<AppCrashBanner> {
         }
       });
     }
-    if (!widget.diagnostic && context.isMornye && isDesktopPlatform) {
+    if (!widget.diagnostic && context.ismorphie && isDesktopPlatform) {
       return _buildDesktopNotice(context, crash);
     }
     if (materialPhoneLayout(context)) return _buildPhoneNotice(context, crash);
@@ -74,7 +74,7 @@ class _AppCrashBannerState extends ConsumerState<AppCrashBanner> {
         elevation: 0,
         margin: EdgeInsets.zero,
         color: colorScheme.errorContainer,
-        mornyeSurface: false,
+        morphieSurface: false,
         shape: RoundedRectangleBorder(borderRadius: tokens.borderRadiusCard),
         child: Padding(
           padding: EdgeInsets.all(tokens.gapLg),
@@ -241,7 +241,7 @@ class _AppCrashBannerState extends ConsumerState<AppCrashBanner> {
     );
   }
 
-  /// The Mornye desktop notice: no red card, a red glyph beside the text on
+  /// The morphie desktop notice: no red card, a red glyph beside the text on
   /// the page, aligned with Home's headings, and compact buttons.
   Widget _buildDesktopNotice(BuildContext context, AppCrashReport crash) {
     final colorScheme = Theme.of(context).colorScheme;

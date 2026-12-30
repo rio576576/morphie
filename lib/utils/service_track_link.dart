@@ -1,6 +1,6 @@
-import 'package:mornye/constants/music_services.dart';
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/models/track.dart';
+import 'package:morphie/constants/music_services.dart';
+import 'package:morphie/models/extension.dart';
+import 'package:morphie/models/track.dart';
 
 final _spotifyTrackIdPattern = RegExp(r'^[A-Za-z0-9]{22}$');
 final _fixedCatalogOrigin = RegExp(r'^https?://[^/?#{}\s]+/');

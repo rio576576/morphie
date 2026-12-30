@@ -11,7 +11,7 @@ from the repository root. The probe uses the same Swift package binaries as the
 app and signs the simulator frameworks in a temporary directory.
 
 ```bash
-probe_work=$(mktemp -d /tmp/mornye-ios-ffmpeg.XXXXXX)
+probe_work=$(mktemp -d /tmp/morphie-ios-ffmpeg.XXXXXX)
 xcodebuild -resolvePackageDependencies -workspace ios/Runner.xcworkspace \
     -scheme Runner -clonedSourcePackagesDirPath "$probe_work/packages"
 mkdir -p "$probe_work/Frameworks"

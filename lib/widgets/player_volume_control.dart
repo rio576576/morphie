@@ -3,29 +3,29 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/desktop/desktop_volume_scroll.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/loud_volume_guard.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_output_volume.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/widgets/playback_route_label.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/desktop/desktop_volume_scroll.dart';
+import 'package:morphie/widgets/morphie_player_slider.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/loud_volume_guard.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/playback_output_volume.dart';
+import 'package:morphie/services/cast_output.dart';
+import 'package:morphie/widgets/playback_route_label.dart'
     show wirelessOutputNameProvider;
 
-export 'package:mornye/providers/system_volume_provider.dart';
+export 'package:morphie/providers/system_volume_provider.dart';
 
 /// System (or USB hardware) volume slider for the player and USB settings.
-/// Mornye draws its glass slider between speaker glyphs; Material draws the
+/// morphie draws its glass slider between speaker glyphs; Material draws the
 /// expressive slider between volume icons.
 class PlayerVolumeControl extends ConsumerStatefulWidget {
   const PlayerVolumeControl({
@@ -36,14 +36,14 @@ class PlayerVolumeControl extends ConsumerStatefulWidget {
     this.levelBelow = false,
   });
 
-  /// Mornye only: the tint of the slider and glyphs over the player artwork.
+  /// morphie only: the tint of the slider and glyphs over the player artwork.
   final Color foreground;
 
   /// The desktop player's small form, with one speaker glyph: after the
-  /// slider in the Mornye capsule, before it in the Material island.
+  /// slider in the morphie capsule, before it in the Material island.
   final bool compact;
 
-  /// Mornye only: the player bar's volume pill, a bare track; the pill's
+  /// morphie only: the player bar's volume pill, a bare track; the pill's
   /// speaker is a button of its own.
   final bool trackOnly;
 
@@ -259,12 +259,12 @@ class _PlayerVolumeControlState extends ConsumerState<PlayerVolumeControl> {
             },
       child: Padding(
         // The compact track starts 12 pt in; the speaker ends 12.5 pt in.
-        padding: widget.trackOnly || (widget.compact && !context.isMornye)
+        padding: widget.trackOnly || (widget.compact && !context.ismorphie)
             ? EdgeInsets.zero
             : widget.compact
             ? const EdgeInsetsDirectional.fromSTEB(12, 0, 12.5, 0)
             : const EdgeInsets.symmetric(horizontal: 28),
-        child: !context.isMornye
+        child: !context.ismorphie
             ? _materialSlider(
                 context,
                 value,
@@ -276,7 +276,7 @@ class _PlayerVolumeControlState extends ConsumerState<PlayerVolumeControl> {
                 ignoring: volume == null,
                 // An 8 pt white track with no knob, as the reference app's
                 // player bar pill; muted, the whole track is dim.
-                child: MornyePlayerSlider(
+                child: morphiePlayerSlider(
                   label: fine != null || usb != null ? percentage(value) : null,
                   value: value,
                   height: 24,
@@ -307,7 +307,7 @@ class _PlayerVolumeControlState extends ConsumerState<PlayerVolumeControl> {
                           opacity: volume == null ? 0.4 : 1,
                           // Compact: the capsule's 35 pt, a 6 pt track and a
                           // 24 by 13 pt white knob, as the reference app's.
-                          child: MornyePlayerSlider(
+                          child: morphiePlayerSlider(
                             label: fine != null || usb != null
                                 ? percentage(value)
                                 : null,
@@ -315,7 +315,7 @@ class _PlayerVolumeControlState extends ConsumerState<PlayerVolumeControl> {
                             height: widget.compact ? 35 : 44,
                             inset: widget.compact
                                 ? 0
-                                : MornyePlayerSlider.horizontalInset,
+                                : morphiePlayerSlider.horizontalInset,
                             knob: widget.compact ? const Size(24, 13) : null,
                             activeColor: widget.foreground.withValues(
                               alpha: widget.compact ? 0.85 : 0.70,

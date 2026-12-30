@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/services/sqlite_long_text.dart';
+import 'package:morphie/services/sqlite_long_text.dart';
 
 /// Queues kept apart from the active player state: a dismissed player's last
 /// session, and the last queue something else played over.

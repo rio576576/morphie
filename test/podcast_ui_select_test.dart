@@ -4,19 +4,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_show_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/spoken/spoken_parts.dart' show MinutesDisc;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/podcasts/podcast_show_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/podcasts/podcast_common.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/spoken/spoken_parts.dart' show MinutesDisc;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/counting_list.dart';
@@ -163,7 +163,7 @@ _World _followedWorld() {
 Future<void> _pump(
   WidgetTester tester,
   _World world, {
-  required bool mornye,
+  required bool morphie,
   required int show,
   // Tall, so the selection toolbar leaves every row free to tap.
   Size size = const Size(390, 1600),
@@ -176,7 +176,7 @@ Future<void> _pump(
     ProviderScope(
       overrides: world.overrides,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: PodcastShowScreen(feedUrl: _feed(show)),
@@ -217,7 +217,7 @@ void main() {
         PodcastEpisodeView(episode: _episode(show, i), show: show),
     ]);
     world.episodes[show.id] = episodes;
-    await _pump(tester, world, mornye: false, show: 1);
+    await _pump(tester, world, morphie: false, show: 1);
     final header = find.byType(AlbumDetailHeader);
     final background = tester.widget<AlbumDetailHeader>(header).background;
     await _selectFromMenu(tester, 'Episode 1000');
@@ -251,18 +251,18 @@ void main() {
     expect(world.actions!.downloads, [_id(1, 999)]);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     // The Material phone bar drops a count that repeats its title's and
     // shows no hint line under the count.
     String plain(String label) =>
-        mornye ? label : label.substring(0, label.indexOf(' ('));
-    Matcher hint = mornye ? findsOneWidget : findsNothing;
-    group(mornye ? 'Mornye' : 'Material', () {
+        morphie ? label : label.substring(0, label.indexOf(' ('));
+    Matcher hint = morphie ? findsOneWidget : findsNothing;
+    group(morphie ? 'morphie' : 'Material', () {
       testWidgets('Download queues the selected episodes not downloaded yet', (
         tester,
       ) async {
         final world = _followedWorld();
-        await _pump(tester, world, mornye: mornye, show: 1);
+        await _pump(tester, world, morphie: morphie, show: 1);
         expect(find.byType(SelectionBottomBar), findsNothing);
 
         await _selectFromMenu(tester, 'Episode 2');
@@ -296,7 +296,7 @@ void main() {
         tester,
       ) async {
         final world = _followedWorld();
-        await _pump(tester, world, mornye: mornye, show: 1);
+        await _pump(tester, world, morphie: morphie, show: 1);
         await _selectFromMenu(tester, 'Episode 3');
         await tester.tap(_barText('Select All'));
         await tester.pumpAndSettle();
@@ -340,7 +340,7 @@ void main() {
         tester,
       ) async {
         final world = _followedWorld();
-        await _pump(tester, world, mornye: mornye, show: 1);
+        await _pump(tester, world, morphie: morphie, show: 1);
 
         await tester.tap(findByTooltip('Show menu').last);
         await tester.pumpAndSettle();
@@ -373,7 +373,7 @@ void main() {
             episodes: [_episode(show, 2), _episode(show, 1)],
           ),
         );
-        await _pump(tester, world, mornye: mornye, show: 5);
+        await _pump(tester, world, morphie: morphie, show: 5);
 
         await _selectFromMenu(tester, 'Episode 2');
         await tester.tap(_row('Episode 1'));
@@ -394,23 +394,23 @@ void main() {
     setUp(() => debugDesktopPlatformOverride = true);
     tearDown(() => debugDesktopPlatformOverride = null);
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets(
-        '${mornye ? 'Mornye: a click plays' : 'Material: a click opens notes'}, '
+        '${morphie ? 'morphie: a click plays' : 'Material: a click opens notes'}, '
         'modifier clicks select',
         (tester) async {
           final world = _followedWorld();
           await _pump(
             tester,
             world,
-            mornye: mornye,
+            morphie: morphie,
             show: 1,
             size: const Size(1200, 900),
           );
 
           await tester.tap(_row('Episode 2'));
           await tester.pumpAndSettle();
-          if (!mornye) {
+          if (!morphie) {
             expect(find.text('Show notes'), findsOneWidget);
             expect(world.player?.plays ?? const [], isEmpty);
             await tester.tap(find.byType(MinutesDisc).at(2));

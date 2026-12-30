@@ -5,7 +5,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/app_localizations.dart';
+import 'package:morphie/l10n/app_localizations.dart';
 
 /// Picked once per launch: the greeting holds still while browsing and
 /// changes the next time the app opens.

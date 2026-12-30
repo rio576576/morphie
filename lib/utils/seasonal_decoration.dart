@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/settings_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
 
 /// Whether the winter holiday snow falls on [day]: from 15 December to the
 /// end of the year, by the device's own calendar. It is gone on 1 January.

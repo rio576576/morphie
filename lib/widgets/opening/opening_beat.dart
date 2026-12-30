@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
 
 /// How far the mark's strokes reach beyond their rest, in the units of its
 /// artwork: both ends of the two bars and the top of the stem.

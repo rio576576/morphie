@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 class PrioritySettingsScaffold extends StatelessWidget {
   final bool hasChanges;
@@ -47,17 +47,17 @@ class PrioritySettingsScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final wideInset = wideListInset(context);
-    final form = MornyeSettingsForm.of(context);
+    final form = morphieSettingsForm.of(context);
     // A computer's Settings: the toolbar's own back button, text on the
     // rows' edge and a plain note.
-    final desktop = MornyeSettingsTheme.desktopList(context);
+    final desktop = morphieSettingsTheme.desktopList(context);
     final edge =
-        MornyeSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH;
+        morphieSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH;
     // Refreshed Material shows the round back button of the other settings
     // pages, and the note starts under the page title.
     final refreshed = materialRefreshedLayout(context);
 
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: PopScope(
         canPop: !hasChanges,
         onPopInvokedWithResult: (didPop, result) async {

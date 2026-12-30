@@ -2,33 +2,33 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_checkbox.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_checkbox.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_text_field.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart'
     show desktopInfoLabelGap, desktopInfoNoteStyle, desktopInfoValueStyle;
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopCheckRow, DesktopGlyphButton, DesktopHairline;
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/metadata_text_field.dart'
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/metadata_text_field.dart'
     show MetadataTextField, metadataEditorLabelWidth;
-import 'package:mornye/widgets/mornye_squircle_border.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/cover_image_picker.dart';
-import 'package:mornye/services/library_database.dart' show LocalLibraryItem;
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart' show SheetFlow;
+import 'package:morphie/widgets/morphie_squircle_border.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/services/batch_metadata_re_enrich.dart';
+import 'package:morphie/services/cover_image_picker.dart';
+import 'package:morphie/services/library_database.dart' show LocalLibraryItem;
+import 'package:morphie/services/metadata_cover_resources.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart' show SheetFlow;
 
 /// With [covers], which owns a picked image until the caller's writes end,
 /// Set common values also offers a cover for every song.
@@ -337,7 +337,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
                   for (final (index, (icon, title, subtitle, mode))
                       in modes.indexed)
                     DesktopPlainRow(
-                      icon: mornyeIconFor(icon),
+                      icon: morphieIconFor(icon),
                       title: title,
                       subtitle: subtitle,
                       selected: _mode == mode,
@@ -450,7 +450,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
                     if (cover != null) ...[
                       ClipPath(
                         clipper: const ShapeBorderClipper(
-                          shape: MornyeSquircleBorder(4),
+                          shape: morphieSquircleBorder(4),
                         ),
                         child: Image.file(
                           File(cover.preview.path),
@@ -515,7 +515,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
-    if (context.isMornye && isDesktopPlatform) return _desktop(context, l10n);
+    if (context.ismorphie && isDesktopPlatform) return _desktop(context, l10n);
     final refreshed = materialRefreshedLayout(context);
     final action = Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
@@ -652,7 +652,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
                 if (index > 0) const Divider(height: 1),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-                  child: context.isMornye
+                  child: context.ismorphie
                       ? Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -681,7 +681,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
                                 vertical: 12,
                               ),
                               decoration: BoxDecoration(
-                                color: MornyeTheme.controlFill(context),
+                                color: morphieTheme.controlFill(context),
                                 borderRadius: BorderRadius.circular(16),
                               ),
                             ),
@@ -853,7 +853,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
         onTap: onPick,
       );
     }
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return ListTile(
         leading: _coverThumbnail(scheme),
         title: Text(l10n.editMetadataFieldCover),
@@ -885,7 +885,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
           const SizedBox(height: 6),
           DecoratedBox(
             decoration: BoxDecoration(
-              color: MornyeTheme.controlFill(context),
+              color: morphieTheme.controlFill(context),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
@@ -948,10 +948,10 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
   Widget _coverThumbnail(ColorScheme scheme) {
     const size = 40.0;
     final icon = Icon(
-      context.isMornye
-          ? mornyeIconFor(Icons.image_outlined)
+      context.ismorphie
+          ? morphieIconFor(Icons.image_outlined)
           : Icons.image_outlined,
-      color: context.isMornye ? scheme.primary : null,
+      color: context.ismorphie ? scheme.primary : null,
     );
     final cover = _cover;
     if (cover == null) {
@@ -980,7 +980,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
   }
 
   Widget _options({required List<Widget> children, bool grouped = true}) {
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return SettingsGroup(
         connected: true,
         children: [
@@ -994,7 +994,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
       padding: EdgeInsets.symmetric(horizontal: grouped ? 16 : 4, vertical: 4),
       child: grouped
           ? Material(
-              color: MornyeTheme.controlFill(context),
+              color: morphieTheme.controlFill(context),
               borderRadius: BorderRadius.circular(28),
               clipBehavior: Clip.antiAlias,
               child: content,
@@ -1021,7 +1021,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
         onTap: select,
       );
     }
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return ListTile(
         leading: Icon(icon),
         title: Text(title),
@@ -1041,7 +1041,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
         onPressed: select,
         child: Row(
           children: [
-            Icon(mornyeIconFor(icon), color: scheme.primary, size: 24),
+            Icon(morphieIconFor(icon), color: scheme.primary, size: 24),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -1081,7 +1081,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
     required ValueChanged<bool?> onChanged,
     IconData? icon,
   }) {
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return AppCheckboxListTile(
         title: Text(title),
         value: value,
@@ -1111,7 +1111,7 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
             ),
             if (icon != null)
               Icon(
-                mornyeIconFor(icon),
+                morphieIconFor(icon),
                 color: scheme.onSurfaceVariant,
                 size: 20,
               ),

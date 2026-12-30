@@ -5,11 +5,11 @@ import 'dart:io';
 // ignore: depend_on_referenced_packages
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/client/link_client_pairing.dart';
-import 'package:mornye/services/link/client/link_client_session.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/local_network_access.dart';
+import 'package:morphie/services/link/client/link_client_pairing.dart';
+import 'package:morphie/services/link/client/link_client_session.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/local_network_access.dart';
 
 const _lan = 'https://192.168.1.3:47710';
 const _public = 'https://nas.example.ts.net:8443';

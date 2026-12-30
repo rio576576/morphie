@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/app.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/theme/app_scroll_physics.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/computer_scrollbar.dart';
+import 'package:morphie/app.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/theme/app_scroll_physics.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/computer_scrollbar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -36,9 +36,9 @@ void main() {
       }
     });
 
-    test('is Mornye on macOS and Material on Windows and Linux', () {
+    test('is morphie on macOS and Material on Windows and Linux', () {
       simulateDesktop(TargetPlatform.macOS);
-      expect(themeStyleFromString(null), AppThemeStyle.mornye);
+      expect(themeStyleFromString(null), AppThemeStyle.morphie);
       simulateDesktop(TargetPlatform.windows);
       expect(themeStyleFromString(null), AppThemeStyle.material);
       simulateDesktop(TargetPlatform.linux);
@@ -49,7 +49,7 @@ void main() {
       simulateDesktop(TargetPlatform.macOS);
       SharedPreferences.setMockInitialValues({});
       var prefs = await SharedPreferences.getInstance();
-      expect(loadBootstrapThemeSettings(prefs).style, AppThemeStyle.mornye);
+      expect(loadBootstrapThemeSettings(prefs).style, AppThemeStyle.morphie);
 
       SharedPreferences.setMockInitialValues({kThemeStyleKey: 'material'});
       prefs = await SharedPreferences.getInstance();
@@ -107,7 +107,7 @@ void main() {
 
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
       expect(await material(tester), isA<AndroidGlideScrollPhysics>());
-      // The Mornye style keeps the plain bounce there.
+      // The morphie style keeps the plain bounce there.
       expect(await physicsFor(tester), isNot(isA<AndroidGlideScrollPhysics>()));
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       final onIPhone = await material(tester);

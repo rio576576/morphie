@@ -5,32 +5,32 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/desk/desk_devices_options.dart';
-import 'package:mornye/screens/settings/link_device_permissions_page.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/desktop/link_text_input_dialog.dart';
-import 'package:mornye/widgets/link/link_pairing_digits.dart';
-import 'package:mornye/widgets/link/link_pairing_qr.dart';
-import 'package:mornye/widgets/link/link_row_action.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/desk/desk_devices_options.dart';
+import 'package:morphie/screens/settings/link_device_permissions_page.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/beta_badge.dart';
+import 'package:morphie/widgets/desktop/link_text_input_dialog.dart';
+import 'package:morphie/widgets/link/link_pairing_digits.dart';
+import 'package:morphie/widgets/link/link_pairing_qr.dart';
+import 'package:morphie/widgets/link/link_row_action.dart';
+import 'package:morphie/widgets/link/link_transfers_view.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
 
 /// The username third-party Subsonic apps enter; the server accepts any.
-const linkSubsonicUsername = 'mornye';
+const linkSubsonicUsername = 'morphie';
 
-/// Desktop settings for Mornye Link: share the Library with the phone app,
+/// Desktop settings for morphie Link: share the Library with the phone app,
 /// pair phones, remove them, follow the songs copied with them and mint
 /// keys for other Subsonic apps.
 class LinkDesktopSettingsPage extends ConsumerWidget {
@@ -312,7 +312,7 @@ List<Widget> linkHostPhoneRows(
       SettingsItem(
         key: const ValueKey('link-pair'),
         icon: Icons.add,
-        showIconInMornye: phone,
+        showIconInmorphie: phone,
         title: l10n.linkDesktopPairPhone,
         subtitle: phone
             ? l10n.linkPhoneHostPairSubtitle
@@ -444,7 +444,7 @@ class _DeviceRow extends ConsumerWidget {
     return SettingsItem(
       key: ValueKey('link-device-${device.deviceId}'),
       icon: device.isSubsonicApp ? Icons.vpn_key_outlined : Icons.phone_android,
-      showIconInMornye: phone,
+      showIconInmorphie: phone,
       title: name,
       subtitle: linkHostDeviceStatus(context, device, phone: phone),
       showDivider: showDivider,

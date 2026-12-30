@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
 
 void main() {
   const mebibyte = 1 << 20;

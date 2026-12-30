@@ -8,32 +8,32 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/string_utils.dart' show formatClock;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart' show PressTracker;
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_playback_controls.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/string_utils.dart' show formatClock;
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart' show PressTracker;
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_playback_controls.dart'
     show PlayerPlaybackModeToolbar, playerControlScheme;
-import 'package:mornye/widgets/player_underlay.dart' show PageRecede;
-import 'package:mornye/widgets/queue_menu.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_dim.dart';
-import 'package:mornye/widgets/swipe_progress_haptic.dart';
-import 'package:mornye/widgets/up_next/up_next_hint.dart';
-import 'package:mornye/widgets/up_next/up_next_scene.dart';
-import 'package:mornye/widgets/up_next/up_next_stage.dart';
+import 'package:morphie/widgets/player_underlay.dart' show PageRecede;
+import 'package:morphie/widgets/queue_menu.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_dim.dart';
+import 'package:morphie/widgets/swipe_progress_haptic.dart';
+import 'package:morphie/widgets/up_next/up_next_hint.dart';
+import 'package:morphie/widgets/up_next/up_next_scene.dart';
+import 'package:morphie/widgets/up_next/up_next_stage.dart';
 
 /// Lets a phone's player fold into the first song of its queue. [child] is
 /// the player; the queue lies over it while any of it shows.

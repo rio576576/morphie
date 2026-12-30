@@ -5,10 +5,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_selection_pill.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_selection_pill.dart';
 
 int _libraryCount(WidgetRef ref) => 7;
 
@@ -31,7 +31,7 @@ void _maskCullingTests() {
                   child: StatefulBuilder(
                     builder: (_, setState) {
                       update = setState;
-                      return MornyeSelectionPill(
+                      return morphieSelectionPill(
                         labels: const ['A', 'B', 'C', 'D', 'E'],
                         selectedIndex: selected,
                         selectionColor: color,
@@ -40,7 +40,7 @@ void _maskCullingTests() {
                         onChanged: (_) {},
                         itemBuilder: (_, index, _) {
                           const item = Center(
-                            child: MornyeSelectionForeground(
+                            child: morphieSelectionForeground(
                               child: SizedBox(
                                 width: 16,
                                 height: 40,
@@ -62,7 +62,7 @@ void _maskCullingTests() {
         );
         await tester.runAsync(
           () => ui.FragmentProgram.fromAsset(
-            'assets/shaders/mornye_selection_mask.frag',
+            'assets/shaders/morphie_selection_mask.frag',
           ),
         );
         await tester.pumpAndSettle();
@@ -106,7 +106,7 @@ void _maskCullingTests() {
           child: SizedBox(
             width: 300,
             height: 64,
-            child: MornyeSelectionPill(
+            child: morphieSelectionPill(
               labels: const ['A', 'B', 'C', 'D', 'E'],
               selectedIndex: 0,
               selectionColor: Colors.red,
@@ -114,7 +114,7 @@ void _maskCullingTests() {
               padding: EdgeInsets.zero,
               onChanged: (_) {},
               itemBuilder: (_, index, _) => Center(
-                child: MornyeSelectionForeground(
+                child: morphieSelectionForeground(
                   child: index == 4
                       ? const _OverflowForeground()
                       : const SizedBox(
@@ -131,7 +131,7 @@ void _maskCullingTests() {
     );
     await tester.runAsync(
       () => ui.FragmentProgram.fromAsset(
-        'assets/shaders/mornye_selection_mask.frag',
+        'assets/shaders/morphie_selection_mask.frag',
       ),
     );
     await tester.pumpAndSettle();
@@ -166,7 +166,7 @@ void main() {
                 child: StatefulBuilder(
                   builder: (_, setState) {
                     update = setState;
-                    return MornyeSelectionPill(
+                    return morphieSelectionPill(
                       labels: const ['A', 'B', 'C'],
                       selectedIndex: selected,
                       selectionColor: Colors.red,
@@ -187,7 +187,7 @@ void main() {
       );
       await tester.runAsync(
         () => ui.FragmentProgram.fromAsset(
-          'assets/shaders/mornye_selection_mask.frag',
+          'assets/shaders/morphie_selection_mask.frag',
         ),
       );
       await tester.pumpAndSettle();
@@ -226,7 +226,7 @@ void main() {
             key: capture,
             child: SizedBox(
               width: 200,
-              child: MornyeSelectionPill(
+              child: morphieSelectionPill(
                 labels: const ['A', 'B'],
                 selectedIndex: 0,
                 onChanged: (_) {},
@@ -244,7 +244,7 @@ void main() {
     );
     await tester.runAsync(
       () => ui.FragmentProgram.fromAsset(
-        'assets/shaders/mornye_selection_mask.frag',
+        'assets/shaders/morphie_selection_mask.frag',
       ),
     );
     await tester.pumpAndSettle();
@@ -302,7 +302,7 @@ void main() {
       var selected = -1;
       final changes = <int>[];
       final capture = GlobalKey();
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = morphieTheme.build(Brightness.dark);
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
@@ -316,14 +316,14 @@ void main() {
                     child: StatefulBuilder(
                       builder: (context, setState) => RepaintBoundary(
                         key: capture,
-                        child: MornyeTabBar(
+                        child: morphieTabBar(
                           destinations: const [
                             NavigationDestination(
                               icon: Icon(Icons.home),
                               label: 'Home',
                             ),
                             NavigationDestination(
-                              icon: MornyeNavigationIcon(
+                              icon: morphieNavigationIcon(
                                 icon: Icons.music_note,
                                 watchCount: _libraryCount,
                               ),
@@ -357,7 +357,7 @@ void main() {
       expect(changes, [0]);
       // Home and Search use one mask each. Library keeps the badge
       // outside its moving tint even when the pill straddles two tabs.
-      final masks = find.byType(MornyeSelectionForeground);
+      final masks = find.byType(morphieSelectionForeground);
       expect(masks, findsNWidgets(4));
       expect(find.ancestor(of: find.text('7'), matching: masks), findsNothing);
       expect(
@@ -371,7 +371,7 @@ void main() {
       final home = tester.getCenter(find.text('Home'));
       final library = tester.getCenter(find.text('Library'));
       final slots = find.descendant(
-        of: find.byType(MornyeSelectionPill),
+        of: find.byType(morphieSelectionPill),
         matching: find.byType(FractionallySizedBox),
       );
       final pill = find
@@ -451,7 +451,7 @@ void main() {
       final changes = <bool>[];
       await tester.pumpWidget(
         MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: Directionality(
             textDirection: direction,
             child: Scaffold(
@@ -491,20 +491,20 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: MediaQuery(
             data: const MediaQueryData(textScaler: TextScaler.linear(3)),
             child: Scaffold(
               body: Column(
                 children: [
-                  MornyeGlassPanel(
-                    child: MornyeSegmentedControl(
+                  morphieGlassPanel(
+                    child: morphieSegmentedControl(
                       labels: const ['A', 'B'],
                       selectedIndex: 0,
                       onChanged: (_) {},
                     ),
                   ),
-                  MornyeTabBar(
+                  morphieTabBar(
                     destinations: const [
                       NavigationDestination(
                         icon: Icon(Icons.home),
@@ -525,12 +525,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.descendant(
-        of: find.byType(MornyeGlassPanel),
+        of: find.byType(morphieGlassPanel),
         matching: find.byType(BackdropFilter),
       ),
       findsOneWidget,
     );
-    expect(tester.getSize(find.byType(MornyeTabBar)).height, greaterThan(80));
+    expect(tester.getSize(find.byType(morphieTabBar)).height, greaterThan(80));
     expect(tester.takeException(), isNull);
   });
 }

@@ -2,15 +2,15 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_layout.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/library_search_results.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_layout.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/morphie_library_screen.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/library_search_results.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/pump_frames.dart';
@@ -75,7 +75,7 @@ Future<SharedPreferences> _pump(
         ),
       ],
       child: MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
@@ -86,7 +86,7 @@ Future<SharedPreferences> _pump(
           child: child!,
         ),
         home: Scaffold(
-          body: MornyeLibraryScreen(onOpenSection: (opened ?? []).add),
+          body: morphieLibraryScreen(onOpenSection: (opened ?? []).add),
         ),
       ),
     ),
@@ -254,7 +254,7 @@ void main() {
     await tester.tap(find.text('Songs'));
     await tester.pumpAndSettle();
     final settings = ProviderScope.containerOf(
-      tester.element(find.byType(MornyeLibraryScreen)),
+      tester.element(find.byType(morphieLibraryScreen)),
     ).read(settingsProvider);
     expect(settings.libraryLayout.shows(LibrarySection.songs), isTrue);
     await _done(tester);
@@ -304,7 +304,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.byType(MornyeLibraryScreen), findsOneWidget);
+    expect(find.byType(morphieLibraryScreen), findsOneWidget);
     expect(findByTooltip('Edit Library'), findsOneWidget);
     expect(find.text('Albums'), findsNothing);
     expect(_saved(preferences).hidden, {'albums'});

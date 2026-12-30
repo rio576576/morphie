@@ -5,15 +5,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/control_surface.dart';
-import 'package:mornye/widgets/playlist_cover.dart';
-import 'package:mornye/widgets/playlist_pocket/library_pocket.dart';
-import 'package:mornye/widgets/playlist_pocket/playlist_pocket.dart';
-import 'package:mornye/widgets/playlist_pocket/songs_in_hand.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/control_surface.dart';
+import 'package:morphie/widgets/playlist_cover.dart';
+import 'package:morphie/widgets/playlist_pocket/library_pocket.dart';
+import 'package:morphie/widgets/playlist_pocket/playlist_pocket.dart';
+import 'package:morphie/widgets/playlist_pocket/songs_in_hand.dart';
 
 /// The playlists as pockets at the foot of a tablet's Library. It rises once
 /// a finger carries songs away, and sinks when they are let go. Meanwhile

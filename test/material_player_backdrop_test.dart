@@ -19,21 +19,21 @@ import 'package:flutter/rendering.dart'
         debugOnProfilePaint;
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/material_player_backdrop.dart';
-import 'package:mornye/widgets/mornye_moving_backdrop.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/material_player_backdrop.dart';
+import 'package:morphie/widgets/morphie_moving_backdrop.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
 import 'support/animated_cover.dart';
 import 'support/fixed_settings.dart';
@@ -125,7 +125,7 @@ class _WholeBoxMask extends StatelessWidget {
               transitionOnUserGestures: true,
               child: ShaderMask(
                 blendMode: BlendMode.dstIn,
-                shaderCallback: (bounds) => mornyeEasedGradient(
+                shaderCallback: (bounds) => morphieEasedGradient(
                   Colors.white,
                   Colors.white.withValues(alpha: 0),
                   start: 0.72,
@@ -642,7 +642,7 @@ void main() {
     );
     final animation = find.byKey(ValueKey(_animated.path));
     bool drifting() => tester
-        .widget<MornyeMovingBackdrop>(find.byType(MornyeMovingBackdrop))
+        .widget<morphieMovingBackdrop>(find.byType(morphieMovingBackdrop))
         .moving;
     await tester.pumpWidget(page(true));
     expect(animation, findsWidgets);
@@ -676,7 +676,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  for (final style in ['Material', 'Mornye']) {
+  for (final style in ['Material', 'morphie']) {
     testWidgets(
       'a low tier moving backdrop draws three fields per cover ($style)',
       (tester) async {
@@ -685,7 +685,7 @@ void main() {
         Widget backdrop(bool visible) => style == 'Material'
             ? _moving(url, visible: visible)
             : _app(
-                MornyeMovingBackdrop(
+                morphieMovingBackdrop(
                   artUri: url,
                   visible: visible,
                   moving: false,
@@ -1407,8 +1407,8 @@ void main() {
           ),
         ),
       );
-      final backdrop = tester.widget<MornyeMovingBackdrop>(
-        find.byType(MornyeMovingBackdrop),
+      final backdrop = tester.widget<morphieMovingBackdrop>(
+        find.byType(morphieMovingBackdrop),
       );
       expect(backdrop.artUri, _cover.uri.toString());
       expect(backdrop.moving, moves);
@@ -1451,7 +1451,7 @@ void main() {
       await shown();
       expect(_cached, findsNothing, reason: 'it takes the still blur\'s place');
       final start = await _capture(tester, 1);
-      await tester.pump(MornyeMovingBackdrop.loop ~/ 4);
+      await tester.pump(morphieMovingBackdrop.loop ~/ 4);
       final later = await _capture(tester, 1);
       expect(_meanDifference(start, later), greaterThan(4));
       // The surface keeps 72% of every pixel, whatever the cover.
@@ -1467,7 +1467,7 @@ void main() {
       await shown();
       final paused = await _capture(tester, 1);
       expect(DecorativePhase.debugClockRunning, isFalse);
-      await tester.pump(MornyeMovingBackdrop.loop ~/ 4);
+      await tester.pump(morphieMovingBackdrop.loop ~/ 4);
       expect(await _capture(tester, 1), paused);
       expect(tester.takeException(), isNull);
     });

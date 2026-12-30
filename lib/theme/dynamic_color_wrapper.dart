@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/providers/custom_font_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/providers/custom_font_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 class DynamicColorWrapper extends ConsumerWidget {
   final Widget Function(ThemeData light, ThemeData dark, ThemeMode mode)
@@ -104,10 +104,10 @@ class DynamicColorWrapper extends ConsumerWidget {
           seedColor: s.seedColor,
           useAmoled: s.useAmoled,
           softLightBackground: s.softLightBackground,
-          mornyeAccent: s.mornyeAccent,
+          morphieAccent: s.morphieAccent,
           useSystemFont: s.useSystemFont,
-          mornyeGlassClarity: s.mornyeGlassClarity,
-          mornyeGlassOutlines: s.mornyeGlassOutlines,
+          morphieGlassClarity: s.morphieGlassClarity,
+          morphieGlassOutlines: s.morphieGlassOutlines,
         ),
       ),
     );
@@ -125,23 +125,23 @@ class DynamicColorWrapper extends ConsumerWidget {
           themeSettings.style == AppThemeStyle.material &&
           themeSettings.useDynamicColor,
       builder: (lightDynamic, darkDynamic) {
-        if (themeSettings.style == AppThemeStyle.mornye) {
+        if (themeSettings.style == AppThemeStyle.morphie) {
           return builder(
-            MornyeTheme.build(
+            morphieTheme.build(
               Brightness.light,
-              accent: themeSettings.mornyeAccent,
+              accent: themeSettings.morphieAccent,
               useSystemFont: themeSettings.useSystemFont,
               fontFamily: fontFamily,
-              glassClarity: themeSettings.mornyeGlassClarity,
-              glassOutlines: themeSettings.mornyeGlassOutlines,
+              glassClarity: themeSettings.morphieGlassClarity,
+              glassOutlines: themeSettings.morphieGlassOutlines,
             ),
-            MornyeTheme.build(
+            morphieTheme.build(
               Brightness.dark,
-              accent: themeSettings.mornyeAccent,
+              accent: themeSettings.morphieAccent,
               useSystemFont: themeSettings.useSystemFont,
               fontFamily: fontFamily,
-              glassClarity: themeSettings.mornyeGlassClarity,
-              glassOutlines: themeSettings.mornyeGlassOutlines,
+              glassClarity: themeSettings.morphieGlassClarity,
+              glassOutlines: themeSettings.morphieGlassOutlines,
               pureBlack: themeSettings.useAmoled,
             ),
             themeSettings.themeMode,

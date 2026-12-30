@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/widgets/player_drag_region.dart';
-import 'package:mornye/widgets/player_track_swipe.dart';
-import 'package:mornye/widgets/up_next/up_next_stage.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/widgets/player_drag_region.dart';
+import 'package:morphie/widgets/player_track_swipe.dart';
+import 'package:morphie/widgets/up_next/up_next_stage.dart';
 
 /// The footer opens the queue upwards and dismisses the route downwards.
 /// Where the player folds into its queue, it does so under the finger.

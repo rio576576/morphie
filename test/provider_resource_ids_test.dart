@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/constants/music_services.dart';
-import 'package:mornye/utils/provider_resource_ids.dart';
+import 'package:morphie/constants/music_services.dart';
+import 'package:morphie/utils/provider_resource_ids.dart';
 
 void main() {
   group('legacyProviderIdFromResourceId', () {

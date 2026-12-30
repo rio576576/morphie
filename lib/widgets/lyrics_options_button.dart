@@ -3,42 +3,42 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/lyrics_translation_languages.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/lyrics_editor_sheet.dart';
-import 'package:mornye/widgets/lyrics_provider_picker.dart';
-import 'package:mornye/widgets/lyrics_translation_editor_sheet.dart';
-import 'package:mornye/widgets/lyrics_accessibility.dart';
-import 'package:mornye/widgets/lyrics_options_activity.dart';
-import 'package:mornye/widgets/lyrics_size_setting.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/services/lyrics_ai_client.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/services/lyrics_translation_languages.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_menu_button.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/lyrics_editor_sheet.dart';
+import 'package:morphie/widgets/lyrics_provider_picker.dart';
+import 'package:morphie/widgets/lyrics_translation_editor_sheet.dart';
+import 'package:morphie/widgets/lyrics_accessibility.dart';
+import 'package:morphie/widgets/lyrics_options_activity.dart';
+import 'package:morphie/widgets/lyrics_size_setting.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show ContextMenuAction;
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/player_lyrics_controls.dart';
-import 'package:mornye/widgets/sheet_choice_settle.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
-import 'package:mornye/widgets/song_menu/menu_kind.dart';
-import 'package:mornye/widgets/song_menu/song_menu_sheet.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/player_lyrics_controls.dart';
+import 'package:morphie/widgets/sheet_choice_settle.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/song_menu/menu_kind.dart';
+import 'package:morphie/widgets/song_menu/song_menu_sheet.dart';
 
 final _log = AppLogger('LyricsOptions');
 
@@ -621,7 +621,7 @@ class _LyricsOptionsButtonState extends ConsumerState<LyricsOptionsButton> {
     _setOpen(true);
     // What a row opens keeps the player's controls visible until it closes.
     try {
-      final anchor = mornyeMenuAnchor(buttonContext);
+      final anchor = morphieMenuAnchor(buttonContext);
       if (materialRefreshedLayout(context)) {
         await _showSongMenu(buttonContext, original, actions, anchor);
         return;
@@ -642,18 +642,18 @@ class _LyricsOptionsButtonState extends ConsumerState<LyricsOptionsButton> {
         painter.dispose();
       }
       final String? action;
-      if (context.isMornye) {
-        action = await showMornyeContextMenu<String>(
+      if (context.ismorphie) {
+        action = await showmorphieContextMenu<String>(
           context: buttonContext,
           anchor: anchor,
           preferAbove: true,
           maxWidth: menuWidth,
-          builder: (menuContext) => MornyeContextMenu(
+          builder: (menuContext) => morphieContextMenu(
             dense: true,
             groups: [
               [
                 for (final (value, label, icon) in actions)
-                  MornyeMenuAction(
+                  morphieMenuAction(
                     icon: icon,
                     label: label,
                     onPressed: () => Navigator.of(menuContext).pop(value),

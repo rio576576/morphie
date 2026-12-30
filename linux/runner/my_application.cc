@@ -160,8 +160,8 @@ static void set_tray_menu(MyApplication* self, FlValue* args) {
     return;
   }
   if (!self->indicator) {
-    self->indicator = api.create("mornye", self->tray_icon ? self->tray_icon
-                                                           : "mornye", 0);
+    self->indicator = api.create("morphie", self->tray_icon ? self->tray_icon
+                                                           : "morphie", 0);
     if (!self->indicator) return;
     g_signal_connect(self->indicator, "connection-changed",
                      G_CALLBACK(tray_connection_cb), self);
@@ -397,14 +397,14 @@ static gboolean set_window_mode(MyApplication* self, const gchar* mode) {
 // Whether to render with Impeller. Flutter 3.50 draws Impeller frames into a
 // multisample buffer that has no texture, and composites drivers it does not
 // trust to blit (NVIDIA among them) from that missing texture: the window
-// stays blank. Without Impeller the frame has a texture. MORNYE_IMPELLER=1
+// stays blank. Without Impeller the frame has a texture. morphie_IMPELLER=1
 // or =0 overrides the choice.
 static WindowGraphics display_settings(bool software_rendering) {
   std::ifstream release("/etc/os-release");
   return window_graphics(
       is_zorin_os(release),
       g_file_test("/proc/driver/nvidia/version", G_FILE_TEST_EXISTS),
-      g_getenv("MORNYE_IMPELLER"), g_getenv("MORNYE_TITLE_BAR"),
+      g_getenv("morphie_IMPELLER"), g_getenv("morphie_TITLE_BAR"),
       software_rendering);
 }
 
@@ -725,7 +725,7 @@ static void set_download_progress(MyApplication* self, FlValue* arguments) {
   g_variant_builder_add(&properties, "{sv}", "progress-visible",
                         g_variant_new_boolean(visible));
   g_dbus_connection_emit_signal(
-      bus, nullptr, "/com/canonical/unity/launcherentry/mornye",
+      bus, nullptr, "/com/canonical/unity/launcherentry/morphie",
       "com.canonical.Unity.LauncherEntry", "Update",
       g_variant_new("(sa{sv})", "application://" APPLICATION_ID ".desktop",
                     &properties),
@@ -775,7 +775,7 @@ static void export_dialog_response(GtkNativeDialog* dialog, gint response,
                     export_copy_finished, g_steal_pointer(&call));
 }
 
-#if defined(GDK_WINDOWING_X11) && defined(MORNYE_X11_HOTKEYS)
+#if defined(GDK_WINDOWING_X11) && defined(morphie_X11_HOTKEYS)
 // Passive grabs only for explicitly chosen keys. Lock modifiers must not
 // change the shortcut, so register all Caps Lock / Num Lock combinations.
 static const unsigned int kLocks[] = {0, LockMask, Mod2Mask, LockMask | Mod2Mask};
@@ -856,7 +856,7 @@ static void window_method_call_cb(FlMethodChannel* channel,
     response = FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
   } else if (strcmp(method, "setHotKey") == 0) {
     bool registered = false;
-#if defined(GDK_WINDOWING_X11) && defined(MORNYE_X11_HOTKEYS)
+#if defined(GDK_WINDOWING_X11) && defined(morphie_X11_HOTKEYS)
     registered = set_hot_key(self, number_argument(arguments, "id", -1),
                              number_argument(arguments, "code", -1),
                              number_argument(arguments, "modifiers", 0));
@@ -977,7 +977,7 @@ static void first_frame_cb(MyApplication* self, FlView* view) {
 
 #ifdef GDK_WINDOWING_WAYLAND
 static void remember_renderer_scale(GtkWidget* renderer, gpointer) {
-  g_object_set_data(G_OBJECT(renderer), "mornye-renderer-scale",
+  g_object_set_data(G_OBJECT(renderer), "morphie-renderer-scale",
                     GINT_TO_POINTER(gtk_widget_get_scale_factor(renderer)));
 }
 
@@ -986,10 +986,10 @@ static void remember_renderer_scale(GtkWidget* renderer, gpointer) {
 // the pinned engine includes flutter/flutter#197763.
 static gboolean refresh_wayland_scale(gpointer data) {
   GtkWidget* renderer = GTK_WIDGET(data);
-  g_object_set_data(G_OBJECT(renderer), "mornye-scale-pending", nullptr);
+  g_object_set_data(G_OBJECT(renderer), "morphie-scale-pending", nullptr);
   GtkWidget* view = gtk_widget_get_ancestor(renderer, fl_view_get_type());
   const gint surface_scale = GPOINTER_TO_INT(
-      g_object_get_data(G_OBJECT(renderer), "mornye-renderer-scale"));
+      g_object_get_data(G_OBJECT(renderer), "morphie-renderer-scale"));
   if (view == nullptr || !gtk_widget_get_mapped(renderer) ||
       surface_scale == gtk_widget_get_scale_factor(renderer))
     return G_SOURCE_REMOVE;
@@ -1022,8 +1022,8 @@ static gboolean refresh_wayland_scale(gpointer data) {
 }
 
 static void wayland_scale_changed(GtkWidget* renderer, GParamSpec*, gpointer) {
-  if (g_object_get_data(G_OBJECT(renderer), "mornye-scale-pending")) return;
-  g_object_set_data(G_OBJECT(renderer), "mornye-scale-pending",
+  if (g_object_get_data(G_OBJECT(renderer), "morphie-scale-pending")) return;
+  g_object_set_data(G_OBJECT(renderer), "morphie-scale-pending",
                     GINT_TO_POINTER(1));
   g_idle_add_full(G_PRIORITY_DEFAULT_IDLE, refresh_wayland_scale,
                   g_object_ref(renderer), g_object_unref);
@@ -1112,7 +1112,7 @@ static void my_application_activate(GApplication* application) {
   if (executable != nullptr) {
     g_autofree gchar* bundle_dir = g_path_get_dirname(executable);
     g_autofree gchar* icon_path =
-        g_build_filename(bundle_dir, "data", "mornye.png", nullptr);
+        g_build_filename(bundle_dir, "data", "morphie.png", nullptr);
     gtk_window_set_icon_from_file(window, icon_path, nullptr);
     self->tray_icon = g_steal_pointer(&icon_path);
   }
@@ -1149,17 +1149,17 @@ static void my_application_activate(GApplication* application) {
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
   self->window_channel = fl_method_channel_new(
       fl_engine_get_binary_messenger(fl_view_get_engine(view)),
-      "com.zarz.mornye/window", FL_METHOD_CODEC(codec));
+      "com.zarz.morphie/window", FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(
       self->window_channel, window_method_call_cb, self, nullptr);
   self->audio_channel = fl_method_channel_new(
       fl_engine_get_binary_messenger(fl_view_get_engine(view)),
-      "com.zarz.mornye/open_audio", FL_METHOD_CODEC(codec));
+      "com.zarz.morphie/open_audio", FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(
       self->audio_channel, audio_method_call_cb, self, nullptr);
   self->app_action_channel = fl_method_channel_new(
       fl_engine_get_binary_messenger(fl_view_get_engine(view)),
-      "com.zarz.mornye/app_actions", FL_METHOD_CODEC(codec));
+      "com.zarz.morphie/app_actions", FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(
       self->app_action_channel, app_action_method_call_cb, self, nullptr);
 
@@ -1189,7 +1189,7 @@ static gboolean my_application_local_command_line(GApplication* application,
 
   // Not handled here: GLib sends the command line to the primary instance,
   // which emits "command-line" there. app_links reads a forwarded
-  // mornye:// URL from it; the handler below raises the window.
+  // morphie:// URL from it; the handler below raises the window.
   return FALSE;
 }
 
@@ -1237,7 +1237,7 @@ static void my_application_shutdown(GApplication* application) {
 static void my_application_dispose(GObject* object) {
   MyApplication* self = MY_APPLICATION(object);
   g_clear_pointer(&self->dart_entrypoint_arguments, g_strfreev);
-#if defined(GDK_WINDOWING_X11) && defined(MORNYE_X11_HOTKEYS)
+#if defined(GDK_WINDOWING_X11) && defined(morphie_X11_HOTKEYS)
   if (self->hot_keys) {
     gdk_window_remove_filter(nullptr, hot_key_filter, self);
     g_clear_pointer(&self->hot_keys, g_hash_table_unref);
@@ -1278,8 +1278,8 @@ MyApplication* my_application_new() {
   // the application to be recognized beyond its binary name.
   g_set_prgname(APPLICATION_ID);
 
-  // Unique on the session bus: later launches (for example a mornye://
-  // callback from the browser, `Exec=mornye %u`) forward their whole command
+  // Unique on the session bus: later launches (for example a morphie://
+  // callback from the browser, `Exec=morphie %u`) forward their whole command
   // line to this process. URLs arrive as arguments, so "open" is not used.
   return MY_APPLICATION(g_object_new(
       my_application_get_type(), "application-id", APPLICATION_ID, "flags",

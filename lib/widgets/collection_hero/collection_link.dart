@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// A cover the pointer is on, itself or by one of its songs.
 typedef PointedCover = ({Object cover, bool onCover});

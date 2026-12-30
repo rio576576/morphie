@@ -7,30 +7,30 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/keyboard_focus_ring.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
-import 'package:mornye/widgets/sleep_timer/desk/sleep_dial.dart';
-import 'package:mornye/widgets/sleep_timer/desk/sleep_timer_card.dart';
-import 'package:mornye/widgets/sleep_timer/desk/sleep_timer_host.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_flower.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/user_profile_store.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart';
+import 'package:morphie/widgets/desktop/keyboard_focus_ring.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_volume_control.dart';
+import 'package:morphie/widgets/sleep_timer/desk/sleep_dial.dart';
+import 'package:morphie/widgets/sleep_timer/desk/sleep_timer_card.dart';
+import 'package:morphie/widgets/sleep_timer/desk/sleep_timer_host.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_flower.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -80,7 +80,7 @@ Offset _at(WidgetTester tester, double minutes) {
 Future<SleepTimerPlayer> _pump(
   WidgetTester tester, {
   Size size = const Size(1280, 800),
-  bool mornye = false,
+  bool morphie = false,
   bool still = false,
   Locale locale = const Locale('en'),
   TextDirection? direction,
@@ -132,7 +132,7 @@ Future<SleepTimerPlayer> _pump(
         playerSleepRestProvider.overrideWith((ref) => rest),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         locale: locale,
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -279,10 +279,10 @@ void main() {
     await _leave(tester, player);
   });
 
-  testWidgets('the Mornye style has neither the pill nor the card', (
+  testWidgets('the morphie style has neither the pill nor the card', (
     tester,
   ) async {
-    final player = await _pump(tester, mornye: true);
+    final player = await _pump(tester, morphie: true);
     player.run(const Duration(seconds: 30));
     desktopSleepCard.value = SleepCardOrigin.more;
     await tester.pump(const Duration(seconds: 1));

@@ -8,30 +8,30 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/controllers/selection_mode_mixin.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart'
+import 'package:morphie/controllers/selection_mode_mixin.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/music_player_provider.dart'
     show MediaPlaybackUi;
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
-import 'package:mornye/widgets/desktop/library_drop_target.dart';
-import 'package:mornye/widgets/desktop/selection_bar_room.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/hover_play_button.dart';
+import 'package:morphie/widgets/desktop/library_drop_target.dart';
+import 'package:morphie/widgets/desktop/selection_bar_room.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/counting_list.dart';
 import 'support/tooltip_finder.dart';
 
-Widget _app(Widget child, {bool mornye = false}) => ProviderScope(
+Widget _app(Widget child, {bool morphie = false}) => ProviderScope(
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+    theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -415,20 +415,20 @@ void main() {
       });
     }
 
-    testWidgets('Mornye right-click opens the Mornye context menu', (
+    testWidgets('morphie right-click opens the morphie context menu', (
       tester,
     ) async {
       final log = <String>[];
-      await tester.pumpWidget(_app(card(log), mornye: true));
+      await tester.pumpWidget(_app(card(log), morphie: true));
 
       await _rightClick(tester, find.text('Song'));
-      expect(find.byType(MornyeContextMenu), findsOneWidget);
+      expect(find.byType(morphieContextMenu), findsOneWidget);
       expect(find.text('Play'), findsOneWidget);
 
       await tester.tap(find.text('Play'));
       await tester.pumpAndSettle();
       expect(log, ['play']);
-      expect(find.byType(MornyeContextMenu), findsNothing);
+      expect(find.byType(morphieContextMenu), findsNothing);
     });
 
     testWidgets('Shift+F10 opens the menu of the item clicked last', (
@@ -1011,11 +1011,11 @@ void main() {
       expect(editing(), isFalse);
     });
 
-    for (final look in ['Material', 'Mornye']) {
+    for (final look in ['Material', 'morphie']) {
       testWidgets('with focus resting on the page, the first Down acts on '
           'the list ($look)', (tester) async {
         await tester.pumpWidget(
-          _app(const _TableHost(rows: _rows), mornye: look == 'Mornye'),
+          _app(const _TableHost(rows: _rows), morphie: look == 'morphie'),
         );
         await tester.pumpAndSettle();
         final state = tester.state<_TableHostState>(find.byType(_TableHost));
@@ -1196,13 +1196,13 @@ void main() {
       expect(stop(), 'After');
     });
 
-    for (final look in ['Mornye', 'a tablet']) {
+    for (final look in ['morphie', 'a tablet']) {
       testWidgets('$look keeps the arrow keys and Shift click as they were', (
         tester,
       ) async {
         if (look == 'a tablet') debugDesktopPlatformOverride = false;
         await tester.pumpWidget(
-          _app(const _TableHost(rows: _rows), mornye: look == 'Mornye'),
+          _app(const _TableHost(rows: _rows), morphie: look == 'morphie'),
         );
         final state = tester.state<_TableHostState>(find.byType(_TableHost));
 
@@ -1302,9 +1302,9 @@ void main() {
       ),
     );
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('a cover under the pointer shows the arrow on a Material '
-          'computer, the hand on Mornye (mornye: $mornye)', (tester) async {
+          'computer, the hand on morphie (morphie: $morphie)', (tester) async {
         await tester.pumpWidget(
           _app(
             Center(
@@ -1320,7 +1320,7 @@ void main() {
                 ),
               ),
             ),
-            mornye: mornye,
+            morphie: morphie,
           ),
         );
         final mouse = await tester.createGesture(
@@ -1338,12 +1338,12 @@ void main() {
         await tester.pump();
         expect(
           RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1),
-          mornye ? SystemMouseCursors.click : SystemMouseCursors.basic,
+          morphie ? SystemMouseCursors.click : SystemMouseCursors.basic,
         );
       });
     }
 
-    testWidgets('Mornye dims the artwork under a small corner button', (
+    testWidgets('morphie dims the artwork under a small corner button', (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -1359,7 +1359,7 @@ void main() {
               ),
             ),
           ),
-          mornye: true,
+          morphie: true,
         ),
       );
       final scrim = find.byKey(const ValueKey('desktop-hover-scrim'));

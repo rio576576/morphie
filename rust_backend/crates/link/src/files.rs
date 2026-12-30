@@ -1,5 +1,5 @@
 //! Song files the phone sends so the desktop can play them
-//! (`PUT /mornye/v1/files/<name>`), kept in `<state_dir>/received/`. A body
+//! (`PUT /morphie/v1/files/<name>`), kept in `<state_dir>/received/`. A body
 //! streams into a part file that is renamed into place once complete, and
 //! the folder is pruned after every upload so it stays bounded. An upload
 //! that names its version goes on from the bytes it left ([`resumable`]).
@@ -279,7 +279,7 @@ pub(crate) fn names_a_version(query: Option<&str>) -> bool {
     })
 }
 
-/// `GET` or `PUT /mornye/v1/files/<name>?version=&size=[&offset=]` from the
+/// `GET` or `PUT /morphie/v1/files/<name>?version=&size=[&offset=]` from the
 /// paired `device_id`. GET answers `{"name","offset"}`: the bytes held of
 /// that version. PUT sends the bytes from `offset` to the end and answers as
 /// a whole upload does; 409 with the held `offset` when it starts elsewhere,

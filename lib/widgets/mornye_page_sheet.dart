@@ -6,30 +6,30 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart' show PredictiveBackEvent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/album_detail_header.dart'
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/album_detail_header.dart'
     show HeaderCircleButton;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_glass_press.dart';
-import 'package:mornye/widgets/player_underlay.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_glass_press.dart';
+import 'package:morphie/widgets/player_underlay.dart';
 
 /// The page sheet's fill: the elevated grouped background, a step above the
 /// black page in dark mode so the sheet reads as a layer.
-Color mornyePageSheetColor(BuildContext context) =>
+Color morphiePageSheetColor(BuildContext context) =>
     Theme.of(context).brightness == Brightness.dark
     ? const Color(0xff1c1c1e)
     : const Color(0xfff2f2f7);
 
-/// Marks the pages of a [showMornyePageSheet] sheet, so their headers and
+/// Marks the pages of a [showmorphiePageSheet] sheet, so their headers and
 /// grouped surfaces take the sheet's form.
-class MornyePageSheetScope extends InheritedWidget {
-  const MornyePageSheetScope({
+class morphiePageSheetScope extends InheritedWidget {
+  const morphiePageSheetScope({
     super.key,
     required this.close,
     required super.child,
@@ -38,11 +38,11 @@ class MornyePageSheetScope extends InheritedWidget {
   /// Dismisses the whole sheet.
   final VoidCallback close;
 
-  static MornyePageSheetScope? maybeOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<MornyePageSheetScope>();
+  static morphiePageSheetScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<morphiePageSheetScope>();
 
   @override
-  bool updateShouldNotify(MornyePageSheetScope oldWidget) => false;
+  bool updateShouldNotify(morphiePageSheetScope oldWidget) => false;
 }
 
 /// Presents [builder]'s page as a page sheet, the iOS 27 convention for an
@@ -50,7 +50,7 @@ class MornyePageSheetScope extends InheritedWidget {
 /// included) to just under the status bar, and pages pushed from it open
 /// inside it. A drag down at the top of the first page, the Close button,
 /// or Back on the first page dismisses it.
-Future<T?> showMornyePageSheet<T>({
+Future<T?> showmorphiePageSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   ValueChanged<Animation<double>>? onSlide,
@@ -111,18 +111,18 @@ class _PageSheetRoute<T> extends PopupRoute<T>
 
   @override
   Duration get transitionDuration =>
-      reducedMotion ? Duration.zero : MornyeMotion.slow.duration;
+      reducedMotion ? Duration.zero : morphieMotion.slow.duration;
 
   @override
   Duration get reverseTransitionDuration =>
-      reducedMotion ? Duration.zero : MornyeMotion.fast.duration;
+      reducedMotion ? Duration.zero : morphieMotion.fast.duration;
 
   /// True while a finger, and the settle after it, places the sheet.
   bool _followsFinger = false;
   late final CurvedAnimation _eased = CurvedAnimation(
     parent: animation!,
-    curve: MornyeMotion.slow.curve,
-    reverseCurve: MornyeMotion.fastLeaving,
+    curve: morphieMotion.slow.curve,
+    reverseCurve: morphieMotion.fastLeaving,
   );
 
   @override
@@ -143,7 +143,7 @@ class _PageSheetRoute<T> extends PopupRoute<T>
 
   @override
   Rect Function(Size) barrierTintBounds(BuildContext context) {
-    return MornyeSheetBackdropClipper(context, _slide).getClip;
+    return morphieSheetBackdropClipper(context, _slide).getClip;
   }
 
   /// Moves the sheet down by [delta] pixels and returns what is left over
@@ -181,7 +181,7 @@ class _PageSheetRoute<T> extends PopupRoute<T>
       if (!reducedMotion) {
         controller.animateBackWith(
           SpringSimulation(
-            MornyeMotion.fastSpring,
+            morphieMotion.fastSpring,
             controller.value,
             0,
             unitVelocity,
@@ -199,7 +199,7 @@ class _PageSheetRoute<T> extends PopupRoute<T>
     controller
         .animateWith(
           SpringSimulation(
-            MornyeMotion.standardSpring,
+            morphieMotion.standardSpring,
             controller.value,
             1,
             unitVelocity,
@@ -247,7 +247,7 @@ class _PageSheetRoute<T> extends PopupRoute<T>
       nav?.pop();
       if (!reducedMotion && controller != null) {
         controller!.animateBackWith(
-          SpringSimulation(MornyeMotion.fastSpring, controller!.value, 0, 0),
+          SpringSimulation(morphieMotion.fastSpring, controller!.value, 0, 0),
         );
       }
     } else if (isActive) {
@@ -272,7 +272,7 @@ class _PageSheetRoute<T> extends PopupRoute<T>
     controller!
         .animateWith(
           SpringSimulation(
-            MornyeMotion.standardSpring,
+            morphieMotion.standardSpring,
             controller!.value,
             1,
             0,
@@ -313,7 +313,7 @@ class _PageSheetRoute<T> extends PopupRoute<T>
   }
 }
 
-/// Feeds Android predictive back to the root page of a [showMornyePageSheet]
+/// Feeds Android predictive back to the root page of a [showmorphiePageSheet]
 /// so a back swipe lowers the sheet smoothly under the finger.
 class _PageSheetBackGesture with WidgetsBindingObserver {
   _PageSheetBackGesture(this.route);
@@ -337,8 +337,8 @@ class _PageSheetBackGesture with WidgetsBindingObserver {
 
 /// The opaque sheet hides the shell below its rounded corners. Keep the
 /// visible strip live, including video, without drawing the hidden glass bar.
-class MornyeSheetBackdropClipper extends CustomClipper<Rect> {
-  MornyeSheetBackdropClipper(BuildContext context, this._slide)
+class morphieSheetBackdropClipper extends CustomClipper<Rect> {
+  morphieSheetBackdropClipper(BuildContext context, this._slide)
     : _height =
           MediaQuery.paddingOf(context).top +
           _PageSheetState._topGap +
@@ -358,7 +358,7 @@ class MornyeSheetBackdropClipper extends CustomClipper<Rect> {
   }
 
   @override
-  bool shouldReclip(MornyeSheetBackdropClipper oldClipper) =>
+  bool shouldReclip(morphieSheetBackdropClipper oldClipper) =>
       oldClipper._height != _height || oldClipper._slide != _slide;
 }
 
@@ -403,7 +403,7 @@ class _PageSheetState extends State<_PageSheet> {
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final theme = Theme.of(context);
-    final color = mornyePageSheetColor(context);
+    final color = morphiePageSheetColor(context);
     final sheetTheme = _themes[theme] ??= theme.copyWith(
       scaffoldBackgroundColor: color,
       colorScheme: theme.colorScheme.copyWith(surface: color),
@@ -426,7 +426,7 @@ class _PageSheetState extends State<_PageSheet> {
                   .copyWith(size: constraints.biggest),
               child: Theme(
                 data: sheetTheme,
-                child: MornyePageSheetScope(
+                child: morphiePageSheetScope(
                   close: _close,
                   child: HeroControllerScope.none(
                     child: NavigatorPopHandler<Object?>(
@@ -521,11 +521,11 @@ class _SheetScrollPosition extends ScrollPositionWithSingleContext {
   }
 }
 
-/// The fixed header of a page in a [showMornyePageSheet] sheet. The first
+/// The fixed header of a page in a [showmorphiePageSheet] sheet. The first
 /// page shows its title at the leading edge and a round glass Close button;
 /// a pushed page shows a round glass Back button and its title centered.
-class MornyePageSheetHeader extends StatelessWidget {
-  const MornyePageSheetHeader({
+class morphiePageSheetHeader extends StatelessWidget {
+  const morphiePageSheetHeader({
     super.key,
     required this.title,
     this.actions,
@@ -544,7 +544,7 @@ class MornyePageSheetHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scope = MornyePageSheetScope.maybeOf(context);
+    final scope = morphiePageSheetScope.maybeOf(context);
     final root = ModalRoute.of(context)?.isFirst ?? true;
     final textTheme = Theme.of(context).textTheme;
     final onSurface = Theme.of(context).colorScheme.onSurface;
@@ -685,7 +685,7 @@ class _SheetHeaderDelegate extends SliverPersistentHeaderDelegate {
       gradient: LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        stops: [0, 1 - MornyePageSheetHeader._bottom / extent, 1],
+        stops: [0, 1 - morphiePageSheetHeader._bottom / extent, 1],
         colors: [color, color, color.withValues(alpha: 0)],
       ),
     ),
@@ -699,7 +699,7 @@ class _SheetHeaderDelegate extends SliverPersistentHeaderDelegate {
       oldDelegate.child != child;
 }
 
-/// A 44 pt round glass control of the functional layer, as the Mornye
+/// A 44 pt round glass control of the functional layer, as the morphie
 /// collection headers draw theirs.
 class _SheetGlassButton extends ConsumerWidget {
   const _SheetGlassButton({
@@ -712,12 +712,12 @@ class _SheetGlassButton extends ConsumerWidget {
   final String tooltip;
   final VoidCallback onPressed;
 
-  static const double _size = MornyePageSheetHeader._button;
+  static const double _size = morphiePageSheetHeader._button;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // A style switch made inside the sheet keeps a working control.
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return HeaderCircleButton(
         icon: icon,
         tooltip: tooltip,
@@ -728,17 +728,17 @@ class _SheetGlassButton extends ConsumerWidget {
     final dark = scheme.brightness == Brightness.dark;
     return SizedBox.square(
       dimension: _size,
-      child: MornyeGlassPress(
+      child: morphieGlassPress(
         radius: _size / 2,
-        child: MornyeGlass.navigation(
+        child: morphieGlass.navigation(
           radius: _size / 2,
           tintColor: dark ? Colors.black : Colors.white,
           tintOpacity: dark ? 0.45 : 0.55,
-          blurEnabled: ref.watch(mornyeBlurEnabledProvider),
+          blurEnabled: ref.watch(morphieBlurEnabledProvider),
           child: IconButton(
             onPressed: onPressed,
             tooltip: tooltip,
-            icon: AppIcon(mornyeIconFor(icon), size: 22),
+            icon: AppIcon(morphieIconFor(icon), size: 22),
             style: IconButton.styleFrom(
               minimumSize: const Size.square(_size),
               maximumSize: const Size.square(_size),

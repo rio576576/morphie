@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// True on low-end hardware (arm32-only, low-RAM or an Android phone on the
 /// low motion tier), resolved at startup in main.dart via a ProviderScope
@@ -38,14 +38,14 @@ final backdropBlurEnabledProvider = Provider<bool>((ref) {
 /// Flutter also reports Android's medium contrast as high contrast. Respect
 /// that request unless the user explicitly forces glass; this only controls
 /// decorative surfaces, never the inherited text or reduced-motion settings.
-final mornyeGlassContrastBlockedProvider = Provider.family<bool, bool>(
+final morphieGlassContrastBlockedProvider = Provider.family<bool, bool>(
   (ref, highContrast) =>
       highContrast &&
       !ref.watch(settingsProvider.select((s) => s.forceBackdropBlur)),
 );
 
-/// How much of Mornye's glass the device renders.
-enum MornyeGlassLevel {
+/// How much of morphie's glass the device renders.
+enum morphieGlassLevel {
   /// Opaque surfaces; no backdrop sampling.
   flat,
 
@@ -56,28 +56,28 @@ enum MornyeGlassLevel {
   liquid,
 }
 
-final mornyeGlassLevelProvider = Provider<MornyeGlassLevel>((ref) {
+final morphieGlassLevelProvider = Provider<morphieGlassLevel>((ref) {
   final lowEnd = ref.watch(lowEndDeviceProvider);
   if (!lowEnd && ref.watch(deviceSupportsLiquidGlassProvider)) {
-    return MornyeGlassLevel.liquid;
+    return morphieGlassLevel.liquid;
   }
   // The user's "always use blur effects" override restores the full material.
-  if (ref.watch(backdropBlurEnabledProvider)) return MornyeGlassLevel.liquid;
-  return lowEnd ? MornyeGlassLevel.flat : MornyeGlassLevel.frosted;
+  if (ref.watch(backdropBlurEnabledProvider)) return morphieGlassLevel.liquid;
+  return lowEnd ? morphieGlassLevel.flat : morphieGlassLevel.frosted;
 });
 
-bool get usesMornyePhoneGlassSettings =>
+bool get usesmorphiePhoneGlassSettings =>
     !isDesktopPlatform &&
     !isAndroidTv &&
     (defaultTargetPlatform == TargetPlatform.android ||
         defaultTargetPlatform == TargetPlatform.iOS);
 
-/// Backdrop blur for Mornye surfaces (frosted or liquid).
-final mornyeBlurEnabledProvider = Provider<bool>(
-  (ref) => ref.watch(mornyeGlassLevelProvider) != MornyeGlassLevel.flat,
+/// Backdrop blur for morphie surfaces (frosted or liquid).
+final morphieBlurEnabledProvider = Provider<bool>(
+  (ref) => ref.watch(morphieGlassLevelProvider) != morphieGlassLevel.flat,
 );
 
 /// Higher-quality glass and continuously filtered artwork / lyric effects.
-final mornyeLiquidGlassProvider = Provider<bool>(
-  (ref) => ref.watch(mornyeGlassLevelProvider) == MornyeGlassLevel.liquid,
+final morphieLiquidGlassProvider = Provider<bool>(
+  (ref) => ref.watch(morphieGlassLevelProvider) == morphieGlassLevel.liquid,
 );

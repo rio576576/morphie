@@ -1,17 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart' show BuildContext, ThemeMode;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/playback_output.dart';
-import 'package:mornye/models/settings.dart' show StartupTab;
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_facts.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/services/cache_overview.dart';
-import 'package:mornye/services/lyrics_translation_languages.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/string_utils.dart' show formatBytes;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/playback_output.dart';
+import 'package:morphie/models/settings.dart' show StartupTab;
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_facts.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/services/cache_overview.dart';
+import 'package:morphie/services/lyrics_translation_languages.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/string_utils.dart' show formatBytes;
 
 /// How the app is set now, with the room it takes once that is measured.
 final placedFactsProvider = Provider.autoDispose<PictureFacts>((ref) {
@@ -150,7 +150,7 @@ String _factOf(
   SettingsPlace.general =>
     '${l10n.optionsStartupTab}: ${switch (facts.startTab) {
       StartupTab.home => l10n.navHome,
-      StartupTab.search => l10n.mornyeSearch,
+      StartupTab.search => l10n.morphieSearch,
       StartupTab.library => l10n.navLibrary,
       StartupTab.radio => l10n.navRadio,
     }}',

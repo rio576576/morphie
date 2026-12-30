@@ -1,5 +1,5 @@
 use super::*;
-use mornye_core::cancellation::{CancellationDomain, CancellationRegistry, RequestLease};
+use morphie_core::cancellation::{CancellationDomain, CancellationRegistry, RequestLease};
 
 fn enabled() -> Reply {
     enabled_with(discovery())
@@ -8,13 +8,13 @@ fn enabled() -> Reply {
 fn enabled_with(mut info: Value) -> Reply {
     info["pow_download_v1"] = json!({
         "version":1, "optional":true, "algorithms":["sha256-lz-v1"],
-        "offer_transport":"response_header", "offer_header":"X-Mornye-Download-PoW",
+        "offer_transport":"response_header", "offer_header":"X-morphie-Download-PoW",
         "answer_path":"/v2/pow/download/answer", "max_bits":16, "max_ttl_ms":60000,
         "max_in_flight":1
     });
     let mut catalog = inventory();
     let encoded = B64.encode(info.to_string());
-    catalog["fixture_headers"] = format!("X-Mornye-PoW-Discovery: {encoded}\r\n").into();
+    catalog["fixture_headers"] = format!("X-morphie-PoW-Discovery: {encoded}\r\n").into();
     (200, catalog)
 }
 
@@ -33,7 +33,7 @@ fn song_with_op(op: &str) -> Reply {
     let value = B64.encode(challenge.to_string());
     (
         200,
-        json!({"ok":true, "fixture_headers": format!("x-MoRnYe-Download-PoW: {value}\r\n")}),
+        json!({"ok":true, "fixture_headers": format!("x-morphie-Download-PoW: {value}\r\n")}),
     )
 }
 
@@ -89,8 +89,8 @@ fn paused_phone_keeps_the_session_and_downloads_then_resumes_only_new_work() {
     }
     let requests = gateway.requests.lock().unwrap();
     assert_eq!(requests.len(), 7);
-    assert!(!requests[3].headers.contains_key("x-mornye-download-id"));
-    assert!(requests[5].headers.contains_key("x-mornye-download-id"));
+    assert!(!requests[3].headers.contains_key("x-morphie-download-id"));
+    assert!(requests[5].headers.contains_key("x-morphie-download-id"));
     assert_eq!(requests[6].path, "/v2/pow/download/answer");
 }
 
@@ -120,7 +120,7 @@ fn one_ticket_and_one_background_answer_even_when_the_answer_is_retried() {
         !reply
             .to_string()
             .to_lowercase()
-            .contains("x-mornye-download")
+            .contains("x-morphie-download")
     );
     finished(&client);
     let requests = gateway.requests.lock().unwrap();
@@ -129,40 +129,40 @@ fn one_ticket_and_one_background_answer_even_when_the_answer_is_retried() {
     let init = &requests[1].headers;
     let key = signature::UnparsedPublicKey::new(
         &signature::ED25519,
-        B64.decode(&init["x-mornye-device-key"]).unwrap(),
+        B64.decode(&init["x-morphie-device-key"]).unwrap(),
     );
     let package = hash("archive");
     let verify = |text: String, signed: &str| {
         key.verify(text.as_bytes(), &B64.decode(signed).unwrap())
             .unwrap()
     };
-    assert_eq!(init["x-mornye-download-pow-opt-in"], "1");
+    assert_eq!(init["x-morphie-download-pow-opt-in"], "1");
     verify(
         format!(
-            "MORNYE-V2-DOWNLOAD-POW-OPT-1\n{origin}\n/v2\nexample\nfree\n{package}\n{}",
-            init["x-mornye-pow-opt-signature"]
+            "morphie-V2-DOWNLOAD-POW-OPT-1\n{origin}\n/v2\nexample\nfree\n{package}\n{}",
+            init["x-morphie-pow-opt-signature"]
         ),
-        &init["x-mornye-download-pow-opt-signature"],
+        &init["x-morphie-download-pow-opt-signature"],
     );
-    assert!(!requests[2].headers.contains_key("x-mornye-download-id"));
+    assert!(!requests[2].headers.contains_key("x-morphie-download-id"));
     let h = &requests[3].headers;
-    let id = &h["x-mornye-download-id"];
+    let id = &h["x-morphie-download-id"];
     assert_eq!(id.len(), 32);
     assert_ne!(id, &local[14..]);
     assert_eq!(h["x-sig-ticket"], "example-ticket");
     verify(
         format!(
-            "MORNYE-V2-DOWNLOAD-POW-REQUEST-1\n{origin}\n/v2\nexample\ncurrent\n{package}\n{id}\n{}",
+            "morphie-V2-DOWNLOAD-POW-REQUEST-1\n{origin}\n/v2\nexample\ncurrent\n{package}\n{id}\n{}",
             h["x-sig-signature"]
         ),
-        &h["x-mornye-download-signature"],
+        &h["x-morphie-download-signature"],
     );
     for answer in &requests[4..] {
         let h = &answer.headers;
         assert_eq!(answer.path, "/v2/pow/download/answer");
         assert_eq!(answer.method, "POST");
         assert!(!h.contains_key("x-sig-ticket"));
-        assert_eq!(&h["x-mornye-download-id"], id);
+        assert_eq!(&h["x-morphie-download-id"], id);
         let body: Value = serde_json::from_str(&answer.body).unwrap();
         assert_eq!(body.as_object().unwrap().len(), 4);
         assert_eq!(body["op"], OP);
@@ -173,12 +173,12 @@ fn one_ticket_and_one_background_answer_even_when_the_answer_is_retried() {
         assert_eq!(digest[0], 0);
         verify(
             format!(
-                "MORNYE-V2-DOWNLOAD-POW-ANSWER-1\n{origin}\n/v2\nexample\ncurrent\n{package}\n{id}\n{}\n{}\n{}",
+                "morphie-V2-DOWNLOAD-POW-ANSWER-1\n{origin}\n/v2\nexample\ncurrent\n{package}\n{id}\n{}\n{}\n{}",
                 h["x-sig-timestamp"],
                 h["x-sig-nonce"],
                 hash(&answer.body)
             ),
-            &h["x-mornye-download-pow-answer-signature"],
+            &h["x-morphie-download-pow-answer-signature"],
         );
     }
     assert_eq!(requests[4].body, requests[5].body);
@@ -218,7 +218,7 @@ fn legacy_account_and_stale_actions_never_submit_or_expose_offers() {
                     .into()
             }
             "bad_header" => {
-                reply.1["fixture_headers"] = "X-Mornye-Download-PoW: invalid\r\n".into()
+                reply.1["fixture_headers"] = "X-morphie-Download-PoW: invalid\r\n".into()
             }
             "error" => reply.0 = 403,
             _ => (),
@@ -252,7 +252,7 @@ fn legacy_account_and_stale_actions_never_submit_or_expose_offers() {
             !result
                 .to_string()
                 .to_lowercase()
-                .contains("x-mornye-download")
+                .contains("x-morphie-download")
         );
         let requests = gateway.requests.lock().unwrap();
         assert_eq!(requests.len(), 4, "{case}");
@@ -261,7 +261,7 @@ fn legacy_account_and_stale_actions_never_submit_or_expose_offers() {
             "legacy" | "account" | "access" | "expired" | "missing"
         ) {
             assert!(
-                !requests[3].headers.contains_key("x-mornye-download-id"),
+                !requests[3].headers.contains_key("x-morphie-download-id"),
                 "{case}"
             );
         }
@@ -294,15 +294,15 @@ fn busy_retry_and_replacement_preserve_one_action_and_429_ends_optional_work() {
     finished(&client);
     let requests = gateway.requests.lock().unwrap();
     assert_eq!(requests.len(), 8);
-    let cid = &requests[3].headers["x-mornye-download-id"];
+    let cid = &requests[3].headers["x-morphie-download-id"];
     for i in [4, 6, 7] {
-        assert_eq!(&requests[i].headers["x-mornye-download-id"], cid);
+        assert_eq!(&requests[i].headers["x-morphie-download-id"], cid);
     }
     assert_ne!(
-        requests[3].headers["x-mornye-download-signature"],
-        requests[4].headers["x-mornye-download-signature"]
+        requests[3].headers["x-morphie-download-signature"],
+        requests[4].headers["x-morphie-download-signature"]
     );
-    assert!(!requests[5].headers.contains_key("x-mornye-download-id"));
+    assert!(!requests[5].headers.contains_key("x-morphie-download-id"));
     assert_eq!(requests[6].headers["x-sig-ticket"], "replacement");
     assert!(client.load().unwrap().usable(client.registry.auth.now()));
 }
@@ -389,13 +389,13 @@ fn parallel_offers_have_one_waiting_slot_and_stop_on_expiry_or_power_pause() {
             let mut c = offer().1["pow_v2"].clone();
             c["op"] = op.into();
             c["expires_at_ms"] = (1800000000000 + ttl).into();
-            let reply = mornye_network::HttpResponse {
+            let reply = morphie_network::HttpResponse {
                 status: 200,
                 status_text: String::new(),
                 url,
                 body: vec![],
                 headers: BTreeMap::from([(
-                    "X-Mornye-Download-PoW".into(),
+                    "X-morphie-Download-PoW".into(),
                     vec![B64.encode(c.to_string())],
                 )]),
             };
@@ -486,7 +486,7 @@ fn refresh_stops_download_proofs_without_forcing_a_new_bootstrap() {
     let calls = gateway.requests.lock().unwrap();
     assert_eq!(calls.len(), 5);
     assert_eq!(calls[2].path, "/v2/session/refresh");
-    assert!(!calls[4].headers.contains_key("x-mornye-download-id"));
+    assert!(!calls[4].headers.contains_key("x-morphie-download-id"));
     assert!(client.load().unwrap().download_pow_package.is_empty());
 }
 
@@ -515,7 +515,7 @@ fn legacy_session_waits_for_the_next_natural_exchange() {
     finished(&client);
     let requests = gateway.requests.lock().unwrap();
     assert_eq!(requests.len(), 5);
-    assert!(!requests[4].headers.contains_key("x-mornye-download-id"));
+    assert!(!requests[4].headers.contains_key("x-morphie-download-id"));
 }
 
 fn migration_catalog() -> Value {
@@ -576,11 +576,11 @@ fn first_use_of_a_provider_accepts_work_with_a_migrated_peers_receipt() {
     assert_eq!(calls.len(), 7);
     let origin = gateway.url.trim_end_matches("/v2");
     let key = B64
-        .decode(&calls[3].headers["x-mornye-device-key"])
+        .decode(&calls[3].headers["x-morphie-device-key"])
         .unwrap();
-    assert_eq!(calls[5].headers["x-mornye-device-key"], B64.encode(&key));
-    assert_eq!(calls[5].headers["x-mornye-device-receipt"], receipt);
-    assert_eq!(calls[5].headers["x-mornye-download-pow-opt-in"], "1");
+    assert_eq!(calls[5].headers["x-morphie-device-key"], B64.encode(&key));
+    assert_eq!(calls[5].headers["x-morphie-device-receipt"], receipt);
+    assert_eq!(calls[5].headers["x-morphie-download-pow-opt-in"], "1");
     assert_opt_in(calls[5], origin, &key);
     assert_answer(&new, calls[6], origin, &key);
 }
@@ -673,7 +673,7 @@ fn migrated_providers_negotiate_session_and_song_work_after_natural_renewal() {
     assert_eq!(calls.len(), 17);
     let origin = gateway.url.trim_end_matches("/v2");
     let key = B64
-        .decode(&calls[8].headers["x-mornye-device-key"])
+        .decode(&calls[8].headers["x-morphie-device-key"])
         .unwrap();
     for i in [2, 5] {
         assert_eq!(calls[i].path, "/v2/device/migrate");
@@ -681,41 +681,41 @@ fn migrated_providers_negotiate_session_and_song_work_after_natural_renewal() {
         assert_eq!(link["key"], B64.encode(&key));
     }
     assert_eq!(calls[7].headers["x-sig-session"], "old-first");
-    assert!(!calls[7].headers.contains_key("x-mornye-download-id"));
+    assert!(!calls[7].headers.contains_key("x-morphie-download-id"));
     assert!(calls[8].path.contains(&owners[0]));
     assert_opt_in(calls[9], origin, &key);
     assert_answer(&first, calls[10], origin, &key);
     assert!(calls[13].path.contains(&owners[1]));
-    assert_eq!(calls[13].headers["x-mornye-device-receipt"], receipt);
+    assert_eq!(calls[13].headers["x-morphie-device-receipt"], receipt);
     assert_opt_in(calls[13], origin, &key);
     for i in [9, 13] {
-        assert_eq!(calls[i].headers["x-mornye-download-pow-opt-in"], "1");
+        assert_eq!(calls[i].headers["x-morphie-download-pow-opt-in"], "1");
     }
     assert_eq!(calls[11].path, "/v2/tickets");
     assert_eq!(calls[14].path, "/v2/tickets");
     let h = &calls[15].headers;
-    let id = &h["x-mornye-download-id"];
+    let id = &h["x-morphie-download-id"];
     // The queue action survives fallback, while the tickets and sessions do not cross providers.
     assert_eq!(calls[12].headers["x-sig-session"], "current");
-    assert_eq!(&calls[12].headers["x-mornye-download-id"], id);
+    assert_eq!(&calls[12].headers["x-morphie-download-id"], id);
     assert_eq!(calls[12].headers["x-sig-ticket"], "first-ticket");
     assert_eq!(h["x-sig-ticket"], "example-ticket");
     let answer = calls[16];
     assert_eq!(answer.path, "/v2/pow/download/answer");
-    assert_eq!(&answer.headers["x-mornye-download-id"], id);
+    assert_eq!(&answer.headers["x-morphie-download-id"], id);
     for c in &calls[14..] {
         assert_eq!(c.headers["x-sig-session"], "renewed-peer");
     }
     let package = hash("archive");
     let verifier = signature::UnparsedPublicKey::new(&signature::ED25519, &key);
     let request = format!(
-        "MORNYE-V2-DOWNLOAD-POW-REQUEST-1\n{origin}\n/v2\nexample\nrenewed-peer\n{package}\n{id}\n{}",
+        "morphie-V2-DOWNLOAD-POW-REQUEST-1\n{origin}\n/v2\nexample\nrenewed-peer\n{package}\n{id}\n{}",
         h["x-sig-signature"]
     );
     verifier
         .verify(
             request.as_bytes(),
-            &B64.decode(&h["x-mornye-download-signature"]).unwrap(),
+            &B64.decode(&h["x-morphie-download-signature"]).unwrap(),
         )
         .unwrap();
     let body: Value = serde_json::from_str(&answer.body).unwrap();
@@ -726,7 +726,7 @@ fn migrated_providers_negotiate_session_and_song_work_after_natural_renewal() {
         .finalize();
     assert_eq!(digest[0], 0);
     let message = format!(
-        "MORNYE-V2-DOWNLOAD-POW-ANSWER-1\n{origin}\n/v2\nexample\nrenewed-peer\n{package}\n{id}\n{}\n{}\n{}",
+        "morphie-V2-DOWNLOAD-POW-ANSWER-1\n{origin}\n/v2\nexample\nrenewed-peer\n{package}\n{id}\n{}\n{}\n{}",
         answer.headers["x-sig-timestamp"],
         answer.headers["x-sig-nonce"],
         hash(&answer.body)
@@ -734,7 +734,7 @@ fn migrated_providers_negotiate_session_and_song_work_after_natural_renewal() {
     verifier
         .verify(
             message.as_bytes(),
-            &B64.decode(&answer.headers["x-mornye-download-pow-answer-signature"])
+            &B64.decode(&answer.headers["x-morphie-download-pow-answer-signature"])
                 .unwrap(),
         )
         .unwrap();
@@ -778,9 +778,9 @@ fn same_gateway_fallback_keeps_the_action_but_never_shares_it_with_another_gatew
     let b = &requests[6].headers;
     let other = different.requests.lock().unwrap();
     let c = &other[3].headers;
-    assert_eq!(a["x-mornye-download-id"], b["x-mornye-download-id"]);
+    assert_eq!(a["x-morphie-download-id"], b["x-morphie-download-id"]);
     assert_ne!(a["x-sig-session"], b["x-sig-session"]);
-    assert_ne!(a["x-mornye-download-id"], c["x-mornye-download-id"]);
+    assert_ne!(a["x-morphie-download-id"], c["x-morphie-download-id"]);
 }
 
 #[test]
@@ -824,7 +824,7 @@ fn installed_package_receives_only_the_download_result_from_the_queue() {
             const issued = session.signedFetch("POST","/tickets",{id});
             const handle = JSON.parse(issued.body).ticket_id;
             const response = session.signedFetch("POST","/dl/example",{id},{"X-Sig-Ticket":handle});
-            if (!response.ok || JSON.stringify(response).toLowerCase().includes("x-mornye-download")) {
+            if (!response.ok || JSON.stringify(response).toLowerCase().includes("x-morphie-download")) {
                 throw new Error("Invalid response");
             }
             file.writeBytes(path,"SUQzZXhhbXBsZSBhdWRpbw==");
@@ -887,8 +887,8 @@ fn installed_package_receives_only_the_download_result_from_the_queue() {
     assert_eq!(requests.len(), 6);
     assert_eq!(requests[5].path, "/v2/pow/download/answer");
     assert_eq!(
-        requests[4].headers["x-mornye-download-id"],
-        requests[5].headers["x-mornye-download-id"]
+        requests[4].headers["x-morphie-download-id"],
+        requests[5].headers["x-morphie-download-id"]
     );
 }
 
@@ -928,7 +928,7 @@ fn action_survives_restart_and_new_actions_have_distinct_ids() {
     assert_eq!(requests.len(), 9);
     let ids: Vec<_> = requests
         .iter()
-        .filter_map(|r| r.headers.get("x-mornye-download-id"))
+        .filter_map(|r| r.headers.get("x-morphie-download-id"))
         .collect();
     assert_eq!(ids.len(), 3);
     assert_eq!(ids[0], ids[1]);

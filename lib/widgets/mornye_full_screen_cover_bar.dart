@@ -1,25 +1,25 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/mornye_player_favorite_button.dart';
-import 'package:mornye/widgets/overflow_marquee.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_lyric_preview.dart';
-import 'package:mornye/widgets/player_playback_controls.dart'
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/morphie_player_favorite_button.dart';
+import 'package:morphie/widgets/overflow_marquee.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/player_lyric_preview.dart';
+import 'package:morphie/widgets/player_playback_controls.dart'
     show playerTimelineClocks;
-import 'package:mornye/widgets/player_track_swipe.dart';
+import 'package:morphie/widgets/player_track_swipe.dart';
 
-/// What stays of the Mornye player while an animated cover fills the screen:
+/// What stays of the morphie player while an animated cover fills the screen:
 /// the song, its lyric line and the timeline along the lower edge. A tap
 /// anywhere else brings the controls back.
-class MornyeFullScreenCoverBar extends ConsumerWidget {
-  const MornyeFullScreenCoverBar({
+class morphieFullScreenCoverBar extends ConsumerWidget {
+  const morphieFullScreenCoverBar({
     super.key,
     required this.mediaItem,
     required this.metadata,
@@ -149,7 +149,7 @@ class MornyeFullScreenCoverBar extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      MornyePlayerFavoriteButton(mediaItem: mediaItem),
+                      morphiePlayerFavoriteButton(mediaItem: mediaItem),
                     ],
                   ),
                   const SizedBox(height: 14),
@@ -171,7 +171,7 @@ class MornyeFullScreenCoverBar extends ConsumerWidget {
                             duration: duration,
                             seekPreview: seekPreview,
                             style: timeStyle,
-                            mornye: true,
+                            morphie: true,
                             plain: true,
                           ),
                         ],

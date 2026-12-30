@@ -2,7 +2,7 @@ import ActivityKit
 import SwiftUI
 import WidgetKit
 
-/// Downloads, actions on many songs and Mornye Link transfers on the Lock
+/// Downloads, actions on many songs and morphie Link transfers on the Lock
 /// Screen and in the Dynamic Island.
 struct WorkLiveActivity: Widget {
     var body: some WidgetConfiguration {

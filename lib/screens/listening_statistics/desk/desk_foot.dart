@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/settings_group.dart' show settingsGroupColor;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/settings_group.dart' show settingsGroupColor;
 
 /// The recording switch and Clear at the end of a computer's page, joined
 /// beside each other or one under the other.

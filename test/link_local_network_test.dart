@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/client/link_client_discovery.dart';
-import 'package:mornye/services/link/client/link_local_network.dart';
-import 'package:mornye/services/link/link_client_api.dart';
+import 'package:morphie/services/link/client/link_client_discovery.dart';
+import 'package:morphie/services/link/client/link_local_network.dart';
+import 'package:morphie/services/link/link_client_api.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/link_client_fakes.dart';

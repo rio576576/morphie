@@ -130,7 +130,7 @@
       }
     }
   },
-  "mornyeGetInfo": "Bilgi Al",
+  "morphieGetInfo": "Bilgi Al",
   "autoHideLyricsControls": "Şarkı sözlerini otomatik tam ekran yap",
   "@autoHideLyricsControls": {
     "description": "Playback switch that lets lyrics take more screen space after five idle seconds"
@@ -1811,7 +1811,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "Lütfen .mornye-ext dosyasını seçin",
+  "snackbarSelectExtFile": "Lütfen .morphie-ext dosyasını seçin",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -2801,7 +2801,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "Yeni sağlayıcılar eklemek için .mornye-ext dosyalarını yükleyin",
+  "extensionsNoExtensionsSubtitle": "Yeni sağlayıcılar eklemek için .morphie-ext dosyalarını yükleyin",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -5264,7 +5264,7 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "Otomatik klasör",
-  "storageAutomaticDownloadFolder": "Yazılabilirse Download/Mornye kullanılır, aksi halde uygulama depolaması",
+  "storageAutomaticDownloadFolder": "Yazılabilirse Download/morphie kullanılır, aksi halde uygulama depolaması",
   "storageSafRecommended": "Klasör seç (Önerilen)",
   "storageDownloadFolderHint": "Android klasör seçicide Download klasörünü açıp Morphie'yi seçin. Yoksa Yeni klasör ile oluşturun, ardından erişim vermek için Bu klasörü kullan'a dokunun.",
   "downloadFolderAccessLostTitle": "İndirme klasörü erişimi kaybedildi",
@@ -8420,8 +8420,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "Ara",
-  "mornyeContinuePlaying": "Çalmaya devam et",
+  "morphieSearch": "Ara",
+  "morphieContinuePlaying": "Çalmaya devam et",
   "metadataCopyAll": "Tüm meta verileri kopyala",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8434,17 +8434,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "Favorilere ekle",
-  "mornyeGoToArtist": "Sanatçıya git",
+  "morphieFavorite": "Favorilere ekle",
+  "morphieGoToArtist": "Sanatçıya git",
   "artistInYourLibrary": "Kitaplığınızda",
   "artistOnline": "Çevrimiçi",
   "artistOnlineHint": "Tüm albümlere ve şarkılara bakın",
   "artistOnlineSavedHint": "Sayfanın son gördüğünüz hâli",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "Favorilerde",
-  "@mornyeFavorited": {
+  "morphieFavorited": "Favorilerde",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "Şarkıları vuruş eşleştirme ve perdeyi koruyan tempo ayarıyla birbirine karıştırır. Vuruşlar eşleştirilemediğinde çapraz geçiş kullanır.",

@@ -1,5 +1,5 @@
-name: mornye_symbols
-description: Pre-instanced subset of Material Symbols Rounded used by Mornye.
+name: morphie_symbols
+description: Pre-instanced subset of Material Symbols Rounded used by morphie.
 version: 1.0.0
 publish_to: "none"
 
@@ -13,6 +13,6 @@ dependencies:
 
 flutter:
   fonts:
-    - family: MornyeSymbolsRounded
+    - family: morphieSymbolsRounded
       fonts:
-        - asset: fonts/MornyeSymbolsRounded.ttf
+        - asset: fonts/morphieSymbolsRounded.ttf

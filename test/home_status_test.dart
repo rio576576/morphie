@@ -5,29 +5,29 @@ import 'package:fake_async/fake_async.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_status_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/home_recommendations_provider.dart';
+import 'package:morphie/providers/home_status_provider.dart';
+import 'package:morphie/providers/home_top_picks_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -108,7 +108,7 @@ class _Recent extends RecentAccessNotifier {
 
 /// Home with nothing else to show, its status and queue as given.
 Widget _home({
-  required bool mornye,
+  required bool morphie,
   bool player = true,
   HomeArrivals arrivals = (count: 0, sinceYesterday: false),
   int downloading = 0,
@@ -159,7 +159,7 @@ Widget _home({
     ),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+    theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: const HomeTab(mode: HomeTabMode.browse),
@@ -419,8 +419,8 @@ void main() {
     });
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('the status line joins what is true under the title '
         '($style)', (tester) async {
@@ -441,7 +441,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           arrivals: (count: 12, sinceYesterday: true),
           downloading: 3,
         ),
@@ -457,7 +457,7 @@ void main() {
       final header = tester.getRect(
         find.descendant(
           of: find.byType(AppSliverHeader),
-          // Mornye's tab title scrolls away in a bar of its own.
+          // morphie's tab title scrolls away in a bar of its own.
           matching: find.byType(AppBar),
         ),
       );
@@ -485,7 +485,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         _home(
-          mornye: mornye,
+          morphie: morphie,
           arrivals: (count: 1200, sinceYesterday: false),
           downloading: 300,
         ),
@@ -503,7 +503,7 @@ void main() {
     });
 
     testWidgets('nothing true leaves no status line ($style)', (tester) async {
-      await _open(tester, _home(mornye: mornye));
+      await _open(tester, _home(morphie: morphie));
       expect(tester.takeException(), isNull);
       expect(find.text(' · '), findsNothing);
       expect(find.textContaining('downloading'), findsNothing);
@@ -511,7 +511,7 @@ void main() {
 
     testWidgets('Home with the built-in player has no downloads section '
         '($style)', (tester) async {
-      await _open(tester, _home(mornye: mornye, finishedToday: 4));
+      await _open(tester, _home(morphie: morphie, finishedToday: 4));
       expect(tester.takeException(), isNull);
       expect(find.text('Downloads'), findsNothing);
       expect(find.text('Nothing downloading'), findsNothing);
@@ -535,7 +535,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           player: false,
           downloading: 4,
           queue: (
@@ -565,7 +565,7 @@ void main() {
       // The section shows the queue, so the status line leaves it out.
       expect(find.text('4 downloading'), findsNothing);
       // It comes before the Material Shortcuts.
-      if (!mornye) {
+      if (!morphie) {
         expect(
           tester.getRect(find.text('Downloads')).top,
           lessThan(tester.getRect(find.text('Network storage')).top),
@@ -581,7 +581,7 @@ void main() {
     ) async {
       await _open(
         tester,
-        _home(mornye: mornye, player: false, finishedToday: 5),
+        _home(morphie: morphie, player: false, finishedToday: 5),
       );
       expect(tester.takeException(), isNull);
       expect(find.text('Downloads'), findsOneWidget);
@@ -596,7 +596,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           player: false,
           queue: (
             currentId: null,

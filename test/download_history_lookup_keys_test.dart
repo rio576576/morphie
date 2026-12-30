@@ -2,10 +2,10 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/track_history_snapshot.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/services/history_database.dart';
+import 'package:morphie/controllers/track_history_snapshot.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/services/history_database.dart';
 
 class _History extends DownloadHistoryNotifier {
   @override

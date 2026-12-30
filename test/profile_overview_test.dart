@@ -6,39 +6,39 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/library_artist_songs_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_counts_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/played_songs_provider.dart';
-import 'package:mornye/providers/profile_overview_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/screens/settings/profile_edit_page.dart';
-import 'package:mornye/screens/lyrics_share_screen.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/library_artist_songs_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_counts_provider.dart';
+import 'package:morphie/providers/library_genres_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/played_songs_provider.dart';
+import 'package:morphie/providers/profile_overview_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/screens/settings/profile_edit_page.dart';
+import 'package:morphie/screens/lyrics_share_screen.dart'
     show LyricsCardBackground, LyricsCardShape;
-import 'package:mornye/screens/settings/profile_settings_page.dart';
-import 'package:mornye/screens/settings/profile_share_screen.dart';
-import 'package:mornye/services/autoplay_personalization.dart'
+import 'package:morphie/screens/settings/profile_settings_page.dart';
+import 'package:morphie/screens/settings/profile_share_screen.dart';
+import 'package:morphie/services/autoplay_personalization.dart'
     show AutoplayFeedbackKind;
-import 'package:mornye/services/autoplay_taste.dart' show AutoplayTastePlay;
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart' show debugAndroidTvOverride;
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart' show MornyeGlassPanel;
+import 'package:morphie/services/autoplay_taste.dart' show AutoplayTastePlay;
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/user_profile_store.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart' show debugAndroidTvOverride;
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/morphie_chrome.dart' show morphieGlassPanel;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -202,7 +202,7 @@ class _Playback extends PlaybackController {
   }) async => played.add(([for (final song in queue) song.title], startIndex));
 }
 
-/// The profile as Mornye and a TV have it; without a [theme] on a TV.
+/// The profile as morphie and a TV have it; without a [theme] on a TV.
 /// [inLibrary] are the titles of the top songs the Library still has.
 Future<_Playback> _pump(
   WidgetTester tester, {
@@ -597,13 +597,13 @@ void main() {
     expect(find.byType(ProfileEditPage), findsOneWidget);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('the top songs and artists lead to the music '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final playback = await _pump(
         tester,
         inLibrary: {'First', 'Fourth'},
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+        theme: morphie ? morphieTheme.build(Brightness.dark) : null,
       );
       await tester.tap(find.text('Fourth'));
       expect(playback.played.single.$1, ['First', 'Fourth']);
@@ -838,7 +838,7 @@ void main() {
     });
   }
 
-  testWidgets('a saved card is announced in the Mornye style', (tester) async {
+  testWidgets('a saved card is announced in the morphie style', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -859,7 +859,7 @@ void main() {
           initialSettingsProvider.overrideWithValue(const AppSettings()),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: ProfileShareScreen(
@@ -884,11 +884,11 @@ void main() {
     });
     await tester.pump();
     expect(saved, 1);
-    // Mornye shows its glass message, not a Material snack bar.
+    // morphie shows its glass message, not a Material snack bar.
     expect(
       find.ancestor(
         of: find.text('Profile card saved'),
-        matching: find.byType(MornyeGlassPanel),
+        matching: find.byType(morphieGlassPanel),
       ),
       findsOneWidget,
     );

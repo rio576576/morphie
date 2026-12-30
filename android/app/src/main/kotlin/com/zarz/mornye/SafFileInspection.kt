@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.net.Uri
@@ -350,7 +350,7 @@ internal fun Context.inspectSafFiles(requestsJson: String): String {
             }
         }
     } catch (error: Exception) {
-        android.util.Log.w("Mornye", "Batch SAF inspection failed: ${error.message}")
+        android.util.Log.w("morphie", "Batch SAF inspection failed: ${error.message}")
         for (request in requests) {
             resultsByKey.putIfAbsent(request.key, result(request.key, "unknown"))
         }

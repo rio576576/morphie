@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.os.Handler
@@ -42,7 +42,7 @@ class Media3PlayerPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
         messenger = binding.binaryMessenger
         generation++
         players = HashMap()
-        thread = HandlerThread("Mornye-Media3").apply { start() }
+        thread = HandlerThread("morphie-Media3").apply { start() }
         worker = Handler(requireNotNull(thread).looper)
         methods = MethodChannel(messenger, CHANNEL)
         methods.setMethodCallHandler(this)
@@ -160,6 +160,6 @@ class Media3PlayerPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
 
     private companion object {
         const val TAG = "Media3"
-        const val CHANNEL = "com.zarz.mornye/media3_player"
+        const val CHANNEL = "com.zarz.morphie/media3_player"
     }
 }

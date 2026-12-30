@@ -1,6 +1,6 @@
 part of 'home_tab.dart';
 
-/// Opens the download queue: Mornye's desktop sidebar page, otherwise the
+/// Opens the download queue: morphie's desktop sidebar page, otherwise the
 /// Library's Downloads page.
 void _openHomeDownloads(BuildContext context) {
   if (ShellNavigationService.requestLibraryLink('downloads')) return;
@@ -47,7 +47,7 @@ class _HomeStatusLine extends ConsumerWidget {
     final parts = _homeStatusParts(context, ref);
     final inset = _homeDesktop(context)
         ? _homeCoversStart
-        : (context.isMornye ? mornyePageMargin() : 24) +
+        : (context.ismorphie ? morphiePageMargin() : 24) +
               homeContentInset(context);
     return _HomeFold(
       fadesIn: false,
@@ -78,7 +78,7 @@ class _HomeStatusParts extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     // Secondary text on a computer is 13 pt, as under the matched shelves.
-    final desktop = _homeMornyeDesktop(context);
+    final desktop = _homemorphieDesktop(context);
     final style = Theme.of(context).textTheme.bodyMedium?.copyWith(
       color: colorScheme.onSurfaceVariant,
       fontSize: desktop ? 13 : null,
@@ -154,7 +154,7 @@ class _HomeStatusPart extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       style: style,
     );
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return CupertinoButton(
         padding: const EdgeInsets.symmetric(horizontal: 4),
         minimumSize: const Size(0, 32),
@@ -255,7 +255,7 @@ class _HomeDownloadsSection extends ConsumerWidget {
       );
     }
 
-    if (_homeMornyeDesktop(context)) {
+    if (_homemorphieDesktop(context)) {
       return _HomeSection(
         title: l10n.libraryDownloads,
         inset: inset,
@@ -369,7 +369,7 @@ class _HomeDownloadingRow extends ConsumerWidget {
         ),
       );
     }
-    if (_homeMornyeDesktop(context)) {
+    if (_homemorphieDesktop(context)) {
       return RepaintBoundary(
         child: _HomeDesktopRow(
           icon: Icons.downloading_rounded,

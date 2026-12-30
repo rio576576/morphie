@@ -4,20 +4,20 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/lyrics_options_button.dart';
-import 'package:mornye/widgets/lyrics_provider_picker.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/source_metadata_events.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/lyrics_options_button.dart';
+import 'package:morphie/widgets/lyrics_provider_picker.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Events extends SourceMetadataEvents {
@@ -84,16 +84,16 @@ void main() {
     expect(outage.usable, isFalse);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('lists each provider in order and returns the chosen lyrics '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
       final slow = Completer<Map<String, dynamic>>();
       String? chosen;
       await tester.pumpWidget(
         ProviderScope(
           overrides: [extensionProvider.overrideWith(_NoExtensions.new)],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Builder(
@@ -165,7 +165,7 @@ void main() {
 
   Future<(PlayerMetadataController, List<String>)> player(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     String source = '/music/song.flac',
   }) async {
     SharedPreferences.setMockInitialValues({});
@@ -195,7 +195,7 @@ void main() {
           initialSettingsProvider.overrideWithValue(const AppSettings()),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -229,10 +229,10 @@ void main() {
     return (metadata, saved);
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('other lyrics are saved with the playing song once confirmed '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
-      final (metadata, saved) = await player(tester, mornye: mornye);
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
+      final (metadata, saved) = await player(tester, morphie: morphie);
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
       expect(find.text('Song · Artist, Guest'), findsOneWidget);
@@ -256,8 +256,8 @@ void main() {
     });
 
     testWidgets('the lyrics menu offers other lyrics for a file only '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
-      await player(tester, mornye: mornye);
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
+      await player(tester, morphie: morphie);
       await tester.tap(find.byType(LyricsOptionsButton));
       await tester.pumpAndSettle();
       expect(find.text('Choose lyrics'), findsOneWidget);
@@ -266,7 +266,7 @@ void main() {
 
       final (metadata, _) = await player(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         source: 'https://example.com/song.mp3',
       );
       expect(canChoosePlayerLyrics(metadata), isFalse);
@@ -341,8 +341,8 @@ void main() {
   for (final computer in [true, false]) {
     testWidgets(
       computer
-          ? 'a Mornye computer panel lists providers as plain rows'
-          : 'a Mornye phone keeps its grouped provider list',
+          ? 'a morphie computer panel lists providers as plain rows'
+          : 'a morphie phone keeps its grouped provider list',
       (tester) async {
         debugDesktopPlatformOverride = computer;
         addTearDown(() => debugDesktopPlatformOverride = null);
@@ -355,7 +355,7 @@ void main() {
           ProviderScope(
             overrides: [extensionProvider.overrideWith(_NoExtensions.new)],
             child: MaterialApp(
-              theme: MornyeTheme.build(Brightness.dark),
+              theme: morphieTheme.build(Brightness.dark),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(

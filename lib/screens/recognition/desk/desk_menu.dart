@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/expressive_actions.dart';
-import 'package:mornye/widgets/track_collection_quick_actions.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/expressive_actions.dart';
+import 'package:morphie/widgets/track_collection_quick_actions.dart'
     show copyTrackText;
 
 /// The menu of an identified [song]. What is null cannot be done with it.

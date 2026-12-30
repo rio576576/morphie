@@ -1,23 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_flow.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/scroll_edge_fade.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_flow.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/scroll_edge_fade.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
 
 class TutorialScreen extends ConsumerStatefulWidget {
   const TutorialScreen({super.key});
@@ -152,7 +152,7 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
     final indicatorMotion = AppMotion.spatialFast(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.fast,
+      morphie: morphieMotion.fast,
     );
 
     return Scaffold(
@@ -279,7 +279,7 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
                     children: List.generate(_totalPages, (index) {
                       final isActive = _currentPage == index;
                       // The fast spatial spring overshoots by itself in
-                      // Material; Mornye settles without a bounce.
+                      // Material; morphie settles without a bounce.
                       return AnimatedContainer(
                         duration: indicatorMotion.duration,
                         curve: indicatorMotion.curve,
@@ -447,7 +447,7 @@ class _InteractiveSearchExampleState extends State<_InteractiveSearchExample> {
     final grow = AppMotion.spatial(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.standard,
+      morphie: morphieMotion.standard,
     );
     return Container(
       padding: const EdgeInsets.all(24),
@@ -550,7 +550,7 @@ class _InteractiveSearchExampleState extends State<_InteractiveSearchExample> {
 
   static Widget _fitNarrow(Widget field) => LayoutBuilder(
     builder: (context, constraints) =>
-        context.isMornye || constraints.maxWidth >= _fieldMinWidth
+        context.ismorphie || constraints.maxWidth >= _fieldMinWidth
         ? field
         : FittedBox(
             fit: BoxFit.scaleDown,
@@ -783,12 +783,12 @@ class _TutorialPage extends StatelessWidget {
 
     final isActive = currentIndex == index;
     // The icon drops into place on the default spatial spring, which lands
-    // with a slight overshoot in Material and none in Mornye; the text
+    // with a slight overshoot in Material and none in morphie; the text
     // fades on the effects spring.
     final drop = AppMotion.spatial(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.standard,
+      morphie: morphieMotion.standard,
     );
     final fade = AppMotion.effects(
       context,

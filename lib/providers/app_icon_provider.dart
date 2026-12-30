@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/app_icon_variant.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/services/app_icon_service.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
+import 'package:morphie/models/app_icon_variant.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/services/app_icon_service.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const String kAppIconKey = 'app_icon';

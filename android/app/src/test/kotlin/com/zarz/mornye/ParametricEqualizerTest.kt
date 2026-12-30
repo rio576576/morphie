@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import androidx.media3.common.C
 import java.nio.ByteBuffer

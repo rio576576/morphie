@@ -1,6 +1,6 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
-import com.mornye.backend.LyricsRequest
+import com.morphie.backend.LyricsRequest
 import java.io.File
 import java.util.UUID
 import org.json.JSONArray

@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/usb_output.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/usb_output.dart';
 
 /// A [ValueNotifier] of the player as a provider.
 NotifierProvider<_Mirror<T>, T> _mirror<T>(ValueNotifier<T> Function() of) =>

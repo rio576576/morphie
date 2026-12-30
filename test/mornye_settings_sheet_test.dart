@@ -13,18 +13,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/places/place_parts.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/mornye_page_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/places/place_parts.dart';
+import 'package:morphie/screens/settings/settings_tab.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/morphie_page_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -60,7 +60,7 @@ Future<void> _openSheet(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: MornyeTheme.build(brightness, accent: MornyeAccent.blue),
+        theme: morphieTheme.build(brightness, accent: morphieAccent.blue),
         locale: const Locale('en'),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -86,7 +86,7 @@ Future<void> _openSheet(
   await tester.pumpAndSettle();
 }
 
-Finder get _sheetHeader => find.byType(MornyePageSheetHeader);
+Finder get _sheetHeader => find.byType(morphiePageSheetHeader);
 
 void main() {
   testWidgets('the sheet rises below the status bar with a leading title '
@@ -274,7 +274,7 @@ void main() {
         '(${brightness.name})', (tester) async {
       await _openSheet(tester, brightness: brightness);
       final group = tester.element(find.byType(SettingsGroup).first);
-      final sheet = mornyePageSheetColor(group);
+      final sheet = morphiePageSheetColor(group);
       expect(Theme.of(group).scaffoldBackgroundColor, sheet);
       expect(settingsGroupColor(group), isNot(sheet));
       if (brightness == Brightness.dark) {

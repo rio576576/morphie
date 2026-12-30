@@ -1,4 +1,4 @@
 #import <FlutterMacOS/FlutterMacOS.h>
 
-@interface MornyeFlutterViewController : FlutterViewController
+@interface morphieFlutterViewController : FlutterViewController
 @end

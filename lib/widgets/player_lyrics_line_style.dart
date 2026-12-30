@@ -14,14 +14,14 @@ Iterable<(String, TextStyle, List<LyricWord>, bool)> _lyricSupplements(
       text,
       base.copyWith(
         fontSize:
-            (context.isMornye
+            (context.ismorphie
                 ? (translation ? 18.0 : 22.0)
                 : isDesktopPlatform
                 ? (translation ? 18.0 : 20.0)
                 : (translation ? 14.0 : 16.0)) *
             (line.isBackground ? 0.8 : 1),
         height: 1.35,
-        fontWeight: context.isMornye
+        fontWeight: context.ismorphie
             ? (translation ? FontWeight.w600 : FontWeight.bold)
             : FontWeight.w500,
       ),
@@ -38,8 +38,8 @@ const lyricFontFeatures = [FontFeature.disable('liga')];
 TextStyle _primaryLyricStyle(BuildContext context, {bool background = false}) =>
     DefaultTextStyle.of(context).style.merge(
       (Theme.of(context).textTheme.headlineSmall ?? const TextStyle()).copyWith(
-        fontSize: context.isMornye
-            ? _mornyeLyricFontSize * (background ? 0.68 : 1)
+        fontSize: context.ismorphie
+            ? _morphieLyricFontSize * (background ? 0.68 : 1)
             : background
             ? _materialBackgroundLyricFontSize
             : _materialLyricFontSize,
@@ -150,7 +150,7 @@ Widget _withLyricSupplements(
           ),
     ],
   );
-  if (!context.isMornye ||
+  if (!context.ismorphie ||
       line.romanizationWords.isEmpty ||
       line.romanization?.trim().isNotEmpty != true) {
     return withSupplements(primary);

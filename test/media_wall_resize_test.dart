@@ -5,21 +5,21 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/audiobooks/audiobook_models.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_wall.dart';
-import 'package:mornye/widgets/podcasts/podcast_wall.dart';
-import 'package:mornye/widgets/radio/media_wall.dart';
-import 'package:mornye/widgets/radio/radio_station_logo.dart';
-import 'package:mornye/widgets/radio/radio_wall.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/audiobooks/audiobook_models.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_wall.dart';
+import 'package:morphie/widgets/podcasts/podcast_wall.dart';
+import 'package:morphie/widgets/radio/media_wall.dart';
+import 'package:morphie/widgets/radio/radio_station_logo.dart';
+import 'package:morphie/widgets/radio/radio_wall.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -95,7 +95,7 @@ List<int?> _decodeWidths(WidgetTester tester) {
 
 Future<void> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required Widget child,
 }) async {
   tester.view.devicePixelRatio = 2;
@@ -113,7 +113,7 @@ Future<void> _pump(
         ),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -141,13 +141,13 @@ void main() {
     RadioLogos.debugClear();
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a sweep releases the hidden controls and their tickers '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
       var builds = 0;
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         child: Row(
           children: [
             for (var i = 0; i < 6; i++)
@@ -221,7 +221,7 @@ void main() {
   ) async {
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       child: MaterialMotionScope(
         tier: MaterialMotionTier.low,
         child: SizedBox.square(
@@ -256,14 +256,14 @@ void main() {
     ('podcast', _podcasts),
     ('audiobook', _audiobooks),
   ]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('a resize keeps the tiles and covers of the $name wall '
-          '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+          '(${morphie ? 'morphie' : 'Material'})', (tester) async {
         final width = ValueNotifier<double>(900);
         addTearDown(width.dispose);
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           // The page makes a new wall of the same items at each width.
           child: ValueListenableBuilder(
             valueListenable: width,
@@ -305,7 +305,7 @@ void main() {
     addTearDown(stations.dispose);
     await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       child: ValueListenableBuilder(
         valueListenable: stations,
         builder: (context, stations, _) =>

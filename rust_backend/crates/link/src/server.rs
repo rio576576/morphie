@@ -108,7 +108,7 @@ impl State {
         let need = permissions::for_push(permissions::kind(message));
         self.clients
             .send_where(device_id, &message.to_string(), |id| {
-                self.store.check(id, Surface::Mornye, need).is_ok()
+                self.store.check(id, Surface::morphie, need).is_ok()
             })
     }
 
@@ -160,7 +160,7 @@ impl State {
     }
 }
 
-/// Wraps the app so every forwarded request, from `/mornye/v1` or the
+/// Wraps the app so every forwarded request, from `/morphie/v1` or the
 /// Subsonic layer, fails with `timeout` after `request_timeout`.
 pub(crate) struct TimedHost {
     pub(crate) inner: Arc<dyn Host>,
@@ -212,7 +212,7 @@ pub(crate) fn bind(
         }
     }
     Err(format!(
-        "Mornye Link could not listen: {}",
+        "morphie Link could not listen: {}",
         last_error.map_or_else(|| "no port".to_owned(), |error| error.to_string())
     ))
 }

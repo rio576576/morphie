@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_button.dart';
 
 /// Something to do, offered by the large buttons at the foot of a page.
 class ExpressiveAction {

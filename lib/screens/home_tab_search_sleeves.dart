@@ -2,7 +2,7 @@
 part of 'home_tab.dart';
 
 /// Whether Search shows what it finds as a stack of sleeves, once the setting
-/// asks for it; Mornye and TV always have their own lists.
+/// asks for it; morphie and TV always have their own lists.
 bool _searchAsSleeves(BuildContext context, WidgetRef ref) =>
     _plainSearchRows(context) &&
     ref.watch(settingsProvider.select((s) => s.coverSearch));

@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/screens/equalizer/equalizer_line.dart';
-import 'package:mornye/screens/equalizer/sound_shape.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/screens/equalizer/equalizer_line.dart';
+import 'package:morphie/screens/equalizer/sound_shape.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
 
 /// A shelf has no Q handles. Only sampling its curve needs its Q.
 class _Shelf extends EqualizerFilter {

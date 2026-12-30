@@ -6,29 +6,29 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/places/place_geometry.dart';
-import 'package:mornye/screens/settings/places/place_parts.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/places/settings_place_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/services/frame_boost.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/motion/material_motion_route.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_part_scope.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/places/place_geometry.dart';
+import 'package:morphie/screens/settings/places/place_parts.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/places/settings_place_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/services/frame_boost.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/error_card.dart' show EmptyState;
+import 'package:morphie/widgets/motion/material_motion_route.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_part_scope.dart';
 
 /// Where a search leads: the row [target] of [part], or the part itself.
 typedef SettingsFound = ({SettingsPart part, String? target});
@@ -284,7 +284,7 @@ class _SearchPageState extends ConsumerState<_SearchPage> {
         showsRadioTab: radio,
         holidaySeason: season,
         performanceMode: ref.read(frameBoostSupportedProvider),
-        mornye: false,
+        morphie: false,
       ),
     );
   }
@@ -441,7 +441,7 @@ class _SearchPageState extends ConsumerState<_SearchPage> {
                 ),
                 FadeTransition(
                   opacity: widget.opening.drive(const OpeningRamp(.4, 1)),
-                  child: MornyeSettingsTheme(child: _results(found, top, side)),
+                  child: morphieSettingsTheme(child: _results(found, top, side)),
                 ),
                 Positioned(
                   left: 0,

@@ -5,19 +5,19 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_sleep_timer.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialPhoneLayout;
-import 'package:mornye/widgets/sheet_choice_settle.dart' show sheetPageOnShow;
-import 'package:mornye/widgets/sleep_timer/sleep_flower.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_choices.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_pill.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_reading.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_kinds/player_sleep_timer.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialPhoneLayout;
+import 'package:morphie/widgets/sheet_choice_settle.dart' show sheetPageOnShow;
+import 'package:morphie/widgets/sleep_timer/sleep_flower.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_choices.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_pill.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_reading.dart';
 
 /// The sleep timer of the Material style on phones and tablets: a flower
 /// with a petal for every five minutes. It closes by itself after a choice,

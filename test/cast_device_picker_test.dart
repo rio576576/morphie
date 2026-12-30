@@ -4,17 +4,17 @@ import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/cast_device_picker.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/cast_output.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/cast_device_picker.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
 
 /// A sender whose `connect` reports a session of the chosen device's kind.
 class _FakeSender implements CastTransport {
@@ -85,13 +85,13 @@ void main() {
 
   Future<void> open(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     Set<CastKind>? kinds,
   }) async {
     tester.view.physicalSize = const Size(420, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    // Mornye's glass reads the settings.
+    // morphie's glass reads the settings.
     final container = ProviderContainer(
       overrides: [
         initialSettingsProvider.overrideWithValue(const AppSettings()),
@@ -102,8 +102,8 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+          theme: morphie
+              ? morphieTheme.build(Brightness.dark, accent: morphieAccent.blue)
               : AppTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -136,11 +136,11 @@ void main() {
   Map<String, Object?>? lastCall(String method) =>
       sender.calls.lastWhere((call) => call.$1 == method).$2;
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style lists every kind, connects and stops', (tester) async {
-      await open(tester, mornye: mornye);
+      await open(tester, morphie: morphie);
       expect(find.text('Cast to TV'), findsOneWidget);
       expect(
         find.text(
@@ -170,7 +170,7 @@ void main() {
       await tester.tap(find.text('Kitchen'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 16));
-      if (!mornye) {
+      if (!morphie) {
         // A phone shows the receiver checked before the sheet closes.
         expect(
           tester
@@ -212,7 +212,7 @@ void main() {
         'host': '192.0.2.10',
         'kind': 'cast',
       });
-      await open(tester, mornye: mornye, kinds: CastKind.others);
+      await open(tester, morphie: morphie, kinds: CastKind.others);
       expect(find.text('Other TVs and speakers'), findsOneWidget);
       expect(
         find.text('DLNA, FCast and BluOS devices on the same Wi-Fi network'),
@@ -242,7 +242,7 @@ void main() {
     testWidgets('$style connects to a BluOS player by endpoint', (
       tester,
     ) async {
-      await open(tester, mornye: mornye, kinds: CastKind.others);
+      await open(tester, morphie: morphie, kinds: CastKind.others);
       sender.devices(_receivers);
       await tester.pumpAndSettle();
       await tester.tap(find.text('NODE'));
@@ -255,8 +255,8 @@ void main() {
   for (final computer in [true, false]) {
     testWidgets(
       computer
-          ? 'a Mornye computer panel searches quietly and ends in Done'
-          : 'a Mornye phone keeps its searching row',
+          ? 'a morphie computer panel searches quietly and ends in Done'
+          : 'a morphie phone keeps its searching row',
       (tester) async {
         debugDesktopPlatformOverride = computer;
         addTearDown(() => debugDesktopPlatformOverride = null);
@@ -265,7 +265,7 @@ void main() {
           transport: _FailingConnect(sender),
           nativePicker: false,
         );
-        await open(tester, mornye: true);
+        await open(tester, morphie: true);
         final panel = find.byKey(const ValueKey('cast-device-desktop'));
         if (!computer) {
           expect(panel, findsNothing);
@@ -316,7 +316,7 @@ void main() {
         transport: _FailingConnect(sender, reason: reason),
         nativePicker: false,
       );
-      await open(tester, mornye: false);
+      await open(tester, morphie: false);
       sender.devices(_receivers);
       await tester.pumpAndSettle();
       await tester.tap(find.text('NODE'));
@@ -331,7 +331,7 @@ void main() {
     const nothing =
         'No devices found yet. Check that the TV or speaker is on and on '
         'the same Wi-Fi as this device.';
-    await open(tester, mornye: false);
+    await open(tester, morphie: false);
     await tester.pump(const Duration(seconds: 10));
     expect(find.text(searching), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
@@ -355,15 +355,15 @@ void main() {
     expect(find.text(nothing), findsOneWidget);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a failed connect stays open and says so in the sheet '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
       output.dispose();
       final failing = output = CastOutput(
         transport: _FailingConnect(sender),
         nativePicker: false,
       );
-      await open(tester, mornye: mornye);
+      await open(tester, morphie: morphie);
       sender.devices(_receivers);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Den'));

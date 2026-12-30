@@ -1,15 +1,15 @@
 import 'dart:io';
 
 import 'package:ffmpeg_kit_flutter_new_audio/ffmpeg_kit_config.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/network_audio_analysis_input.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/path_match_keys.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/ffmpeg_support.dart';
+import 'package:morphie/services/network_audio_analysis_input.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/path_match_keys.dart';
 
 final _log = AppLogger('DuplicateReview');
 

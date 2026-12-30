@@ -2,26 +2,26 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/repo_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart' show SkeletonBox;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/extension_row.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/screens/repo_tab.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart' show SkeletonBox;
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/extension_row.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -106,7 +106,7 @@ class _Extensions extends ExtensionNotifier {
 
 Future<void> _pumpRepo(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   Size size = const Size(393, 852),
   bool loading = false,
 }) async {
@@ -116,7 +116,7 @@ Future<void> _pumpRepo(
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-  messenger.setMockMethodCallHandler(paths, (_) async => '/tmp/mornye-test');
+  messenger.setMockMethodCallHandler(paths, (_) async => '/tmp/morphie-test');
   addTearDown(() => messenger.setMockMethodCallHandler(paths, null));
   await tester.pumpWidget(
     ProviderScope(
@@ -125,7 +125,7 @@ Future<void> _pumpRepo(
         extensionProvider.overrideWith(_Extensions.new),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const RepoTab(),
@@ -258,7 +258,7 @@ void main() {
     await pumpSearchFixture(
       tester,
       size: const Size(393, 852),
-      mornye: false,
+      morphie: false,
       results: _PreviewResults(),
     );
     // Each section is one run: large corners at its ends, small between.
@@ -287,7 +287,7 @@ void main() {
     await pumpSearchFixture(
       tester,
       size: const Size(393, 852),
-      mornye: false,
+      morphie: false,
       results: _PreviewResults(),
     );
     await tester.scrollUntilVisible(
@@ -323,7 +323,7 @@ void main() {
     await pumpSearchFixture(
       tester,
       size: const Size(800, 1280),
-      mornye: false,
+      morphie: false,
       results: _PreviewResults(),
     );
     _expectBoxed(tester, 'Found album 0', first: true, last: false);
@@ -339,17 +339,17 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final (name, size, mornye) in [
-    ('Mornye phone', const Size(393, 852), true),
+  for (final (name, size, morphie) in [
+    ('morphie phone', const Size(393, 852), true),
   ]) {
     testWidgets('$name search results keep their grouped rows', (tester) async {
       await pumpSearchFixture(
         tester,
         size: size,
-        mornye: mornye,
+        morphie: morphie,
         results: _PreviewResults(),
       );
-      if (!mornye) {
+      if (!morphie) {
         expect(find.byIcon(Icons.chevron_right), findsWidgets);
       }
       final groupFill = find.byWidgetPredicate(
@@ -460,10 +460,10 @@ void main() {
     });
   }
 
-  testWidgets("a Mornye phone Repo loads with the loaded rows' action", (
+  testWidgets("a morphie phone Repo loads with the loaded rows' action", (
     tester,
   ) async {
-    await _pumpRepo(tester, mornye: true, loading: true);
+    await _pumpRepo(tester, morphie: true, loading: true);
     Finder box(double width, double height) => find.byWidgetPredicate(
       (w) => w is SkeletonBox && w.width == width && w.height == height,
     );
@@ -474,8 +474,8 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('a Mornye phone Repo keeps its rows on the page', (tester) async {
-    await _pumpRepo(tester, mornye: true);
+  testWidgets('a morphie phone Repo keeps its rows on the page', (tester) async {
+    await _pumpRepo(tester, morphie: true);
     expect(find.byType(ExtensionRow), findsNWidgets(2));
     expect(find.byType(SliverSettingsGroup), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());

@@ -1,11 +1,11 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.net.Uri
-import com.zarz.mornye.SafDownloadHandler.mimeTypeForExt
-import com.zarz.mornye.SafDownloadHandler.normalizeExt
-import com.zarz.mornye.NativeFinalizationPolicy.displayAudioQuality
-import com.zarz.mornye.NativeFinalizationPolicy.normalizeAudioCodec
+import com.zarz.morphie.SafDownloadHandler.mimeTypeForExt
+import com.zarz.morphie.SafDownloadHandler.normalizeExt
+import com.zarz.morphie.NativeFinalizationPolicy.displayAudioQuality
+import com.zarz.morphie.NativeFinalizationPolicy.normalizeAudioCodec
 import org.json.JSONObject
 import java.io.File
 import java.util.Locale

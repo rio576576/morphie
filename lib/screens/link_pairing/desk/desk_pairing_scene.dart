@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/link_pairing/desk/desk_pairing_layout.dart';
-import 'package:mornye/screens/link_pairing/link_pairing_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/widgets/link/desk/desk_pairing_qr.dart';
-import 'package:mornye/widgets/link/link_device_picture.dart';
-import 'package:mornye/widgets/link/link_digit_shapes.dart';
+import 'package:morphie/screens/link_pairing/desk/desk_pairing_layout.dart';
+import 'package:morphie/screens/link_pairing/link_pairing_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/widgets/link/desk/desk_pairing_qr.dart';
+import 'package:morphie/widgets/link/link_device_picture.dart';
+import 'package:morphie/widgets/link/link_digit_shapes.dart';
 
 const deskPairedGround = Color(0xFF0C4A3B);
 const deskPairedInk = Color(0xFFD9F7E6);

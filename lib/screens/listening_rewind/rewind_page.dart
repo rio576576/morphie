@@ -3,20 +3,20 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_color_utilities/hct/hct.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/screens/listening_rewind/rewind_covers.dart';
-import 'package:mornye/screens/listening_rewind/rewind_stage.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/screens/listening_rewind/rewind_covers.dart';
+import 'package:morphie/screens/listening_rewind/rewind_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/utils/artist_utils.dart';
 
-export 'package:mornye/screens/listening_rewind/rewind_covers.dart';
-export 'package:mornye/screens/listening_rewind/rewind_number.dart';
-export 'package:mornye/screens/listening_rewind/rewind_stage.dart';
-export 'package:mornye/screens/onboarding/onboarding_motion.dart';
-export 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-export 'package:mornye/services/listening_statistics.dart' show ListeningTrack;
+export 'package:morphie/screens/listening_rewind/rewind_covers.dart';
+export 'package:morphie/screens/listening_rewind/rewind_number.dart';
+export 'package:morphie/screens/listening_rewind/rewind_stage.dart';
+export 'package:morphie/screens/onboarding/onboarding_motion.dart';
+export 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+export 'package:morphie/services/listening_statistics.dart' show ListeningTrack;
 
 /// What the pages tell and how they write it.
 class RewindTale {
@@ -134,16 +134,16 @@ abstract class RewindPage {
   ListeningRewind get rewind => tale.rewind;
   AppLocalizations get l10n => tale.l10n;
 
-  /// The page and its ink in Material. Mornye darkens [color] under
+  /// The page and its ink in Material. morphie darkens [color] under
   /// [picture]'s own colours and writes in white.
   Color get color;
   Color get onColor;
 
-  /// The cover whose colours lie behind the page in Mornye.
+  /// The cover whose colours lie behind the page in morphie.
   String? get picture => rewind.summary.tracks.firstOrNull?.track.artwork;
 
-  Color get page => stage.mornye ? _dim(color) : color;
-  Color get ink => stage.mornye ? const Color(0xFFFFFFFF) : onColor;
+  Color get page => stage.morphie ? _dim(color) : color;
+  Color get ink => stage.morphie ? const Color(0xFFFFFFFF) : onColor;
 
   /// The ink of the row over the page.
   Color get rowInk => ink;

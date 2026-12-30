@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/l10n/l10n.dart';
+import 'package:morphie/l10n/l10n.dart';
 import 'package:qr/qr.dart';
 
 /// [text] as a QR code: dark on a white rounded plate with its quiet zone,

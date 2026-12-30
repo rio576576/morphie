@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/utils/path_match_keys.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/utils/path_match_keys.dart';
+import 'package:morphie/utils/string_utils.dart';
 
 /// Another transfer published the same origin while this one was fetching.
 class OfflineCopyAlreadySaved implements Exception {

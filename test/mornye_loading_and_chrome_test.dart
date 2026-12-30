@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/morphie_artist_header.dart';
 
 /// Home, Library, the Store, then Search.
 final _tabs = shellTabOrder(
@@ -15,7 +15,7 @@ final _tabs = shellTabOrder(
 
 void main() {
   for (final brightness in Brightness.values) {
-    testWidgets('Mornye loading layouts fit a narrow screen in $brightness', (
+    testWidgets('morphie loading layouts fit a narrow screen in $brightness', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(320, 640);
@@ -28,7 +28,7 @@ void main() {
       ]) {
         await tester.pumpWidget(
           MaterialApp(
-            theme: MornyeTheme.build(brightness),
+            theme: morphieTheme.build(brightness),
             home: Scaffold(body: skeleton),
           ),
         );
@@ -54,7 +54,7 @@ void main() {
       addTearDown(observer.detach);
       await tester.pumpWidget(
         MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           home: Navigator(
             key: key,
             observers: [observer],
@@ -68,7 +68,7 @@ void main() {
       expect(ShellNavigationService.chromeBrightness.value, isNull);
       key.currentState!.push(
         MaterialPageRoute<void>(
-          builder: (_) => const MornyeArtistSurface(
+          builder: (_) => const morphieArtistSurface(
             imageSource: null,
             child: Scaffold(body: Text('Artist')),
           ),
@@ -127,7 +127,7 @@ void main() {
     final navigator = GlobalKey<NavigatorState>();
     await tester.pumpWidget(
       MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
         navigatorKey: navigator,
         home: const Scaffold(body: Text('Home')),
       ),
@@ -136,7 +136,7 @@ void main() {
     // How far a page showing [cover] has come in after five frames.
     Future<double> entrance(String? cover, {bool album = true}) async {
       final route = SteadyPageRoute<void>(
-        builder: (_) => MornyeArtistSurface(
+        builder: (_) => morphieArtistSurface(
           imageSource: cover,
           neutralActions: album,
           child: const Scaffold(body: Text('Page')),

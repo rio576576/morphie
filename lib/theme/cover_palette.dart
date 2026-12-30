@@ -8,10 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:material_color_utilities/hct/hct.dart';
 import 'package:material_color_utilities/quantize/quantizer_celebi.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 
 Future<List<List<int>>> _quantizePaletteInIsolate(Uint8List bytes) async {
   final result = await QuantizerCelebi().quantize(
@@ -179,7 +179,7 @@ class CoverPalette {
   ///
   /// With [neutralGrayscale], a near-grayscale cover ([isNearGrayscaleCover])
   /// gets a monochrome scheme instead of a tinted one. Material surfaces opt
-  /// in; Mornye derives its own neutral shading from [sourceColor].
+  /// in; morphie derives its own neutral shading from [sourceColor].
   static ColorScheme? peek(
     String source,
     Brightness brightness, {
@@ -721,9 +721,9 @@ class _CoverPaletteBuilderState extends State<CoverPaletteBuilder> {
   void _maybeResolve() {
     final source = widget.imageSource;
     final brightness = Theme.of(context).brightness;
-    // Material headers give black and white covers a neutral scheme. Mornye
+    // Material headers give black and white covers a neutral scheme. morphie
     // keeps the tonal one and shades neutral covers from the source colour.
-    final neutral = !context.isMornye;
+    final neutral = !context.ismorphie;
     if (source == null || source.isEmpty) {
       _resolveGeneration++;
       _resolvedSource = null;
@@ -778,7 +778,7 @@ class _CoverPaletteBuilderState extends State<CoverPaletteBuilder> {
             : CoverPalette.peek(
                 preview,
                 Theme.of(context).brightness,
-                neutralGrayscale: !context.isMornye,
+                neutralGrayscale: !context.ismorphie,
               )) ??
         Theme.of(context).colorScheme;
     return HeaderPalette(

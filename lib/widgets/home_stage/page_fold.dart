@@ -5,16 +5,16 @@ import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart'
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart'
     show SoftShape;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/collection_hero/hero_shapes.dart';
-import 'package:mornye/widgets/home_stage/cover_kick.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/collection_hero/hero_shapes.dart';
+import 'package:morphie/widgets/home_stage/cover_kick.dart';
 
 /// Marks a section of Home that folds into a row of the list that arranges
 /// it.

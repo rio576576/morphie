@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/screens/recognition/recognition_parts.dart';
-import 'package:mornye/screens/recognition/recognition_stage.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/expressive_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/screens/recognition/recognition_parts.dart';
+import 'package:morphie/screens/recognition/recognition_stage.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/expressive_actions.dart';
 
-/// Where an identified song stands with Mornye.
+/// Where an identified song stands with morphie.
 enum RecognitionStanding {
   /// Not looked up yet.
   unknown(Icons.music_note),

@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
 
-const _channel = MethodChannel('com.zarz.mornye/window');
+const _channel = MethodChannel('com.zarz.morphie/window');
 
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();

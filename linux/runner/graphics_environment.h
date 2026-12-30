@@ -51,7 +51,7 @@ inline WindowGraphics window_graphics(bool zorin, bool nvidia,
 // On 620.85.02 NVIDIA also corrupts the non-Impeller renderer. Select Mesa
 // before GTK opens a display, respecting explicit renderer choices.
 inline void configure_graphics(const char* driver_version, const char* mesa) {
-  const char* impeller = std::getenv("MORNYE_IMPELLER");
+  const char* impeller = std::getenv("morphie_IMPELLER");
   const char* software = std::getenv("LIBGL_ALWAYS_SOFTWARE");
   if (std::getenv("__EGL_VENDOR_LIBRARY_FILENAMES") ||
       std::getenv("__EGL_VENDOR_LIBRARY_DIRS") ||

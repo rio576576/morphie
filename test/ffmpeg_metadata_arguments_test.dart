@@ -2,12 +2,12 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/ffmpeg_conversion.dart';
-import 'package:mornye/services/ffmpeg_desktop.dart';
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/services/ffmpeg_reenrich.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/services/ffmpeg_conversion.dart';
+import 'package:morphie/services/ffmpeg_desktop.dart';
+import 'package:morphie/services/ffmpeg_metadata.dart';
+import 'package:morphie/services/ffmpeg_reenrich.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/settings/link_device_permissions_page.dart';
-import 'package:mornye/screens/settings/places/settings_place_aside.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/widgets/link/desk/desk_devices.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/settings/link_device_permissions_page.dart';
+import 'package:morphie/screens/settings/places/settings_place_aside.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/widgets/link/desk/desk_devices.dart';
 
 /// Opens what [device] may do in place of the options around [context], or
 /// as a page of its own where there is no such place.

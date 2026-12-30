@@ -2,61 +2,61 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/screens/main_shell.dart';
-import 'package:mornye/screens/setup_screen.dart';
-import 'package:mornye/screens/tutorial_screen.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/providers/app_icon_provider.dart';
-import 'package:mornye/services/app_icon_service.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/app_orientation.dart';
-import 'package:mornye/services/app_status_bar.dart';
-import 'package:mornye/services/desktop_holiday_icon.dart';
-import 'package:mornye/services/frame_boost.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/link_source_presence.dart';
-import 'package:mornye/services/link/sync/link_app_settings_sync.dart';
-import 'package:mornye/services/link/sync/link_profile_sync.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_runner.dart';
-import 'package:mornye/services/link/sync/link_sync_runner.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_scroll_physics.dart';
-import 'package:mornye/theme/dynamic_color_wrapper.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/l10n/supported_locales.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/android_keyboard_lifecycle.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/computer_scrollbar.dart';
-import 'package:mornye/widgets/desktop/desktop_idle_page.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart'
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/screens/main_shell.dart';
+import 'package:morphie/screens/setup_screen.dart';
+import 'package:morphie/screens/tutorial_screen.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/providers/app_icon_provider.dart';
+import 'package:morphie/services/app_icon_service.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/app_orientation.dart';
+import 'package:morphie/services/app_status_bar.dart';
+import 'package:morphie/services/desktop_holiday_icon.dart';
+import 'package:morphie/services/frame_boost.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/features/link_phone_features.dart';
+import 'package:morphie/services/link/link_source_presence.dart';
+import 'package:morphie/services/link/sync/link_app_settings_sync.dart';
+import 'package:morphie/services/link/sync/link_profile_sync.dart';
+import 'package:morphie/services/link/sync/link_sound_sync_runner.dart';
+import 'package:morphie/services/link/sync/link_sync_runner.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_scroll_physics.dart';
+import 'package:morphie/theme/dynamic_color_wrapper.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/l10n/supported_locales.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/android_keyboard_lifecycle.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/computer_scrollbar.dart';
+import 'package:morphie/widgets/desktop/desktop_idle_page.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart'
     show DesktopScrollbarRoom;
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopOwnTitleBarPlatform, desktopSoftwareRendering;
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/desktop/desktop_tray.dart';
-import 'package:mornye/widgets/desktop/keyboard_focus_ring.dart';
-import 'package:mornye/widgets/desktop/library_drop_target.dart';
-import 'package:mornye/widgets/holiday_snow.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/link/link_pair_request_dialog.dart';
-import 'package:mornye/widgets/link/link_refusal_notices.dart';
-import 'package:mornye/widgets/lyrics_accessibility.dart';
-import 'package:mornye/widgets/mornye_glass_preparation.dart';
-import 'package:mornye/widgets/opening/app_opening.dart';
-import 'package:mornye/widgets/playback_feedback.dart';
-import 'package:mornye/widgets/theme_reveal.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:morphie/widgets/desktop/desktop_shortcuts.dart';
+import 'package:morphie/widgets/desktop/desktop_tray.dart';
+import 'package:morphie/widgets/desktop/keyboard_focus_ring.dart';
+import 'package:morphie/widgets/desktop/library_drop_target.dart';
+import 'package:morphie/widgets/holiday_snow.dart';
+import 'package:morphie/widgets/link/link_actions.dart';
+import 'package:morphie/widgets/link/link_pair_request_dialog.dart';
+import 'package:morphie/widgets/link/link_refusal_notices.dart';
+import 'package:morphie/widgets/lyrics_accessibility.dart';
+import 'package:morphie/widgets/morphie_glass_preparation.dart';
+import 'package:morphie/widgets/opening/app_opening.dart';
+import 'package:morphie/widgets/playback_feedback.dart';
+import 'package:morphie/widgets/theme_reveal.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
 
 String initialLocationForAppState({
   required bool isFirstLaunch,
@@ -262,7 +262,7 @@ class _OrientationFadeState extends State<_OrientationFade>
   }
 }
 
-/// The [MaterialApp.builder] of [MornyeApp]: the app-wide layers around the
+/// The [MaterialApp.builder] of [morphieApp]: the app-wide layers around the
 /// router's [child].
 @visibleForTesting
 Widget buildAppContent(
@@ -333,7 +333,7 @@ class _AppMaterialMotion extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tier = isAndroidTv || context.isMornye
+    final tier = isAndroidTv || context.ismorphie
         ? MaterialMotionTier.flagship
         : ref.watch(_motionCeiling);
     return MaterialMotionScope(tier: tier, child: child);
@@ -369,7 +369,7 @@ class _AppMediaQuery extends ConsumerWidget {
       ),
       child: AppOpening(
         child: AndroidKeyboardLifecycle(
-          child: MornyeGlassPreparation(
+          child: morphieGlassPreparation(
             child: AdaptiveUiScaler(
               userScale: interfaceScale,
               child: PageScalePolicy(
@@ -401,10 +401,10 @@ final _linkPairedSyncProvider = Provider<void>((ref) {
   }
 });
 
-class MornyeApp extends ConsumerWidget {
+class morphieApp extends ConsumerWidget {
   final bool disableOverscrollEffects;
 
-  const MornyeApp({super.key, this.disableOverscrollEffects = false});
+  const morphieApp({super.key, this.disableOverscrollEffects = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -459,10 +459,10 @@ class MornyeApp extends ConsumerWidget {
 
     return DynamicColorWrapper(
       builder: (lightTheme, darkTheme, themeMode) {
-        final isMornye = lightTheme.extension<MornyeTheme>() != null;
+        final ismorphie = lightTheme.extension<morphieTheme>() != null;
         final reduceMotion = MaterialMotionScope.reduced(context);
-        final themeMotion = isMornye
-            ? MornyeMotion.effects
+        final themeMotion = ismorphie
+            ? morphieMotion.effects
             : AppMotionSpec(
                 MotionPace.duration(const Duration(milliseconds: 250)),
                 Easing.standard,
@@ -475,13 +475,13 @@ class MornyeApp extends ConsumerWidget {
           themeMode: themeMode,
           scrollBehavior: appScrollBehavior(
             disableOverscrollEffects: disableOverscrollEffects,
-            materialStyle: !isMornye,
+            materialStyle: !ismorphie,
           ),
           // Under a growing shape the new theme is there at once.
           themeAnimationDuration:
               reduceMotion ||
                   ThemeReveal.isRunning.value ||
-                  (!isMornye && instantMaterial)
+                  (!ismorphie && instantMaterial)
               ? Duration.zero
               : themeMotion.duration,
           themeAnimationCurve: themeMotion.curve,

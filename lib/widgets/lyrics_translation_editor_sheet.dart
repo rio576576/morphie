@@ -1,23 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/lyrics_translation_languages.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/discard_changes_dialog.dart';
-import 'package:mornye/widgets/lyrics_editor_frame.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/services/lyrics_translation_languages.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/discard_changes_dialog.dart';
+import 'package:morphie/widgets/lyrics_editor_frame.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 
 final _log = AppLogger('LyricsTranslationEditor');
 
@@ -397,7 +397,7 @@ class _LyricsTranslationEditorSheetState
   }
 
   static bool _desktop(BuildContext context) =>
-      context.isMornye && isDesktopPlatform;
+      context.ismorphie && isDesktopPlatform;
 }
 
 /// One line: the original above its translation field. Rows stack as one
@@ -431,7 +431,7 @@ class _TranslationRow extends StatelessWidget {
 
   Widget _content(BuildContext context, Color ink) {
     final theme = Theme.of(context);
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     return Padding(
       padding: desktop
           ? const EdgeInsets.fromLTRB(8, 7, 8, 0)

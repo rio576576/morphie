@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/profile_overview_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/settings/profile/profile_figures.dart';
+import 'package:morphie/providers/profile_overview_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/settings/profile/profile_figures.dart';
 
 const double _turn = math.pi * 2;
 

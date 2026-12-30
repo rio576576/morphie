@@ -3,14 +3,14 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/services/artwork_repair.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/history_schema.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/playlist_sources.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/services/artwork_repair.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/history_schema.dart';
+import 'package:morphie/services/library_collections_database.dart';
+import 'package:morphie/services/playlist_sources.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

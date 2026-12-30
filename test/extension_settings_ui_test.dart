@@ -7,16 +7,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/l10n/l10n.dart' show appLocalizationsDelegates;
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/extension_detail_page.dart';
-import 'package:mornye/screens/settings/extensions_page.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/extension_icon_image.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/l10n/l10n.dart' show appLocalizationsDelegates;
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/extension_detail_page.dart';
+import 'package:morphie/screens/settings/extensions_page.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/extension_icon_image.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -113,7 +113,7 @@ class _PermissionExtensions extends _Extensions {
 }
 
 void main() {
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   setUp(() => SharedPreferences.setMockInitialValues({}));
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -136,7 +136,7 @@ void main() {
             extensionProvider.overrideWith(_IconExtensions.new),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.light),
+            theme: morphieTheme.build(Brightness.light),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             builder: (context, child) => MediaQuery(
@@ -157,9 +157,9 @@ void main() {
     }
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'account settings work at narrow width and large text ($mornye)',
+      'account settings work at narrow width and large text ($morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(320, 800);
         tester.view.devicePixelRatio = 1;
@@ -205,7 +205,7 @@ void main() {
               extensionProvider.overrideWith(_Extensions.new),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               builder: (context, child) => MediaQuery(
@@ -247,7 +247,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 500));
         expect(find.text('Account login'), findsOneWidget);
         expect(
-          find.byType(mornye ? CupertinoTextField : TextFormField),
+          find.byType(morphie ? CupertinoTextField : TextFormField),
           findsOneWidget,
         );
         expect(
@@ -301,14 +301,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  Widget detailPage(ExtensionNotifier Function() extensions, {bool? mornye}) =>
+  Widget detailPage(ExtensionNotifier Function() extensions, {bool? morphie}) =>
       ProviderScope(
         overrides: [
           settingsProvider.overrideWith(FixedSettingsNotifier.new),
           extensionProvider.overrideWith(extensions),
         ],
         child: MaterialApp(
-          theme: mornye == true ? MornyeTheme.build(Brightness.light) : null,
+          theme: morphie == true ? morphieTheme.build(Brightness.light) : null,
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const ExtensionDetailPage(extensionId: 'example.account'),
@@ -347,8 +347,8 @@ void main() {
     expect(find.text('Unknown'), findsNothing);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('a number takes a decimal comma and refuses text ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('a number takes a decimal comma and refuses text ($morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(800, 2400);
@@ -366,7 +366,7 @@ void main() {
             return null;
           });
       await tester.pumpWidget(
-        detailPage(_NumberExtensions.new, mornye: mornye),
+        detailPage(_NumberExtensions.new, morphie: morphie),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Delay'));
@@ -416,8 +416,8 @@ void main() {
     expect(find.text('Shared account'), findsOneWidget);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('extension permissions read in the app language ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('extension permissions read in the app language ($morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(800, 2400);
@@ -435,7 +435,7 @@ void main() {
             extensionProvider.overrideWith(_PermissionExtensions.new),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+            theme: morphie ? morphieTheme.build(Brightness.light) : null,
             locale: const Locale('id'),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -446,7 +446,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         find.text(
-          mornye
+          morphie
               ? 'Akses jaringan ke semua domain'
               : 'Boleh mengakses semua alamat',
         ),
@@ -458,7 +458,7 @@ void main() {
       );
       expect(
         find.text(
-          mornye
+          morphie
               ? 'Akses jaringan ke example.com'
               : 'Boleh mengakses example.com',
         ),
@@ -493,7 +493,7 @@ void main() {
             extensionProvider.overrideWith(_Extensions.new),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: page,
@@ -507,10 +507,10 @@ void main() {
               ? 'Install Extension'
               : 'Music with optional personal account access.',
         ),
-        matching: find.byType(MornyeGlass),
+        matching: find.byType(morphieGlass),
       );
       expect(glass, findsOneWidget);
-      expect(tester.widget<MornyeGlass>(glass).samplesBackdrop, isFalse);
+      expect(tester.widget<morphieGlass>(glass).samplesBackdrop, isFalse);
       expect(
         find.descendant(of: glass, matching: find.byType(BackdropFilter)),
         findsNothing,

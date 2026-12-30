@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/l10n/l10n.dart';
+import 'package:morphie/l10n/l10n.dart';
 
 /// When a song arrived, as short as it stays clear: today, yesterday, the
 /// day of the week for the last seven, then its month.

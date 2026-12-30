@@ -2,42 +2,42 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/features/link_connect_devices.dart';
-import 'package:mornye/services/link/features/link_desktop_remote.dart';
-import 'package:mornye/services/link/features/link_downloads.dart';
-import 'package:mornye/services/link/features/link_library_lookup.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/features/link_phone_sender.dart';
-import 'package:mornye/services/link/features/link_remote_playback.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/download_state_switcher.dart';
-import 'package:mornye/widgets/link/link_permission_texts.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/features/link_connect_devices.dart';
+import 'package:morphie/services/link/features/link_desktop_remote.dart';
+import 'package:morphie/services/link/features/link_downloads.dart';
+import 'package:morphie/services/link/features/link_library_lookup.dart';
+import 'package:morphie/services/link/features/link_phone_features.dart';
+import 'package:morphie/services/link/features/link_phone_sender.dart';
+import 'package:morphie/services/link/features/link_remote_playback.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/download_state_switcher.dart';
+import 'package:morphie/widgets/link/link_permission_texts.dart';
+import 'package:morphie/widgets/link/link_transfers_view.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
-export 'package:mornye/services/link/features/link_phone_client.dart'
+export 'package:morphie/services/link/features/link_phone_client.dart'
     show linkDesktopName, linkPhoneClientProvider, linkServerName;
 
 final _log = AppLogger('LinkActions');
@@ -100,7 +100,7 @@ String? linkDeviceMoveErrorText(
 }
 
 /// The busy mark of the Devices row that playback moves to.
-Widget linkDeviceMovingIndicator(BuildContext context) => context.isMornye
+Widget linkDeviceMovingIndicator(BuildContext context) => context.ismorphie
     ? const AppLoadingIndicator(size: 20)
     : const SizedBox.square(
         dimension: 20,
@@ -760,7 +760,7 @@ Future<void> _showTrackTransferSheet(
   );
 }
 
-/// The Library selection toolbar's Mornye Link actions for the selected
+/// The Library selection toolbar's morphie Link actions for the selected
 /// [items]: "Send to (desktop)" for this phone's own songs and "Save to
 /// this phone" for the paired desktop's, while that desktop is connected.
 /// [onClose] ends the selection once one starts.

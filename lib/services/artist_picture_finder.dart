@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:mornye/utils/library_artist_name.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/utils/library_artist_name.dart';
+import 'package:morphie/utils/string_utils.dart';
 
 /// One extension a name can be searched in, with its artist filter if it
 /// names one.

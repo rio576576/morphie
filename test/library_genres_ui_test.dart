@@ -2,25 +2,25 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/library_song_reads.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_mix_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/services/playable_media.dart' show PlayableMedia;
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_genres_provider.dart';
+import 'package:morphie/providers/library_song_reads.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/library_mix_screen.dart';
+import 'package:morphie/screens/morphie_library_screen.dart';
+import 'package:morphie/services/playable_media.dart' show PlayableMedia;
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -91,7 +91,7 @@ class _Player implements MusicPlayerController {
 Future<_Player> _pump(
   WidgetTester tester,
   Widget home, {
-  required bool mornye,
+  required bool morphie,
   bool desktop = false,
   List<LibraryBrowseEntry> genres = const [_rock, _jazz],
   List<UnifiedLibraryItem> albumSongs = const [],
@@ -124,7 +124,7 @@ Future<_Player> _pump(
         musicPlayerControllerProvider.overrideWithValue(player),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -169,7 +169,7 @@ void main() {
       final player = await _pump(
         tester,
         const LibraryMixScreen.album(album: album),
-        mornye: true,
+        morphie: true,
         albumSongs: items,
       );
       await _settle(tester);
@@ -182,12 +182,12 @@ void main() {
     },
   );
   for (final desktop in [false, true]) {
-    testWidgets('the Mornye Library lists genres and opens one '
+    testWidgets('the morphie Library lists genres and opens one '
         '(desktop: $desktop)', (tester) async {
       await _pump(
         tester,
-        Scaffold(body: MornyeLibraryScreen(onOpenSection: (_) {})),
-        mornye: true,
+        Scaffold(body: morphieLibraryScreen(onOpenSection: (_) {})),
+        morphie: true,
         desktop: desktop,
       );
       final row = find.widgetWithText(ListTile, 'Genres');
@@ -214,18 +214,18 @@ void main() {
     });
   }
 
-  testWidgets('the Mornye Genres page explains an empty Library', (
+  testWidgets('the morphie Genres page explains an empty Library', (
     tester,
   ) async {
     await _pump(
       tester,
       Scaffold(
-        body: MornyeLibraryScreen(
-          page: MornyeLibraryPage.genres,
+        body: morphieLibraryScreen(
+          page: morphieLibraryPage.genres,
           onOpenSection: (_) {},
         ),
       ),
-      mornye: true,
+      morphie: true,
       genres: const [],
     );
     await _settle(tester);
@@ -242,7 +242,7 @@ void main() {
       await _pump(
         tester,
         const LibraryMixScreen.genre(genre: _rock),
-        mornye: true,
+        morphie: true,
         desktop: true,
       );
       await _settle(tester);
@@ -272,13 +272,13 @@ void main() {
   );
 
   for (final desktop in [false, true]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('a genre lists exactly its songs, and Play and Shuffle '
-          'queue them (desktop: $desktop, Mornye: $mornye)', (tester) async {
+          'queue them (desktop: $desktop, morphie: $morphie)', (tester) async {
         final player = await _pump(
           tester,
           const LibraryMixScreen.genre(genre: _rock),
-          mornye: mornye,
+          morphie: morphie,
           desktop: desktop,
         );
         await _settle(tester);
@@ -299,7 +299,7 @@ void main() {
 
         // In the Material style Play is the round button by the cover.
         await tester.tap(
-          mornye ? find.text('Play') : find.byType(HeroMainButton),
+          morphie ? find.text('Play') : find.byType(HeroMainButton),
         );
         await _settle(tester);
         const queue = [

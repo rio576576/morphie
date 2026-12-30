@@ -4,46 +4,46 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoColors;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/controllers/clickable_metadata.dart'
+import 'package:morphie/controllers/clickable_metadata.dart'
     show openLibraryArtist;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/listening_statistics_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/screens/listening_statistics/desk/listening_desk_page.dart';
-import 'package:mornye/screens/listening_statistics/listening_touch_page.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart' show SkeletonBox;
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/listening_statistics_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/listening_rewind_screen.dart';
+import 'package:morphie/screens/listening_statistics/desk/listening_desk_page.dart';
+import 'package:morphie/screens/listening_statistics/listening_touch_page.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/animation_utils.dart' show SkeletonBox;
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/app_shape.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart'
     show LoadedSliverFadeIn;
-import 'package:mornye/widgets/mornye_chrome.dart' show MornyeSegmentedControl;
-import 'package:mornye/widgets/played_songs_actions.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:morphie/widgets/morphie_chrome.dart' show morphieSegmentedControl;
+import 'package:morphie/widgets/played_songs_actions.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/radio/radio_common.dart'
     show RadioSectionHeading;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart' show SettingsReveal;
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart' show SettingsReveal;
 
-export 'package:mornye/providers/listening_statistics_provider.dart';
+export 'package:morphie/providers/listening_statistics_provider.dart';
 
 class ListeningStatisticsScreen extends ConsumerStatefulWidget {
   const ListeningStatisticsScreen({super.key});
@@ -96,7 +96,7 @@ class _ListeningStatisticsScreenState
 
   @override
   Widget build(BuildContext context) {
-    if (isDesktopPlatform && !context.isMornye) {
+    if (isDesktopPlatform && !context.ismorphie) {
       return ListeningDeskPage(clearing: _clearing, onClear: _clear);
     }
     if (materialRefreshedLayout(context)) {
@@ -113,7 +113,7 @@ class _ListeningStatisticsScreenState
     if (isDesktopPlatform) {
       return _buildDesktop(context, period, summary);
     }
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: Scaffold(
         body: AppRefreshIndicator(
           onRefresh: () => ref.refresh(listeningSummaryProvider(period).future),
@@ -263,7 +263,7 @@ class _ListeningStatisticsScreenState
     );
   }
 
-  /// Mornye on a computer: the figures sit on the window background under
+  /// morphie on a computer: the figures sit on the window background under
   /// 15 pt headings, with ranked rows like Up Next's and no cards.
   Widget _buildDesktop(
     BuildContext context,
@@ -403,7 +403,7 @@ class _ListeningStatisticsScreenState
         children: [
           SizedBox(
             width: width,
-            child: MornyeSegmentedControl(
+            child: morphieSegmentedControl(
               compact: true,
               labels: labels,
               selectedIndex: _periods.indexOf(_days),
@@ -710,14 +710,14 @@ class _ListeningStatisticsScreenState
     return '${l10n.listeningStatsTopTracks} · $period';
   }
 
-  /// Material rows form an expressive connected list; Mornye keeps plain rows.
+  /// Material rows form an expressive connected list; morphie keeps plain rows.
   Widget _connectedRow(
     BuildContext context, {
     required int index,
     required int count,
     required Widget child,
   }) {
-    if (context.isMornye) return child;
+    if (context.ismorphie) return child;
     return Padding(
       padding: EdgeInsets.fromLTRB(16, index == 0 ? 0 : 2, 16, 0),
       child: Material(
@@ -735,14 +735,14 @@ class _ListeningStatisticsScreenState
 
   /// The totals' card.
   Widget _heroCard(BuildContext context, {required Widget child}) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: AppContentCard(
-        mornyeSurface: false,
+        morphieSurface: false,
         // Material leads with the total as an emphasized hero figure.
-        color: mornye ? null : Theme.of(context).colorScheme.primaryContainer,
-        child: Padding(padding: EdgeInsets.all(mornye ? 20 : 24), child: child),
+        color: morphie ? null : Theme.of(context).colorScheme.primaryContainer,
+        child: Padding(padding: EdgeInsets.all(morphie ? 20 : 24), child: child),
       ),
     );
   }
@@ -835,7 +835,7 @@ class _ListeningStatisticsScreenState
 
   List<Widget> _summarySlivers(BuildContext context, ListeningSummary data) {
     final colors = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final artists = data.artists.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
     final topArtists = artists.take(10).toList();
@@ -864,7 +864,7 @@ class _ListeningStatisticsScreenState
             children: [
               Text(
                 _listenedLabel(context.l10n, data.milliseconds),
-                style: mornye
+                style: morphie
                     ? textTheme.headlineMedium
                     : textTheme.displaySmall?.copyWith(
                         fontWeight: FontWeight.w700,
@@ -878,7 +878,7 @@ class _ListeningStatisticsScreenState
                   data.tracks.length,
                   data.days.length,
                 ),
-                style: mornye
+                style: morphie
                     ? null
                     : textTheme.bodyLarge?.copyWith(
                         color: colors.onPrimaryContainer,

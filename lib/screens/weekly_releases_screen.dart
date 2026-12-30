@@ -3,33 +3,33 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/animation_utils.dart'
     show ShimmerLoading, SkeletonBox;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_album_grid.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/desktop_album_grid.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopTextAction;
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/mornye_chrome.dart' show MornyeSegmentedControl;
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/morphie_chrome.dart' show morphieSegmentedControl;
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/radio/radio_common.dart'
     show RadioSectionHeading;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart'
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/track_card.dart'
     show
         TrackCard,
         TrackCardSegment,
@@ -83,7 +83,7 @@ class _WeeklyReleasesScreenState extends ConsumerState<WeeklyReleasesScreen> {
   @override
   Widget build(BuildContext context) {
     final feed = _watchFeed();
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _buildDesktop(context, feed);
     }
     return Scaffold(
@@ -206,7 +206,7 @@ class _WeeklyReleasesScreenState extends ConsumerState<WeeklyReleasesScreen> {
                           if (releases.isNotEmpty)
                             SliverList.separated(
                               itemCount: releases.length,
-                              separatorBuilder: (_, _) => context.isMornye
+                              separatorBuilder: (_, _) => context.ismorphie
                                   ? const Divider(height: 1, indent: 88)
                                   : materialPhoneLayout(context)
                                   ? const SizedBox.shrink()
@@ -246,7 +246,7 @@ class _WeeklyReleasesScreenState extends ConsumerState<WeeklyReleasesScreen> {
                                     extensionId: release.providerId,
                                   ),
                                 );
-                                if (context.isMornye) return tile;
+                                if (context.ismorphie) return tile;
                                 return Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 16,
@@ -278,7 +278,7 @@ class _WeeklyReleasesScreenState extends ConsumerState<WeeklyReleasesScreen> {
     );
   }
 
-  /// Mornye on a computer: the releases as the Library's album grid, a
+  /// morphie on a computer: the releases as the Library's album grid, a
   /// 15 pt heading over each week, on the window background.
   Widget _buildDesktop(
     BuildContext context,
@@ -399,7 +399,7 @@ class _WeeklyReleasesScreenState extends ConsumerState<WeeklyReleasesScreen> {
         width: (labels.length * (widest + 32) + 6).clamp(240.0, 480.0),
         child: Semantics(
           label: context.l10n.weeklyReleases,
-          child: MornyeSegmentedControl(
+          child: morphieSegmentedControl(
             compact: true,
             labels: labels,
             selectedIndex: math.max(0, _periods.indexOf(_days)),

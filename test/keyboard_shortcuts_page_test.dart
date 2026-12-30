@@ -2,16 +2,16 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/keyboard_shortcuts_page.dart';
-import 'package:mornye/services/linux_global_shortcuts.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/keyboard_shortcuts_page.dart';
+import 'package:morphie/services/linux_global_shortcuts.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/scroll_rebuilds.dart';
@@ -91,7 +91,7 @@ void main() {
       ProviderScope(
         overrides: [settingsProvider.overrideWith(_Settings.new)],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const KeyboardShortcutsPage(platform: TargetPlatform.windows),
@@ -132,8 +132,8 @@ void main() {
     expect(desktopBindings.globalKey(action), isNull);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('Tab reaches the buttons of the recorder ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Tab reaches the buttons of the recorder ($morphie)', (
       tester,
     ) async {
       debugDesktopPlatformOverride = true;
@@ -151,8 +151,8 @@ void main() {
         ProviderScope(
           overrides: [settingsProvider.overrideWith(_Settings.new)],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -215,9 +215,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final platform in [TargetPlatform.macOS, TargetPlatform.windows]) {
-      final style = mornye ? 'Mornye' : 'Material';
+      final style = morphie ? 'morphie' : 'Material';
       testWidgets('$style lists every ${platform.name} shortcut', (
         tester,
       ) async {
@@ -228,8 +228,8 @@ void main() {
           ProviderScope(
             overrides: [settingsProvider.overrideWith(_Settings.new)],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,

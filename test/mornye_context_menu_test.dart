@@ -6,16 +6,16 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_liquid_backdrop.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_liquid_backdrop.dart';
 
 class _Settings extends SettingsNotifier {
   _Settings(this._forceBlur);
@@ -43,7 +43,7 @@ void main() {
     bool lowEnd = false,
     Color? backgroundColor,
     GlobalKey? capture,
-    double glassClarity = kDefaultMornyeGlassClarity,
+    double glassClarity = kDefaultmorphieGlassClarity,
     bool dense = false,
     Color? chromeSurface,
     bool settle = true,
@@ -59,7 +59,7 @@ void main() {
           backdropBlurEnabledProvider.overrideWithValue(false),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(
+          theme: morphieTheme.build(
             brightness,
             glassClarity: glassClarity,
             chromeSurface: chromeSurface,
@@ -82,19 +82,19 @@ void main() {
               builder: (context) => Center(
                 child: TextButton(
                   onPressed: () async {
-                    final result = await showMornyeContextMenu<String>(
+                    final result = await showmorphieContextMenu<String>(
                       context: context,
                       anchor: anchor,
                       preferAbove: preferAbove,
                       builder: (menuContext) {
-                        MornyeMenuAction action(String label, IconData icon) =>
-                            MornyeMenuAction(
+                        morphieMenuAction action(String label, IconData icon) =>
+                            morphieMenuAction(
                               icon: icon,
                               label: label,
                               onPressed: () =>
                                   Navigator.of(menuContext).pop(label),
                             );
-                        return MornyeContextMenu(
+                        return morphieContextMenu(
                           dense: dense,
                           inheritSurface: chromeSurface != null,
                           quickActions: [
@@ -165,7 +165,7 @@ void main() {
   }))!;
 
   for (final brightness in Brightness.values) {
-    for (final clarity in [0.0, kDefaultMornyeGlassClarity, 1.0]) {
+    for (final clarity in [0.0, kDefaultmorphieGlassClarity, 1.0]) {
       for (final background in [
         Colors.white,
         Colors.black,
@@ -187,13 +187,13 @@ void main() {
                 capture: capture,
                 onResult: (_) {},
               );
-              final menu = tester.getRect(find.byType(MornyeContextMenu));
+              final menu = tester.getRect(find.byType(morphieContextMenu));
               final pixels = await samplePixels(tester, capture, [
                 for (final x in [menu.left + 8, menu.right - 8])
                   for (final fraction in [0.25, 0.5, 0.75])
                     Offset(x, menu.top + menu.height * fraction),
               ]);
-              final foreground = MornyeTheme.build(
+              final foreground = morphieTheme.build(
                 brightness,
               ).colorScheme.onSurface;
               for (final inside in pixels) {
@@ -235,7 +235,7 @@ void main() {
         brightness: brightness,
         onResult: (value) => result = value,
       );
-      final rect = tester.getRect(find.byType(MornyeContextMenu));
+      final rect = tester.getRect(find.byType(morphieContextMenu));
       expect(rect.left, greaterThanOrEqualTo(16));
       expect(rect.right, lessThanOrEqualTo(374));
       expect(rect.top, greaterThanOrEqualTo(40));
@@ -244,7 +244,7 @@ void main() {
       await tester.tap(find.text('Share'));
       await tester.pumpAndSettle();
       expect(result, 'Share');
-      expect(find.byType(MornyeContextMenu), findsNothing);
+      expect(find.byType(morphieContextMenu), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
@@ -261,7 +261,7 @@ void main() {
         ProviderScope(
           overrides: [backdropBlurEnabledProvider.overrideWithValue(false)],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.light),
+            theme: morphieTheme.build(Brightness.light),
             home: Builder(
               builder: (context) => Center(
                 child: TextButton(
@@ -309,7 +309,7 @@ void main() {
         ProviderScope(
           overrides: [backdropBlurEnabledProvider.overrideWithValue(false)],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             builder: (context, child) =>
                 AdaptiveUiScaler(userScale: scale, child: child!),
             home: Scaffold(
@@ -319,15 +319,15 @@ void main() {
                   builder: (context) => IconButton(
                     key: button,
                     icon: const Icon(CupertinoIcons.ellipsis),
-                    onPressed: () => showMornyeContextMenu<void>(
+                    onPressed: () => showmorphieContextMenu<void>(
                       context: context,
                       preferAbove: true,
                       // Narrow enough to align with the button at either size.
                       maxWidth: 220,
-                      builder: (menuContext) => MornyeContextMenu(
+                      builder: (menuContext) => morphieContextMenu(
                         groups: [
                           [
-                            MornyeMenuAction(
+                            morphieMenuAction(
                               icon: CupertinoIcons.info,
                               label: 'Details',
                               onPressed: () => Navigator.pop(menuContext),
@@ -346,7 +346,7 @@ void main() {
       await tester.tap(find.byKey(button));
       await tester.pumpAndSettle();
       final anchor = tester.getRect(find.byKey(button));
-      final menu = tester.getRect(find.byType(MornyeContextMenu));
+      final menu = tester.getRect(find.byType(morphieContextMenu));
       expect(anchor.top - menu.bottom, moreOrLessEquals(8 * scale, epsilon: 1));
       expect(menu.right, moreOrLessEquals(anchor.right, epsilon: 1));
       final Object flight = tester.widget(
@@ -376,7 +376,7 @@ void main() {
         capture: capture,
         onResult: (_) {},
       );
-      final rect = tester.getRect(find.byType(MornyeContextMenu));
+      final rect = tester.getRect(find.byType(morphieContextMenu));
       colors.addAll(
         await samplePixels(tester, capture, [
           Offset(rect.left + 8, rect.center.dy),
@@ -397,7 +397,7 @@ void main() {
       onResult: (_) {},
     );
     final originalHeight = tester
-        .getSize(find.byType(MornyeContextMenu))
+        .getSize(find.byType(morphieContextMenu))
         .height;
     await tester.pumpWidget(const SizedBox());
     await openMenu(
@@ -407,7 +407,7 @@ void main() {
       onResult: (_) {},
     );
     expect(
-      tester.getSize(find.byType(MornyeContextMenu)).height,
+      tester.getSize(find.byType(morphieContextMenu)).height,
       lessThan(originalHeight - 30),
     );
     for (final button in find.byType(CupertinoButton).evaluate()) {
@@ -439,7 +439,7 @@ void main() {
         dense: true,
         onResult: (_) {},
       );
-      final bounds = tester.getRect(find.byType(MornyeContextMenu));
+      final bounds = tester.getRect(find.byType(morphieContextMenu));
       final pixels = await samplePixels(tester, capture, [
         Offset(bounds.left + 8, bounds.center.dy),
       ]);
@@ -471,12 +471,12 @@ void main() {
         capture: capture,
         onResult: (_) {},
       );
-      final menu = find.byType(MornyeContextMenu);
+      final menu = find.byType(morphieContextMenu);
       final rect = tester.getRect(menu);
       final pixels = await samplePixels(tester, capture, [
         Offset(rect.left + 8, rect.center.dy),
       ]);
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = morphieTheme.build(Brightness.dark);
       expect(pixels.single, theme.colorScheme.surfaceContainerHigh);
       expect(
         find.descendant(of: menu, matching: find.byType(BackdropFilter)),
@@ -498,7 +498,7 @@ void main() {
       forceBlur: true,
       onResult: (_) {},
     );
-    final menu = find.byType(MornyeContextMenu);
+    final menu = find.byType(morphieContextMenu);
     expect(find.byType(BackdropFilter), findsWidgets);
     expect(MediaQuery.highContrastOf(tester.element(menu)), isTrue);
     await tester.tap(find.text('Share'));
@@ -511,8 +511,8 @@ void main() {
     testWidgets('Android menu keeps its actions through motion ($brightness)', (
       tester,
     ) async {
-      MornyeGlass.debugShaderFilterSupport = true;
-      addTearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+      morphieGlass.debugShaderFilterSupport = true;
+      addTearDown(() => morphieGlass.debugShaderFilterSupport = null);
       await openMenu(
         tester,
         anchor: const Rect.fromLTWH(330, 144, 44, 44),
@@ -537,7 +537,7 @@ void main() {
           light ? findsOneWidget : findsNothing,
         );
         expect(
-          find.byType(MornyeLiquidBackdrop),
+          find.byType(morphieLiquidBackdrop),
           light ? findsNothing : findsOneWidget,
         );
       }
@@ -546,7 +546,7 @@ void main() {
       expectMovingGlass();
       await tester.pumpAndSettle();
       expect(tester.element(share), same(action));
-      expect(find.byType(MornyeLiquidBackdrop), findsOneWidget);
+      expect(find.byType(morphieLiquidBackdrop), findsOneWidget);
 
       await tester.tapAt(const Offset(8, 800));
       await tester.pump();
@@ -554,7 +554,7 @@ void main() {
       expect(tester.element(share), same(action));
       expectMovingGlass();
       await tester.pumpAndSettle();
-      expect(find.byType(MornyeContextMenu), findsNothing);
+      expect(find.byType(morphieContextMenu), findsNothing);
     });
   }
 
@@ -570,7 +570,7 @@ void main() {
         preferAbove: true,
         onResult: (value) => result = value,
       );
-      final rect = tester.getRect(find.byType(MornyeContextMenu));
+      final rect = tester.getRect(find.byType(morphieContextMenu));
       expect(rect.top, greaterThanOrEqualTo(40));
       expect(rect.bottom, lessThanOrEqualTo(280));
       expect(find.text('Download').hitTestable(), findsOneWidget);
@@ -595,13 +595,13 @@ void main() {
       onResult: results.add,
     );
     expect(
-      tester.getRect(find.byType(MornyeContextMenu)).top,
+      tester.getRect(find.byType(morphieContextMenu)).top,
       greaterThanOrEqualTo(84),
     );
     await tester.tapAt(const Offset(8, 800));
     await tester.pump();
     expect(results, [null]);
-    expect(find.byType(MornyeContextMenu), findsNothing);
+    expect(find.byType(morphieContextMenu), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -613,14 +613,14 @@ void main() {
       bool reduceMotion = false,
     }) async {
       Widget button(BuildContext context) => TextButton(
-        onPressed: () => showMornyeContextMenu<String>(
+        onPressed: () => showmorphieContextMenu<String>(
           context: context,
           roundControl: !plainControl,
-          builder: (menuContext) => MornyeContextMenu(
+          builder: (menuContext) => morphieContextMenu(
             clearGlass: clearGlass,
             groups: [
               [
-                MornyeMenuAction(
+                morphieMenuAction(
                   icon: CupertinoIcons.play,
                   label: 'Play',
                   onPressed: () => Navigator.of(menuContext).pop('Play'),
@@ -642,7 +642,7 @@ void main() {
             backdropBlurEnabledProvider.overrideWithValue(false),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(
                 context,
@@ -653,7 +653,7 @@ void main() {
               body: Center(
                 // A plain control is wrapped so the glass can press it back.
                 child: plainControl
-                    ? MornyeMenuReturn(child: Builder(builder: button))
+                    ? morphieMenuReturn(child: Builder(builder: button))
                     : Builder(builder: button),
               ),
             ),
@@ -667,7 +667,7 @@ void main() {
     double controlScale(WidgetTester tester) => tester
         .widget<ScaleTransition>(
           find.descendant(
-            of: find.byType(MornyeMenuReturn),
+            of: find.byType(morphieMenuReturn),
             matching: find.byType(ScaleTransition),
           ),
         )
@@ -678,7 +678,7 @@ void main() {
         .widget<Visibility>(
           find
               .descendant(
-                of: find.byType(MornyeContextMenu),
+                of: find.byType(morphieContextMenu),
                 matching: find.byType(Visibility),
               )
               .first,
@@ -705,7 +705,7 @@ void main() {
       expect(glassHidden(tester), isTrue);
 
       await tester.pumpAndSettle();
-      expect(find.byType(MornyeContextMenu), findsNothing);
+      expect(find.byType(morphieContextMenu), findsNothing);
       expect(controlScale(tester), 1);
       expect(tester.takeException(), isNull);
     });
@@ -726,7 +726,7 @@ void main() {
       await open(tester, plainControl: true, reduceMotion: true);
       await tester.tapAt(const Offset(8, 800));
       await tester.pump();
-      expect(find.byType(MornyeContextMenu), findsNothing);
+      expect(find.byType(morphieContextMenu), findsNothing);
       expect(controlScale(tester), 1);
       expect(tester.takeException(), isNull);
     });
@@ -734,11 +734,11 @@ void main() {
     testWidgets('clear glass drops the menu tint for the lens material', (
       tester,
     ) async {
-      MornyeGlassPanel panel() => tester.widget<MornyeGlassPanel>(
+      morphieGlassPanel panel() => tester.widget<morphieGlassPanel>(
         find
             .descendant(
-              of: find.byType(MornyeContextMenu),
-              matching: find.byType(MornyeGlassPanel),
+              of: find.byType(morphieContextMenu),
+              matching: find.byType(morphieGlassPanel),
             )
             .first,
       );

@@ -4,12 +4,12 @@ import 'dart:math' as math;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/home_first/home_first_scope.dart';
-import 'package:mornye/screens/home_first/home_places.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/expressive_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/home_first/home_first_scope.dart';
+import 'package:morphie/screens/home_first/home_places.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/expressive_actions.dart';
 
 enum HomeFirstKind {
   song(Icons.music_note),

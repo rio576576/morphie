@@ -3,22 +3,22 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/services/dlna/catalog.dart';
-import 'package:mornye/services/dlna/discovery.dart';
-import 'package:mornye/services/dlna/server.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/local_network_access.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/services/dlna/catalog.dart';
+import 'package:morphie/services/dlna/discovery.dart';
+import 'package:morphie/services/dlna/server.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/local_network_access.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
 
 class _Document implements DlnaInput {
   _Document(this.id, this.size);
   final int id;
   @override
   final int size;
-  static const _files = MethodChannel('com.zarz.mornye/dlna_files');
+  static const _files = MethodChannel('com.zarz.morphie/dlna_files');
 
   static Future<DlnaInput> open(String source) async {
     if (!isContentUri(source)) return LocalAudioInput.open(source);
@@ -59,7 +59,7 @@ final dlnaDownloadsProvider = Provider.autoDispose<int>(
 );
 
 class DlnaController extends Notifier<DlnaState> {
-  static const _channel = MethodChannel('com.zarz.mornye/dlna');
+  static const _channel = MethodChannel('com.zarz.morphie/dlna');
   final _log = AppLogger('Dlna');
   DlnaServer? _server;
   int _session = 0;

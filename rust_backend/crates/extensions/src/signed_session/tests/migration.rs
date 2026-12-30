@@ -34,7 +34,7 @@ fn discovery(gateway: &Gateway) {
     other["id"] = "other".into();
     packages.push(other);
     let header = B64.encode(r#"{"device_verification":1,"device_migration_v1":1}"#);
-    catalog["fixture_headers"] = format!("X-Mornye-PoW-Discovery: {header}\r\n").into();
+    catalog["fixture_headers"] = format!("X-morphie-PoW-Discovery: {header}\r\n").into();
     *gateway.discovery.lock().unwrap() = Some(catalog);
 }
 
@@ -151,27 +151,27 @@ fn upgrades_link_existing_providers_then_share_one_natural_verification() {
     }
     let last = requests.last().unwrap();
     assert!(last.path.contains(&b));
-    assert!(!last.headers["x-mornye-device-receipt"].is_empty());
-    let key = &last.headers["x-mornye-device-key"];
+    assert!(!last.headers["x-morphie-device-receipt"].is_empty());
+    let key = &last.headers["x-morphie-device-key"];
     let verify = signature::UnparsedPublicKey::new(&signature::ED25519, B64.decode(key).unwrap());
     let boots: Vec<_> = requests
         .iter()
-        .filter(|r| r.headers.contains_key("x-mornye-device-key"))
+        .filter(|r| r.headers.contains_key("x-morphie-device-key"))
         .collect();
     assert_eq!(boots.len(), 2);
     for (request, app, owner) in [(boots[0], "example", &a), (boots[1], "other", &b)] {
         assert!(request.path.contains(owner));
         let h = &request.headers;
-        assert_eq!(&h["x-mornye-device-key"], key);
-        let receipt = h.get("x-mornye-device-receipt").map_or("", String::as_str);
+        assert_eq!(&h["x-morphie-device-key"], key);
+        let receipt = h.get("x-morphie-device-receipt").map_or("", String::as_str);
         let message = format!(
-            "MORNYE-V2-DEVICE-V1\nbootstrap\n{app}@1.0.0\n{owner}\nextension\n{}\n{}\n{receipt}",
-            h["x-mornye-device-time"], h["x-mornye-device-nonce"]
+            "morphie-V2-DEVICE-V1\nbootstrap\n{app}@1.0.0\n{owner}\nextension\n{}\n{}\n{receipt}",
+            h["x-morphie-device-time"], h["x-morphie-device-nonce"]
         );
         verify
             .verify(
                 message.as_bytes(),
-                &B64.decode(&h["x-mornye-device-proof"]).unwrap(),
+                &B64.decode(&h["x-morphie-device-proof"]).unwrap(),
             )
             .unwrap();
     }
@@ -182,7 +182,7 @@ fn upgrades_link_existing_providers_then_share_one_natural_verification() {
     let data: Value = serde_json::from_str(&exchange.body).unwrap();
     assert_eq!(data["install_id"], a);
     let message = format!(
-        "MORNYE-V2-DEVICE-V1\nexchange\nexample@1.0.0\n{a}\nextension\n{}",
+        "morphie-V2-DEVICE-V1\nexchange\nexample@1.0.0\n{a}\nextension\n{}",
         data["grant"].as_str().unwrap()
     );
     verify
@@ -196,7 +196,7 @@ fn upgrades_link_existing_providers_then_share_one_natural_verification() {
 #[test]
 #[ignore = "requires a private offline gateway fixture"]
 fn offline_interoperability() {
-    let bytes = std::fs::read(std::env::var("MORNYE_LINK_VECTOR").unwrap()).unwrap();
+    let bytes = std::fs::read(std::env::var("morphie_LINK_VECTOR").unwrap()).unwrap();
     let data: Value = serde_json::from_slice(&bytes).unwrap();
     let f = |key: &str| data["fields"][key].as_str().unwrap();
     let mut record = protocol::Record::default();
@@ -550,7 +550,7 @@ fn discovery_withdrawal_suspends_device_proofs_but_keeps_the_link_and_old_id() {
         !ordinary
             .headers
             .keys()
-            .any(|h| h.starts_with("x-mornye-device"))
+            .any(|h| h.starts_with("x-morphie-device"))
     );
     assert_eq!(client.load().unwrap().session_id, "ordinary");
 }

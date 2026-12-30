@@ -10,46 +10,46 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/audio_analysis_cache.dart';
-import 'package:mornye/services/audio_analysis_ffmpeg.dart';
-import 'package:mornye/services/audio_analysis_models.dart';
-import 'package:mornye/services/audio_analysis_runner.dart';
-import 'package:mornye/services/audio_compare_dsp.dart';
-import 'package:mornye/services/audio_compare_engine.dart';
-import 'package:mornye/services/audio_file_open_service.dart'
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/services/audio_analysis_jobs.dart';
+import 'package:morphie/services/audio_analysis_cache.dart';
+import 'package:morphie/services/audio_analysis_ffmpeg.dart';
+import 'package:morphie/services/audio_analysis_models.dart';
+import 'package:morphie/services/audio_analysis_runner.dart';
+import 'package:morphie/services/audio_compare_dsp.dart';
+import 'package:morphie/services/audio_compare_engine.dart';
+import 'package:morphie/services/audio_file_open_service.dart'
     show openAudioExtensions;
-import 'package:mornye/services/network_audio_analysis_input.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/settings_form.dart' show SettingsFormPushButton;
-import 'package:mornye/widgets/settings_form_choice.dart'
+import 'package:morphie/services/network_audio_analysis_input.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/settings_form.dart' show SettingsFormPushButton;
+import 'package:morphie/widgets/settings_form_choice.dart'
     show SettingsFormPopUp;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/string_utils.dart';
 
-export 'package:mornye/services/audio_analysis_ffmpeg.dart';
-export 'package:mornye/services/audio_analysis_models.dart';
+export 'package:morphie/services/audio_analysis_ffmpeg.dart';
+export 'package:morphie/services/audio_analysis_models.dart';
 
 part 'audio_analysis_info_card.dart';
 part 'audio_compare_view.dart';
@@ -510,7 +510,7 @@ class _AudioAnalysisCardState extends State<AudioAnalysisCard> {
     final fade = AppMotion.effects(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.effects,
+      morphie: morphieMotion.effects,
     );
     final swap = AnimatedSwitcher(
       duration: fade.duration,

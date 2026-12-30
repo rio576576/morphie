@@ -1,20 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart' show AppAlertDialog;
-import 'package:mornye/widgets/desktop/desktop_download_row.dart';
-import 'package:mornye/widgets/error_card.dart' show StateBadge;
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/queue_tab.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart' show AppAlertDialog;
+import 'package:morphie/widgets/desktop/desktop_download_row.dart';
+import 'package:morphie/widgets/error_card.dart' show StateBadge;
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -58,7 +58,7 @@ class _Queue extends DownloadQueueNotifier {
 Future<void> _pump(
   WidgetTester tester,
   List<DownloadStatus> statuses, {
-  required bool mornye,
+  required bool morphie,
   required bool desktop,
 }) async {
   debugDesktopPlatformOverride = desktop;
@@ -75,7 +75,7 @@ Future<void> _pump(
         extensionProvider.overrideWith(_Extensions.new),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const Scaffold(body: QueueTab(librarySection: 'downloads')),
@@ -93,10 +93,10 @@ void main() {
     DownloadStatus.failed,
   ];
 
-  testWidgets('Mornye on a computer lists downloads as compact rows', (
+  testWidgets('morphie on a computer lists downloads as compact rows', (
     tester,
   ) async {
-    await _pump(tester, busy, mornye: true, desktop: true);
+    await _pump(tester, busy, morphie: true, desktop: true);
     expect(find.byType(TrackCard), findsNothing);
     expect(find.byType(DesktopDownloadRow), findsNWidgets(3));
     // A one-line status keeps the 48 pt row of the app's desktop lists.
@@ -131,13 +131,13 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a cancelled download says so on a Mornye computer', (
+  testWidgets('a cancelled download says so on a morphie computer', (
     tester,
   ) async {
     await _pump(
       tester,
       const [DownloadStatus.skipped],
-      mornye: true,
+      morphie: true,
       desktop: true,
     );
     final status = tester.widget<Text>(find.text('Download cancelled'));
@@ -145,21 +145,21 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye on a computer shows a gray line when nothing waits', (
+  testWidgets('morphie on a computer shows a gray line when nothing waits', (
     tester,
   ) async {
-    await _pump(tester, const [], mornye: true, desktop: true);
+    await _pump(tester, const [], morphie: true, desktop: true);
     final l10n = AppLocalizations.of(tester.element(find.byType(QueueTab)));
     final empty = tester.widget<Text>(find.text(l10n.libraryNoActiveDownloads));
     expect(empty.style?.fontSize, 13);
     expect(find.byKey(const ValueKey('downloads-pause')), findsNothing);
   });
 
-  for (final (mornye, desktop) in [(false, true), (true, false)]) {
-    testWidgets('Mornye $mornye, desktop $desktop keeps the track cards', (
+  for (final (morphie, desktop) in [(false, true), (true, false)]) {
+    testWidgets('morphie $morphie, desktop $desktop keeps the track cards', (
       tester,
     ) async {
-      await _pump(tester, busy, mornye: mornye, desktop: desktop);
+      await _pump(tester, busy, morphie: morphie, desktop: desktop);
       expect(find.byType(DesktopDownloadRow), findsNothing);
       expect(find.byType(TrackCard), findsNWidgets(3));
       expect(find.byKey(const ValueKey('downloads-pause')), findsNothing);
@@ -170,13 +170,13 @@ void main() {
     });
   }
 
-  for (final (label, mornye, desktop) in [
+  for (final (label, morphie, desktop) in [
     ('a Material computer', false, true),
-    ('a Mornye tablet', true, false),
+    ('a morphie tablet', true, false),
   ]) {
     testWidgets('$label opens a failed download '
-        '${mornye ? 'without' : 'with'} the prompt badge', (tester) async {
-      await _pump(tester, busy, mornye: mornye, desktop: desktop);
+        '${morphie ? 'without' : 'with'} the prompt badge', (tester) async {
+      await _pump(tester, busy, morphie: morphie, desktop: desktop);
       await tester.tap(find.text('Song 2'));
       await tester.pumpAndSettle();
       expect(
@@ -186,7 +186,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      if (mornye) {
+      if (morphie) {
         expect(find.byType(StateBadge), findsNothing);
       } else {
         expect(

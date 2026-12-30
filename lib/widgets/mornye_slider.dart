@@ -4,20 +4,20 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassBackdropGroup;
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoColors;
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_liquid_backdrop.dart';
-import 'package:mornye/widgets/repainting_slide_transition.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_liquid_backdrop.dart';
+import 'package:morphie/widgets/repainting_slide_transition.dart';
 
 /// The iOS 27 slider: a thin track, an accent active part and a white
 /// capsule thumb that turns into a clear lens while a finger holds it.
 ///
 /// A [Slider] with invisible parts underneath keeps its gestures, keys,
 /// semantics and value bubble; this widget draws everything else.
-class MornyeSlider extends ConsumerStatefulWidget {
-  const MornyeSlider({
+class morphieSlider extends ConsumerStatefulWidget {
+  const morphieSlider({
     super.key,
     required this.value,
     required this.onChanged,
@@ -59,11 +59,11 @@ class MornyeSlider extends ConsumerStatefulWidget {
   /// The touch band across the track, as tall as the standard slider's.
   static const touchExtent = 48.0;
 
-  // MornyeGlass draws no lens at or below this clarity.
+  // morphieGlass draws no lens at or below this clarity.
   static const _lensClarity = 0.2;
 
   @override
-  ConsumerState<MornyeSlider> createState() => _MornyeSliderState();
+  ConsumerState<morphieSlider> createState() => _morphieSliderState();
 }
 
 typedef _SliderColors = ({
@@ -83,7 +83,7 @@ typedef _SliderStyle = ({
   bool lens,
 });
 
-class _MornyeSliderState extends ConsumerState<MornyeSlider>
+class _morphieSliderState extends ConsumerState<morphieSlider>
     with TickerProviderStateMixin {
   /// How far the thumb has lifted into a lens; it may overshoot 1.
   late final AnimationController _hold = AnimationController.unbounded(
@@ -100,7 +100,7 @@ class _MornyeSliderState extends ConsumerState<MornyeSlider>
   _SliderStyle? _style;
   late Widget _visual;
   late SliderThemeData _engineTheme;
-  final _focus = FocusNode(debugLabel: 'MornyeSlider');
+  final _focus = FocusNode(debugLabel: 'morphieSlider');
   bool _held = false;
   bool _lensAllowed = false;
 
@@ -125,12 +125,12 @@ class _MornyeSliderState extends ConsumerState<MornyeSlider>
     // Value changes leave the native slider's geometry and bubble unchanged.
     final theme = SliderTheme.of(context);
     _engineTheme = theme.copyWith(
-      trackHeight: MornyeSlider.trackThickness,
+      trackHeight: morphieSlider.trackThickness,
       trackShape: const _TrackGeometry(),
       thumbShape: const _Space(
-        Size(MornyeSlider.thumbLength, MornyeSlider.thumbThickness),
+        Size(morphieSlider.thumbLength, morphieSlider.thumbThickness),
       ),
-      overlayShape: const _Space(Size.square(MornyeSlider.touchExtent)),
+      overlayShape: const _Space(Size.square(morphieSlider.touchExtent)),
       tickMarkShape: SliderTickMarkShape.noTickMark,
       valueIndicatorShape: _RaisedIndicator(
         theme.valueIndicatorShape ?? const DropSliderValueIndicatorShape(),
@@ -139,7 +139,7 @@ class _MornyeSliderState extends ConsumerState<MornyeSlider>
   }
 
   @override
-  void didUpdateWidget(MornyeSlider oldWidget) {
+  void didUpdateWidget(morphieSlider oldWidget) {
     super.didUpdateWidget(oldWidget);
     final target = _fraction;
     if (target == _target) return;
@@ -147,7 +147,7 @@ class _MornyeSliderState extends ConsumerState<MornyeSlider>
     if (_discrete && !MediaQuery.disableAnimationsOf(context)) {
       _position.animateWith(
         SpringSimulation(
-          MornyeMotion.effectsFastSpring,
+          morphieMotion.effectsFastSpring,
           _position.value,
           target,
           _position.velocity,
@@ -184,7 +184,7 @@ class _MornyeSliderState extends ConsumerState<MornyeSlider>
     _held = held;
     _hold.animateWith(
       SpringSimulation(
-        MornyeMotion.glassPressSpring,
+        morphieMotion.glassPressSpring,
         _hold.value,
         held ? 1 : 0,
         _hold.velocity,
@@ -198,15 +198,15 @@ class _MornyeSliderState extends ConsumerState<MornyeSlider>
     widget.onChangeEnd?.call(value);
   }
 
-  /// The same conditions under which [MornyeGlass] draws a lens.
+  /// The same conditions under which [morphieGlass] draws a lens.
   bool _allowsLens(BuildContext context) =>
-      ref.watch(mornyeGlassLevelProvider) == MornyeGlassLevel.liquid &&
-      ref.watch(mornyeBlurEnabledProvider) &&
-      MornyeGlass.shaderFiltersSupported &&
-      MornyeTheme.glassClarityOf(context) > MornyeSlider._lensClarity &&
+      ref.watch(morphieGlassLevelProvider) == morphieGlassLevel.liquid &&
+      ref.watch(morphieBlurEnabledProvider) &&
+      morphieGlass.shaderFiltersSupported &&
+      morphieTheme.glassClarityOf(context) > morphieSlider._lensClarity &&
       !MediaQuery.disableAnimationsOf(context) &&
       !ref.watch(
-        mornyeGlassContrastBlockedProvider(MediaQuery.highContrastOf(context)),
+        morphieGlassContrastBlockedProvider(MediaQuery.highContrastOf(context)),
       );
 
   @override
@@ -308,15 +308,15 @@ class _MornyeSliderState extends ConsumerState<MornyeSlider>
     final held = style.lens ? _hold.value : 0.0;
     final lift = held.clamp(0.0, 1.0);
     // It may swell past its size as it lifts, never shrink below it.
-    final scale = 1 + MornyeSlider.heldGrowth * (held < 0 ? 0 : held);
-    final length = MornyeSlider.thumbLength * scale;
-    final thickness = MornyeSlider.thumbThickness * scale;
+    final scale = 1 + morphieSlider.heldGrowth * (held < 0 ? 0 : held);
+    final length = morphieSlider.thumbLength * scale;
+    final thickness = morphieSlider.thumbThickness * scale;
     final size = style.vertical
         ? Size(thickness, length)
         : Size(length, thickness);
     final resting = style.vertical
-        ? const Size(MornyeSlider.thumbThickness, MornyeSlider.thumbLength)
-        : const Size(MornyeSlider.thumbLength, MornyeSlider.thumbThickness);
+        ? const Size(morphieSlider.thumbThickness, morphieSlider.thumbLength)
+        : const Size(morphieSlider.thumbLength, morphieSlider.thumbThickness);
     final radius = BorderRadius.circular(thickness / 2);
     // The white fill clears faster than the lens forms, as on iOS 27.
     final fill = (1 - lift * 1.35).clamp(0.0, 1.0);
@@ -355,7 +355,7 @@ class _MornyeSliderState extends ConsumerState<MornyeSlider>
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(
-                    MornyeSlider.thumbThickness / 2,
+                    morphieSlider.thumbThickness / 2,
                   ),
                   boxShadow: _thumbShadow(shadow),
                 ),
@@ -371,11 +371,11 @@ class _MornyeSliderState extends ConsumerState<MornyeSlider>
             // shared backdrop.
             child: GlassBackdropGroup(
               enabled: false,
-              child: MornyeLiquidBackdrop(
+              child: morphieLiquidBackdrop(
                 borderRadius: radius,
                 interaction: true,
                 progress: lift,
-                refractiveIndex: MornyeSlider.lensRefractiveIndex,
+                refractiveIndex: morphieSlider.lensRefractiveIndex,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: fill),
@@ -420,8 +420,8 @@ class _MornyeSliderState extends ConsumerState<MornyeSlider>
 typedef _Geometry = ({double extent, bool discrete, bool reversed});
 
 extension on _Geometry {
-  static const _inset = MornyeSlider.thumbLength / 2;
-  static const _track = MornyeSlider.trackThickness;
+  static const _inset = morphieSlider.thumbLength / 2;
+  static const _track = morphieSlider.trackThickness;
 
   double center(double fraction) {
     final width = extent - 2 * _inset;
@@ -451,11 +451,11 @@ class _TrackPainter extends CustomPainter {
   final _SliderColors colors;
   final _ink = Paint();
 
-  static const _stopRadius = MornyeSlider.trackThickness / 4;
+  static const _stopRadius = morphieSlider.trackThickness / 4;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const half = MornyeSlider.trackThickness / 2;
+    const half = morphieSlider.trackThickness / 2;
     const radius = Radius.circular(half);
     final across = (vertical ? size.width : size.height) / 2;
     final near = across - half;
@@ -560,8 +560,8 @@ class _TrackGeometry extends SliderTrackShape {
     bool isEnabled = false,
     bool isDiscrete = false,
   }) {
-    const inset = MornyeSlider.thumbLength / 2;
-    const thickness = MornyeSlider.trackThickness;
+    const inset = morphieSlider.thumbLength / 2;
+    const thickness = morphieSlider.trackThickness;
     final size = parentBox.size;
     return Rect.fromLTWH(
       offset.dx + inset,
@@ -594,7 +594,7 @@ class _RaisedIndicator extends SliderComponentShape {
 
   // How far the held lens reaches above the standard round thumb.
   static const _lift =
-      MornyeSlider.thumbThickness * (1 + MornyeSlider.heldGrowth) / 2 - 10;
+      morphieSlider.thumbThickness * (1 + morphieSlider.heldGrowth) / 2 - 10;
 
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) =>

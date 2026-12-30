@@ -11,10 +11,10 @@ enum SelectionActionId {
   upload,
   transferToDevice,
 
-  /// Mornye Link: this phone's songs to the paired computer.
+  /// morphie Link: this phone's songs to the paired computer.
   linkSend,
 
-  /// Mornye Link: the paired computer's songs to this phone.
+  /// morphie Link: the paired computer's songs to this phone.
   linkSave,
   hiResCheck,
 

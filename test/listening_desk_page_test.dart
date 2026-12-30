@@ -4,21 +4,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_artists.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_bar_stage.dart'
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_artists.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_bar_stage.dart'
     show DeskSlots;
-import 'package:mornye/screens/listening_statistics/desk/desk_bars.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_head.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_songs.dart';
-import 'package:mornye/screens/listening_statistics/desk/listening_desk_page.dart';
-import 'package:mornye/screens/listening_statistics/listening_touch_page.dart';
-import 'package:mornye/screens/listening_statistics/rolling_time.dart';
-import 'package:mornye/services/listening_chart.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_bars.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_head.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_songs.dart';
+import 'package:morphie/screens/listening_statistics/desk/listening_desk_page.dart';
+import 'package:morphie/screens/listening_statistics/listening_touch_page.dart';
+import 'package:morphie/screens/listening_statistics/rolling_time.dart';
+import 'package:morphie/services/listening_chart.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 
 import 'support/listening_desk.dart';
 import 'support/listening_year.dart';
@@ -79,7 +79,7 @@ void main() {
     await pumpListeningDesk(
       tester,
       rows: _rows,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: morphieTheme.build(Brightness.dark),
     );
     expect(find.byType(ListeningDeskPage), findsNothing);
     expect(tester.takeException(), isNull);

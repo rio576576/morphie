@@ -4,8 +4,8 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/link_transfers.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/link/link_transfers.dart';
 
 void main() {
   test('transfer ids are 32 lowercase hex characters', () {

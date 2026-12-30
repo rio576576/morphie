@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/widgets/cover_restack.dart';
-import 'package:mornye/widgets/desktop/row_action_reveal.dart';
-import 'package:mornye/widgets/playlist_pocket/playlist_pocket.dart';
-import 'package:mornye/widgets/playlist_pocket/pocket_motion.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/widgets/cover_restack.dart';
+import 'package:morphie/widgets/desktop/row_action_reveal.dart';
+import 'package:morphie/widgets/playlist_pocket/playlist_pocket.dart';
+import 'package:morphie/widgets/playlist_pocket/pocket_motion.dart';
 
 /// The covers of a playlist's newest songs, as [LibraryPocket] shows them.
 List<Track> watchPocketSongs(WidgetRef ref, String playlistId) =>

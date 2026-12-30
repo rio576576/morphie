@@ -1,21 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/features/link_auto_keep.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/library_tracks_folder_screen.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/features/link_auto_keep.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -78,7 +78,7 @@ void main() {
 
   Future<void> open(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     required LibraryTracksFolderMode mode,
     LinkClientApi? client,
   }) async {
@@ -104,7 +104,7 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: LibraryTracksFolderScreen(
@@ -122,16 +122,16 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final (mode, collection) in [
       (LibraryTracksFolderMode.playlist, linkKeptPlaylist('mix')),
       (LibraryTracksFolderMode.loved, linkKeptLoved),
     ]) {
       testWidgets('keeps ${mode.name} on this phone from its menu '
-          '(Mornye: $mornye)', (tester) async {
+          '(morphie: $morphie)', (tester) async {
         await open(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           mode: mode,
           client: FakeLinkClient(),
         );
@@ -150,9 +150,9 @@ void main() {
               find.ancestor(of: sign, matching: find.byType(Opacity)).first,
             )
             .opacity;
-        // Material fades the label in on the effects spring; the Mornye
+        // Material fades the label in on the effects spring; the morphie
         // header meta stays still.
-        expect(opacity(), mornye ? 1 : lessThan(1));
+        expect(opacity(), morphie ? 1 : lessThan(1));
         await tester.pumpAndSettle();
         expect(opacity(), 1);
         expect(
@@ -172,17 +172,17 @@ void main() {
       });
     }
 
-    testWidgets('no keep entry without a paired computer (Mornye: $mornye)', (
+    testWidgets('no keep entry without a paired computer (morphie: $morphie)', (
       tester,
     ) async {
       await open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         mode: LibraryTracksFolderMode.playlist,
       );
       await openMenu(tester);
       // A phone's Material menu keeps it on its page of ways to send.
-      if (!mornye) {
+      if (!morphie) {
         await tester.tap(find.text('Send and share'));
         await tester.pumpAndSettle();
       }
@@ -197,7 +197,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       LinkKeptCollections.prefsKey: [linkKeptPlaylist('mix')],
     });
-    await open(tester, mornye: false, mode: LibraryTracksFolderMode.playlist);
+    await open(tester, morphie: false, mode: LibraryTracksFolderMode.playlist);
     final sign = find.text('Kept on this phone');
     expect(sign, findsOneWidget);
     final builder = tester.widget<TweenAnimationBuilder<double>>(

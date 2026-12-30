@@ -7,12 +7,12 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Rows that show white content through a fully transparent mask.
@@ -73,19 +73,19 @@ void main() {
     }
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
     testWidgets('$style lyrics leave no cut letters at the viewport edges', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({});
-      tester.view.physicalSize = mornye
+      tester.view.physicalSize = morphie
           ? const Size(420, 330)
           : const Size(394, 872);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
+      final theme = morphie
+          ? morphieTheme.build(Brightness.dark)
           : AppTheme.dark();
       final boundary = GlobalKey();
       final playback = StreamController<PlaybackState>.broadcast();

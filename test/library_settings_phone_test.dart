@@ -2,24 +2,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_album_artwork_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/library_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/services/library_album_artwork.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/album_track_time.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_album_artwork_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/library_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/services/library_album_artwork.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews.dart';
 
 import 'support/settings_part_page.dart';
 
@@ -66,11 +66,11 @@ class _Artwork extends LibraryAlbumArtworkNotifier {
   }
 }
 
-/// The folders part of Settings, or the Mornye page.
+/// The folders part of Settings, or the morphie page.
 Future<ProviderContainer> _pump(
   WidgetTester tester, {
   _Artwork? artwork,
-  bool mornye = false,
+  bool morphie = false,
   String? target,
   AppSettings settings = const AppSettings(localLibraryEnabled: true),
   Size size = _phone,
@@ -94,11 +94,11 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: mornye
+        home: morphie
             ? const LibrarySettingsPage()
             : SettingsPartPage(SettingsPart.folders, target: target),
       ),
@@ -142,11 +142,11 @@ void main() {
     l10n.libraryClear,
   ];
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('Find Missing Artwork offers animated covers before searching '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final artwork = _Artwork();
-      await _pump(tester, mornye: mornye, artwork: artwork);
+      await _pump(tester, morphie: morphie, artwork: artwork);
       final row = find.text(l10n.libraryFindArtwork);
       await _reveal(tester, row);
       await tester.tap(row);
@@ -383,10 +383,10 @@ void main() {
     }
   });
 
-  testWidgets('Mornye keeps the single Local Library page on a phone', (
+  testWidgets('morphie keeps the single Local Library page on a phone', (
     tester,
   ) async {
-    await _pump(tester, mornye: true);
+    await _pump(tester, morphie: true);
     // Its summary stays the decorated card, outside any group.
     expect(
       find.ancestor(of: find.text('120'), matching: find.byType(SettingsGroup)),

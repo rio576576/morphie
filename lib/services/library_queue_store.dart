@@ -1,17 +1,17 @@
 import 'dart:convert';
 
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/library_artist_grouping.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/library_source.dart';
-import 'package:mornye/services/album_completeness.dart';
-import 'package:mornye/services/library_artist_counts.dart';
-import 'package:mornye/services/library_schema.dart';
-import 'package:mornye/services/library_file_sizes.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/utils/library_format_filters.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/library_artist_name.dart';
+import 'package:morphie/models/library_artist_grouping.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/library_source.dart';
+import 'package:morphie/services/album_completeness.dart';
+import 'package:morphie/services/library_artist_counts.dart';
+import 'package:morphie/services/library_schema.dart';
+import 'package:morphie/services/library_file_sizes.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/utils/library_format_filters.dart';
+import 'package:morphie/utils/artist_utils.dart';
+import 'package:morphie/utils/library_artist_name.dart';
 
 /// Between the album key and the file path of a `bare_song` of
 /// [LibraryQueueStore.genreSpellings].

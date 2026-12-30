@@ -3,13 +3,13 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart' show mix;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/on_screen_listener.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart' show mix;
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/on_screen_listener.dart';
 
 /// The phases every view of the playing song shares, so its cover and wave
 /// go on in one place where they stopped in another.

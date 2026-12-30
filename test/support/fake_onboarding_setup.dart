@@ -1,4 +1,4 @@
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
 
 /// Answers what the first run asks for and keeps what it was told.
 class FakeOnboardingSetup implements OnboardingSetup {
@@ -50,7 +50,7 @@ class FakeOnboardingSetup implements OnboardingSetup {
   }
 
   @override
-  Future<void> useDefaultFolder() async => folder = '/music/Mornye';
+  Future<void> useDefaultFolder() async => folder = '/music/morphie';
   @override
   Future<void> takeFolders(List<String> paths) async {
     taken.addAll(paths);

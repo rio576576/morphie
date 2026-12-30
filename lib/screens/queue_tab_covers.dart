@@ -386,7 +386,7 @@ extension _QueueTabCovers on _QueueTabState {
       if (!isDesktopPlatform)
         ToolButton(
           icon: const AppIcon(Icons.search),
-          tooltip: l10n.mornyeSearch,
+          tooltip: l10n.morphieSearch,
           onPressed: (_) => _openSearch(),
         ),
       if (shuffles)
@@ -987,7 +987,7 @@ extension _QueueTabCovers on _QueueTabState {
             entry: entry,
             artist: false,
             onOpen: open,
-            child: MornyeZoomSource(
+            child: morphieZoomSource(
               radius: GenreCard.radius,
               child: GenreCovers(
                 entry: entry,
@@ -1226,7 +1226,7 @@ class _CoverCell extends StatelessWidget {
       ),
     );
     if (opensFromCover) {
-      cell = MornyeZoomSource(radius: look.radius, child: cell);
+      cell = morphieZoomSource(radius: look.radius, child: cell);
     }
     cell = RowActionHost(pinned: selected, child: cell);
     // A cover too small for its name says it to a pointer or a screen reader.

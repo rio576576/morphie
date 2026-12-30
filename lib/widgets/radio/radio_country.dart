@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/utils/page_choices.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/radio/radio_actions.dart';
-import 'package:mornye/widgets/radio/radio_services.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/utils/page_choices.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/radio/radio_actions.dart';
+import 'package:morphie/widgets/radio/radio_services.dart';
 
 /// The chosen country's name: the one last heard, or its code, until the
 /// directory names it, null for worldwide.

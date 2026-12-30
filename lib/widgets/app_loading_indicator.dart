@@ -1,6 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoActivityIndicator;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 
 /// Indeterminate loading only. Downloads/analysis keep their real progress.
 class AppLoadingIndicator extends StatelessWidget {
@@ -24,7 +24,7 @@ class AppLoadingIndicator extends StatelessWidget {
     final animate = !MediaQuery.disableAnimationsOf(context);
     return SizedBox.square(
       dimension: size,
-      child: !context.isMornye
+      child: !context.ismorphie
           ? TickerMode(
               // Freeze the morph without announcing a fictitious 0% progress.
               enabled: animate,

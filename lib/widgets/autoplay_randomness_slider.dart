@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/slider_hold.dart' show SliderHoldScope;
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/slider_hold.dart' show SliderHoldScope;
+import 'package:morphie/widgets/slider_value_header.dart';
 
 class AutoplayRandomnessSlider extends ConsumerStatefulWidget {
   const AutoplayRandomnessSlider({super.key});

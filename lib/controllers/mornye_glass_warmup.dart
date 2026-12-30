@@ -7,18 +7,18 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show LiquidGlassWidgets;
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_motion_glass.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_motion_glass.dart';
+import 'package:morphie/utils/logger.dart';
 
 /// Prepares the actual backdrop pipeline, not just the fragment asset. The
 /// detached scene is rasterized once and discarded without presenting a frame.
-class MornyeGlassWarmup {
+class morphieGlassWarmup {
   static Future<void>? _pending;
   static bool _ready = false;
-  static final _log = AppLogger('MornyeGlass');
+  static final _log = AppLogger('morphieGlass');
 
   /// Whether the one-time warmup has finished.
   static bool get isReady => _ready;
@@ -49,10 +49,10 @@ class MornyeGlassWarmup {
           return;
         }
         final motionGlass =
-            usesMornyePhoneGlassSettings ||
+            usesmorphiePhoneGlassSettings ||
             defaultTargetPlatform == TargetPlatform.android;
         if (motionGlass) {
-          await MornyeMotionGlass.prepare().catchError((Object error) {
+          await morphieMotionGlass.prepare().catchError((Object error) {
             _log.w('Motion glass preparation failed: $error');
           });
         }
@@ -60,7 +60,7 @@ class MornyeGlassWarmup {
         _ready = true;
       },
       Priority.idle,
-      debugLabel: 'Prepare Mornye glass backdrop',
+      debugLabel: 'Prepare morphie glass backdrop',
     );
   }
 }
@@ -92,7 +92,7 @@ Future<void> _rasterize(
       container: boundary,
       child: ProviderScope(
         overrides: [
-          mornyeGlassLevelProvider.overrideWithValue(MornyeGlassLevel.liquid),
+          morphieGlassLevelProvider.overrideWithValue(morphieGlassLevel.liquid),
         ],
         child: Directionality(
           textDirection: TextDirection.ltr,
@@ -104,7 +104,7 @@ Future<void> _rasterize(
               reduceMotion: accessibility.reduceMotion,
             ),
             child: Theme(
-              data: MornyeTheme.build(Brightness.dark),
+              data: morphieTheme.build(Brightness.dark),
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -117,7 +117,7 @@ Future<void> _rasterize(
                   ),
                   const Padding(
                     padding: EdgeInsets.all(12),
-                    child: MornyeGlassPanel.overlay(
+                    child: morphieGlassPanel.overlay(
                       child: Center(child: Text('Download')),
                     ),
                   ),
@@ -127,9 +127,9 @@ Future<void> _rasterize(
                       right: 60,
                       bottom: 24,
                       height: 48,
-                      child: MornyeMovingGlass(
+                      child: morphieMovingGlass(
                         moving: true,
-                        child: MornyeGlass.navigation(
+                        child: morphieGlass.navigation(
                           blurEnabled: true,
                           child: SizedBox.expand(),
                         ),

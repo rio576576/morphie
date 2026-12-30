@@ -2,9 +2,9 @@ import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/widgets/settings_previews.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/widgets/settings_previews.dart';
 
 /// The preset download folders of [track], as `relativeOutputDirFor` plans
 /// them (a test holds the two together). Custom templates are the caller's.

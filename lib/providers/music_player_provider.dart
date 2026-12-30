@@ -4,20 +4,20 @@ import 'dart:math';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/history_row_mapper.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_media_identity.dart';
-import 'package:mornye/services/library_mixes.dart' show LibraryMixKind;
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/history_row_mapper.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_media_identity.dart';
+import 'package:morphie/services/library_mixes.dart' show LibraryMixKind;
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/remote_playback.dart';
+import 'package:morphie/utils/artist_utils.dart';
 
-export 'package:mornye/services/playable_media.dart'
+export 'package:morphie/services/playable_media.dart'
     show playableFromHistory, playableFromLocal;
 
 final musicPlayerRuntimeProvider = Provider<MusicPlayerRuntime>(
@@ -25,19 +25,19 @@ final musicPlayerRuntimeProvider = Provider<MusicPlayerRuntime>(
 );
 
 /// The device that plays in this one's place, or null while this one plays.
-/// The app root overrides it with Mornye Link's paired desktop.
+/// The app root overrides it with morphie Link's paired desktop.
 final activeRemotePlaybackProvider = Provider<RemotePlayback?>((ref) => null);
 
 /// The device songs picked here go to: [activeRemotePlaybackProvider], or
 /// one chosen to take them before it plays in this one's place. The app
-/// root overrides it with Mornye Link's chosen phone.
+/// root overrides it with morphie Link's chosen phone.
 final pickRemotePlaybackProvider = Provider<RemotePlayback?>(
   (ref) => ref.watch(activeRemotePlaybackProvider),
 );
 
 /// Whether this device sounds too while [activeRemotePlaybackProvider]
 /// plays, so its volume controls set its own volume. The app root overrides
-/// it with Mornye Link's Play together.
+/// it with morphie Link's Play together.
 final soundsBesideRemoteProvider = Provider<bool>((ref) => false);
 
 /// Whether the sleep timer is offered: it stops this device's own player,
@@ -48,7 +48,7 @@ final sleepTimerAvailableProvider = Provider<bool>(
       ref.watch(soundsBesideRemoteProvider),
 );
 
-/// External apps own playback on this device. A remote Mornye player keeps
+/// External apps own playback on this device. A remote morphie player keeps
 /// its controls while this device is only controlling it.
 final playerUiEnabledProvider = Provider<bool>(
   (ref) =>

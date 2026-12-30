@@ -1,8 +1,8 @@
 import 'dart:ui' show Size;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 void main() {
   test('Radio follows Library, Search follows the Store', () {
@@ -25,14 +25,14 @@ void main() {
   test('a bar holds Settings or Radio, never more than five', () {
     debugDesktopPlatformOverride = false;
     addTearDown(() => debugDesktopPlatformOverride = null);
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       for (final showRadio in [false, true]) {
         final settingsTab = shellSettingsIsTab(
-          mornye: mornye,
+          morphie: morphie,
           showRadio: showRadio,
         );
-        // Material lists Settings while Radio is off; Mornye never does.
-        expect(settingsTab, !mornye && !showRadio);
+        // Material lists Settings while Radio is off; morphie never does.
+        expect(settingsTab, !morphie && !showRadio);
         for (final showStore in [false, true]) {
           final order = shellTabOrder(
             showRadio: showRadio,
@@ -56,9 +56,9 @@ void main() {
   test('desktop always lists Settings last', () {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       for (final showRadio in [false, true]) {
-        expect(shellSettingsIsTab(mornye: mornye, showRadio: showRadio), true);
+        expect(shellSettingsIsTab(morphie: morphie, showRadio: showRadio), true);
       }
     }
     expect(

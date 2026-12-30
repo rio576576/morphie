@@ -5,34 +5,34 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton, DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_selection_line.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart'
+import 'package:morphie/widgets/desktop/desktop_selection_line.dart';
+import 'package:morphie/widgets/desktop/detail_header.dart'
     show desktopDetailBottomInset;
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_snack_bar.dart' show messageLift;
-import 'package:mornye/widgets/destructive_selection_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart'
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_snack_bar.dart' show messageLift;
+import 'package:morphie/widgets/destructive_selection_button.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_button_group.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart'
     show FloatingChrome, FloatingChromeFrame, FloatingChromeSurface;
-import 'package:mornye/widgets/motion/rolling_count_text.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/selection_quick_actions.dart'
+import 'package:morphie/widgets/motion/rolling_count_text.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/selection_quick_actions.dart'
     show splitSelectionActions;
-import 'package:mornye/widgets/sheet_drag.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/sheet_drag.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialPhoneLayout, materialRefreshedLayout;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/widgets/selection_menu.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/widgets/selection_menu.dart';
 
 /// Hosts selection bars above the shell navigation while keeping modal routes
 /// above the bar. A raw entry in the root [Overlay] stays above routes pushed
@@ -509,7 +509,7 @@ class _AnimatedSelectionBottomBarState extends State<AnimatedSelectionBottomBar>
     final slide = AppMotion.spatial(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.standard,
+      morphie: morphieMotion.standard,
     );
     final fade = AnimatedSelectionBottomBar.fadeIn(context);
     final length = slide.duration > fade.duration
@@ -559,8 +559,8 @@ class _AnimatedSelectionBottomBarState extends State<AnimatedSelectionBottomBar>
       position: _slideAnimation,
       child: IgnorePointer(ignoring: widget.leaving, child: widget.child),
     );
-    // An opacity layer isolates Mornye's glass BackdropFilter during entrance.
-    if (context.isMornye) return slide;
+    // An opacity layer isolates morphie's glass BackdropFilter during entrance.
+    if (context.ismorphie) return slide;
     return FadeTransition(opacity: _fadeAnimation, child: slide);
   }
 }
@@ -636,8 +636,8 @@ class SelectionBottomBar extends StatelessWidget {
     final tokens = context.tokens;
     final colorScheme = Theme.of(context).colorScheme;
 
-    final desktopMornye = context.isMornye && isDesktopPlatform;
-    final Widget header = desktopMornye
+    final desktopmorphie = context.ismorphie && isDesktopPlatform;
+    final Widget header = desktopmorphie
         // A computer's toolbar head: a small close glyph, the count in
         // 13 pt and Select All as a text action.
         ? Row(
@@ -674,13 +674,13 @@ class SelectionBottomBar extends StatelessWidget {
         : LayoutBuilder(
             builder: (context, constraints) => Row(
               children: [
-                if (context.isMornye)
+                if (context.ismorphie)
                   Tooltip(
                     message: MaterialLocalizations.of(
                       context,
                     ).closeButtonTooltip,
                     child: CupertinoButton(
-                      color: MornyeTheme.controlFill(context),
+                      color: morphieTheme.controlFill(context),
                       borderRadius: BorderRadius.circular(28),
                       padding: const EdgeInsets.all(12),
                       onPressed: onClose,
@@ -732,7 +732,7 @@ class SelectionBottomBar extends StatelessWidget {
                   constraints: BoxConstraints(
                     maxWidth: constraints.maxWidth * 0.4,
                   ),
-                  child: context.isMornye
+                  child: context.ismorphie
                       ? CupertinoButton(
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                           onPressed: onToggleSelectAll,
@@ -766,8 +766,8 @@ class SelectionBottomBar extends StatelessWidget {
           );
     const floatingMargin = 12.0;
     Widget surface(Widget content) {
-      if (context.isMornye) {
-        final glass = MornyeGlassPanel.overlay(
+      if (context.ismorphie) {
+        final glass = morphieGlassPanel.overlay(
           child: MediaQuery.removePadding(
             context: context,
             removeBottom: !isDesktopPlatform,
@@ -853,7 +853,7 @@ class SelectionBottomBar extends StatelessWidget {
         children: children,
       );
     }
-    // Desktop: a bounded toolbar over the page, clear of Mornye's floating
+    // Desktop: a bounded toolbar over the page, clear of morphie's floating
     // player, rather than a sheet across the whole pane. There is no drag
     // handle, since pointer input has no gesture to tuck the actions away;
     // the close button ends the selection.
@@ -864,7 +864,7 @@ class SelectionBottomBar extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 640),
         child: Padding(
           padding: EdgeInsets.only(
-            bottom: context.isMornye ? desktopDetailBottomInset : 0,
+            bottom: context.ismorphie ? desktopDetailBottomInset : 0,
           ),
           child: surface(
             ConstrainedBox(
@@ -1451,8 +1451,8 @@ class _SelectionPanelDragState extends State<_SelectionPanelDrag>
   }
 
   /// The style's slow spatial spring, paced like the rest of the panel.
-  SpringDescription get _spring => context.isMornye
-      ? MornyeMotion.slowSpring
+  SpringDescription get _spring => context.ismorphie
+      ? morphieMotion.slowSpring
       : MotionPace.spring(Springs.expressiveSlowSpatial);
 
   /// Tucks the actions away or brings them back. A drag hands over its
@@ -1494,18 +1494,18 @@ class _SelectionPanelDragState extends State<_SelectionPanelDrag>
 
   /// Moves the panel back to its place on the slow spring, from the drag's
   /// [velocity] when one hands over, or off the screen when closing: Apple's
-  /// fast spring in Mornye (preserving velocity), or M3's standard accelerate
+  /// fast spring in morphie (preserving velocity), or M3's standard accelerate
   /// exit in Material.
   Future<void> _animateToRest(double target, {double? velocity}) async {
     try {
       if (MediaQuery.disableAnimationsOf(context)) {
         _offset.value = target;
       } else if (_closing) {
-        if (context.isMornye) {
+        if (context.ismorphie) {
           await _offset
               .animateWith(
                 SpringSimulation(
-                  MornyeMotion.fastSpring,
+                  morphieMotion.fastSpring,
                   _offset.value,
                   target,
                   velocity ?? _offset.velocity,
@@ -1575,7 +1575,7 @@ class _SelectionPanelDragState extends State<_SelectionPanelDrag>
               16,
               16,
               // The glass panel shows its edge: the same gap as the sides.
-              context.isMornye
+              context.ismorphie
                   ? 16
                   : math.max(
                       0,

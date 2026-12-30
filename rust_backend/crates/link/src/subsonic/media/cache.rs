@@ -1,5 +1,5 @@
 //! Transcodes written once into `<temp_dir>/link-transcodes/` and served
-//! from there, as Mornye-Python does (mornye/core/stream_transcode.py): a
+//! from there, as morphie-Python does (morphie/core/stream_transcode.py): a
 //! song played again starts at once and seeks like a file (HTTP ranges,
 //! exact length).
 //!

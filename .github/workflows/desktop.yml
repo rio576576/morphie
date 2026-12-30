@@ -117,9 +117,9 @@ jobs:
       # Podfile to know it, for its Intel slice.
       - name: Build macOS app
         env:
-          MORNYE_SKIP_RUST_BUILD: "1"
-          MORNYE_REQUIRE_FFMPEG: "1"
-          MORNYE_MACOS_ARCH: universal
+          morphie_SKIP_RUST_BUILD: "1"
+          morphie_REQUIRE_FFMPEG: "1"
+          morphie_MACOS_ARCH: universal
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_API_SECRET: ${{ secrets.LASTFM_API_SECRET }}
         run: |
@@ -131,18 +131,18 @@ jobs:
       - name: Test macOS semantics updates with the release framework
         run: |
           products="$PWD/build/macos/Build/Products/Release"
-          frameworks="$products/Mornye.app/Contents/Frameworks"
+          frameworks="$products/morphie.app/Contents/Frameworks"
           xcrun clang++ -std=c++14 -fobjc-arc -Wall -Wextra -Werror \
             -I"$FLUTTER_ROOT/engine/src/flutter/shell/platform/embedder" \
             -Imacos/Runner -F"$products" -Wl,-rpath,"$frameworks" \
-            macos/Runner/MornyeFlutterViewController.mm macos/RunnerTests/MornyeSemanticsTest.mm \
-            -framework Cocoa -framework FlutterMacOS -o build/macos/mornye-semantics-test
-          build/macos/mornye-semantics-test
+            macos/Runner/morphieFlutterViewController.mm macos/RunnerTests/morphieSemanticsTest.mm \
+            -framework Cocoa -framework FlutterMacOS -o build/macos/morphie-semantics-test
+          build/macos/morphie-semantics-test
 
       - name: Verify and package macOS app
         run: |
-          app="build/macos/Build/Products/Release/Mornye.app"
-          library="$app/Contents/Frameworks/libmornye_desktop.dylib"
+          app="build/macos/Build/Products/Release/morphie.app"
+          library="$app/Contents/Frameworks/libmorphie_desktop.dylib"
           test -s "$library"
           ffmpeg_dir="$app/Contents/Resources/ffmpeg"
           test -x "$ffmpeg_dir/ffmpeg"
@@ -163,14 +163,14 @@ jobs:
           fi
           codesign --verify --deep --strict "$app"
           mkdir -p build/desktop
-          ditto -c -k --sequesterRsrc --keepParent "$app" build/desktop/Mornye-macos-universal.zip
+          ditto -c -k --sequesterRsrc --keepParent "$app" build/desktop/morphie-macos-universal.zip
 
       - name: Upload macOS app artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-macos
           if-no-files-found: error
-          path: build/desktop/Mornye-macos-universal.zip
+          path: build/desktop/morphie-macos-universal.zip
 
   build-linux:
     name: Linux bundle (${{ matrix.flutter_arch }})
@@ -297,8 +297,8 @@ jobs:
       - name: Verify and package Linux bundle
         run: |
           bundle="build/linux/${{ matrix.flutter_arch }}/release/bundle"
-          test -x "$bundle/mornye"
-          test -s "$bundle/lib/libmornye_desktop.so"
+          test -x "$bundle/morphie"
+          test -s "$bundle/lib/libmorphie_desktop.so"
           ffmpeg_dir="$bundle/lib/ffmpeg"
           for tool in ffmpeg ffprobe; do
             test -x "$ffmpeg_dir/$tool"
@@ -311,14 +311,14 @@ jobs:
             exit 1
           fi
           mkdir -p build/desktop
-          (cd "$bundle" && zip -r -9 -y "$GITHUB_WORKSPACE/build/desktop/Mornye-linux-${{ matrix.flutter_arch }}.zip" .)
+          (cd "$bundle" && zip -r -9 -y "$GITHUB_WORKSPACE/build/desktop/morphie-linux-${{ matrix.flutter_arch }}.zip" .)
 
       - name: Upload Linux bundle artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-linux-${{ matrix.flutter_arch }}
           if-no-files-found: error
-          path: build/desktop/Mornye-linux-${{ matrix.flutter_arch }}.zip
+          path: build/desktop/morphie-linux-${{ matrix.flutter_arch }}.zip
 
   build-windows:
     name: Windows app (${{ matrix.arch }})
@@ -366,7 +366,7 @@ jobs:
       # Runs the Windows-only extension sandbox and junction tests.
       - name: Test Rust core and extensions
         working-directory: rust_backend
-        run: cargo test -p mornye-extensions -p mornye-core --target ${{ matrix.rust_target }}
+        run: cargo test -p morphie-extensions -p morphie-core --target ${{ matrix.rust_target }}
 
       - name: Build Rust desktop library
         run: ./scripts/build_rust_backend_windows.ps1 -Target ${{ matrix.rust_target }}
@@ -410,7 +410,7 @@ jobs:
         run: dart scripts/prepare_flutter_sdk.dart
 
       # windows/CMakeLists.txt installs the library built above next to
-      # mornye.exe and the FFmpeg tools staged above into ffmpeg\.
+      # morphie.exe and the FFmpeg tools staged above into ffmpeg\.
       - name: Test desktop duplicate review and updater
         run: flutter test --reporter expanded test/duplicate_review_sheet_test.dart test/desktop_updater_test.dart test/settings_bottom_inset_test.dart test/semantics_geometry_regression_test.dart
 
@@ -428,11 +428,11 @@ jobs:
           $bundle = 'build\windows\${{ matrix.arch }}\runner\Release'
           ./scripts/check_windows_bundle.ps1 -BundleDir $bundle -Arch ${{ matrix.arch }}
           New-Item -ItemType Directory -Force build\desktop | Out-Null
-          Compress-Archive -Path "$bundle\*" -DestinationPath build\desktop\Mornye-windows-${{ matrix.arch }}.zip -Force
+          Compress-Archive -Path "$bundle\*" -DestinationPath build\desktop\morphie-windows-${{ matrix.arch }}.zip -Force
 
       - name: Upload Windows app artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-windows-${{ matrix.arch }}
           if-no-files-found: error
-          path: build/desktop/Mornye-windows-${{ matrix.arch }}.zip
+          path: build/desktop/morphie-windows-${{ matrix.arch }}.zip

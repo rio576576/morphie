@@ -1,9 +1,9 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.os.Debug
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mornye.backend.JsExtension
+import com.morphie.backend.JsExtension
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Test

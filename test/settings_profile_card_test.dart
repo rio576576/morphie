@@ -7,13 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/profile_overview_provider.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/profile_overview_provider.dart';
+import 'package:morphie/screens/settings/settings_tab.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -43,7 +43,7 @@ Route<void> _settingsRoute() => PageRouteBuilder<void>(
 );
 
 void main() {
-  testWidgets('the profile card arrow lines up with the rows in Mornye', (
+  testWidgets('the profile card arrow lines up with the rows in morphie', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -58,7 +58,7 @@ void main() {
         ],
         child: MaterialApp(
           navigatorKey: navigator,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -107,7 +107,7 @@ void main() {
         ],
         child: MaterialApp(
           navigatorKey: navigator,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

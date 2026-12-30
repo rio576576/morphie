@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/motion/rolling_count_text.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/motion/rolling_count_text.dart';
 
 /// A count update leaves the destination icon and the rest of the bar intact,
 /// and the first count and the last fade the badge in and out.
@@ -63,7 +63,7 @@ class _NavigationBadgeState extends ConsumerState<NavigationBadge> {
 
 /// Plays a selected destination's icon in once: on the fast expressive
 /// spatial spring in Material, which overshoots by itself, and on the fast
-/// effects spring for a fade. Mornye's tab icons do not move, and reduced
+/// effects spring for a fade. morphie's tab icons do not move, and reduced
 /// motion shows the icon at rest.
 abstract class _SelectedIconState<T extends StatefulWidget> extends State<T>
     with SingleTickerProviderStateMixin {

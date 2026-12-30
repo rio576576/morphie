@@ -5,27 +5,27 @@ import 'dart:ui' as ui;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_facts.dart';
-import 'package:mornye/screens/settings/places/place_parts.dart';
-import 'package:mornye/screens/settings/places/place_tile.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/services/cache_overview.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_hero/collection_hero.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_facts.dart';
+import 'package:morphie/screens/settings/places/place_parts.dart';
+import 'package:morphie/screens/settings/places/place_tile.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/settings_tab.dart';
+import 'package:morphie/services/cache_overview.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/collection_hero/collection_hero.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../test/support/fixed_motion_profile.dart';
@@ -108,7 +108,7 @@ Widget _home(BuildContext context, File cover, GlobalKey anchor) => Scaffold(
   body: SafeArea(
     child: ListView(
       children: [
-        MornyeZoomSource(
+        morphieZoomSource(
           radius: 16,
           child: ExpressivePressable(
             onTap: () =>
@@ -160,9 +160,9 @@ Widget _home(BuildContext context, File cover, GlobalKey anchor) => Scaffold(
 void main() {
   final binding = PerformanceTestBinding.ensureInitialized();
   // Run the card round trips separately so they cannot warm the main probe.
-  const pictures = bool.fromEnvironment('MORNYE_MOTION_PICTURES');
+  const pictures = bool.fromEnvironment('morphie_MOTION_PICTURES');
   const requested = String.fromEnvironment(
-    'MORNYE_MOTION_TIERS',
+    'morphie_MOTION_TIERS',
     defaultValue: 'mid',
   );
   for (final name in requested.split(',')) {

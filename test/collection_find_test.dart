@@ -3,40 +3,40 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/collection_suggestions_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/folder_playlists_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_directory_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/folder_playlist_screen.dart';
-import 'package:mornye/screens/library_directory_screen.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/playlist_screen.dart';
-import 'package:mornye/services/collection_suggestions.dart';
-import 'package:mornye/services/folder_playlists.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_directory_index.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_find.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/track_list_tile.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/collection_suggestions_provider.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/folder_playlists_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_directory_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/folder_playlist_screen.dart';
+import 'package:morphie/screens/library_directory_screen.dart';
+import 'package:morphie/screens/library_tracks_folder_screen.dart';
+import 'package:morphie/screens/playlist_screen.dart';
+import 'package:morphie/services/collection_suggestions.dart';
+import 'package:morphie/services/folder_playlists.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_directory_index.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/collection_find.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/track_list_table.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/song_row_tap.dart';
+import 'package:morphie/widgets/track_card.dart';
+import 'package:morphie/widgets/track_list_tile.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -171,7 +171,7 @@ void _setSize(WidgetTester tester, {required bool desktop}) {
 Future<_Playback> _openSaved(
   WidgetTester tester, {
   bool desktop = false,
-  bool mornye = false,
+  bool morphie = false,
   LibraryTracksFolderMode mode = LibraryTracksFolderMode.loved,
   List<CollectionTrackEntry>? entries,
   List<int>? batches,
@@ -207,7 +207,7 @@ Future<_Playback> _openSaved(
         ),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: SelectionOverlayHost(
@@ -261,10 +261,10 @@ void main() {
     expect(find.showQuality, isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a phone finds songs from More and plays on through the '
-        'whole list (Mornye: $mornye)', (tester) async {
-      final playback = await _openSaved(tester, mornye: mornye);
+        'whole list (morphie: $morphie)', (tester) async {
+      final playback = await _openSaved(tester, morphie: morphie);
       expect(_bar, findsNothing);
 
       await _openFindFromMore(tester);
@@ -314,7 +314,7 @@ void main() {
       await tester.tap(
         find.descendant(
           of: _bar,
-          matching: findByTooltip(mornye ? 'Close' : 'Back'),
+          matching: findByTooltip(morphie ? 'Close' : 'Back'),
         ),
       );
       await tester.pumpAndSettle();
@@ -474,13 +474,13 @@ void main() {
     expect(ids[start], 'track-3999');
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a computer finds songs in the toolbar field; Escape clears '
-        'it (Mornye: $mornye)', (tester) async {
+        'it (morphie: $morphie)', (tester) async {
       final playback = await _openSaved(
         tester,
         desktop: true,
-        mornye: mornye,
+        morphie: morphie,
         mode: LibraryTracksFolderMode.playlist,
       );
       expect(_field, findsOneWidget);

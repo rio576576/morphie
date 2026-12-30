@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 /** The values a user set by hand for the native outputs. Zero, "auto" and a missing map leave them to the app. */
 internal class OutputTuning(private val values: Map<*, *>?) {

@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/ffmpeg_models.dart';
+import 'package:morphie/services/ffmpeg_probe.dart';
+import 'package:morphie/services/ffmpeg_support.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('LinkUploadTranscode');
 
@@ -23,7 +23,7 @@ abstract interface class LinkUploadTranscoder {
 }
 
 /// Copies are AAC in MP4 with the index first, which every computer player
-/// Mornye uses can start early (AVFoundation plays no Opus in Ogg).
+/// morphie uses can start early (AVFoundation plays no Opus in Ogg).
 const linkUploadCopyBitrate = '256k';
 
 /// Formats always lossless.

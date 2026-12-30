@@ -2694,7 +2694,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "Please select a .mornye-ext file",
+  "snackbarSelectExtFile": "Please select a .morphie-ext file",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -4148,7 +4148,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "Install .mornye-ext files to add new providers",
+  "extensionsNoExtensionsSubtitle": "Install .morphie-ext files to add new providers",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -6013,8 +6013,8 @@
   "@playbackOffWhileExclusiveOutput": {
     "description": "Playback setting subtitle line: why AutoMix is greyed out while desktop exclusive output is on"
   },
-  "playbackNotUsedByMornyeStyle": "Not used by the Morphie style.",
-  "@playbackNotUsedByMornyeStyle": {
+  "playbackNotUsedBymorphieStyle": "Not used by the Morphie style.",
+  "@playbackNotUsedBymorphieStyle": {
     "description": "Playback setting subtitle line: why a Material-only player option is greyed out in the Morphie style"
   },
   "metadataProviderOrderInfo": "Providers are asked in this order, from top to bottom.",
@@ -7554,7 +7554,7 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "Automatic folder",
-  "storageAutomaticDownloadFolder": "Uses Download/Mornye when writable, otherwise app storage",
+  "storageAutomaticDownloadFolder": "Uses Download/morphie when writable, otherwise app storage",
   "storageSafRecommended": "Choose folder (Recommended)",
   "storageDownloadFolderHint": "In the Android folder picker, open Download and select Morphie. If it does not exist, create it using New folder, then tap Use this folder to grant access.",
   "downloadFolderAccessLostTitle": "Download folder access lost",
@@ -12933,7 +12933,7 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "Search",
+  "morphieSearch": "Search",
   "searchMovedHint": "Search is here now",
   "@searchMovedHint": {
     "description": "Hint above the Search tab, shown once after an update to people who had the search field on Home"
@@ -12942,7 +12942,7 @@
   "@librarySearchShowMore": {
     "description": "Tooltip of the button under a filtered Library search list that loads the next page of results"
   },
-  "mornyeContinuePlaying": "Continue Playing",
+  "morphieContinuePlaying": "Continue Playing",
   "metadataCopyAll": "Copy all metadata",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -12955,8 +12955,8 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "Favorite",
-  "mornyeGoToArtist": "Go to Artist",
+  "morphieFavorite": "Favorite",
+  "morphieGoToArtist": "Go to Artist",
   "artistInYourLibrary": "In your Library",
   "@artistInYourLibrary": {"description": "Choice after tapping an artist's name, under the name as title: opens the artist's songs in the Library; the number of songs stands below it"},
   "artistOnline": "Online",
@@ -12965,12 +12965,12 @@
   "@artistOnlineHint": {"description": "Line under the 'Online' choice after tapping an artist's name"},
   "artistOnlineSavedHint": "The page as you last saw it",
   "@artistOnlineSavedHint": {"description": "Line under the 'Online' choice after tapping an artist's name while offline: the copy of the page saved on the last visit opens"},
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeGetInfo": "Get Info",
-  "mornyeFavorited": "Favorited",
-  "@mornyeFavorited": {
+  "morphieGetInfo": "Get Info",
+  "morphieFavorited": "Favorited",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "Blend songs with beat matching and pitch-preserving tempo adjustment. Uses crossfade when beats cannot be matched.",
@@ -16061,8 +16061,8 @@
   "@desktopCloseWhileActive": {"description": "Stay in the background only if playback or downloads are active when the window closes"},
   "desktopCloseAlways": "Always run in background",
   "@desktopCloseAlways": {"description": "Closing the window always keeps the app running"},
-  "desktopShowMornye": "Show Morphie",
-  "@desktopShowMornye": {"description": "Restore the main window from the tray or menu bar"},
+  "desktopShowmorphie": "Show Morphie",
+  "@desktopShowmorphie": {"description": "Restore the main window from the tray or menu bar"},
   "desktopWindowed": "Windowed",
   "desktopWindowFullscreen": "Full screen",
   "desktopWindowBorderless": "Borderless",
@@ -17574,7 +17574,7 @@
     }
   },
   "dlnaLinkSubtitle": "Connect to a computer or phone, or share downloads with a TV",
-  "@dlnaLinkSubtitle": {"description": "Android Settings subtitle for Mornye on other devices"},
+  "@dlnaLinkSubtitle": {"description": "Android Settings subtitle for morphie on other devices"},
   "dlnaSection": "TVs and speakers",
   "@dlnaSection": {"description": "Settings section for sharing downloads with media players on the local network"},
   "dlnaTitle": "DLNA / UPnP media server",
@@ -18740,7 +18740,7 @@
   "lyricsEditSaveFailed": "Couldn't save the lyrics to this file",
   "lyricsEditReadOnly": "Lyrics can't be saved to this song's file",
   "linkMetadataUpdateTitle": "Update metadata",
-  "@linkMetadataUpdateTitle": {"description": "Mornye Link settings row and page title: brings tag changes made on a connected device to the songs this phone saved from it"},
+  "@linkMetadataUpdateTitle": {"description": "morphie Link settings row and page title: brings tag changes made on a connected device to the songs this phone saved from it"},
   "linkKeepComputerDownloads": "Save downloads from {name}",
   "@linkKeepComputerDownloads": {"description": "Opt in to automatic copies from one paired computer", "placeholders": {"name": {"type": "String"}}},
   "linkKeepComputerDownloadsSubtitle": "Copy all missing downloads to this phone now and each time you connect. This can use a lot of storage. Turning it off keeps saved songs.",
@@ -18748,7 +18748,7 @@
   "linkCompareLyrics": "Compare embedded lyrics too",
   "@linkCompareLyrics": {"description": "Include lyrics when reviewing tag changes for saved songs"},
   "linkMetadataUpdateSubtitle": "Bring tag and lyric changes from {name} to the songs saved from it",
-  "@linkMetadataUpdateSubtitle": {"description": "Subtitle of the Update metadata row on the Mornye Link page; name is the connected device", "placeholders": {"name": {"type": "String"}}},
+  "@linkMetadataUpdateSubtitle": {"description": "Subtitle of the Update metadata row on the morphie Link page; name is the connected device", "placeholders": {"name": {"type": "String"}}},
   "linkMetadataUpdateDescription": "Songs saved on this phone whose details are different on {name}. Choose what to bring over. Nothing changes until you update.",
   "@linkMetadataUpdateDescription": {"description": "Text under the title of the Update metadata page", "placeholders": {"name": {"type": "String"}}},
   "linkMetadataUpdateComparing": "Comparing with {name}…",
@@ -21244,7 +21244,7 @@
     "placeholders": {
       "folder": {
         "type": "String",
-        "example": "Music/Mornye"
+        "example": "Music/morphie"
       }
     }
   },
@@ -21266,7 +21266,7 @@
     "placeholders": {
       "folder": {
         "type": "String",
-        "example": "Music/Mornye"
+        "example": "Music/morphie"
       }
     }
   },

@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.os.BatteryManager
 import android.os.PowerManager

@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/backend/native_backend_transport.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/desktop_deep_links.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/services/backend/native_backend_transport.dart';
+import 'package:morphie/services/backend/rust_ffi_backend.dart';
+import 'package:morphie/services/desktop_deep_links.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 class _FakeTransport implements NativeBackendTransport {
   final calls = <(String, Object?)>[];
@@ -82,21 +82,21 @@ void main() {
 
   test('search links accept one short text query decoded once', () {
     String? parse(String path) => DesktopDeepLinks.searchQuery(Uri.parse(path));
-    expect(parse('mornye://search?q=Artist%20Title'), 'Artist Title');
-    expect(parse('MORNYE://search/?q=Bj%C3%B6rk+%26+C%2B%2B'), 'Björk & C++');
-    expect(parse('mornye://search?q=100%2525'), '100%25');
+    expect(parse('morphie://search?q=Artist%20Title'), 'Artist Title');
+    expect(parse('morphie://search/?q=Bj%C3%B6rk+%26+C%2B%2B'), 'Björk & C++');
+    expect(parse('morphie://search?q=100%2525'), '100%25');
     for (final link in [
       'https://search?q=Artist',
-      'mornye://artist?q=Artist',
-      'mornye://search/anything?q=Artist',
-      'mornye://search?q=Artist#other',
-      'mornye://search?q=',
-      'mornye://search?q=%20',
-      'mornye://search?q=a&q=b',
-      'mornye://search?q=Artist&play=true',
-      'mornye://search?q=https%3A%2F%2Fexample.org',
-      'mornye://search?q=ab%00cd',
-      'mornye://search?q=${'a' * 513}',
+      'morphie://artist?q=Artist',
+      'morphie://search/anything?q=Artist',
+      'morphie://search?q=Artist#other',
+      'morphie://search?q=',
+      'morphie://search?q=%20',
+      'morphie://search?q=a&q=b',
+      'morphie://search?q=Artist&play=true',
+      'morphie://search?q=https%3A%2F%2Fexample.org',
+      'morphie://search?q=ab%00cd',
+      'morphie://search?q=${'a' * 513}',
     ]) {
       expect(parse(link), isNull, reason: link);
     }
@@ -116,7 +116,7 @@ void main() {
         ShellNavigationService.searchRequests.removeListener(receive);
         ShellNavigationService.unregisterTabSelectionHandler(owner);
       });
-      expect(await links.handle(Uri.parse('mornye://search?q=Cold')), isTrue);
+      expect(await links.handle(Uri.parse('morphie://search?q=Cold')), isTrue);
       expect(requests, isEmpty);
       ShellNavigationService.registerTabSelectionHandler(
         owner: owner,
@@ -131,12 +131,12 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(requests, ['Cold']);
-      await links.handle(Uri.parse('mornye://search?q=Warm+search'));
+      await links.handle(Uri.parse('morphie://search?q=Warm+search'));
       await tester.pump();
-      expect(await links.handle(Uri.parse('mornye://search?code=x')), isFalse);
+      expect(await links.handle(Uri.parse('morphie://search?code=x')), isFalse);
       if (!desktop) {
         expect(
-          await links.handle(Uri.parse('mornye://callback?code=x&state=y')),
+          await links.handle(Uri.parse('morphie://callback?code=x&state=y')),
           isFalse,
         );
       }
@@ -146,18 +146,18 @@ void main() {
     });
   }
 
-  test('only mornye URLs are app links, logged without the query', () {
-    expect(DesktopDeepLinks.isAppLink(Uri.parse('MORNYE://callback')), true);
+  test('only morphie URLs are app links, logged without the query', () {
+    expect(DesktopDeepLinks.isAppLink(Uri.parse('morphie://callback')), true);
     expect(DesktopDeepLinks.isAppLink(Uri.parse('https://example.com')), false);
     expect(
       DesktopDeepLinks.describe(
-        Uri.parse('mornye://callback?code=secret&state=nonce'),
+        Uri.parse('morphie://callback?code=secret&state=nonce'),
       ),
-      'mornye://callback?...',
+      'morphie://callback?...',
     );
     expect(
-      DesktopDeepLinks.describe(Uri.parse('mornye://test')),
-      'mornye://test',
+      DesktopDeepLinks.describe(Uri.parse('morphie://test')),
+      'morphie://test',
     );
   });
 
@@ -175,21 +175,21 @@ void main() {
       addTearDown(deepLinks.dispose);
 
       links.add(Uri.parse('https://example.com/ignored'));
-      links.add(Uri.parse('mornye://callback?code=a&state=b'));
+      links.add(Uri.parse('morphie://callback?code=a&state=b'));
       await pumpEventQueue();
 
       expect(transport.calls, hasLength(1));
       expect(transport.calls.single.$1, 'queueExtensionCallbackUrl');
       expect(transport.calls.single.$2, {
-        'url': 'mornye://callback?code=a&state=b',
+        'url': 'morphie://callback?code=a&state=b',
       });
       expect(events, hasLength(1));
     },
   );
 
-  test('a non-callback mornye URL is reported as not queued', () async {
+  test('a non-callback morphie URL is reported as not queued', () async {
     final deepLinks = DesktopDeepLinks();
-    expect(await deepLinks.handle(Uri.parse('mornye://test')), false);
+    expect(await deepLinks.handle(Uri.parse('morphie://test')), false);
     expect(transport.calls.single.$1, 'queueExtensionCallbackUrl');
   });
 
@@ -197,6 +197,6 @@ void main() {
     final deepLinks = DesktopDeepLinks(
       queueCallback: (_) async => throw StateError('backend gone'),
     );
-    expect(await deepLinks.handle(Uri.parse('mornye://callback?x')), false);
+    expect(await deepLinks.handle(Uri.parse('morphie://callback?x')), false);
   });
 }

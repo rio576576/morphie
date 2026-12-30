@@ -2,14 +2,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/library_track_menu.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/network_upload_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/library_track_menu.dart';
 
 import 'support/fixed_settings.dart';
 

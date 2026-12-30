@@ -4,12 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EButton;
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/settings_group.dart' show SettingsChoiceMark;
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/settings_group.dart' show SettingsChoiceMark;
 
 import 'support/search_results_fixture.dart';
 
@@ -23,7 +23,7 @@ const _grid = AppSettings(
   searchViewMode: 'grid',
 );
 
-/// The list or grid view tool: a labeled glyph without a tooltip on a Mornye
+/// The list or grid view tool: a labeled glyph without a tooltip on a morphie
 /// computer, a tool in the grouped toolbar on Material.
 Finder _viewTool(String tooltip) => find
     .byWidgetPredicate(
@@ -33,7 +33,7 @@ Finder _viewTool(String tooltip) => find
     )
     .hitTestable();
 
-/// The Mornye desktop filter menu glyph, read by its label.
+/// The morphie desktop filter menu glyph, read by its label.
 Finder _filtersButton() => find.bySemanticsLabel('Filters').hitTestable();
 
 Future<void> _rightClick(WidgetTester tester, Finder finder) async {
@@ -89,7 +89,7 @@ void main() {
     await pumpSearchFixture(
       tester,
       size: _desktop,
-      mornye: false,
+      morphie: false,
       desktop: true,
       settings: _grid.copyWith(defaultSearchTab: 'track'),
       filters: searchFixtureAllFilters,
@@ -136,7 +136,7 @@ void main() {
     await pumpSearchFixture(
       tester,
       size: _desktop,
-      mornye: true,
+      morphie: true,
       desktop: true,
       settings: _grid.copyWith(
         clearSearchProvider: true,
@@ -159,14 +159,14 @@ void main() {
     expect(find.text('All'), findsOneWidget);
   });
 
-  testWidgets('Mornye desktop results move between kinds without chips', (
+  testWidgets('morphie desktop results move between kinds without chips', (
     tester,
   ) async {
     final results = SearchFixtureResults(count: 3, songCount: 8);
     await pumpSearchFixture(
       tester,
       size: _desktop,
-      mornye: true,
+      morphie: true,
       desktop: true,
       settings: _grid,
       results: results,
@@ -187,14 +187,14 @@ void main() {
   });
 
   for (final view in ['list', 'grid']) {
-    testWidgets('Mornye $view keeps custom and empty filters reachable', (
+    testWidgets('morphie $view keeps custom and empty filters reachable', (
       tester,
     ) async {
       final results = SearchFixtureResults(count: 0, songCount: 2);
       await pumpSearchFixture(
         tester,
         size: _desktop,
-        mornye: true,
+        morphie: true,
         desktop: true,
         settings: _grid.copyWith(searchViewMode: view),
         results: results,
@@ -223,13 +223,13 @@ void main() {
     });
   }
 
-  testWidgets('Mornye All view opens with Search Results cards', (
+  testWidgets('morphie All view opens with Search Results cards', (
     tester,
   ) async {
     await pumpSearchFixture(
       tester,
       size: const Size(1000, 1800),
-      mornye: true,
+      morphie: true,
       desktop: true,
       settings: _grid,
       results: SearchFixtureResults(count: 3, songCount: 8),
@@ -271,7 +271,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: size,
-        mornye: false,
+        morphie: false,
         desktop: desktop,
         results: SearchFixtureResults(count: 3, songCount: 4),
         filters: searchFixtureAllFilters,
@@ -296,7 +296,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: size,
-        mornye: false,
+        morphie: false,
         desktop: desktop,
         results: SearchFixtureResults(count: 3, songCount: 4),
         filters: searchFixtureAllFilters,
@@ -327,7 +327,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: desktop ? _desktop : _tablet,
-        mornye: false,
+        morphie: false,
         desktop: desktop,
         results: SearchFixtureResults(
           count: 3,
@@ -362,7 +362,7 @@ void main() {
     await pumpSearchFixture(
       tester,
       size: const Size(400, 1800),
-      mornye: false,
+      morphie: false,
       results: SearchFixtureResults(count: 3, songCount: 4),
       filters: searchFixtureAllFilters,
     );
@@ -374,8 +374,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style wide results keep the rows until grid is picked', (
       tester,
@@ -383,7 +383,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: _desktop,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         results: SearchFixtureResults(count: 3, songCount: 8),
         filters: searchFixtureAllFilters,
@@ -419,14 +419,14 @@ void main() {
         await pumpSearchFixture(
           tester,
           size: size,
-          mornye: mornye,
+          morphie: morphie,
           desktop: desktop,
           settings: _grid,
           results: results,
           filters: searchFixtureAllFilters,
         );
         await tester.tap(
-          find.text(mornye && desktop ? 'Albums' : 'Albums filter'),
+          find.text(morphie && desktop ? 'Albums' : 'Albums filter'),
         );
         await tester.pumpAndSettle();
         expect(results.requestedFilters.last, 'album');
@@ -480,7 +480,7 @@ void main() {
         await tester.tap(find.text('Sort').hitTestable());
         await tester.pumpAndSettle();
         await tester.tap(find.text('Title (Z-A)'));
-        if (!mornye) {
+        if (!morphie) {
           // The check moves to the pick before the sheet closes.
           await tester.pump();
           final marks = tester
@@ -510,7 +510,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: const Size(430, 1400),
-        mornye: mornye,
+        morphie: morphie,
         results: SearchFixtureResults(count: 3),
       );
       double top(String name) => tester.getTopLeft(find.text(name)).dy;
@@ -532,20 +532,20 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: _desktop,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         settings: _grid,
         results: SearchFixtureResults(count: 4),
         filters: searchFixtureAllFilters,
       );
-      await tester.tap(find.text(mornye ? 'Artists' : 'Artists filter'));
+      await tester.tap(find.text(morphie ? 'Artists' : 'Artists filter'));
       await tester.pumpAndSettle();
       final cell = find.byKey(const ValueKey('artist-artist-0'));
       expect(cell, findsOneWidget);
       expect(
         find.descendant(
           of: cell,
-          matching: find.byType(mornye ? ClipRRect : ClipPath),
+          matching: find.byType(morphie ? ClipRRect : ClipPath),
         ),
         findsWidgets,
       );
@@ -564,7 +564,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: _desktop,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         settings: _grid,
         results: results,
@@ -572,11 +572,11 @@ void main() {
       );
       expect(results.requestedFilters, [null]);
 
-      // Material opens with songs, as covers like every other kind. Mornye
+      // Material opens with songs, as covers like every other kind. morphie
       // opens with a mixed preview, and songs follow the albums.
       final headers = [
         for (final title in [
-          if (mornye) ...[
+          if (morphie) ...[
             'Search Results',
             'Artists',
             'Albums',
@@ -595,7 +595,7 @@ void main() {
       // Sort ends the filter row, so each Show all ends its own header.
       final sortTop = tester.getCenter(find.text('Sort').hitTestable()).dy;
       expect(sortTop, lessThan(headers.first));
-      if (!mornye) {
+      if (!morphie) {
         expect(
           tester.getCenter(find.text('All')).dy,
           moreOrLessEquals(sortTop, epsilon: 12),
@@ -625,8 +625,8 @@ void main() {
         );
       }
       expect(find.byType(DesktopScrollArrows), findsNWidgets(4));
-      // Only Mornye's mixed preview cards form a grid.
-      expect(find.byType(SliverGrid), mornye ? findsOneWidget : findsNothing);
+      // Only morphie's mixed preview cards form a grid.
+      expect(find.byType(SliverGrid), morphie ? findsOneWidget : findsNothing);
 
       // Show all switches to that kind's filter.
       await tester.tap(find.bySemanticsLabel('Show all Albums'));
@@ -651,7 +651,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: _tablet,
-        mornye: mornye,
+        morphie: morphie,
         settings: _grid,
         results: results,
         filters: searchFixtureCollectionFilters,
@@ -681,7 +681,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: const Size(820, 1400),
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         settings: settings,
       );
@@ -694,12 +694,12 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: _desktop,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         settings: settings,
         filters: searchFixtureAllFilters,
       );
-      await tester.tap(find.text(mornye ? 'Songs' : 'Songs filter'));
+      await tester.tap(find.text(morphie ? 'Songs' : 'Songs filter'));
       await tester.pumpAndSettle();
       expect(find.byType(SliverGrid), findsOneWidget);
       expect(_songCell(0), findsOneWidget);
@@ -727,7 +727,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: _desktop,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         settings: albumSettings,
         filters: searchFixtureAllFilters,
@@ -748,7 +748,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: _desktop,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         settings: albumSettings,
         filters: searchFixtureAllFilters,
@@ -769,7 +769,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: _desktop,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         settings: songSettings,
         filters: searchFixtureAllFilters,
@@ -781,7 +781,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: _desktop,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         settings: _grid,
         filters: searchFixtureAllFilters,
@@ -789,11 +789,11 @@ void main() {
       );
       expect(find.byType(TrackListSkeleton), findsNothing);
       final shelfCover = largestBox();
-      if (!mornye) expect(shelfCover, searchCoverShelfExtent);
+      if (!morphie) expect(shelfCover, searchCoverShelfExtent);
       await pumpSearchFixture(
         tester,
         size: _desktop,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         settings: _grid,
         filters: searchFixtureAllFilters,
@@ -812,7 +812,7 @@ void main() {
       await pumpSearchFixture(
         tester,
         size: _desktop,
-        mornye: mornye,
+        morphie: morphie,
         desktop: true,
         brightness: Brightness.light,
         textDirection: TextDirection.rtl,
@@ -820,7 +820,7 @@ void main() {
         filters: searchFixtureAllFilters,
         results: SearchFixtureResults(count: 3),
       );
-      await tester.tap(find.text(mornye ? 'Albums' : 'Albums filter'));
+      await tester.tap(find.text(morphie ? 'Albums' : 'Albums filter'));
       await tester.pumpAndSettle();
       expect(
         tester.getCenter(find.byKey(const ValueKey('album-album-0'))).dx,

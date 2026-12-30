@@ -1,32 +1,32 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' show max, min;
-import 'package:mornye/utils/saf_display_path.dart';
+import 'package:morphie/utils/saf_display_path.dart';
 import 'package:flutter/painting.dart' show PaintingBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/models/library_scan_failure.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/library_album_artwork_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/library_cleanup.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_scan_intake.dart';
-import 'package:mornye/services/network_library_scanner.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/local_library_scan_prefs.dart';
-import 'package:mornye/utils/progress_stream_poller.dart';
+import 'package:morphie/models/library_scan_failure.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/library_album_artwork_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/library_cleanup.dart';
+import 'package:morphie/services/library_collections_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_scan_intake.dart';
+import 'package:morphie/services/network_library_scanner.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/local_library_scan_prefs.dart';
+import 'package:morphie/utils/progress_stream_poller.dart';
 
 part 'local_library_provider_sources.dart';
 part 'local_library_provider_scan.dart';
@@ -160,7 +160,7 @@ typedef LocalLibraryAvailabilityProbe =
     Future<bool?> Function(String path, {String? bookmark});
 
 /// Whether the songs of the `network://` source [source] (its host) show:
-/// true or false, or null to keep them as they are. Mornye Link decides it,
+/// true or false, or null to keep them as they are. morphie Link decides it,
 /// so a paired device's songs hide while it is not connected.
 typedef NetworkSourceAvailability = bool? Function(String source);
 

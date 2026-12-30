@@ -2,19 +2,19 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/device_folder.dart';
-import 'package:mornye/services/ffmpeg_conversion.dart';
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/services/m3u_playlist_service.dart';
-import 'package:mornye/services/network_library_upload.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_metadata_helper.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/device_folder.dart';
+import 'package:morphie/services/ffmpeg_conversion.dart';
+import 'package:morphie/services/ffmpeg_metadata.dart';
+import 'package:morphie/services/folder_path_template.dart';
+import 'package:morphie/services/m3u_playlist_service.dart';
+import 'package:morphie/services/network_library_upload.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyrics_metadata_helper.dart';
 import 'package:path/path.dart' as p;
 
 final _log = AppLogger('DeviceTransfer');
@@ -114,7 +114,7 @@ class DeviceTransfer {
     final transferred = <String, String>{};
     final entries = <M3uExportEntry>[];
     final covers = <String>{};
-    final temp = await Directory.systemTemp.createTemp('mornye-device-');
+    final temp = await Directory.systemTemp.createTemp('morphie-device-');
     try {
       for (final (index, song) in songs.indexed) {
         if (cancelled()) break;
@@ -164,7 +164,7 @@ class DeviceTransfer {
         } else {
           try {
             final key = sha256.convert(utf8.encode(list.id));
-            final header = '#EXTM3U\n#MORNYE:$key\n';
+            final header = '#EXTM3U\n#morphie:$key\n';
             final content = M3uPlaylistService.buildM3u8Content(entries);
             final extension = preset.playlistExtension;
             final file = await File(

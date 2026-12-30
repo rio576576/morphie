@@ -5,32 +5,32 @@ import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/control_surface.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/control_surface.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart'
     show DesktopScopeCapsule;
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/motion/fold_away.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_part_scope.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
-import 'package:mornye/widgets/settings_title_line.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/motion/fold_away.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_part_scope.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
+import 'package:morphie/widgets/settings_title_line.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// Whether the calm Material phone look applies: the Material style on a
 /// touch device whose shorter side is a phone's.
 bool materialPhoneLayout(BuildContext context) =>
-    !context.isMornye &&
+    !context.ismorphie &&
     !isDesktopPlatform &&
     !isAndroidTv &&
     MediaQuery.sizeOf(context).shortestSide < 600;
@@ -38,7 +38,7 @@ bool materialPhoneLayout(BuildContext context) =>
 /// Whether the refreshed Material look applies at any size: the Material
 /// style on a phone, a tablet or a computer, never a television.
 bool materialRefreshedLayout(BuildContext context) =>
-    !context.isMornye && !isAndroidTv;
+    !context.ismorphie && !isAndroidTv;
 
 /// The refreshed Material look on a tablet or a computer, where a page has
 /// room a phone lacks and may be driven by a pointer and a keyboard.
@@ -82,7 +82,7 @@ Widget _rowLabels(
       color: disabled ? colors.outline : titleColor,
     ),
   );
-  late final noteStyle = context.isMornye || materialPhoneLayout(context)
+  late final noteStyle = context.ismorphie || materialPhoneLayout(context)
       ? text.bodySmall
       : text.bodyMedium;
   // A segmented control has its own row width. Other rows keep the control
@@ -183,7 +183,7 @@ class SettingsGroupOnSheet extends InheritedWidget {
 /// The neutral grouped fill used in Settings, including AMOLED themes.
 Color settingsGroupColor(BuildContext context) {
   final colorScheme = Theme.of(context).colorScheme;
-  if (context.isMornye) return colorScheme.surfaceContainer;
+  if (context.ismorphie) return colorScheme.surfaceContainer;
   // A phone sheet is surfaceContainerLow; its groups take the text fields'
   // step above it, in the same direction under any scheme, a cover's too.
   if (materialPhoneLayout(context) && SettingsGroupOnSheet.of(context)) {
@@ -410,7 +410,7 @@ Widget _rowWithDivider(
                     max(0, (SettingsLeadSlot._of(context) ?? 24) - 24)
               : context.tokens.rowPaddingH,
           endIndent: context.tokens.rowPaddingH,
-          color: context.isMornye ? outline : outline.withValues(alpha: 0.3),
+          color: context.ismorphie ? outline : outline.withValues(alpha: 0.3),
         ),
     ],
   );
@@ -443,12 +443,12 @@ Widget _pressableSettingsRow(
 /// across the pane until the desktop reading width, as their lists do, while
 /// a narrower box such as a sheet keeps its own centering.
 double settingsHorizontalInset(BuildContext context, double maxWidth) {
-  if (maxWidth.isFinite && MornyeSettingsForm.of(context)) {
+  if (maxWidth.isFinite && morphieSettingsForm.of(context)) {
     return settingsFormColumn(maxWidth).left + SettingsFormMetrics.edge;
   }
-  if (MornyeSettingsTheme.desktopList(context)) {
+  if (morphieSettingsTheme.desktopList(context)) {
     // With the row's own inset the text starts under the page title.
-    return MornyeSettingsTheme.desktopColumnEdge;
+    return morphieSettingsTheme.desktopColumnEdge;
   }
   return 16 +
       (maxWidth.isFinite && !_WideListInsetApplied.of(context)
@@ -672,7 +672,7 @@ class _GroupRowScope extends InheritedWidget {
 }
 
 class SettingsGroup extends StatelessWidget {
-  static const _mornyeCorner = Radius.circular(28);
+  static const _morphieCorner = Radius.circular(28);
 
   final List<Widget> children;
   final EdgeInsetsGeometry? margin;
@@ -693,11 +693,11 @@ class SettingsGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // A caller's own margin places the group in a hand-built layout.
-    if (margin == null && MornyeSettingsForm.of(context)) {
+    if (margin == null && morphieSettingsForm.of(context)) {
       return SettingsFormGroup(children: children);
     }
     // A place of Settings has its own picture, and a search lifts rows out.
-    final part = context.isMornye ? null : SettingsPartScope.maybeOf(context);
+    final part = context.ismorphie ? null : SettingsPartScope.maybeOf(context);
     final kept = part == null ? children : settingsPartRows(part, children);
     if (kept.isEmpty) return const SizedBox.shrink();
     if (kept.length != children.length) {
@@ -713,10 +713,10 @@ class SettingsGroup extends StatelessWidget {
 
     final decoration = BoxDecoration(
       color: cardColor,
-      borderRadius: context.isMornye
-          ? const BorderRadius.all(_mornyeCorner)
+      borderRadius: context.ismorphie
+          ? const BorderRadius.all(_morphieCorner)
           : BorderRadius.circular(context.tokens.radiusCard),
-      border: context.isMornye
+      border: context.ismorphie
           ? null
           : Border.all(
               color: colorScheme.outlineVariant.withValues(alpha: 0.5),
@@ -744,7 +744,7 @@ class SettingsGroup extends StatelessWidget {
             ),
           );
 
-    if (MornyeSettingsTheme.desktopList(context)) {
+    if (morphieSettingsTheme.desktopList(context)) {
       // A computer's rows sit in a gray box with a hairline between each,
       // custom rows included. A hand-built form keeps its own dividers, and
       // every row takes the scope so it keeps its state as the last changes.
@@ -759,10 +759,10 @@ class SettingsGroup extends StatelessWidget {
             : EdgeInsets.zero,
         child: inset(
           Material(
-            color: MornyeSettingsTheme.desktopGroupColor(context),
+            color: morphieSettingsTheme.desktopGroupColor(context),
             clipBehavior: Clip.antiAlias,
             borderRadius: BorderRadius.circular(
-              MornyeSettingsTheme.desktopGroupRadius,
+              morphieSettingsTheme.desktopGroupRadius,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -788,18 +788,18 @@ class SettingsGroup extends StatelessWidget {
       );
     }
 
-    if (glass && context.isMornye) {
+    if (glass && context.ismorphie) {
       // Groups scroll over the opaque page color, where a backdrop pass
       // filters a flat color; keep the glass tint and rim without it.
       return inset(
-        MornyeGlassPanel(samplesBackdrop: false, child: content(children)),
+        morphieGlassPanel(samplesBackdrop: false, child: content(children)),
       );
     }
 
     final expressive = materialExpressiveEnabled(context);
     final rows = connected ?? settingsGroupHasRows(children);
     // Connected surfaces are static layout, so reduced motion keeps the gaps.
-    if (!context.isMornye && rows) {
+    if (!context.ismorphie && rows) {
       // Expressive connected list: every row is its own surface separated by
       // a 2dp gap. The group's ends keep the card radius, inner corners stay
       // tight, and the gaps replace row dividers.
@@ -855,8 +855,8 @@ class SettingsGroup extends StatelessWidget {
     // the ink at the ends instead of clipping every row on every scroll.
     // Search highlights and custom controls can paint to the edges.
     final inkOnly =
-        context.isMornye &&
-        !MornyeSettingsForm.of(context) &&
+        context.ismorphie &&
+        !morphieSettingsForm.of(context) &&
         _SettingsSearchHighlightInherited.maybeOf(context) == null &&
         children.every(
           (row) => switch (row) {
@@ -892,8 +892,8 @@ class SettingsGroup extends StatelessWidget {
         if (index == 0 || index == last)
           _GroupRowScope(
             inkRadius: BorderRadius.vertical(
-              top: index == 0 ? _mornyeCorner : Radius.zero,
-              bottom: index == last ? _mornyeCorner : Radius.zero,
+              top: index == 0 ? _morphieCorner : Radius.zero,
+              bottom: index == last ? _morphieCorner : Radius.zero,
             ),
             child: row,
           )
@@ -904,7 +904,7 @@ class SettingsGroup extends StatelessWidget {
 }
 
 /// One row of a connected run that a list builds as it scrolls: its own
-/// surface, 2dp under the row before it. Mornye shows [child] as it is.
+/// surface, 2dp under the row before it. morphie shows [child] as it is.
 class ConnectedGroupRow extends StatelessWidget {
   const ConnectedGroupRow({
     super.key,
@@ -928,7 +928,7 @@ class ConnectedGroupRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye) return child;
+    if (context.ismorphie) return child;
     return Padding(
       padding: EdgeInsets.fromLTRB(side, index == 0 ? 4 : 2, side, 0),
       child: _ConnectedRowsScope(
@@ -991,7 +991,7 @@ class SliverSettingsGroup extends StatelessWidget {
   Widget build(BuildContext context) => SliverPadding(
     padding: margin,
     // The desktop form sets its rows on the page, without a card.
-    sliver: MornyeSettingsForm.of(context)
+    sliver: morphieSettingsForm.of(context)
         ? SliverList.builder(itemCount: itemCount, itemBuilder: itemBuilder)
         : _cards(),
   );
@@ -1001,13 +1001,13 @@ class SliverSettingsGroup extends StatelessWidget {
     itemBuilder: (context, index) {
       final first = index == 0;
       final last = index == itemCount - 1;
-      final mornye = context.isMornye;
+      final morphie = context.ismorphie;
       // A computer's run is one of its Settings group boxes.
-      final desktop = MornyeSettingsTheme.desktopList(context);
+      final desktop = morphieSettingsTheme.desktopList(context);
       final end = Radius.circular(
-        desktop ? MornyeSettingsTheme.desktopGroupRadius : 28,
+        desktop ? morphieSettingsTheme.desktopGroupRadius : 28,
       );
-      final radius = mornye
+      final radius = morphie
           ? BorderRadius.vertical(
               top: first ? end : Radius.zero,
               bottom: last ? end : Radius.zero,
@@ -1016,13 +1016,13 @@ class SliverSettingsGroup extends StatelessWidget {
       final item = itemBuilder(context, index);
       final row = Material(
         color: desktop
-            ? MornyeSettingsTheme.desktopGroupColor(context)
+            ? morphieSettingsTheme.desktopGroupColor(context)
             : settingsGroupColor(context),
         clipBehavior: Clip.antiAlias,
         borderRadius: radius,
         child: item,
       );
-      return mornye
+      return morphie
           ? row
           : Padding(
               padding: EdgeInsets.only(top: first ? 0 : 2),
@@ -1096,7 +1096,7 @@ class SettingsDimmed extends StatelessWidget {
     dimmed: !enabled,
     // The form's row dims itself.
     child: Opacity(
-      opacity: enabled || MornyeSettingsForm.of(context) ? 1 : 0.5,
+      opacity: enabled || morphieSettingsForm.of(context) ? 1 : 0.5,
       child: child,
     ),
   );
@@ -1149,8 +1149,8 @@ class SettingsItem extends StatelessWidget {
   /// A picture in place of [icon], such as a service's mark.
   final Widget? leading;
 
-  /// Show category icons in Mornye's top-level settings and search results.
-  final bool showIconInMornye;
+  /// Show category icons in morphie's top-level settings and search results.
+  final bool showIconInmorphie;
   final String title;
 
   /// Overrides the title's colour, for a destructive action.
@@ -1182,7 +1182,7 @@ class SettingsItem extends StatelessWidget {
     this.icon,
     this.iconColor,
     this.leading,
-    this.showIconInMornye = false,
+    this.showIconInmorphie = false,
     required this.title,
     this.titleColor,
     this.titleTrailing,
@@ -1203,7 +1203,7 @@ class SettingsItem extends StatelessWidget {
     super.key,
     this.icon,
     this.iconColor,
-    this.showIconInMornye = false,
+    this.showIconInmorphie = false,
     required this.title,
     this.titleTrailing,
     this.subtitle,
@@ -1222,7 +1222,7 @@ class SettingsItem extends StatelessWidget {
   Widget? get _trailing =>
       _choice ? SettingsChoiceMark(selected: selected ?? false) : trailing;
 
-  /// The desktop Mornye Settings form's row for this item: a radio button
+  /// The desktop morphie Settings form's row for this item: a radio button
   /// for a choice, a push button for a page or action, else text.
   Widget _formRow(BuildContext context) {
     final onTap = this.onTap;
@@ -1287,20 +1287,20 @@ class SettingsItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return SettingsSearchTarget(label: title, child: _formRow(context));
     }
     final colorScheme = Theme.of(context).colorScheme;
     final showIcon =
         (icon != null || leading != null) &&
-        (!context.isMornye || showIconInMornye);
+        (!context.ismorphie || showIconInmorphie);
     late final chevronSize = materialPhoneLayout(context)
         ? 20.0
         : context.tokens.rowChevronSize;
     Widget? end = _trailing;
     if (end == null && onTap != null && showChevron) {
       end = AppIcon(
-        context.isMornye ? CupertinoIcons.forward : Icons.chevron_right,
+        context.ismorphie ? CupertinoIcons.forward : Icons.chevron_right,
         size: chevronSize,
         color: colorScheme.onSurfaceVariant,
       );
@@ -1346,8 +1346,8 @@ class SettingsItem extends StatelessWidget {
             .dependOnInheritedWidgetOfExactType<_GroupRowScope>()
             ?.inkRadius,
         splashColor: colorScheme.primary.withValues(alpha: 0.12),
-        highlightColor: context.isMornye
-            ? MornyeTheme.controlFill(context)
+        highlightColor: context.ismorphie
+            ? morphieTheme.controlFill(context)
             : Colors.transparent,
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -1365,7 +1365,7 @@ class SettingsItem extends StatelessWidget {
                         AppIcon.adaptive(
                           icon!,
                           color: iconColor ?? colorScheme.onSurfaceVariant,
-                          size: MornyeSettingsTheme.desktopList(context)
+                          size: morphieSettingsTheme.desktopList(context)
                               ? 16
                               : 24,
                         ),
@@ -1429,7 +1429,7 @@ class SettingsSwitchItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final isDisabled = !enabled || onChanged == null;
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return SettingsSearchTarget(
         label: title,
         child: SettingsFormCheckRow(
@@ -1441,7 +1441,7 @@ class SettingsSwitchItem extends StatelessWidget {
         ),
       );
     }
-    final showIcon = (icon != null || leading != null) && !context.isMornye;
+    final showIcon = (icon != null || leading != null) && !context.ismorphie;
 
     // A search shows the switch itself, and the words lead to its place.
     final lead = SettingsPartScope.maybeOf(context)?.onRow;
@@ -1464,8 +1464,8 @@ class SettingsSwitchItem extends StatelessWidget {
               : () => onChanged!(!value),
           onHighlightChanged: onPress,
           splashColor: colorScheme.primary.withValues(alpha: 0.12),
-          highlightColor: context.isMornye
-              ? MornyeTheme.controlFill(context)
+          highlightColor: context.ismorphie
+              ? morphieTheme.controlFill(context)
               : Colors.transparent,
           child: Padding(
             padding: EdgeInsets.symmetric(
@@ -1540,35 +1540,35 @@ class SettingsSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return SettingsSearchTarget(
         label: title,
         child: SettingsFormHeader(title: title),
       );
     }
-    final part = context.isMornye ? null : SettingsPartScope.maybeOf(context);
+    final part = context.ismorphie ? null : SettingsPartScope.maybeOf(context);
     // A search names the place of what it found instead.
     if (part != null && (part.only != null || part.named == title)) {
       return const SizedBox.shrink();
     }
     final entrance = part?.entrance;
-    final desktop = MornyeSettingsTheme.desktopList(context);
+    final desktop = morphieSettingsTheme.desktopList(context);
     // Material labels are small and bold and take the accent, as Material
     // list subheaders, at every size (TV as before).
-    final accent = !context.isMornye;
+    final accent = !context.ismorphie;
     final label = Text(
       title,
       style: desktop
           // A computer's section heading: 15 pt semibold in the page's ink.
           ? Theme.of(context).textTheme.titleLarge
-          : (context.isMornye
+          : (context.ismorphie
                     ? Theme.of(context).textTheme.bodyLarge
                     : Theme.of(context).textTheme.titleSmall)
                 ?.copyWith(
                   color: accent
                       ? Theme.of(context).colorScheme.primary
                       : Theme.of(context).colorScheme.onSurfaceVariant,
-                  fontWeight: context.isMornye
+                  fontWeight: context.ismorphie
                       ? FontWeight.w600
                       : FontWeight.w700,
                 ),
@@ -1631,7 +1631,7 @@ class SettingsChoiceChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       // One radio button of the form's group.
       final row = SettingsFormCheckRow(
         title: label,
@@ -1641,7 +1641,7 @@ class SettingsChoiceChip extends StatelessWidget {
       );
       return expand ? Expanded(child: row) : row;
     }
-    if (MornyeSettingsTheme.desktopList(context)) {
+    if (morphieSettingsTheme.desktopList(context)) {
       // A computer's choice is a small gray capsule, darker when chosen.
       final capsule = Align(
         alignment: AlignmentDirectional.centerStart,
@@ -1664,7 +1664,7 @@ class SettingsChoiceChip extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final borderRadius = BorderRadius.circular(tokens.radiusCover);
 
-    final unselectedColor = context.isMornye
+    final unselectedColor = context.ismorphie
         ? Colors.transparent
         : restingControlFill(context);
     // The refreshed look eases its fill and label to a new choice and gives
@@ -1672,7 +1672,7 @@ class SettingsChoiceChip extends StatelessWidget {
     final refreshed = materialRefreshedLayout(context);
     Color foregroundFor(bool isSelected) => !enabled
         ? colorScheme.onSurface.withValues(alpha: 0.38)
-        : context.isMornye && isSelected
+        : context.ismorphie && isSelected
         ? colorScheme.primary
         : isSelected
         ? colorScheme.onPrimaryContainer
@@ -1681,7 +1681,7 @@ class SettingsChoiceChip extends StatelessWidget {
         ? unselectedColor
         : !enabled
         ? colorScheme.onSurface.withValues(alpha: 0.12)
-        : context.isMornye
+        : context.ismorphie
         ? colorScheme.surfaceContainerHighest
         : colorScheme.primaryContainer;
 
@@ -1700,8 +1700,8 @@ class SettingsChoiceChip extends StatelessWidget {
         style: theme.textTheme.bodyMedium?.copyWith(
           fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
           // Like an iOS segment, the filled chip marks the choice; accent text
-          // on Mornye's grey fill falls below readable contrast.
-          color: enabled && context.isMornye && isSelected
+          // on morphie's grey fill falls below readable contrast.
+          color: enabled && context.ismorphie && isSelected
               ? colorScheme.onSurface
               : foreground,
         ),
@@ -1817,7 +1817,7 @@ class SettingsSegmentOption<T> {
 ///
 /// Material 3 Expressive replaces the segmented button with a connected
 /// button group spanning the row; reduced motion keeps the static
-/// [SegmentedButton]. Mornye keeps its equal-width chips. Option sets that
+/// [SegmentedButton]. morphie keeps its equal-width chips. Option sets that
 /// wrap belong in a [SettingsChoiceGrid] instead.
 class SettingsSegmentedChoice<T> extends StatelessWidget {
   const SettingsSegmentedChoice({
@@ -1851,8 +1851,8 @@ class SettingsSegmentedChoice<T> extends StatelessWidget {
         ),
       );
     }
-    if (MornyeSettingsForm.of(context) ||
-        MornyeSettingsTheme.desktopList(context)) {
+    if (morphieSettingsForm.of(context) ||
+        morphieSettingsTheme.desktopList(context)) {
       return SettingsFormSegments(
         labels: [for (final option in options) option.label],
         selectedIndex: options.indexWhere((option) => option.value == selected),
@@ -1860,7 +1860,7 @@ class SettingsSegmentedChoice<T> extends StatelessWidget {
         enabled: enabled,
       );
     }
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return _measured(
         context,
         LayoutBuilder(
@@ -2215,7 +2215,7 @@ class SettingsSegmentedRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       final keys = labels.keys.toList();
       return SettingsSearchTarget(
         label: title,
@@ -2231,10 +2231,10 @@ class SettingsSegmentedRow extends StatelessWidget {
       );
     }
     final colorScheme = Theme.of(context).colorScheme;
-    // Mornye rows carry no icon; the title starts at the row edge.
-    final showIcon = !context.isMornye;
-    final choice = context.isMornye
-        ? MornyeSegmentedControl(
+    // morphie rows carry no icon; the title starts at the row edge.
+    final showIcon = !context.ismorphie;
+    final choice = context.ismorphie
+        ? morphieSegmentedControl(
             labels: labels.values.toList(),
             selectedIndex: labels.keys.toList().indexOf(selected),
             onChanged: (index) => onChanged(labels.keys.elementAt(index)),
@@ -2250,7 +2250,7 @@ class SettingsSegmentedRow extends StatelessWidget {
             ],
           );
     // A computer sets the choice at the row's end, beside its title.
-    final beside = MornyeSettingsTheme.desktopList(context);
+    final beside = morphieSettingsTheme.desktopList(context);
     final control = IgnorePointer(
       ignoring: !enabled,
       child: ExcludeSemantics(excluding: !enabled, child: choice),
@@ -2320,7 +2320,7 @@ class SettingsChoiceGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // The form stacks its radio buttons, as a native radio group does.
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
@@ -2328,7 +2328,7 @@ class SettingsChoiceGrid extends StatelessWidget {
       );
     }
     final spacing = context.tokens.gapSm;
-    if (MornyeSettingsTheme.desktopList(context)) {
+    if (morphieSettingsTheme.desktopList(context)) {
       // A computer's capsules keep their own width and wrap from the edge.
       return LayoutBuilder(
         builder: (context, constraints) => SizedBox(
@@ -2395,7 +2395,7 @@ class SettingsInfoCard extends StatelessWidget {
 
   final EdgeInsetsGeometry? margin;
 
-  /// Uses the shared glass surface in Mornye without changing Material cards.
+  /// Uses the shared glass surface in morphie without changing Material cards.
   final bool glass;
 
   /// The desktop form's note: a small glyph in the tone's color, the title
@@ -2485,11 +2485,11 @@ class SettingsInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MornyeSettingsForm.of(context)) return _formNote(context);
-    if (MornyeSettingsTheme.desktopList(context)) {
+    if (morphieSettingsForm.of(context)) return _formNote(context);
+    if (morphieSettingsTheme.desktopList(context)) {
       // A computer's note is plain text under the rows it explains.
       final edge =
-          MornyeSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH;
+          morphieSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH;
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: edge, vertical: 8),
         child: _plainNote(
@@ -2503,11 +2503,11 @@ class SettingsInfoCard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     // Material uses the solid container with its paired on-color, so the
-    // text keeps its contrast; Mornye keeps its softer fills.
-    final mornye = context.isMornye;
+    // text keeps its contrast; morphie keeps its softer fills.
+    final morphie = context.ismorphie;
     final (background, foreground) = switch (tone) {
       SettingsInfoTone.neutral => (
-        mornye
+        morphie
             ? colorScheme.surfaceContainerHighest.withValues(alpha: 0.5)
             // A phone's note takes the fill of the groups around it.
             : materialPhoneLayout(context)
@@ -2516,20 +2516,20 @@ class SettingsInfoCard extends StatelessWidget {
         colorScheme.onSurfaceVariant,
       ),
       SettingsInfoTone.warning => (
-        mornye
+        morphie
             ? colorScheme.tertiaryContainer.withValues(alpha: 0.5)
             : colorScheme.tertiaryContainer,
         colorScheme.onTertiaryContainer,
       ),
       SettingsInfoTone.error => (
-        mornye
+        morphie
             ? colorScheme.errorContainer.withValues(alpha: 0.6)
             : colorScheme.errorContainer,
         colorScheme.onErrorContainer,
       ),
     };
 
-    final useGlass = glass && mornye;
+    final useGlass = glass && morphie;
     final textColor = useGlass ? colorScheme.onSurface : foreground;
     final content = Padding(
       padding: EdgeInsets.all(tokens.gapLg),
@@ -2577,7 +2577,7 @@ class SettingsInfoCard extends StatelessWidget {
       ),
     );
     final card = useGlass
-        ? MornyeGlassPanel.overlay(child: content)
+        ? morphieGlassPanel.overlay(child: content)
         : DecoratedBox(
             decoration: BoxDecoration(
               color: background,

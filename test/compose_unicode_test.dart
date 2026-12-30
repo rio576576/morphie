@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/utils/string_utils.dart';
 
 void main() {
   test('composeUnicode joins a letter with its loose accent', () {

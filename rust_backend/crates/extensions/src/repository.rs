@@ -1,7 +1,7 @@
 //! Disabled extension repository stub. `registry.json` fetching and remote
 //! extension package downloads have been removed from Morphie.
 
-use mornye_network::NetworkService;
+use morphie_network::NetworkService;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;

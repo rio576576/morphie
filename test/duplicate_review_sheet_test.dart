@@ -3,22 +3,22 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_leftovers_provider.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/duplicate_review_sheet.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/song_leftovers_provider.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/duplicate_review_sheet.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -40,8 +40,8 @@ class _StuckLeftovers implements SongLeftovers {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    testWidgets('copies that stay say so inside the sheet ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('copies that stay say so inside the sheet ($morphie)', (
       tester,
     ) async {
       var loads = 0;
@@ -59,7 +59,7 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+            theme: morphie ? morphieTheme.build(Brightness.dark) : null,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -81,7 +81,7 @@ void main() {
       expect(find.textContaining('Deletion is permanent'), findsOneWidget);
       final preview = find.descendant(
         // In Material the question is a page of the sheet.
-        of: find.byType(mornye ? AppAlertDialog : SheetQuestionPage),
+        of: find.byType(morphie ? AppAlertDialog : SheetQuestionPage),
         matching: find.byType(ListView),
       );
       await tester.drag(preview, const Offset(0, -210));
@@ -118,8 +118,8 @@ void main() {
   for (final computer in [true, false]) {
     testWidgets(
       computer
-          ? 'a Mornye computer lists copies as plain rows'
-          : 'a Mornye phone keeps its grouped cards',
+          ? 'a morphie computer lists copies as plain rows'
+          : 'a morphie phone keeps its grouped cards',
       (tester) async {
         debugDesktopPlatformOverride = computer;
         addTearDown(() => debugDesktopPlatformOverride = null);
@@ -136,7 +136,7 @@ void main() {
               ),
             ],
             child: MaterialApp(
-              theme: MornyeTheme.build(Brightness.light),
+              theme: morphieTheme.build(Brightness.light),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
@@ -356,18 +356,18 @@ void main() {
       debugPrint = previousDebugPrint;
     });
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       for (final brightness in Brightness.values) {
         testWidgets(
-          'duplicate rows with percent paths render on $platform ($mornye, $brightness)',
+          'duplicate rows with percent paths render on $platform ($morphie, $brightness)',
           (tester) async {
             debugDesktopPlatformOverride = true;
             addTearDown(() => debugDesktopPlatformOverride = null);
             tester.view.physicalSize = const Size(1280, 720);
             tester.view.devicePixelRatio = 1;
             addTearDown(tester.view.reset);
-            final theme = mornye
-                ? MornyeTheme.build(brightness)
+            final theme = morphie
+                ? morphieTheme.build(brightness)
                 : brightness == Brightness.dark
                 ? AppTheme.dark()
                 : AppTheme.light();

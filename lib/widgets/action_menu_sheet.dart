@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_menu_button.dart' show AppMenuItem;
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_menu_button.dart' show AppMenuItem;
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show ContextMenuAction;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/song_action_sheet.dart';
-import 'package:mornye/widgets/song_menu/menu_kind.dart';
-import 'package:mornye/widgets/song_menu/song_menu_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/song_action_sheet.dart';
+import 'package:morphie/widgets/song_menu/menu_kind.dart';
+import 'package:morphie/widgets/song_menu/song_menu_sheet.dart';
 
 /// The [items] of an [AppMenuButton] as a Material phone's bottom sheet of
 /// connected rows, in one group. An anchored menu is for a pointer. Completes

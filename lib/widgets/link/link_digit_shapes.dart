@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
 
 /// How one digit of a pairing code looks. It is the same on every device,
 /// so two codes can be told apart at a glance.

@@ -2,10 +2,10 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoButton, CupertinoIcons;
 import 'package:flutter/gestures.dart' show kPrimaryButton;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/morphie_squircle_border.dart';
 
-// Small controls for Mornye pages on a computer that the reference app has
+// Small controls for morphie pages on a computer that the reference app has
 // no page for: 13 pt text, 11 pt notes, no fills, and a press that dims.
 
 /// The side margin of such a page, as Home's columns.
@@ -368,7 +368,7 @@ class DesktopRankRow extends StatelessWidget {
                   clipper: ShapeBorderClipper(
                     shape: round
                         ? const CircleBorder()
-                        : const MornyeSquircleBorder(4),
+                        : const morphieSquircleBorder(4),
                   ),
                   child: SizedBox.square(dimension: _cover, child: artwork),
                 ),

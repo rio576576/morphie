@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/opens_at.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/opens_at.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Tabs as one connected run, which scrolls to the side where the names need
 /// more room than there is.

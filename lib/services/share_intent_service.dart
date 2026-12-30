@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/widgets.dart' show StringCharacters, visibleForTesting;
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/services/audio_file_open_service.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/services/audio_file_open_service.dart';
 
 final _log = AppLogger('ShareIntent');
 
@@ -119,7 +119,7 @@ class ShareIntentService {
   /// [text] as one search line, or null when there is nothing to search for.
   String? _searchText(String text) {
     final line = text.replaceAll(RegExp(r'\s+'), ' ').trim();
-    if (line.isEmpty || line.toLowerCase().startsWith('mornye:')) return null;
+    if (line.isEmpty || line.toLowerCase().startsWith('morphie:')) return null;
     return line.characters.take(_maxSearchLength).toString().trim();
   }
 
@@ -127,7 +127,7 @@ class ShareIntentService {
     if (text.isEmpty) return null;
     // Android may also deliver an app link as shared text. Its query must
     // never be extracted as an independent media URL.
-    if (text.trimLeft().toLowerCase().startsWith('mornye:')) return null;
+    if (text.trimLeft().toLowerCase().startsWith('morphie:')) return null;
 
     final uriMatch = _spotifyUriPattern.firstMatch(text);
     if (uriMatch != null) {

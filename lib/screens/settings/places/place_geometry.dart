@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/settings/places/place_tabs.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/screens/settings/places/place_tabs.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// Where the tiles stand on the first page of Settings, from its top: groups
 /// of tiles, each opened by a wide one.

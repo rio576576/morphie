@@ -3,17 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/mornye_metadata_row.dart';
-import 'package:mornye/widgets/mornye_player_details_sheet.dart';
-import 'package:mornye/widgets/player_details_sheet.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/morphie_metadata_row.dart';
+import 'package:morphie/widgets/morphie_player_details_sheet.dart';
+import 'package:morphie/widgets/player_details_sheet.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -31,7 +31,7 @@ void main() {
 
   Future<void> open(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     MediaItem item = _item,
   }) async {
     final metadata = PlayerMetadataController(
@@ -41,8 +41,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -69,7 +69,7 @@ void main() {
   testWidgets('Material phones open the shared sheet with its handle', (
     tester,
   ) async {
-    await open(tester, mornye: false);
+    await open(tester, morphie: false);
     final sheet = tester.widget<BottomSheet>(find.byType(BottomSheet));
     expect(sheet.showDragHandle, isNot(true));
     expect(find.byType(AppSheetHandle), findsOneWidget);
@@ -82,7 +82,7 @@ void main() {
 
   testWidgets('Material desktop opens the details as a dialog', (tester) async {
     debugDesktopPlatformOverride = true;
-    await open(tester, mornye: false);
+    await open(tester, morphie: false);
     final dialog = find.byKey(const ValueKey('app-sheet-dialog'));
     expect(dialog, findsOneWidget);
     expect(find.byType(BottomSheet), findsNothing);
@@ -100,11 +100,11 @@ void main() {
 
   for (final desktop in [false, true]) {
     testWidgets(
-      'Mornye keeps its glass details on ${desktop ? 'desktop' : 'phones'}',
+      'morphie keeps its glass details on ${desktop ? 'desktop' : 'phones'}',
       (tester) async {
         debugDesktopPlatformOverride = desktop;
-        await open(tester, mornye: true);
-        expect(find.byType(MornyePlayerDetailsSheet), findsOneWidget);
+        await open(tester, morphie: true);
+        expect(find.byType(morphiePlayerDetailsSheet), findsOneWidget);
         expect(find.byType(AppBottomSheet), findsNothing);
         // A computer's panel has no handle: gray labels in a column before
         // the values and a Done capsule.
@@ -117,7 +117,7 @@ void main() {
           desktop ? findsWidgets : findsNothing,
         );
         expect(
-          find.byType(MornyeMetadataRow),
+          find.byType(morphieMetadataRow),
           desktop ? findsNothing : findsWidgets,
         );
         expect(
@@ -134,7 +134,7 @@ void main() {
   }
 
   testWidgets('the Material sheet ends at its last row', (tester) async {
-    await open(tester, mornye: false);
+    await open(tester, morphie: false);
     final list = find.byType(ListView);
     final viewport = tester.state<ScrollableState>(
       find.descendant(of: list, matching: find.byType(Scrollable)),
@@ -164,7 +164,7 @@ void main() {
       debugDesktopPlatformOverride = device == 'computer';
       await open(
         tester,
-        mornye: false,
+        morphie: false,
         item: _item.copyWith(
           extras: {
             ..._item.extras!,
@@ -192,12 +192,12 @@ void main() {
   }
 
   for (final desktop in [false, true]) {
-    testWidgets('the Mornye ${desktop ? 'dialog' : 'sheet'} ends at its '
+    testWidgets('the morphie ${desktop ? 'dialog' : 'sheet'} ends at its '
         'last row', (tester) async {
       debugDesktopPlatformOverride = desktop;
-      await open(tester, mornye: true);
+      await open(tester, morphie: true);
       final list = find.byType(CustomScrollView);
-      final rows = find.byType(desktop ? DesktopInfoRow : MornyeMetadataRow);
+      final rows = find.byType(desktop ? DesktopInfoRow : morphieMetadataRow);
       // Only the list's own padding follows the last row.
       expect(
         tester.getBottomLeft(list).dy - tester.getBottomLeft(rows.last).dy,
@@ -207,15 +207,15 @@ void main() {
     });
   }
 
-  testWidgets('Mornye decodes the cover at its thumbnail size', (tester) async {
+  testWidgets('morphie decodes the cover at its thumbnail size', (tester) async {
     await open(
       tester,
-      mornye: true,
+      morphie: true,
       item: _item.copyWith(artUri: Uri.file('/covers/song.jpg')),
     );
     final image = tester.widget<Image>(
       find.descendant(
-        of: find.byType(MornyePlayerDetailsSheet),
+        of: find.byType(morphiePlayerDetailsSheet),
         matching: find.byType(Image),
       ),
     );

@@ -12,62 +12,62 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/headphone_correction.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/equalizer/equalizer_line.dart';
-import 'package:mornye/screens/equalizer/headphones_sheet.dart';
-import 'package:mornye/screens/equalizer/sound_shape.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/services/music_playback_deck.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/models/headphone_correction.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/equalizer/equalizer_line.dart';
+import 'package:morphie/screens/equalizer/headphones_sheet.dart';
+import 'package:morphie/screens/equalizer/sound_shape.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/services/music_playback_deck.dart'
     show UsbAudioStatus, usbAudioStatus;
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenuPress;
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_menu_button.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/app_text_field.dart';
+import 'package:morphie/widgets/beta_badge.dart';
+import 'package:morphie/widgets/desktop/compact_menu.dart' show CompactMenuPress;
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSheetButtons, DesktopSlider, DesktopValueLabel;
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/lyrics_size_setting.dart'
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/lyrics_size_setting.dart'
     show lyricsOutputIcon, lyricsOutputLabel;
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_level_slider.dart';
-import 'package:mornye/widgets/paged_sheet.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
-import 'package:mornye/widgets/slider_hold.dart' show SliderHoldScope;
-import 'package:mornye/widgets/slider_value_header.dart';
-import 'package:mornye/widgets/song_menu/menu_kind.dart' show MenuKind;
-import 'package:mornye/widgets/text_prompt_page.dart';
-import 'package:mornye/widgets/track_card.dart' show CurrentTrackArtworkTheme;
-import 'package:mornye/widgets/up_next/song_face.dart' show songShapeOf;
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_level_slider.dart';
+import 'package:morphie/widgets/paged_sheet.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/slider_hold.dart' show SliderHoldScope;
+import 'package:morphie/widgets/slider_value_header.dart';
+import 'package:morphie/widgets/song_menu/menu_kind.dart' show MenuKind;
+import 'package:morphie/widgets/text_prompt_page.dart';
+import 'package:morphie/widgets/track_card.dart' show CurrentTrackArtworkTheme;
+import 'package:morphie/widgets/up_next/song_face.dart' show songShapeOf;
 
 part 'equalizer_widgets.dart';
 part 'equalizer_curve.dart';
@@ -222,7 +222,7 @@ class _EqualizerScreenState extends ConsumerState<EqualizerScreen> {
                 context.l10n.equalizerCustom,
           );
     final bytes = Uint8List.fromList(utf8.encode(source));
-    final fileName = filters ? 'mornye-filters.txt' : 'mornye-equalizer.json';
+    final fileName = filters ? 'morphie-filters.txt' : 'morphie-equalizer.json';
     final mimeType = filters ? 'text/plain' : 'application/json';
     final box = context.findRenderObject() as RenderBox?;
     try {
@@ -294,13 +294,13 @@ class _EqualizerScreenState extends ConsumerState<EqualizerScreen> {
             onReset: _reset,
           ),
         )
-      : MornyeSettingsTheme(
+      : morphieSettingsTheme(
           // Reached from Playback and Now Playing alike, so the page brings
-          // its own inset grouped surfaces in Mornye.
+          // its own inset grouped surfaces in morphie.
           child: Builder(builder: _buildPage),
         );
 
-  /// Mornye on a computer: a compact utility layout on the window background,
+  /// morphie on a computer: a compact utility layout on the window background,
   /// with an On checkbox, a preset pop-up and thin faders.
   Widget _buildDesktop(BuildContext context) {
     final settings = ref.watch(_pageSettings);
@@ -462,9 +462,9 @@ class _EqualizerScreenState extends ConsumerState<EqualizerScreen> {
     final settings = ref.watch(_pageSettings);
     final notifier = ref.read(equalizerProvider.notifier);
     final l10n = context.l10n;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     // The desktop form's group lines already part the groups.
-    final groupGap = MornyeSettingsForm.of(context) ? 0.0 : 28.0;
+    final groupGap = morphieSettingsForm.of(context) ? 0.0 : 28.0;
     void update(EqualizerSettings next) => notifier.update(next);
     void setEnabled(bool v) =>
         update(ref.read(equalizerProvider).settings.copyWith(enabled: v));
@@ -490,7 +490,7 @@ class _EqualizerScreenState extends ConsumerState<EqualizerScreen> {
       body: CustomScrollView(
         slivers: [
           AppSliverHeader.page(title: l10n.equalizerTitle),
-          if (mornye) ...[
+          if (morphie) ...[
             // iOS order: the master switch, its footnote, then the response.
             section(
               SettingsGroup(
@@ -516,7 +516,7 @@ class _EqualizerScreenState extends ConsumerState<EqualizerScreen> {
             section(
               SettingsGroup(
                 children: [
-                  if (MornyeSettingsForm.of(context))
+                  if (morphieSettingsForm.of(context))
                     _FormPresetRow(onManage: _presets)
                   else
                     SettingsItem(
@@ -657,7 +657,7 @@ class _EqualizerScreenState extends ConsumerState<EqualizerScreen> {
             ),
           ),
           section(const _OutputList()),
-          if (mornye) ...[
+          if (morphie) ...[
             // iOS keeps a destructive command in its own group at the end.
             SliverToBoxAdapter(child: SizedBox(height: groupGap)),
             section(

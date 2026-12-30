@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart'
+import 'package:morphie/widgets/desktop/desktop_commands.dart'
     show desktopNarrowBreakpoint;
 
 /// Where a computer's first Home puts its words and its places.

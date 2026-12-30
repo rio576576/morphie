@@ -3,19 +3,19 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/device_folder.dart';
-import 'package:mornye/services/device_transfer.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/services/backend/rust_ffi_backend.dart';
+import 'package:morphie/services/device_folder.dart';
+import 'package:morphie/services/device_transfer.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.zarz.morphie/backend');
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   late Directory root;
   late Directory player;
@@ -392,6 +392,6 @@ void main() {
       expect(await onPlayer('Band/Album/Album.jpg').length(), greaterThan(0));
       expect(await existing.readAsString(), 'custom artwork');
     },
-    skip: Platform.environment['MORNYE_DESKTOP_LIB'] == null,
+    skip: Platform.environment['morphie_DESKTOP_LIB'] == null,
   );
 }

@@ -1,8 +1,8 @@
 import 'package:flutter/rendering.dart' show PipelineOwner, RenderTransform;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/transition_snapshot.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/transition_snapshot.dart';
 
 /// The page under the full player and animated modal overlays. A shell with
 /// [enabled] takes a picture during the move, one with [picturesPlayer] only

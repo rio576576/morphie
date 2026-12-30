@@ -1,7 +1,7 @@
-import 'package:mornye/models/download_result.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/int_utils.dart';
+import 'package:morphie/models/download_result.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/int_utils.dart';
 
 /// Only trust lengths from the container or frame counts. A bitrate estimate
 /// for variable-rate audio can differ substantially from the actual runtime.

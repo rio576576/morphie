@@ -5,47 +5,47 @@ import 'dart:math' as math;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/collapsing_header_scroll_mixin.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/audiobooks/audiobook_page.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_bookmark_menu.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_view_data.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_widgets.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_hero/collection_hero.dart'
+import 'package:morphie/controllers/collapsing_header_scroll_mixin.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/screens/audiobooks/audiobook_page.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_bookmark_menu.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_view_data.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_widgets.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/collection_hero/collection_hero.dart'
     show collectionHeroLayout;
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_media_row.dart';
+import 'package:morphie/widgets/desktop/detail_header.dart';
+import 'package:morphie/widgets/desktop/network_desktop_list.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/morphie_artist_header.dart';
+import 'package:morphie/widgets/radio/radio_common.dart'
     show mediaRowStyle, radioHeadingInset;
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/track_card.dart';
 
-/// One audiobook: [AudiobookPage] in the Material style. In the Mornye style,
+/// One audiobook: [AudiobookPage] in the Material style. In the morphie style,
 /// on a phone on its side and on a television it is built like an album page:
 /// cover, title, author, narrator, length and time left, one wide Start or
 /// Continue button, then the chapters across the whole book and the bookmarks.
@@ -192,7 +192,7 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
             const AppSliverHeader.page(title: ''),
             SliverFillRemaining(
               hasScrollBody: false,
-              child: context.isMornye && isDesktopPlatform
+              child: context.ismorphie && isDesktopPlatform
                   ? (loaded
                         ? NetworkDesktopNote(
                             message: context.l10n.audiobookBookGone,
@@ -200,7 +200,7 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
                         : const AlbumTrackListSkeleton(itemCount: 6))
                   : loaded
                   ? EmptyState(
-                      icon: audiobookIcon(mornye: context.isMornye),
+                      icon: audiobookIcon(morphie: context.ismorphie),
                       title: context.l10n.audiobookBookGone,
                     )
                   : const TrackListSkeleton(itemCount: 6),
@@ -210,8 +210,8 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
       );
     }
     final cover = book.coverPath;
-    if (!context.isMornye) return _buildPage(context, book);
-    return MornyeArtistSurface(
+    if (!context.ismorphie) return _buildPage(context, book);
+    return morphieArtistSurface(
       imageSource: cover,
       neutralActions: true,
       child: Builder(builder: (context) => _buildPage(context, book)),
@@ -249,7 +249,7 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
       );
     }
     final inset = wideListInset(context);
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     // On a computer the lists and titles start at the header's artwork edge.
     final listStart = desktop
         ? desktopMediaListInset(context, detail: true)
@@ -376,12 +376,12 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
     final cover = book.coverPath;
     // The refreshed look draws the neutral placeholder of the other covers.
     final neutral = materialRefreshedLayout(context);
-    final backgroundWidth = context.isMornye
+    final backgroundWidth = context.ismorphie
         ? detailHeaderCoverCacheWidth(context)
         : metadataBackdropCacheExtent(context);
     return _backdrop.resolve(
       context,
-      (cover, backgroundWidth, neutral, colorScheme, context.isMornye),
+      (cover, backgroundWidth, neutral, colorScheme, context.ismorphie),
       () => cover == null
           ? ColoredBox(
               color: neutral
@@ -389,7 +389,7 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
                   : colorScheme.secondaryContainer,
               child: Center(
                 child: AppIcon.adaptive(
-                  audiobookIcon(mornye: context.isMornye),
+                  audiobookIcon(morphie: context.ismorphie),
                   size: 80,
                   color: neutral
                       ? colorScheme.onSurfaceVariant
@@ -465,7 +465,7 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
     List<List<ContextMenuAction>> menu() => _menu(book, progress);
     return AlbumDetailHeader(
       title: book.title,
-      immersive: context.isMornye,
+      immersive: context.ismorphie,
       expandedHeight: calculateExpandedHeight(context),
       showTitleInAppBar: false,
       showTitleListenable: showTitleNotifier,
@@ -488,11 +488,11 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
                         fontFamily: Theme.of(
                           header,
                         ).textTheme.titleMedium?.fontFamily,
-                        color: context.isMornye
+                        color: context.ismorphie
                             ? colorScheme.primary
                             : HeaderPalette.of(header).onSurfaceVariant,
                         fontSize: context.tokens.headerSubtitleSize,
-                        fontWeight: context.isMornye
+                        fontWeight: context.ismorphie
                             ? FontWeight.w400
                             : FontWeight.w600,
                       ),
@@ -546,17 +546,17 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
   }
 }
 
-/// The sides of the chapter and bookmark lists: an album list's on a Mornye
+/// The sides of the chapter and bookmark lists: an album list's on a morphie
 /// computer, lined up with the header's artwork.
 EdgeInsetsGeometry _listPadding(BuildContext context) {
-  if (!(context.isMornye && isDesktopPlatform)) {
+  if (!(context.ismorphie && isDesktopPlatform)) {
     return EdgeInsets.symmetric(horizontal: wideListInset(context));
   }
   final start = desktopMediaListInset(context, detail: true);
   return EdgeInsetsDirectional.only(start: start, end: start - 8);
 }
 
-/// The quiet line on a Mornye computer for files that cannot be found,
+/// The quiet line on a morphie computer for files that cannot be found,
 /// with a Rescan capsule in place of the warning card.
 class _DesktopMissingLine extends StatelessWidget {
   const _DesktopMissingLine({required this.start, required this.onRescan});
@@ -726,7 +726,7 @@ class _ChapterRow extends StatelessWidget {
         if (played) l10n.audiobookPlayed,
       ],
     ];
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return Opacity(
         opacity: missing ? 0.5 : 1,
         child: _desktop(context, title, partway: partway, played: played),
@@ -876,7 +876,7 @@ class _BookmarkList extends ConsumerWidget {
     final bookmarks =
         ref.watch(audiobookBookmarksProvider(book.id)).value ?? const [];
     final theme = Theme.of(context);
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     if (bookmarks.isEmpty && desktop) {
       final start = desktopMediaListInset(context, detail: true);
       return SliverToBoxAdapter(
@@ -896,7 +896,7 @@ class _BookmarkList extends ConsumerWidget {
       // Under the heading's text: the title's 24 in the refreshed look.
       final edge = materialRefreshedLayout(context)
           ? radioHeadingInset(context)
-          : (context.isMornye ? 20.0 : context.tokens.gapLg + 4) +
+          : (context.ismorphie ? 20.0 : context.tokens.gapLg + 4) +
                 wideListInset(context);
       return SliverToBoxAdapter(
         child: Padding(

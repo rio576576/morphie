@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/profile_overview_provider.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/profile_overview_provider.dart'
     show ProfileTraitFact, profileTraitsProvider;
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/screens/settings/profile_share_screen.dart'
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/screens/settings/profile_share_screen.dart'
     show profileTraitLine;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart' show RowChevron;
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/profile_avatar.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/track_card.dart' show RowChevron;
 
 /// The listener's photo and name, which open the profile: a phone has them
 /// over the places of Settings, a page with more room in its corner.

@@ -1,16 +1,16 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart'
+import 'package:morphie/controllers/clickable_metadata.dart'
     show openLibraryArtist;
-import 'package:mornye/screens/listening_statistics/listening_words.dart';
-import 'package:mornye/screens/listening_statistics/moving_stack.dart';
-import 'package:mornye/screens/listening_statistics/riding_cover.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/screens/listening_statistics/listening_words.dart';
+import 'package:morphie/screens/listening_statistics/moving_stack.dart';
+import 'package:morphie/screens/listening_statistics/riding_cover.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
 const _still = AppMotionSpec(Duration.zero, Curves.linear);
 

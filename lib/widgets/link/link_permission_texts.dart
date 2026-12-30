@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/link_permissions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/link/link_permissions.dart';
 
 /// The plain words for [error] when [name]'s owner has not allowed this
 /// device what it asked, or null for any other failure. A missing ability

@@ -3,11 +3,11 @@ import 'dart:ui' show Tristate;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/models/lock_player_state.dart';
-import 'package:mornye/widgets/lock_player/lock_player_layout.dart';
-import 'package:mornye/widgets/lock_player/lock_player_scene.dart';
-import 'package:mornye/widgets/lock_player/lock_player_view.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/models/lock_player_state.dart';
+import 'package:morphie/widgets/lock_player/lock_player_layout.dart';
+import 'package:morphie/widgets/lock_player/lock_player_scene.dart';
+import 'package:morphie/widgets/lock_player/lock_player_view.dart';
 
 LockPlayerSong _song(String id) => LockPlayerSong(
   id: id,

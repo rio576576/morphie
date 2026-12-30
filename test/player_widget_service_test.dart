@@ -5,9 +5,9 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/lock_screen_lyrics.dart';
-import 'package:mornye/services/player_widget_service.dart';
-import 'package:mornye/services/playback_notification.dart';
+import 'package:morphie/services/lock_screen_lyrics.dart';
+import 'package:morphie/services/player_widget_service.dart';
+import 'package:morphie/services/playback_notification.dart';
 
 class _Player extends BaseAudioHandler {
   final actions = <String>[];
@@ -373,13 +373,13 @@ void main() {
     },
   );
 
-  test('Mornye notification icons do not disable widget transport', () async {
+  test('morphie notification icons do not disable widget transport', () async {
     final media = item('one');
     player.mediaItem.add(media);
     player.playbackState.add(
       PlaybackState(
         controls: const PlaybackNotification(
-          mornye: true,
+          morphie: true,
         ).controls(playing: true, item: media),
       ),
     );

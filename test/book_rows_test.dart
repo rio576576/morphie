@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_view_data.dart';
-import 'package:mornye/widgets/audiobooks/book_rows.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_view_data.dart';
+import 'package:morphie/widgets/audiobooks/book_rows.dart';
 
 class _Chapter extends AudiobookOutlineRow {
   _Chapter(int i, {this.onRead})

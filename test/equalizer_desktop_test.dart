@@ -6,20 +6,20 @@ import 'package:flutter/foundation.dart' show Uint8List;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/screens/equalizer_screen.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/screens/equalizer_screen.dart';
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSlider, DesktopValueLabel;
-import 'package:mornye/widgets/mornye_level_slider.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/widgets/morphie_level_slider.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Keeps what a save dialog was asked to write.
@@ -47,7 +47,7 @@ class _Saver extends FilePickerPlatform {
 
 Future<ProviderContainer> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required bool desktop,
 }) async {
   debugDesktopPlatformOverride = desktop;
@@ -61,7 +61,7 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const EqualizerScreen(),
@@ -79,10 +79,10 @@ void main() {
     playbackEqualizerError.value = null;
   });
 
-  testWidgets('Mornye on a computer uses checkboxes and no grouped cards', (
+  testWidgets('morphie on a computer uses checkboxes and no grouped cards', (
     tester,
   ) async {
-    final container = await _pump(tester, mornye: true, desktop: true);
+    final container = await _pump(tester, morphie: true, desktop: true);
     expect(find.byType(SettingsGroup), findsNothing);
     expect(find.byType(AppSwitch), findsNothing);
     // On, headroom, limiter and compressor.
@@ -90,7 +90,7 @@ void main() {
     final heading = tester.widget<Text>(find.text('Bands'));
     expect(heading.style?.fontSize, 15);
     final faders = tester
-        .widgetList<MornyeLevelSlider>(find.byType(MornyeLevelSlider))
+        .widgetList<morphieLevelSlider>(find.byType(morphieLevelSlider))
         .where((slider) => slider.vertical);
     expect(faders, hasLength(10));
     expect(faders.every((slider) => slider.knobRadius == 7.25), isTrue);
@@ -107,13 +107,13 @@ void main() {
     testWidgets(
       'tone and compressor sliders keep their steps (desktop=$desktop)',
       (tester) async {
-        final container = await _pump(tester, mornye: true, desktop: desktop);
+        final container = await _pump(tester, morphie: true, desktop: desktop);
         final notifier = container.read(equalizerProvider.notifier);
         notifier.update(const EqualizerSettings(compressor: true));
         await tester.pumpAndSettle();
         final sliders = {
-          for (final slider in tester.widgetList<MornyeLevelSlider>(
-            find.byType(MornyeLevelSlider),
+          for (final slider in tester.widgetList<morphieLevelSlider>(
+            find.byType(morphieLevelSlider),
           ))
             if (!slider.vertical) slider.semanticLabel: slider,
         };
@@ -156,22 +156,22 @@ void main() {
     final original = FilePickerPlatform.instance;
     FilePickerPlatform.instance = saver;
     addTearDown(() => FilePickerPlatform.instance = original);
-    await _pump(tester, mornye: true, desktop: true);
+    await _pump(tester, morphie: true, desktop: true);
     await tester.tap(find.text('Flat').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Share preset'));
     await tester.pumpAndSettle();
-    expect(saver.saved.keys, ['mornye-equalizer.json']);
+    expect(saver.saved.keys, ['morphie-equalizer.json']);
     expect(saver.saved.values.single, contains('Flat'));
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('unreadable settings are told in the app language '
-        '(mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       SharedPreferences.setMockInitialValues({
         EqualizerController.storageKey: '{',
       });
-      final container = await _pump(tester, mornye: mornye, desktop: mornye);
+      final container = await _pump(tester, morphie: morphie, desktop: morphie);
       expect(
         container.read(equalizerProvider).error,
         EqualizerStorageError.read,
@@ -181,10 +181,10 @@ void main() {
     });
   }
 
-  testWidgets('Mornye on a computer picks a preset from the pop-up', (
+  testWidgets('morphie on a computer picks a preset from the pop-up', (
     tester,
   ) async {
-    final container = await _pump(tester, mornye: true, desktop: true);
+    final container = await _pump(tester, morphie: true, desktop: true);
     // Untouched settings match the Flat preset.
     await tester.tap(find.text('Flat').first);
     await tester.pumpAndSettle();
@@ -200,10 +200,10 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye on a computer lists filters with checkboxes', (
+  testWidgets('morphie on a computer lists filters with checkboxes', (
     tester,
   ) async {
-    final container = await _pump(tester, mornye: true, desktop: true);
+    final container = await _pump(tester, morphie: true, desktop: true);
     container
         .read(equalizerProvider.notifier)
         .update(
@@ -225,10 +225,10 @@ void main() {
     );
   });
 
-  testWidgets('Mornye on a computer edits a filter in a compact panel', (
+  testWidgets('morphie on a computer edits a filter in a compact panel', (
     tester,
   ) async {
-    final container = await _pump(tester, mornye: true, desktop: true);
+    final container = await _pump(tester, morphie: true, desktop: true);
     container
         .read(equalizerProvider.notifier)
         .update(
@@ -259,10 +259,10 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final (mornye, desktop) in [(true, false), (false, true)]) {
-    testWidgets('mornye $mornye on desktop $desktop edits a filter with '
+  for (final (morphie, desktop) in [(true, false), (false, true)]) {
+    testWidgets('morphie $morphie on desktop $desktop edits a filter with '
         'its own sliders', (tester) async {
-      final container = await _pump(tester, mornye: mornye, desktop: desktop);
+      final container = await _pump(tester, morphie: morphie, desktop: desktop);
       container
           .read(equalizerProvider.notifier)
           .update(
@@ -279,10 +279,10 @@ void main() {
       expect(find.text('Remove filter'), findsOneWidget);
     });
 
-    testWidgets('mornye $mornye on desktop $desktop keeps its layout', (
+    testWidgets('morphie $morphie on desktop $desktop keeps its layout', (
       tester,
     ) async {
-      await _pump(tester, mornye: mornye, desktop: desktop);
+      await _pump(tester, morphie: morphie, desktop: desktop);
       expect(find.byType(SettingsGroup), findsWidgets);
       expect(find.byType(AppSwitch), findsWidgets);
       expect(find.byType(DesktopCheckRow), findsNothing);

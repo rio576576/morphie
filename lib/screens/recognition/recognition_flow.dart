@@ -5,18 +5,18 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/providers/music_recognition_provider.dart';
-import 'package:mornye/screens/home_first/home_places.dart' show HomePlaceArt;
-import 'package:mornye/screens/recognition/recognition_offers.dart';
-import 'package:mornye/screens/recognition/recognition_parts.dart';
-import 'package:mornye/screens/recognition/recognition_route.dart';
-import 'package:mornye/screens/recognition/recognition_stage.dart';
-import 'package:mornye/services/music_recognition_library.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/providers/music_recognition_provider.dart';
+import 'package:morphie/screens/home_first/home_places.dart' show HomePlaceArt;
+import 'package:morphie/screens/recognition/recognition_offers.dart';
+import 'package:morphie/screens/recognition/recognition_parts.dart';
+import 'package:morphie/screens/recognition/recognition_route.dart';
+import 'package:morphie/screens/recognition/recognition_stage.dart';
+import 'package:morphie/services/music_recognition_library.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
 
 enum RecognitionPage {
   /// Listens, waits for the answer, or says why there is none.

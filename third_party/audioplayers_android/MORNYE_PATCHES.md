@@ -76,7 +76,7 @@ session (player/MixedOutput.kt) before each `start()`, and disables it on `pause
 send long local tracks to a compressed offload output, where the audio DSP
 decodes them outside the platform mixer. Features that read the mixed output
 then get silence, for example the music-synced lights on Nothing phones
-(Mornye issue 802). An enabled effect without offload support makes the
+(morphie issue 802). An enabled effect without offload support makes the
 platform choose PCM through the mixer, which ExoPlayer-based players use by
 default. Other manufacturers keep the platform's normal output path: even
 without processing stages, `DynamicsProcessing` participates in native volume
@@ -85,7 +85,7 @@ as mute or full volume on Realme GT6, so it is no longer attached there.
 Validation on the reported device is still needed. While a USB audio output
 is attached the effect is not created either (and an existing one is
 released at the next `start()`): with a USB DAC on a Nothing Phone (3a) every
-track change left the song at full volume until a pause and resume (Mornye
+track change left the song at full volume until a pause and resume (morphie
 issue 864), which fits the effect owning the volume of a track it was
 attached to before the track existed. Not yet confirmed on that phone. If a
 Nothing device refuses
@@ -161,7 +161,7 @@ Compared against the pub.dev 5.3.0 package in the local pub cache:
 - `android/src/main/kotlin/xyz/luan/audioplayers/player/PlaybackEqualizer.kt` (new)
 - `android/src/main/kotlin/xyz/luan/audioplayers/player/WrappedPlayer.kt`
 - `android/src/main/kotlin/xyz/luan/audioplayers/source/UrlSource.kt`
-- `README.md` (the "Mornye local changes" section), `CHANGELOG.md`
+- `README.md` (the "morphie local changes" section), `CHANGELOG.md`
 
 ## Upgrading
 

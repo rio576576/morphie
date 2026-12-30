@@ -5,10 +5,10 @@ import 'dart:ui' as ui;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/services/outside/notice.dart';
-import 'package:mornye/services/outside/notice_pictures.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/services/outside/notice.dart';
+import 'package:morphie/services/outside/notice_pictures.dart';
 
 /// One download of the card's bar: how full it is, or that it was lost.
 typedef TrayPart = ({Color? color, double fill, bool lost});

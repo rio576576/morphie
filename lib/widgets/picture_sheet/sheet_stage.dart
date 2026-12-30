@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/stage_clock.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/picture_sheet/sheet_pen.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialPhoneLayout;
+import 'package:morphie/screens/onboarding/stage_clock.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/picture_sheet/sheet_pen.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialPhoneLayout;
 
 /// The living picture of a sheet, in whatever room it is given.
 class SheetStage extends StatefulWidget {

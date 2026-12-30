@@ -4,27 +4,27 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_counts_provider.dart';
-import 'package:mornye/providers/listening_rewind_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_rewind/rewind_number.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_counts_provider.dart';
+import 'package:morphie/providers/listening_rewind_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/listening_rewind/rewind_number.dart';
+import 'package:morphie/screens/listening_rewind_screen.dart'
     show listeningRewindPeriodLabel, openListeningRewind;
-import 'package:mornye/screens/listening_statistics_screen.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/settings/profile/profile_labels.dart';
-import 'package:mornye/screens/settings/profile/profile_motion.dart';
-import 'package:mornye/screens/settings/profile/profile_pictures.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/widgets/animation_utils.dart' show slidePageRoute;
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/screens/listening_statistics_screen.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/settings/profile/profile_labels.dart';
+import 'package:morphie/screens/settings/profile/profile_motion.dart';
+import 'package:morphie/screens/settings/profile/profile_pictures.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/widgets/animation_utils.dart' show slidePageRoute;
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Covers of the albums that came last, a dozen at most.
 final _newestCoversProvider = Provider.autoDispose<List<String>>((ref) {

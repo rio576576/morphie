@@ -2,42 +2,42 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/app_crash_report.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/app_crash_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_context_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_status_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/home_unfinished_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/providers/wishlist_owned_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_crash_banner.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/app_crash_report.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/app_crash_provider.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/home_context_provider.dart';
+import 'package:morphie/providers/home_recommendations_provider.dart';
+import 'package:morphie/providers/home_status_provider.dart';
+import 'package:morphie/providers/home_top_picks_provider.dart';
+import 'package:morphie/providers/home_unfinished_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/providers/wishlist_owned_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_crash_banner.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -129,7 +129,7 @@ class _Recent extends RecentAccessNotifier {
 
 /// Home with only the given app-only blocks.
 Widget _home({
-  bool mornye = true,
+  bool morphie = true,
   bool player = true,
   bool resume = false,
   bool linkDevice = false,
@@ -216,7 +216,7 @@ Widget _home({
     appCrashProvider.overrideWith(() => _Crash(_crash)),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+    theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -245,7 +245,7 @@ double? _fontSize(WidgetTester tester, String text) =>
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  group('Mornye on a computer', () {
+  group('morphie on a computer', () {
     testWidgets('lists loose ends as flat 13 pt rows with glyph actions', (
       tester,
     ) async {
@@ -337,14 +337,14 @@ void main() {
   });
 
   group('elsewhere nothing changes', () {
-    for (final (name, mornye, desktop) in [
-      ('a Mornye phone', true, false),
+    for (final (name, morphie, desktop) in [
+      ('a morphie phone', true, false),
       ('the Material desktop', false, true),
     ]) {
       testWidgets('$name keeps the grouped rows', (tester) async {
         await _open(
           tester,
-          _home(mornye: mornye, wishlist: [_wish(0)]),
+          _home(morphie: morphie, wishlist: [_wish(0)]),
           desktop: desktop,
         );
         expect(tester.takeException(), isNull);
@@ -360,7 +360,7 @@ void main() {
       });
 
       testWidgets('$name keeps the empty state', (tester) async {
-        await _open(tester, _home(mornye: mornye), desktop: desktop);
+        await _open(tester, _home(morphie: morphie), desktop: desktop);
         expect(tester.takeException(), isNull);
         expect(find.byType(EmptyState), findsOneWidget);
         expect(find.byType(HeaderFilledButton), findsNothing);
@@ -369,7 +369,7 @@ void main() {
       testWidgets('$name keeps the red crash card', (tester) async {
         await _open(
           tester,
-          _home(mornye: mornye, child: const AppCrashBanner()),
+          _home(morphie: morphie, child: const AppCrashBanner()),
           desktop: desktop,
         );
         expect(find.byType(AppContentCard), findsOneWidget);

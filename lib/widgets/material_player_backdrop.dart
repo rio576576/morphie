@@ -7,27 +7,27 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
-import 'package:mornye/providers/music_player_provider.dart'
+import 'package:morphie/providers/music_player_provider.dart'
     show playbackLoadingProvider, playbackPlayingProvider;
-import 'package:mornye/providers/runtime_profile_provider.dart'
+import 'package:morphie/providers/runtime_profile_provider.dart'
     show lowEndDeviceProvider;
-import 'package:mornye/providers/settings_provider.dart' show settingsProvider;
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/routes/player_morph.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/providers/settings_provider.dart' show settingsProvider;
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/routes/player_morph.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopSoftwareRenderingFor;
-import 'package:mornye/widgets/mornye_cover_effect.dart';
-import 'package:mornye/widgets/mornye_moving_backdrop.dart';
-import 'package:mornye/widgets/mornye_player_artwork.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_title_shade.dart';
-import 'package:mornye/widgets/player_track_crossfade.dart';
-import 'package:mornye/widgets/up_next/up_next_stage.dart';
+import 'package:morphie/widgets/morphie_cover_effect.dart';
+import 'package:morphie/widgets/morphie_moving_backdrop.dart';
+import 'package:morphie/widgets/morphie_player_artwork.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/player_title_shade.dart';
+import 'package:morphie/widgets/player_track_crossfade.dart';
+import 'package:morphie/widgets/up_next/up_next_stage.dart';
 
 /// Full-screen cover style for the Material player: the cover fills the top
 /// of the page edge to edge, then fades into a blurred copy of itself.
@@ -174,7 +174,7 @@ class MaterialPlayerBackdrop extends StatelessWidget {
                           ),
                           crossfade: trackChange,
                         )
-                      : MornyePlayerArtwork(
+                      : morphiePlayerArtwork(
                           mediaItem: mediaItem,
                           videoUrl: videoUrl,
                           resolvingVideo: resolvingVideo,
@@ -210,7 +210,7 @@ class MaterialPlayerBackdrop extends StatelessWidget {
 }
 
 /// The cover whole down to [fadeStart] of its height, then fading out.
-LinearGradient _fade(double fadeStart, double strength) => mornyeEasedGradient(
+LinearGradient _fade(double fadeStart, double strength) => morphieEasedGradient(
   Colors.white,
   Colors.white.withValues(alpha: 1 - strength),
   start: fadeStart,
@@ -441,7 +441,7 @@ class MaterialMovingBackdrop extends ConsumerWidget {
     fit: StackFit.expand,
     children: [
       PlayerArtworkSurface(surface: surface),
-      MornyeMovingBackdrop(
+      morphieMovingBackdrop(
         artUri: artUri,
         visible: true,
         moving:
@@ -483,7 +483,7 @@ class _BlurredCover extends StatefulWidget {
   State<_BlurredCover> createState() => _BlurredCoverState();
 }
 
-class _BlurredCoverState extends MornyeCoverEffectState<_BlurredCover>
+class _BlurredCoverState extends morphieCoverEffectState<_BlurredCover>
     with SingleTickerProviderStateMixin {
   static const _sigma = 48.0;
 

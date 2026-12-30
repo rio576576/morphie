@@ -3,17 +3,17 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart' show ShareParams, SharePlus, XFile;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/listening_rewind/rewind_page.dart';
-import 'package:mornye/screens/lyrics_share_screen.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/listening_rewind/rewind_page.dart';
+import 'package:morphie/screens/lyrics_share_screen.dart'
     show LyricsCardSaver, saveShareCardWithSystemDialog;
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/widget_capture.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/widget_capture.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
 
 /// The card's layout size. Its image is three times this: the 1080 x 1920
 /// story format.
@@ -452,7 +452,7 @@ class _RewindShareSheetState extends State<RewindShareSheet> {
       final file = await captureBoundaryToPngFile(
         _cardKey,
         pixelRatio: _pixelRatio,
-        fileName: 'mornye_rewind_card.png',
+        fileName: 'morphie_rewind_card.png',
         opaque: true,
       );
       if (file == null) throw StateError('Card could not be captured');
@@ -511,7 +511,7 @@ class _RewindShareSheetState extends State<RewindShareSheet> {
               ),
               const SizedBox(height: 8),
             ],
-            if (context.isMornye && isDesktopPlatform)
+            if (context.ismorphie && isDesktopPlatform)
               // A computer's panel ends in small capsules at the right.
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -551,7 +551,7 @@ class _RewindShareSheetState extends State<RewindShareSheet> {
                       const SizedBox(height: 8),
                       AppActionButton(
                         tonal: true,
-                        outlined: context.isMornye,
+                        outlined: context.ismorphie,
                         onPressed: _sharing
                             ? null
                             : () => Navigator.of(context).pop(true),

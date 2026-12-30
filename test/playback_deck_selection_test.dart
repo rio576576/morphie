@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/exclusive_output_deck.dart';
-import 'package:mornye/services/media3_playback_deck.dart';
-import 'package:mornye/services/media_kit_playback_deck.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/windows_media_playback_deck.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/services/exclusive_output_deck.dart';
+import 'package:morphie/services/media3_playback_deck.dart';
+import 'package:morphie/services/media_kit_playback_deck.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/music_player_runtime.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/windows_media_playback_deck.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 import 'support/fake_mpv_engine.dart';
 

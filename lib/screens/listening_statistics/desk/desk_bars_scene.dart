@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
-import 'package:mornye/screens/listening_statistics/desk/desk_bar_stage.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_choice.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/services/listening_spans.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_bar_stage.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_choice.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/services/listening_spans.dart';
 
 /// Everything that moves in the wide chart, stepped by one clock and read by
 /// its painter: the bars, the band around a span, the cover and the lines of

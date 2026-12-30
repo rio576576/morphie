@@ -3,31 +3,31 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/control_surface.dart';
-import 'package:mornye/widgets/desktop/desktop_alert_panel.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/control_surface.dart';
+import 'package:morphie/widgets/desktop/desktop_alert_panel.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopOwnTitleBarPlatform;
-import 'package:mornye/widgets/error_card.dart' show StateBadge;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/motion/material_motion_route.dart';
-import 'package:mornye/widgets/player_underlay.dart';
-import 'package:mornye/widgets/prompt_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/error_card.dart' show StateBadge;
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/motion/material_motion_route.dart';
+import 'package:morphie/widgets/player_underlay.dart';
+import 'package:morphie/widgets/prompt_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialPhoneLayout, materialWideLayout;
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 
 // Every dialog caller can reach the prompt sheet and its progress block.
-export 'package:mornye/widgets/prompt_sheet.dart';
+export 'package:morphie/widgets/prompt_sheet.dart';
 
 /// Dialog presentation follows the selected design, including on Android.
 Future<T?> showAppDialog<T>({
@@ -55,8 +55,8 @@ Route<T> appDialogRoute<T>({
   required bool barrierDismissible,
 }) {
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
-  if (context.isMornye) {
-    return _MornyeDialogRoute<T>(
+  if (context.ismorphie) {
+    return _morphieDialogRoute<T>(
       context: context,
       builder: (context) => themes.wrap(
         // A tall dialog stops under the window buttons the app draws.
@@ -155,11 +155,11 @@ class AppDialogSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     return Dialog(
-      backgroundColor: mornye ? Colors.transparent : backgroundColor,
-      surfaceTintColor: mornye ? Colors.transparent : null,
-      elevation: mornye ? 0 : null,
+      backgroundColor: morphie ? Colors.transparent : backgroundColor,
+      surfaceTintColor: morphie ? Colors.transparent : null,
+      elevation: morphie ? 0 : null,
       shape: shape,
       insetPadding: EdgeInsets.symmetric(
         horizontal: context.tokens.dialogInsetH,
@@ -167,8 +167,8 @@ class AppDialogSurface extends StatelessWidget {
       ),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth),
-        child: mornye
-            ? MornyeGlassPanel.overlay(
+        child: morphie
+            ? morphieGlassPanel.overlay(
                 child: SingleChildScrollView(child: child),
               )
             : child,
@@ -274,9 +274,9 @@ mixin _DialogEntrance<T> on RawDialogRoute<T> {
       );
 }
 
-class _MornyeDialogRoute<T> extends RawDialogRoute<T>
+class _morphieDialogRoute<T> extends RawDialogRoute<T>
     with _DialogEntrance<T>, OverlayUnderlayRoute<T> {
-  _MornyeDialogRoute({
+  _morphieDialogRoute({
     required BuildContext context,
     required WidgetBuilder builder,
     required super.barrierDismissible,
@@ -292,7 +292,7 @@ class _MornyeDialogRoute<T> extends RawDialogRoute<T>
          ).modalBarrierDismissLabel,
          transitionDuration: MediaQuery.disableAnimationsOf(context)
              ? Duration.zero
-             : MornyeMotion.fast.duration,
+             : morphieMotion.fast.duration,
        );
 
   // Use a short timed exit instead of the entrance's settling spring.
@@ -302,7 +302,7 @@ class _MornyeDialogRoute<T> extends RawDialogRoute<T>
       : MotionPace.duration(const Duration(milliseconds: 160));
 
   CurvedAnimation? _scaleAnimation;
-  Animation<double>? _mornyeScale;
+  Animation<double>? _morphieScale;
 
   @override
   Widget buildTransitions(
@@ -318,10 +318,10 @@ class _MornyeDialogRoute<T> extends RawDialogRoute<T>
     // spring's leaving curve.
     final scaleAnimation = _scaleAnimation ??= CurvedAnimation(
       parent: animation,
-      curve: MornyeMotion.fast.curve,
-      reverseCurve: MornyeMotion.fast.leaving,
+      curve: morphieMotion.fast.curve,
+      reverseCurve: morphieMotion.fast.leaving,
     );
-    final scale = _mornyeScale ??= scaleAnimation.drive(
+    final scale = _morphieScale ??= scaleAnimation.drive(
       Tween<double>(begin: 0.96, end: 1),
     );
     // A scrolling body finds its height in the first frame, which would show
@@ -339,7 +339,7 @@ class _MornyeDialogRoute<T> extends RawDialogRoute<T>
 
   @override
   void dispose() {
-    _mornyeScale = null;
+    _morphieScale = null;
     _scaleAnimation?.dispose();
     super.dispose();
   }
@@ -365,7 +365,7 @@ class AppAlertDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       // A computer alert panel: the app's mark beside a titled alert, the
       // content as its gray message, and the actions as push buttons.
       return DesktopAlertPanel.widgets(
@@ -380,7 +380,7 @@ class AppAlertDialog extends StatelessWidget {
     }
     if (materialPhoneLayout(context)) return _phone(context);
     if (materialWideLayout(context)) return _wide(context);
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return AlertDialog(
         // M3 basic dialogs are 280 to 560dp wide; without a cap, a long
         // message stretches the dialog across a wide window. Desktop starts
@@ -416,7 +416,7 @@ class AppAlertDialog extends StatelessWidget {
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 320),
-        child: MornyeGlassPanel.overlay(
+        child: morphieGlassPanel.overlay(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -975,10 +975,10 @@ class AppDialogAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!context.isMornye && _PromptActionScope.within(context)) {
+    if (!context.ismorphie && _PromptActionScope.within(context)) {
       return _prompt(context);
     }
-    if (!context.isMornye && _WidePromptAction.within(context)) {
+    if (!context.ismorphie && _WidePromptAction.within(context)) {
       return _prompt(context, fullWidth: false);
     }
     if (_DesktopAlertAction.within(context)) {
@@ -990,7 +990,7 @@ class AppDialogAction extends StatelessWidget {
         child: child,
       );
     }
-    if (context.isMornye) {
+    if (context.ismorphie) {
       final theme = Theme.of(context);
       final scheme = theme.colorScheme;
       final destructiveColor = theme.brightness == Brightness.dark
@@ -1006,8 +1006,8 @@ class AppDialogAction extends StatelessWidget {
           : scheme.onSurface;
       return CupertinoButton(
         onPressed: onPressed,
-        color: emphasized ? scheme.primary : MornyeTheme.controlFill(context),
-        disabledColor: MornyeTheme.controlFill(context, enabled: false),
+        color: emphasized ? scheme.primary : morphieTheme.controlFill(context),
+        disabledColor: morphieTheme.controlFill(context, enabled: false),
         borderRadius: BorderRadius.circular(28),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: DefaultTextStyle(

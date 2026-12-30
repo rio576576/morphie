@@ -4,18 +4,18 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/player_queue_sheet.dart';
-import 'package:mornye/widgets/queue_menu.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_menu_button.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/morphie_player_queue.dart';
+import 'package:morphie/widgets/player_queue_sheet.dart';
+import 'package:morphie/widgets/queue_menu.dart';
 
 class _Song extends MediaItem {
   _Song(int index, Uri? cover, this.read)
@@ -72,7 +72,7 @@ class _Settings extends SettingsNotifier {
   void setAutoplay(bool enabled) => state = state.copyWith(autoplay: enabled);
 }
 
-enum _Place { materialPhone, materialPanel, mornyePhone, mornyePanel }
+enum _Place { materialPhone, materialPanel, morphiePhone, morphiePanel }
 
 Future<_Player> _pump(
   WidgetTester tester,
@@ -80,8 +80,8 @@ Future<_Player> _pump(
   bool previous = true,
   bool locked = false,
 }) async {
-  final mornye = place == _Place.mornyePhone || place == _Place.mornyePanel;
-  final panel = place == _Place.materialPanel || place == _Place.mornyePanel;
+  final morphie = place == _Place.morphiePhone || place == _Place.morphiePanel;
+  final panel = place == _Place.materialPanel || place == _Place.morphiePanel;
   debugDesktopPlatformOverride = panel;
   tester.view.physicalSize = panel
       ? const Size(360, 700)
@@ -89,7 +89,7 @@ Future<_Player> _pump(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final player = _Player();
-  final theme = mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light();
+  final theme = morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -116,8 +116,8 @@ Future<_Player> _pump(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: mornye
-              ? MornyePlayerQueue(
+          body: morphie
+              ? morphiePlayerQueue(
                   colorScheme: theme.colorScheme,
                   foreground: theme.colorScheme.onSurface,
                   panel: panel,
@@ -197,7 +197,7 @@ void main() {
     testWidgets('Clear empties what is next and Undo brings it back '
         '(${place.name})', (tester) async {
       await _pump(tester, place);
-      if (place == _Place.mornyePanel) {
+      if (place == _Place.morphiePanel) {
         await tester.tap(find.byKey(const ValueKey('queue-panel-clear')));
       } else {
         await tester.tap(_more);

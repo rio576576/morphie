@@ -1,33 +1,33 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart'
     show DesktopPushButtonScope;
-import 'package:mornye/widgets/mornye_page_sheet.dart'
-    show MornyePageSheetScope, mornyePageSheetColor;
-import 'package:mornye/widgets/settings_form.dart' show MornyeSettingsForm;
+import 'package:morphie/widgets/morphie_page_sheet.dart'
+    show morphiePageSheetScope, morphiePageSheetColor;
+import 'package:morphie/widgets/settings_form.dart' show morphieSettingsForm;
 
-/// Flutter counterpart of Mornye's iPhone visual system. Reference values come
+/// Flutter counterpart of morphie's iPhone visual system. Reference values come
 /// from AccentColor.colorset, Components.swift, PlayerViews.swift and Motion.md
-/// in the Mornye project; keep this palette independent of wallpaper colors.
+/// in the morphie project; keep this palette independent of wallpaper colors.
 @immutable
-class MornyeTheme extends ThemeExtension<MornyeTheme> {
-  const MornyeTheme({
+class morphieTheme extends ThemeExtension<morphieTheme> {
+  const morphieTheme({
     this.chromeSurface,
-    this.accent = MornyeAccent.blue,
+    this.accent = morphieAccent.blue,
     this.useSystemFont = false,
     this.fontFamily,
-    this.glassClarity = kDefaultMornyeGlassClarity,
+    this.glassClarity = kDefaultmorphieGlassClarity,
     this.glassOutlines = true,
     this.pureBlack = false,
   });
 
   final Color? chromeSurface;
-  final MornyeAccent accent;
+  final morphieAccent accent;
   final bool useSystemFont;
   final String? fontFamily;
   final double glassClarity;
@@ -38,11 +38,11 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
   final bool pureBlack;
 
   static bool pureBlackOf(BuildContext context) =>
-      Theme.of(context).extension<MornyeTheme>()?.pureBlack ?? false;
+      Theme.of(context).extension<morphieTheme>()?.pureBlack ?? false;
 
   static double glassClarityOf(BuildContext context) =>
-      Theme.of(context).extension<MornyeTheme>()?.glassClarity ??
-      kDefaultMornyeGlassClarity;
+      Theme.of(context).extension<morphieTheme>()?.glassClarity ??
+      kDefaultmorphieGlassClarity;
 
   // The offscreen glass panel has a MediaQuery but no ancestor View.
   static bool glassReduceMotionOf(BuildContext context) =>
@@ -50,7 +50,7 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
       MediaQuery.reduceMotionOf(context);
 
   static bool glassOutlinesOf(BuildContext context) =>
-      Theme.of(context).extension<MornyeTheme>()?.glassOutlines ?? true;
+      Theme.of(context).extension<morphieTheme>()?.glassOutlines ?? true;
 
   /// A single translucent fill for controls inside an existing glass surface.
   static Color controlFill(BuildContext context, {bool enabled = true}) {
@@ -74,14 +74,14 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
 
   static double chromeOpacity(BuildContext context) {
     final theme = Theme.of(context);
-    if (theme.extension<MornyeTheme>()?.chromeSurface != null) return 0.36;
+    if (theme.extension<morphieTheme>()?.chromeSurface != null) return 0.36;
     // Light glass needs more fill to keep dark subtitles readable over black.
     return theme.brightness == Brightness.dark ? 0.60 : 0.70;
   }
 
   static double navigationOpacity(BuildContext context) {
     final theme = Theme.of(context);
-    if (theme.extension<MornyeTheme>()?.chromeSurface != null) return 0.24;
+    if (theme.extension<morphieTheme>()?.chromeSurface != null) return 0.24;
     return theme.brightness == Brightness.dark ? 0.36 : 0.49;
   }
 
@@ -89,24 +89,24 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
   // iOS dark systemRed: accent text stays readable on #1C1C1E cells.
   static const darkAccent = Color.fromRGBO(255, 69, 58, 1);
 
-  static Color accentColor(MornyeAccent accent, Brightness brightness) {
+  static Color accentColor(morphieAccent accent, Brightness brightness) {
     final dark = brightness == Brightness.dark;
     final color = switch (accent) {
-      MornyeAccent.red => const CupertinoDynamicColor.withBrightness(
+      morphieAccent.red => const CupertinoDynamicColor.withBrightness(
         color: lightAccent,
         darkColor: darkAccent,
       ),
-      MornyeAccent.orange => CupertinoColors.systemOrange,
-      MornyeAccent.green => CupertinoColors.systemGreen,
-      MornyeAccent.teal => CupertinoColors.systemTeal,
-      MornyeAccent.blue => CupertinoColors.systemBlue,
-      MornyeAccent.purple => CupertinoColors.systemPurple,
-      MornyeAccent.pink => CupertinoColors.systemPink,
+      morphieAccent.orange => CupertinoColors.systemOrange,
+      morphieAccent.green => CupertinoColors.systemGreen,
+      morphieAccent.teal => CupertinoColors.systemTeal,
+      morphieAccent.blue => CupertinoColors.systemBlue,
+      morphieAccent.purple => CupertinoColors.systemPurple,
+      morphieAccent.pink => CupertinoColors.systemPink,
     };
     // Accents also label links and small controls on white surfaces.
-    if (!dark && accent == MornyeAccent.green) return const Color(0xff24863d);
+    if (!dark && accent == morphieAccent.green) return const Color(0xff24863d);
     // The system high contrast blue reads navy; this one still clears 4.5:1.
-    if (!dark && accent == MornyeAccent.blue) return const Color(0xff0071e3);
+    if (!dark && accent == morphieAccent.blue) return const Color(0xff0071e3);
     return dark ? color.darkColor : color.highContrastColor;
   }
 
@@ -150,7 +150,7 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
           bool,
           Brightness,
           Color?,
-          MornyeAccent,
+          morphieAccent,
           bool,
           String?,
           bool,
@@ -162,10 +162,10 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
   static ThemeData build(
     Brightness brightness, {
     Color? chromeSurface,
-    MornyeAccent accent = MornyeAccent.blue,
+    morphieAccent accent = morphieAccent.blue,
     bool useSystemFont = false,
     String? fontFamily,
-    double glassClarity = kDefaultMornyeGlassClarity,
+    double glassClarity = kDefaultmorphieGlassClarity,
     bool glassOutlines = true,
     bool pureBlack = false,
   }) {
@@ -218,7 +218,7 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
       ),
       extensions: [
         for (final extension in theme.extensions.values)
-          if (extension is MornyeTheme)
+          if (extension is morphieTheme)
             extension.copyWith(chromeSurface: chromeSurface)
           else
             extension,
@@ -234,9 +234,9 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
     double value,
     bool outlines,
   ) {
-    final clarity = normalizeMornyeGlassClarity(value);
+    final clarity = normalizemorphieGlassClarity(value);
     bool matches(ThemeData? candidate) {
-      final preferences = candidate?.extension<MornyeTheme>();
+      final preferences = candidate?.extension<morphieTheme>();
       return preferences?.glassClarity == clarity &&
           preferences?.glassOutlines == outlines;
     }
@@ -247,7 +247,7 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
     return _glassVariants[theme] = theme.copyWith(
       extensions: [
         for (final extension in theme.extensions.values)
-          if (extension is MornyeTheme)
+          if (extension is morphieTheme)
             extension.copyWith(glassClarity: clarity, glassOutlines: outlines)
           else
             extension,
@@ -255,21 +255,21 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
     );
   }
 
-  /// Rebuild local surfaces without losing the user's Mornye preferences.
+  /// Rebuild local surfaces without losing the user's morphie preferences.
   static ThemeData fromContext(
     BuildContext context, {
     Brightness? brightness,
     Color? chromeSurface,
   }) {
     final theme = Theme.of(context);
-    final preferences = theme.extension<MornyeTheme>();
+    final preferences = theme.extension<morphieTheme>();
     return build(
       brightness ?? theme.brightness,
       chromeSurface: chromeSurface,
-      accent: preferences?.accent ?? MornyeAccent.blue,
+      accent: preferences?.accent ?? morphieAccent.blue,
       useSystemFont: preferences?.useSystemFont ?? false,
       fontFamily: preferences?.fontFamily,
-      glassClarity: preferences?.glassClarity ?? kDefaultMornyeGlassClarity,
+      glassClarity: preferences?.glassClarity ?? kDefaultmorphieGlassClarity,
       glassOutlines: preferences?.glassOutlines ?? true,
       pureBlack: preferences?.pureBlack ?? false,
     );
@@ -277,7 +277,7 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
 
   static ThemeData _build(
     Brightness brightness, {
-    required MornyeAccent selectedAccent,
+    required morphieAccent selectedAccent,
     required bool useSystemFont,
     String? fontFamily,
     bool pureBlack = false,
@@ -412,7 +412,7 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
       fontFamily: text.fontFamily,
       splashFactory: NoSplash.splashFactory,
       extensions: <ThemeExtension<dynamic>>[
-        MornyeTheme(
+        morphieTheme(
           accent: selectedAccent,
           useSystemFont: useSystemFont,
           fontFamily: fontFamily,
@@ -433,7 +433,7 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
         bodyColor: scheme.onPrimary,
         displayColor: scheme.onPrimary,
       ),
-      pageTransitionsTheme: mornyePageTransitionsTheme,
+      pageTransitionsTheme: morphiePageTransitionsTheme,
       // Desktop help tags wait for a deliberate hover, as the sidebar rows
       // already do, instead of flashing while the pointer passes.
       tooltipTheme: isDesktopPlatform
@@ -528,15 +528,15 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
   }
 
   @override
-  MornyeTheme copyWith({
+  morphieTheme copyWith({
     Color? chromeSurface,
-    MornyeAccent? accent,
+    morphieAccent? accent,
     bool? useSystemFont,
     String? fontFamily,
     double? glassClarity,
     bool? glassOutlines,
     bool? pureBlack,
-  }) => MornyeTheme(
+  }) => morphieTheme(
     chromeSurface: chromeSurface ?? this.chromeSurface,
     accent: accent ?? this.accent,
     useSystemFont: useSystemFont ?? this.useSystemFont,
@@ -547,7 +547,7 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
   );
 
   @override
-  MornyeTheme lerp(covariant MornyeTheme? other, double t) => MornyeTheme(
+  morphieTheme lerp(covariant morphieTheme? other, double t) => morphieTheme(
     chromeSurface: Color.lerp(chromeSurface, other?.chromeSurface, t),
     accent: t < 0.5 ? accent : other?.accent ?? accent,
     fontFamily: t < 0.5 ? fontFamily : other?.fontFamily,
@@ -565,7 +565,7 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
 
   @override
   bool operator ==(Object other) =>
-      other is MornyeTheme &&
+      other is morphieTheme &&
       other.chromeSurface == chromeSurface &&
       other.accent == accent &&
       other.useSystemFont == useSystemFont &&
@@ -586,8 +586,8 @@ class MornyeTheme extends ThemeExtension<MornyeTheme> {
   );
 }
 
-extension MornyeThemeContext on BuildContext {
-  bool get isMornye => Theme.of(this).extension<MornyeTheme>() != null;
+extension morphieThemeContext on BuildContext {
+  bool get ismorphie => Theme.of(this).extension<morphieTheme>() != null;
 }
 
 /// Marks a computer's Settings list. Sheets and dialogs capture the themes
@@ -608,8 +608,8 @@ class _DesktopSettingsScope extends InheritedTheme {
 /// Settings uses iOS's inset grouped surfaces while the music library keeps
 /// its artwork-led, plain background. On a computer its groups are gray
 /// boxes in the desktop's type instead ([desktopList]).
-class MornyeSettingsTheme extends StatelessWidget {
-  const MornyeSettingsTheme({super.key, required this.child});
+class morphieSettingsTheme extends StatelessWidget {
+  const morphieSettingsTheme({super.key, required this.child});
 
   final Widget child;
 
@@ -688,9 +688,9 @@ class MornyeSettingsTheme extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // The desktop Settings form keeps the window's plain background.
-    if (!context.isMornye || MornyeSettingsForm.of(context)) return child;
+    if (!context.ismorphie || morphieSettingsForm.of(context)) return child;
     final theme = Theme.of(context);
-    if (isDesktopPlatform && MornyePageSheetScope.maybeOf(context) == null) {
+    if (isDesktopPlatform && morphiePageSheetScope.maybeOf(context) == null) {
       // A page inside Settings is already in the list.
       if (desktopList(context)) return child;
       return Theme(
@@ -704,9 +704,9 @@ class MornyeSettingsTheme extends StatelessWidget {
     }
     final dark = theme.brightness == Brightness.dark;
     // A page sheet sits one level up, so its groups take the next fill.
-    final inSheet = MornyePageSheetScope.maybeOf(context) != null;
+    final inSheet = morphiePageSheetScope.maybeOf(context) != null;
     final background = inSheet
-        ? mornyePageSheetColor(context)
+        ? morphiePageSheetColor(context)
         : dark
         ? Colors.black
         : const Color(0xfff2f2f7);

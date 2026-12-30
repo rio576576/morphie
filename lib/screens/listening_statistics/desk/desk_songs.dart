@@ -3,21 +3,21 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/listening_statistics/listening_words.dart';
-import 'package:mornye/screens/listening_statistics/moving_stack.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/screens/listening_statistics/listening_words.dart';
+import 'package:morphie/screens/listening_statistics/moving_stack.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart'
     show isContextMenuKey;
-import 'package:mornye/widgets/desktop/library_track_menu.dart'
+import 'package:morphie/widgets/desktop/library_track_menu.dart'
     show showLibrarySongMenu;
-import 'package:mornye/widgets/mini_player_handoff.dart';
-import 'package:mornye/widgets/played_songs_actions.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/settings_group.dart' show settingsGroupColor;
+import 'package:morphie/widgets/mini_player_handoff.dart';
+import 'package:morphie/widgets/played_songs_actions.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/settings_group.dart' show settingsGroupColor;
 
 const _still = AppMotionSpec(Duration.zero, Curves.linear);
 

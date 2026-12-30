@@ -130,7 +130,7 @@
       }
     }
   },
-  "mornyeGetInfo": "Xem thông tin",
+  "morphieGetInfo": "Xem thông tin",
   "autoHideLyricsControls": "Tự động hiện lời bài hát toàn màn hình",
   "@autoHideLyricsControls": {
     "description": "Playback switch that lets lyrics take more screen space after five idle seconds"
@@ -1820,7 +1820,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "Vui lòng chọn một tệp .mornye-ext",
+  "snackbarSelectExtFile": "Vui lòng chọn một tệp .morphie-ext",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -2810,7 +2810,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "Cài đặt các tệp .mornye-ext để thêm nhà cung cấp nguồn mới",
+  "extensionsNoExtensionsSubtitle": "Cài đặt các tệp .morphie-ext để thêm nhà cung cấp nguồn mới",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -5273,7 +5273,7 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "Thư mục tự động",
-  "storageAutomaticDownloadFolder": "Sử dụng thư mục Download/Mornye khi có quyền ghi, nếu không sẽ dùng bộ nhớ của ứng dụng",
+  "storageAutomaticDownloadFolder": "Sử dụng thư mục Download/morphie khi có quyền ghi, nếu không sẽ dùng bộ nhớ của ứng dụng",
   "storageSafRecommended": "Tự chọn thư mục (Khuyên dùng)",
   "storageDownloadFolderHint": "Trong trình chọn thư mục của Android, hãy mở thư mục Download và chọn Morphie. Nếu chưa có, hãy tạo mới bằng nút \"Thư mục mới\", sau đó nhấn \"Dùng thư mục này\" để cấp quyền truy cập.",
   "downloadFolderAccessLostTitle": "Mất quyền truy cập thư mục tải xuống",
@@ -8429,8 +8429,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "Tìm kiếm",
-  "mornyeContinuePlaying": "Tiếp tục phát",
+  "morphieSearch": "Tìm kiếm",
+  "morphieContinuePlaying": "Tiếp tục phát",
   "metadataCopyAll": "Sao chép toàn bộ metadata",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8443,17 +8443,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "Yêu thích",
-  "mornyeGoToArtist": "Đi tới Nghệ sĩ",
+  "morphieFavorite": "Yêu thích",
+  "morphieGoToArtist": "Đi tới Nghệ sĩ",
   "artistInYourLibrary": "Trong Thư viện của bạn",
   "artistOnline": "Trực tuyến",
   "artistOnlineHint": "Tra cứu tất cả album và bài hát",
   "artistOnlineSavedHint": "Trang như lần cuối bạn xem",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "Đã yêu thích",
-  "@mornyeFavorited": {
+  "morphieFavorited": "Đã yêu thích",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "Chuyển bài mượt mà bằng cách đồng bộ nhịp và điều chỉnh tốc độ giữ nguyên cao độ. Tự động chuyển sang Crossfade nếu không khớp được nhịp.",

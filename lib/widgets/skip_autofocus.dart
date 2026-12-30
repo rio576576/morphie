@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// Mounts [child] without letting it take keyboard focus.
 ///

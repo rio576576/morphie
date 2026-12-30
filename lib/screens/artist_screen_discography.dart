@@ -44,7 +44,7 @@ extension _ArtistScreenDiscography on _ArtistScreenState {
     // A computer's panel takes the window's theme and the shared title, and a
     // menu's page the header with the way back.
     final titled =
-        context.isMornye && isDesktopPlatform ||
+        context.ismorphie && isDesktopPlatform ||
         SheetPageScope.innerOf(context) != null;
 
     return AppBottomSheet(
@@ -60,7 +60,7 @@ extension _ArtistScreenDiscography on _ArtistScreenState {
                 padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
                 child: Row(
                   children: [
-                    if (!context.isMornye) ...[
+                    if (!context.ismorphie) ...[
                       Icon(Icons.download, color: colorScheme.primary),
                       const SizedBox(width: 12),
                     ],
@@ -68,7 +68,7 @@ extension _ArtistScreenDiscography on _ArtistScreenState {
                       child: Text(
                         context.l10n.discographyDownload,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: context.isMornye
+                          fontWeight: context.ismorphie
                               ? FontWeight.w600
                               : FontWeight.bold,
                         ),
@@ -77,8 +77,8 @@ extension _ArtistScreenDiscography on _ArtistScreenState {
                   ],
                 ),
               ),
-            // Material sheets separate the header by space; dividers are Mornye's.
-            if (context.isMornye && !titled) const Divider(height: 1),
+            // Material sheets separate the header by space; dividers are morphie's.
+            if (context.ismorphie && !titled) const Divider(height: 1),
             ..._discographyOptions(context, [
               if (albums.isNotEmpty)
                 _DiscographyOptionTile(
@@ -136,7 +136,7 @@ extension _ArtistScreenDiscography on _ArtistScreenState {
     ColorScheme colorScheme,
     List<ArtistAlbum> albums,
   ) {
-    final desktopPanel = context.isMornye && isDesktopPlatform;
+    final desktopPanel = context.ismorphie && isDesktopPlatform;
     Widget buildSheet(BuildContext context) =>
         _discographySheet(context, colorScheme, albums);
     return showAppModalBottomSheet<List<ArtistAlbum>>(
@@ -145,14 +145,14 @@ extension _ArtistScreenDiscography on _ArtistScreenState {
       isScrollControlled: true,
       // A phone's sheet forces the dark theme on its own glass; a computer's
       // panel keeps the window's theme on the dialog's glass.
-      mornyeGlass: desktopPanel,
-      builder: (sheetContext) => sheetContext.isMornye && !desktopPanel
+      morphieGlass: desktopPanel,
+      builder: (sheetContext) => sheetContext.ismorphie && !desktopPanel
           ? Theme(
-              data: MornyeTheme.fromContext(
+              data: morphieTheme.fromContext(
                 sheetContext,
                 brightness: Brightness.dark,
               ),
-              child: MornyeGlassPanel(
+              child: morphieGlassPanel(
                 tintOpacity: 0.78,
                 refracts: false,
                 child: Builder(builder: buildSheet),
@@ -478,10 +478,10 @@ String discographyFetchMessage(
       : outcome;
 }
 
-/// The options as Mornye's plain list, a computer's ruled panel rows, or as
+/// The options as morphie's plain list, a computer's ruled panel rows, or as
 /// one Material connected group.
 List<Widget> _discographyOptions(BuildContext context, List<Widget> rows) =>
-    context.isMornye
+    context.ismorphie
     ? isDesktopPlatform
           ? [AppSheetOptions(children: rows)]
           : rows
@@ -508,7 +508,7 @@ class _DiscographyOptionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final subtitle = this.subtitle;
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       // A computer's panel row: gray glyph, title and a gray note.
       return AppSheetOption(
         leading: Icon(icon),
@@ -517,7 +517,7 @@ class _DiscographyOptionTile extends StatelessWidget {
         onTap: onTap,
       );
     }
-    if (context.isMornye) {
+    if (context.ismorphie) {
       final textTheme = Theme.of(context).textTheme;
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -550,7 +550,7 @@ class _DiscographyOptionTile extends StatelessWidget {
                   ),
                   const SizedBox(width: 16),
                   Icon(
-                    mornyeIconFor(icon),
+                    morphieIconFor(icon),
                     size: 22,
                     color: colorScheme.onSurface,
                   ),
@@ -647,7 +647,7 @@ class _FetchingProgressDialogState extends State<DiscographyFetchingDialog> {
     final colorScheme = Theme.of(context).colorScheme;
     final progress = _total > 0 ? _current / _total : 0.0;
 
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       // As the batch progress panel: the title, a thin bar and the count in
       // small gray text, with Cancel at the bottom right.
       return AppAlertDialog(

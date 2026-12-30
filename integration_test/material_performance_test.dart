@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
 
-import 'mornye_artwork_performance_test.dart' as artwork;
-import 'mornye_lyrics_performance_test.dart' as lyrics;
+import 'morphie_artwork_performance_test.dart' as artwork;
+import 'morphie_lyrics_performance_test.dart' as lyrics;
 import 'performance_probe.dart';
 
 void main() {
   final binding = PerformanceTestBinding.ensureInitialized();
-  lyrics.runLyricsPerformanceTests(mornye: false);
-  artwork.runArtworkPerformanceTests(mornye: false);
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'mornye' : 'material';
+  lyrics.runLyricsPerformanceTests(morphie: false);
+  artwork.runArtworkPerformanceTests(morphie: false);
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'material';
     testWidgets('$style production seek track playback, drag and idle', (
       tester,
     ) async {
@@ -24,7 +24,7 @@ void main() {
       addTearDown(playing.dispose);
       await tester.pumpWidget(
         MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -45,7 +45,7 @@ void main() {
       await probe.measure(
         'playing_track_fixed_position',
         () => probe.wait(const Duration(milliseconds: 1500)),
-        // A fixed Mornye progress track has no decorative animation.
+        // A fixed morphie progress track has no decorative animation.
         allowIdle: true,
       );
       await probe.measure('seek_drag', () async {

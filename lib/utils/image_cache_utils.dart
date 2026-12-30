@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart';
 
 int coverCacheWidthForViewport(
   BuildContext context, {
@@ -62,11 +62,11 @@ int detailHeaderCoverCacheWidth(BuildContext context) {
           .ceil();
   if (isDesktopPlatform) {
     return decodeWidth(
-      context.isMornye ? desktopDetailArtworkMaxSize : collectionPictureMaxSize,
+      context.ismorphie ? desktopDetailArtworkMaxSize : collectionPictureMaxSize,
     );
   }
   final viewport = coverCacheWidthForViewport(context);
-  return context.isMornye || collectionHeroLayout(context)
+  return context.ismorphie || collectionHeroLayout(context)
       ? viewport
       : math.min(viewport, decodeWidth(_smallHeaderCoverMaxSize));
 }

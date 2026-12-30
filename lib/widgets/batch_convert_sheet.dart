@@ -1,30 +1,30 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopCheckRow;
-import 'package:mornye/widgets/settings_form.dart'
+import 'package:morphie/widgets/settings_form.dart'
     show SettingsFormSegments, SettingsFormSlider;
-import 'package:mornye/widgets/settings_form_choice.dart'
+import 'package:morphie/widgets/settings_form_choice.dart'
     show SettingsFormPopUp;
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/slider_hold.dart' show SliderHoldScope;
-import 'package:mornye/widgets/slider_value_header.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/utils/conversion_size.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/convert_size_bars.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/slider_hold.dart' show SliderHoldScope;
+import 'package:morphie/widgets/slider_value_header.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/utils/audio_conversion_utils.dart';
+import 'package:morphie/utils/conversion_size.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/convert_size_bars.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 
 /// What a [BatchConvertSheet] was set to.
 class BatchConvertChoice {
@@ -93,7 +93,7 @@ SheetStep<BatchConvertChoice> batchConvertStep(
       useRootNavigator: true,
       isScrollControlled: true,
       // The sheet draws its own glass.
-      mornyeGlass: false,
+      morphieGlass: false,
       builder: page,
     ),
   );
@@ -334,7 +334,7 @@ class _BatchConvertSheetState extends State<BatchConvertSheet> {
                     horizontal: 14,
                     vertical: 12,
                   ),
-                  decoration: context.isMornye
+                  decoration: context.ismorphie
                       ? null
                       : BoxDecoration(
                           color: cs.primaryContainer,
@@ -343,11 +343,11 @@ class _BatchConvertSheetState extends State<BatchConvertSheet> {
                   child: Row(
                     children: [
                       Icon(
-                        context.isMornye
+                        context.ismorphie
                             ? CupertinoIcons.checkmark_seal
                             : Icons.verified,
                         size: 18,
-                        color: context.isMornye
+                        color: context.ismorphie
                             ? cs.primary
                             : cs.onPrimaryContainer,
                       ),
@@ -357,7 +357,7 @@ class _BatchConvertSheetState extends State<BatchConvertSheet> {
                           note,
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
-                                color: context.isMornye
+                                color: context.ismorphie
                                     ? cs.primary
                                     : cs.onPrimaryContainer,
                               ),
@@ -827,10 +827,10 @@ class _BatchConvertSheetState extends State<BatchConvertSheet> {
 
   Widget _sheetSurface({required Widget child}) {
     final content = SafeArea(child: child);
-    if (!context.isMornye) return content;
+    if (!context.ismorphie) return content;
     return isDesktopPlatform
-        ? MornyeGlassPanel.desktopPanel(child: content)
-        : MornyeGlassPanel.overlay(refracts: false, child: content);
+        ? morphieGlassPanel.desktopPanel(child: content)
+        : morphieGlassPanel.overlay(refracts: false, child: content);
   }
 
   /// Which TPDF Smart dither adds: plain or high-pass.
@@ -927,7 +927,7 @@ class _BatchConvertSheetState extends State<BatchConvertSheet> {
     required Widget child,
     bool showDivider = true,
   }) {
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return Padding(
         padding: const EdgeInsets.only(bottom: 20),
         child: Column(
@@ -1046,8 +1046,8 @@ class _BatchConvertSheetState extends State<BatchConvertSheet> {
     required bool selected,
     required VoidCallback onTap,
   }) {
-    if (context.isMornye) {
-      return MornyeFilterChip(
+    if (context.ismorphie) {
+      return morphieFilterChip(
         label: label,
         selected: selected,
         onTap: onTap,

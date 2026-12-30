@@ -2,30 +2,30 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart'
     show ExplicitTrackTitle;
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/home_feed/feed_art.dart';
-import 'package:mornye/widgets/home_feed/feed_button.dart';
-import 'package:mornye/widgets/home_feed/feed_host.dart';
-import 'package:mornye/widgets/home_feed/feed_plan.dart';
-import 'package:mornye/widgets/home_feed/feed_preview.dart';
-import 'package:mornye/widgets/home_feed/feed_snap.dart';
-import 'package:mornye/widgets/home_feed/feed_tone.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/preview_button.dart' show SongPreview;
-import 'package:mornye/widgets/search_sleeves/sleeve_button.dart'
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/home_feed/feed_art.dart';
+import 'package:morphie/widgets/home_feed/feed_button.dart';
+import 'package:morphie/widgets/home_feed/feed_host.dart';
+import 'package:morphie/widgets/home_feed/feed_plan.dart';
+import 'package:morphie/widgets/home_feed/feed_preview.dart';
+import 'package:morphie/widgets/home_feed/feed_snap.dart';
+import 'package:morphie/widgets/home_feed/feed_tone.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/preview_button.dart' show SongPreview;
+import 'package:morphie/widgets/search_sleeves/sleeve_button.dart'
     show SleeveAction, SleeveFill;
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 const double _rowGap = 2;
 const double _columnGap = 12;

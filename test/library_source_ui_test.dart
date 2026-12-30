@@ -1,21 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/library_source.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/library_source_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/library_source_options.dart';
-import 'package:mornye/widgets/library_source_note.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/library_source.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_search_provider.dart';
+import 'package:morphie/providers/library_source_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/morphie_library_screen.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/library_source_options.dart';
+import 'package:morphie/widgets/library_source_note.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/empty_library_lyrics.dart';
@@ -123,7 +123,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: home),
@@ -312,9 +312,9 @@ void main() {
         _studio,
         _shelf,
       ], onBrowse: browses.add);
-      Widget page(MornyeLibraryPage page, {String? artist}) => app(
+      Widget page(morphieLibraryPage page, {String? artist}) => app(
         container,
-        MornyeLibraryScreen(
+        morphieLibraryScreen(
           key: ValueKey((page, artist)),
           page: page,
           artist: artist,
@@ -322,10 +322,10 @@ void main() {
         ),
       );
 
-      await tester.pumpWidget(page(MornyeLibraryPage.albums));
+      await tester.pumpWidget(page(morphieLibraryPage.albums));
       await tester.pumpAndSettle();
       final l10n = AppLocalizations.of(
-        tester.element(find.byType(MornyeLibraryScreen)),
+        tester.element(find.byType(morphieLibraryScreen)),
       );
       expect(browses.last.source, isNull);
       Badge badge() => tester.widget<Badge>(
@@ -375,19 +375,19 @@ void main() {
       expect(browses.last.completeness, isNotNull);
       expect(browses.last.source, 'folder:studio');
 
-      await tester.pumpWidget(page(MornyeLibraryPage.artists));
+      await tester.pumpWidget(page(morphieLibraryPage.artists));
       await tester.pumpAndSettle();
       expect(browses.last.artists, isTrue);
       expect(browses.last.source, 'folder:studio');
       expect(find.text(l10n.librarySourceShowing('Studio')), findsOneWidget);
 
       // An artist's own albums are listed whole.
-      await tester.pumpWidget(page(MornyeLibraryPage.albums, artist: 'Entry'));
+      await tester.pumpWidget(page(morphieLibraryPage.albums, artist: 'Entry'));
       await tester.pumpAndSettle();
       expect(browses.last.artist, 'Entry');
       expect(browses.last.source, isNull);
 
-      await tester.pumpWidget(page(MornyeLibraryPage.artists));
+      await tester.pumpWidget(page(morphieLibraryPage.artists));
       await tester.pumpAndSettle();
       await tester.tap(find.text(l10n.librarySourceShowAll));
       await tester.pumpAndSettle();
@@ -413,13 +413,13 @@ void main() {
         .read(librarySourceProvider.notifier)
         .choose(LibrarySource.onDevice);
     await tester.pumpWidget(
-      app(container, MornyeLibraryScreen(onOpenSection: (_) {})),
+      app(container, morphieLibraryScreen(onOpenSection: (_) {})),
     );
     await tester.pumpAndSettle();
     // Recently Added on the overview is not narrowed.
     expect(browses.last.source, isNull);
     final l10n = AppLocalizations.of(
-      tester.element(find.byType(MornyeLibraryScreen)),
+      tester.element(find.byType(morphieLibraryScreen)),
     );
 
     await tester.tap(findByTooltip(l10n.librarySearchHint));

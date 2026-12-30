@@ -2,9 +2,9 @@ import 'dart:io';
 import 'dart:ui' show FrameTiming;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/app_crash_report.dart';
-import 'package:mornye/services/desktop_diagnostics.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/app_crash_report.dart';
+import 'package:morphie/services/desktop_diagnostics.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -238,10 +238,10 @@ void main() {
         directory
             .listSync()
             .map((file) => p.basename(file.path))
-            .where((name) => name.startsWith('mornye'))
+            .where((name) => name.startsWith('morphie'))
             .toList()
           ..sort();
-    expect(names, ['mornye.1.log', 'mornye.2.log', 'mornye.log']);
+    expect(names, ['morphie.1.log', 'morphie.2.log', 'morphie.log']);
     expect(diagnostics.logFile.readAsStringSync(), contains('line 11'));
     expect(diagnostics.logFile.lengthSync(), lessThanOrEqualTo(200));
   });

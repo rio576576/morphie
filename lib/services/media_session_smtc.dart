@@ -5,8 +5,8 @@ import 'dart:math';
 
 import 'package:audio_service_platform_interface/audio_service_platform_interface.dart';
 import 'package:audio_service_platform_interface/no_op_audio_service.dart';
-import 'package:mornye/services/windows_taskbar_controls.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/windows_taskbar_controls.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:shelf/shelf.dart' as shelf;
 import 'package:shelf/shelf_io.dart' as shelf_io;
 import 'package:shelf_static/shelf_static.dart';

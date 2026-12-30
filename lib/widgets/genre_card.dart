@@ -2,12 +2,12 @@ import 'dart:math' as math;
 
 import 'package:material_color_utilities/hct/hct.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/shelf_tile_ink.dart';
 
 /// The covers of a genre's card: the stored ones, else the artwork inside
 /// its [LibraryBrowseEntry.coverFiles], added as each file is read.

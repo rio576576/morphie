@@ -1,12 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/providers/music_recognition_provider.dart';
-import 'package:mornye/screens/recognition/desk/desk_cell.dart';
-import 'package:mornye/screens/recognition/desk/desk_layout.dart';
-import 'package:mornye/screens/recognition/desk/desk_wall.dart';
-import 'package:mornye/screens/recognition/recognition_flow.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart'
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/providers/music_recognition_provider.dart';
+import 'package:morphie/screens/recognition/desk/desk_cell.dart';
+import 'package:morphie/screens/recognition/desk/desk_layout.dart';
+import 'package:morphie/screens/recognition/desk/desk_wall.dart';
+import 'package:morphie/screens/recognition/recognition_flow.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart'
     show isContextMenuKey;
 
 /// What the keys do on Identify Song.

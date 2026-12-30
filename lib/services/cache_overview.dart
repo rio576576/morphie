@@ -4,12 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/services/audio_analysis_cache.dart';
-import 'package:mornye/services/cache_maintenance_service.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/explore_cache_store.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:morphie/services/audio_analysis_cache.dart';
+import 'package:morphie/services/cache_maintenance_service.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/services/explore_cache_store.dart';
+import 'package:morphie/services/motion_artwork_store.dart';
+import 'package:morphie/services/platform_bridge.dart';
 
 /// What the app keeps on disk to be fast, by kind.
 class CacheOverview {

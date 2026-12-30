@@ -3,20 +3,20 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show ContextMenuAction;
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/settings_group.dart' show settingsGroupColor;
-import 'package:mornye/widgets/sheet_pages.dart' show SheetPageScope;
-import 'package:mornye/widgets/song_menu/menu_accents.dart';
-import 'package:mornye/widgets/song_menu/menu_kind.dart';
+import 'package:morphie/widgets/expressive_button_group.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/settings_group.dart' show settingsGroupColor;
+import 'package:morphie/widgets/sheet_pages.dart' show SheetPageScope;
+import 'package:morphie/widgets/song_menu/menu_accents.dart';
+import 'package:morphie/widgets/song_menu/menu_kind.dart';
 
 const _still = AppMotionSpec(Duration.zero, Curves.linear);
 

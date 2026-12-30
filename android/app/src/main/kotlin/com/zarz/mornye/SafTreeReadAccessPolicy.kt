@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 // A provider failure is inconclusive. Only a confirmed missing grant/root
 // should hide an indexed library; write permission is irrelevant for reads.

@@ -4,10 +4,10 @@ import 'dart:io' show Platform;
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
-import 'package:mornye/services/audio_route_info.dart';
-import 'package:mornye/services/playback_automation.dart'
+import 'package:morphie/services/audio_route_info.dart';
+import 'package:morphie/services/playback_automation.dart'
     show likelyMediaOutput;
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('LyricsOutput');
 

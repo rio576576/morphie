@@ -2,12 +2,12 @@ import 'package:audio_service/audio_service.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/widgets/mornye_playback_button.dart';
-import 'package:mornye/widgets/player_collection_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/widgets/morphie_playback_button.dart';
+import 'package:morphie/widgets/player_collection_actions.dart';
 
-class MornyePlayerFavoriteButton extends ConsumerStatefulWidget {
-  const MornyePlayerFavoriteButton({
+class morphiePlayerFavoriteButton extends ConsumerStatefulWidget {
+  const morphiePlayerFavoriteButton({
     super.key,
     required this.mediaItem,
     this.compact = false,
@@ -23,12 +23,12 @@ class MornyePlayerFavoriteButton extends ConsumerStatefulWidget {
   final EdgeInsetsGeometry padding;
 
   @override
-  ConsumerState<MornyePlayerFavoriteButton> createState() =>
-      _MornyePlayerFavoriteButtonState();
+  ConsumerState<morphiePlayerFavoriteButton> createState() =>
+      _morphiePlayerFavoriteButtonState();
 }
 
-class _MornyePlayerFavoriteButtonState
-    extends ConsumerState<MornyePlayerFavoriteButton> {
+class _morphiePlayerFavoriteButtonState
+    extends ConsumerState<morphiePlayerFavoriteButton> {
   bool _saving = false;
 
   Future<void> _toggle() async {
@@ -46,7 +46,7 @@ class _MornyePlayerFavoriteButtonState
     item: widget.mediaItem,
     builder: (context, loved) => Semantics(
       toggled: loved,
-      child: MornyePlaybackButton(
+      child: morphiePlaybackButton(
         icon: loved ? CupertinoIcons.star_fill : CupertinoIcons.star,
         tooltip: loved
             ? context.l10n.trackOptionRemoveFromLoved

@@ -4,10 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/ordered_range_selection.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/ordered_range_selection.dart';
 
 /// How a desktop click changes a list selection.
 enum DesktopClick {
@@ -280,7 +280,7 @@ class _DesktopListScopeState extends State<DesktopListScope> {
   /// resting above it, as after a click on its tab: the first arrow acts.
   void _takeIdleFocus() {
     if (!mounted || !_shown || _arrows == null) return;
-    if (!isDesktopPlatform || context.isMornye) return;
+    if (!isDesktopPlatform || context.ismorphie) return;
     final primary = FocusManager.instance.primaryFocus;
     if (primary == null || !_node.ancestors.contains(primary)) return;
     _node.requestScopeFocus();
@@ -360,7 +360,7 @@ class _DesktopListScopeState extends State<DesktopListScope> {
       _ => null,
     };
     if (arrow != null &&
-        !context.isMornye &&
+        !context.ismorphie &&
         !desktopPrimaryModifierPressed &&
         !keyboard.isAltPressed) {
       final primary = FocusManager.instance.primaryFocus;
@@ -461,7 +461,7 @@ class _DesktopListScopeState extends State<DesktopListScope> {
   Widget build(BuildContext context) {
     if (!isDesktopPlatform) return widget.child;
     // A Material computer's Tab goes on past the list to the next pane.
-    _node.traversalEdgeBehavior = context.isMornye
+    _node.traversalEdgeBehavior = context.ismorphie
         ? TraversalEdgeBehavior.closedLoop
         : TraversalEdgeBehavior.parentScope;
     return FocusScope(

@@ -3,21 +3,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_downloads_screen.dart';
-import 'package:mornye/screens/podcasts/podcast_list_screens.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/podcasts/podcast_downloads_screen.dart';
+import 'package:morphie/screens/podcasts/podcast_list_screens.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/podcasts/podcast_common.dart';
+import 'package:morphie/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -197,7 +197,7 @@ class _World {
 Future<void> _pump(
   WidgetTester tester,
   _World world, {
-  required bool mornye,
+  required bool morphie,
   Widget home = const PodcastLatestScreen(),
 }) async {
   SharedPreferences.setMockInitialValues({});
@@ -208,7 +208,7 @@ Future<void> _pump(
     ProviderScope(
       overrides: world.overrides,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -230,8 +230,8 @@ Future<void> _menuOf(WidgetTester tester, String title) async {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    group(mornye ? 'Mornye' : 'Material', () {
+  for (final morphie in [false, true]) {
+    group(morphie ? 'morphie' : 'Material', () {
       testWidgets('rows show new, started, played and each download state', (
         tester,
       ) async {
@@ -265,7 +265,7 @@ void main() {
             ),
           },
         );
-        await _pump(tester, world, mornye: mornye);
+        await _pump(tester, world, morphie: morphie);
 
         expect(find.textContaining('New ·'), findsOneWidget);
         expect(find.textContaining('20 min left'), findsOneWidget);
@@ -297,9 +297,9 @@ void main() {
 
       testWidgets('the row menu queues, marks and downloads', (tester) async {
         final world = _World(latest: [_view(1), _view(2, finished: true)]);
-        await _pump(tester, world, mornye: mornye);
+        await _pump(tester, world, morphie: morphie);
         // A Material phone's menu gives its buttons short names.
-        final queue = mornye ? 'Add to queue' : 'Queue';
+        final queue = morphie ? 'Add to queue' : 'Queue';
 
         await _menuOf(tester, 'Episode 1');
         for (final label in [
@@ -348,11 +348,11 @@ void main() {
             ),
           },
         );
-        await _pump(tester, world, mornye: mornye);
+        await _pump(tester, world, morphie: morphie);
 
         await _menuOf(tester, 'Episode 1');
         expect(find.text('Show in File Manager'), findsNothing);
-        if (!mornye) {
+        if (!morphie) {
           // The details are a page of the menu's sheet, the question its card.
           await tester.tap(find.text('Episode details'));
           await _settle(tester);
@@ -402,7 +402,7 @@ void main() {
             ),
           },
         );
-        await _pump(tester, world, mornye: mornye);
+        await _pump(tester, world, morphie: morphie);
 
         await _menuOf(tester, 'Episode 1');
         expect(find.text('Show in File Manager'), findsOneWidget);
@@ -429,7 +429,7 @@ void main() {
             ),
           ],
         );
-        await _pump(tester, world, mornye: mornye);
+        await _pump(tester, world, morphie: morphie);
 
         await _menuOf(tester, 'Episode 1');
         await tester.tap(find.text('Episode details'));
@@ -458,7 +458,7 @@ void main() {
           latest: [_view(1), _view(2)],
           current: _episode(2).id,
         );
-        await _pump(tester, world, mornye: mornye);
+        await _pump(tester, world, morphie: morphie);
 
         final cards = tester.widgetList<TrackCard>(find.byType(TrackCard));
         expect([for (final card in cards) card.isCurrent], [false, true]);
@@ -500,7 +500,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: const PodcastDownloadsScreen(),
         );
 
@@ -534,7 +534,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: const PodcastDownloadsScreen(),
         );
         final cards = tester.widgetList<TrackCard>(find.byType(TrackCard));
@@ -563,7 +563,7 @@ void main() {
         await _pump(
           tester,
           world,
-          mornye: mornye,
+          morphie: morphie,
           home: const PodcastDownloadsScreen(),
         );
         expect(find.text('Episode 100'), findsNothing);
@@ -582,7 +582,7 @@ void main() {
         await _pump(
           tester,
           _World(),
-          mornye: mornye,
+          morphie: morphie,
           home: const PodcastDownloadsScreen(),
         );
         expect(find.text('No downloaded episodes'), findsOneWidget);

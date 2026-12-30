@@ -4,37 +4,37 @@ import 'dart:io';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoColors, CupertinoDynamicColor, CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/library_database.dart' show LocalLibraryItem;
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart' show mornyeArrowForward;
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/batch_metadata_re_enrich.dart';
+import 'package:morphie/services/library_database.dart' show LocalLibraryItem;
+import 'package:morphie/services/metadata_cover_resources.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_icons.dart' show morphieArrowForward;
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart'
     show desktopInfoNoteStyle;
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopCheckRow, DesktopHairline;
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart'
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/morphie_squircle_border.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart'
     show SheetFlow, SheetPageAnswers;
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/motion/rolling_count_text.dart';
-import 'package:mornye/widgets/re_enrich_candidate_sheet.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/motion/rolling_count_text.dart';
+import 'package:morphie/widgets/re_enrich_candidate_sheet.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 /// The name of [task], as its button and its dialogs give it.
 String reEnrichTaskTitle(AppLocalizations l10n, ReEnrichTask task) =>
@@ -417,7 +417,7 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
     final busy = _choosing == preview.item.id;
     final failed = !busy && _failedPicks.contains(preview.item.id);
     final colors = Theme.of(context).colorScheme;
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     final onTap = _choosing == null ? () => _choose(index) : null;
     final label = preview.needsChoice
         ? context.l10n.reEnrichChooseMatch
@@ -547,7 +547,7 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
   }
 
   IconData get _arrow =>
-      context.isMornye ? mornyeArrowForward : Icons.arrow_forward_rounded;
+      context.ismorphie ? morphieArrowForward : Icons.arrow_forward_rounded;
 
   Widget _changeRow(
     BuildContext context,
@@ -556,7 +556,7 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
   ) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     final label = _fieldLabel(context.l10n, change.field);
     final oldValue = _oldValue(context, change);
     final newValue = _newValue(context, change);
@@ -869,7 +869,7 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipPath(
-            clipper: const ShapeBorderClipper(shape: MornyeSquircleBorder(5)),
+            clipper: const ShapeBorderClipper(shape: morphieSquircleBorder(5)),
             child: SizedBox.square(dimension: size, child: image),
           ),
           const SizedBox(height: 4),
@@ -958,7 +958,7 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
 
   Widget _song(BuildContext context, int index, {required bool last}) {
     final preview = _previews[index];
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     final theme = Theme.of(context);
     final rows = [
       if (desktop)
@@ -996,7 +996,7 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
       for (final change in preview.changes)
         _changeRow(context, preview, change),
     ];
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return SettingsGroup(connected: true, children: rows);
     }
     if (desktop) {
@@ -1029,8 +1029,8 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
 
   Widget _footer(BuildContext context, {required VoidCallback? onApply}) {
     final l10n = context.l10n;
-    final mornye = context.isMornye;
-    final cancel = mornye
+    final morphie = context.ismorphie;
+    final cancel = morphie
         ? AppActionButton(
             outlined: true,
             glass: false,
@@ -1079,7 +1079,7 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
 
   @override
   Widget build(BuildContext context) {
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     final visible = _review.visible;
     final list = ListView.builder(
       shrinkWrap: visible.length <= 12,
@@ -1125,7 +1125,7 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
                 : _previews,
           );
 
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _desktopReview(
         context,
         list: list,
@@ -1186,7 +1186,7 @@ class _DesktopReviewSong extends StatelessWidget {
         children: [
           ExcludeSemantics(
             child: ClipPath(
-              clipper: const ShapeBorderClipper(shape: MornyeSquircleBorder(4)),
+              clipper: const ShapeBorderClipper(shape: morphieSquircleBorder(4)),
               child: SizedBox.square(
                 dimension: cover,
                 child: path == null || path.isEmpty

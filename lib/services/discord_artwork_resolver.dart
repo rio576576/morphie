@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart' show setEquals;
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/artist_utils.dart' show splitArtistNames;
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/artist_utils.dart' show splitArtistNames;
 
 /// Discord fetches images itself. Local artwork must never be sent as an asset
 /// key, and private/signed URLs must not be published as listening activity.

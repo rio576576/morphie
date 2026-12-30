@@ -1,15 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart' show Color, ThemeMode;
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/models/playback_output.dart';
-import 'package:mornye/models/settings.dart' show StartupTab;
-import 'package:mornye/providers/theme_provider.dart' show DynamicColorSchemes;
-import 'package:mornye/screens/settings/places/pictures/picture_words.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/models/playback_output.dart';
+import 'package:morphie/models/settings.dart' show StartupTab;
+import 'package:morphie/providers/theme_provider.dart' show DynamicColorSchemes;
+import 'package:morphie/screens/settings/places/pictures/picture_words.dart';
 
-export 'package:mornye/screens/settings/places/pictures/picture_facts_provider.dart'
+export 'package:morphie/screens/settings/places/pictures/picture_facts_provider.dart'
     show pictureFactsProvider;
-export 'package:mornye/screens/settings/places/pictures/picture_words.dart';
+export 'package:morphie/screens/settings/places/pictures/picture_words.dart';
 
 /// A song of the person's Library that the pictures name.
 @immutable
@@ -66,10 +66,10 @@ class PictureFiles {
   });
 
   // Plain letters, which the naming rules leave as they are.
-  static const title = 'mornyesongtitle';
-  static const artist = 'mornyesongartist';
-  static const album = 'mornyesongalbum';
-  static const playlist = 'mornyeplaylist';
+  static const title = 'morphiesongtitle';
+  static const artist = 'morphiesongartist';
+  static const album = 'morphiesongalbum';
+  static const playlist = 'morphieplaylist';
 
   /// The folders from the download folder down.
   final List<String> folders;

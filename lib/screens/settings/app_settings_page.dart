@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
 
 class AppSettingsPage extends ConsumerWidget {
   const AppSettingsPage({super.key});
@@ -25,10 +25,10 @@ class AppSettingsPage extends ConsumerWidget {
     );
     final rows = _AppRows(context, ref, settings, hasHistory: hasHistory);
 
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: SettingsPageFrame(
         title: context.l10n.settingsApp,
-        // Material groups the rows by purpose, the rare ones last; Mornye
+        // Material groups the rows by purpose, the rare ones last; morphie
         // and a TV keep the long list.
         slivers: materialRefreshedLayout(context)
             ? _materialSlivers(context, rows, settings)
@@ -40,7 +40,7 @@ class AppSettingsPage extends ConsumerWidget {
     );
   }
 
-  /// The page as Mornye and a TV show it.
+  /// The page as morphie and a TV show it.
   List<Widget> _allSlivers(
     BuildContext context,
     _AppRows rows,
@@ -206,7 +206,7 @@ class _AppRows {
     description: context.l10n.optionsStartupTabSubtitle,
     labels: {
       StartupTab.home.name: context.l10n.navHome,
-      StartupTab.search.name: context.l10n.mornyeSearch,
+      StartupTab.search.name: context.l10n.morphieSearch,
       StartupTab.library.name: context.l10n.navLibrary,
       if (settings.showsRadioTab) StartupTab.radio.name: context.l10n.navRadio,
     },

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 
 /// Expressive shapes used across the Material theme.
 enum AppShapes {
@@ -58,7 +58,7 @@ class _ShapeClipper extends CustomClipper<Path> {
 
 /// Clips [child] to an expressive [kind] on the Material theme.
 ///
-/// Mornye keeps its own geometry: [fallbackRadius], or an oval when null.
+/// morphie keeps its own geometry: [fallbackRadius], or an oval when null.
 class AppShapeClip extends StatelessWidget {
   const AppShapeClip({
     super.key,
@@ -73,7 +73,7 @@ class AppShapeClip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return ClipPath(clipper: _ShapeClipper(kind), child: child);
     }
     final fallbackRadius = this.fallbackRadius;
@@ -85,7 +85,7 @@ class AppShapeClip extends StatelessWidget {
 
 /// A filled expressive [kind] behind a centered icon or logo.
 ///
-/// Mornye draws the same fill as a circle.
+/// morphie draws the same fill as a circle.
 class AppShapeBadge extends StatelessWidget {
   const AppShapeBadge({
     super.key,
@@ -109,7 +109,7 @@ class AppShapeBadge extends StatelessWidget {
         child: Center(child: child),
       ),
     );
-    if (context.isMornye) return ClipOval(child: face);
+    if (context.ismorphie) return ClipOval(child: face);
     if (MediaQuery.disableAnimationsOf(context)) {
       return ClipPath(clipper: _ShapeClipper(kind), child: face);
     }

@@ -1,14 +1,14 @@
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/player_track_navigation.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/player_collection_actions.dart';
-import 'package:mornye/widgets/song_share_sheet.dart';
+import 'package:morphie/controllers/player_track_navigation.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/player_collection_actions.dart';
+import 'package:morphie/widgets/song_share_sheet.dart';
 
 /// The right-click menu of [item], the entry at [index] of the play queue
 /// whose song at [current] plays, on a Material computer at [position]. A
@@ -95,7 +95,7 @@ Future<void> showQueueEntryMenu(
           if (artist.isNotEmpty)
             ContextMenuAction(
               icon: Icons.person_outline,
-              label: l10n.mornyeGoToArtist,
+              label: l10n.morphieGoToArtist,
               kind: MenuKind.artist,
               short: artist,
               value: l10n.trackArtist,

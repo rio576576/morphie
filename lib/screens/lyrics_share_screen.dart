@@ -10,35 +10,35 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart' show ShareParams, SharePlus, XFile;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/lyrics_timeline.dart';
-import 'package:mornye/utils/text_direction.dart';
-import 'package:mornye/utils/widget_capture.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/utils/lyrics_timeline.dart';
+import 'package:morphie/utils/text_direction.dart';
+import 'package:morphie/utils/widget_capture.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_shape.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart'
     show desktopPlainRule;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSegmentedControl;
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/motion/selected_row_morph.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/motion/selected_row_morph.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Story-sized lyric cards stay short, like quoting a song rather than
 /// reproducing its lyrics.
@@ -154,7 +154,7 @@ Future<bool> saveShareCardWithSystemDialog(
     ) !=
     null;
 
-/// The stacked editor used by both share cards. A Mornye desktop lays
+/// The stacked editor used by both share cards. A morphie desktop lays
 /// lyrics beside the same preview instead.
 Widget buildShareCardEditor(
   BuildContext context, {
@@ -489,7 +489,7 @@ class _LyricsShareScreenState extends State<LyricsShareScreen> {
     final file = await captureBoundaryToPngFile(
       _cardKey,
       pixelRatio: _style.shape.pixelRatio,
-      fileName: 'mornye_lyrics.png',
+      fileName: 'morphie_lyrics.png',
       opaque: true,
     );
     if (file == null) throw StateError('Card could not be captured');
@@ -559,7 +559,7 @@ class _LyricsShareScreenState extends State<LyricsShareScreen> {
   @override
   Widget build(BuildContext context) => DesktopTopRowPage(
     color: Theme.of(context).scaffoldBackgroundColor,
-    child: isDesktopPlatform && context.isMornye
+    child: isDesktopPlatform && context.ismorphie
         ? _desktopPage(context)
         : _page(context),
   );
@@ -646,7 +646,7 @@ class _LyricsShareScreenState extends State<LyricsShareScreen> {
     ),
   );
 
-  /// A Mornye computer: the card beside one column with the lines, the
+  /// A morphie computer: the card beside one column with the lines, the
   /// style and the two actions, under the window's title bar row.
   Widget _desktopPage(BuildContext context) {
     final theme = Theme.of(context);
@@ -789,7 +789,7 @@ class _LyricsShareScreenState extends State<LyricsShareScreen> {
   );
 }
 
-/// The lyric card page's top row on a Mornye computer: it drags the window,
+/// The lyric card page's top row on a morphie computer: it drags the window,
 /// with close after the window controls and the title centered.
 class _DesktopShareBar extends StatelessWidget {
   const _DesktopShareBar({required this.title});
@@ -844,7 +844,7 @@ class _DesktopShareBar extends StatelessWidget {
   }
 }
 
-/// One lyric line of a Mornye computer: a small checkbox, 13 pt text that
+/// One lyric line of a morphie computer: a small checkbox, 13 pt text that
 /// wraps, and a hairline under the text.
 class _DesktopLineChoice extends StatelessWidget {
   const _DesktopLineChoice({
@@ -888,7 +888,7 @@ class _DesktopLineChoice extends StatelessWidget {
   );
 }
 
-/// The card's look on a Mornye computer: a gray label beside each small
+/// The card's look on a morphie computer: a gray label beside each small
 /// control.
 class _DesktopStylePane extends StatelessWidget {
   const _DesktopStylePane({required this.style, required this.onChanged});
@@ -1204,11 +1204,11 @@ class ShareCardBackgroundPicker extends StatelessWidget {
     final labels = _backgroundLabels(l10n);
     final swatches = _backgroundSwatches(colors);
     // A small control: the fast spatial spring overshoots by itself in
-    // Material, Mornye settles without a bounce, reduced motion jumps.
+    // Material, morphie settles without a bounce, reduced motion jumps.
     final morph = AppMotion.spatialFast(
       context,
       _still,
-      mornye: MornyeMotion.fast,
+      morphie: morphieMotion.fast,
     );
     return Container(
       height: 64,
@@ -1308,7 +1308,7 @@ class _SelectionCount extends StatelessWidget {
     final tint = AppMotion.effectsFast(
       context,
       _still,
-      mornye: MornyeMotion.effectsFast,
+      morphie: morphieMotion.effectsFast,
     );
     return AnimatedContainer(
       duration: tint.duration,
@@ -1364,12 +1364,12 @@ class _LineChoice extends StatelessWidget {
     final reshape = AppMotion.spatial(
       context,
       _still,
-      mornye: MornyeMotion.standard,
+      morphie: morphieMotion.standard,
     );
     final check = AppMotion.spatialFast(
       context,
       _still,
-      mornye: MornyeMotion.fast,
+      morphie: morphieMotion.fast,
     );
     Widget content(Color ink) => ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),

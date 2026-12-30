@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_cache_manager/file.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/utils/cover_art_utils.dart';
 
 /// The cache audio_service loads web covers through, or null for its default.
 /// Android and Apple read the file as each song arrives. The Windows and Linux

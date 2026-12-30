@@ -3,18 +3,18 @@ import 'dart:math' as math;
 import 'package:flutter/physics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/link_pairing/desk/desk_pairing_page.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/link_pairing/desk/desk_pairing_page.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart'
     show desktopNarrowBreakpoint;
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopOwnTitleBarFor;
-import 'package:mornye/widgets/link/desk/desk_devices.dart';
-import 'package:mornye/widgets/motion/material_motion_route.dart';
+import 'package:morphie/widgets/link/desk/desk_devices.dart';
+import 'package:morphie/widgets/motion/material_motion_route.dart';
 
 /// Pairs a phone on a page over the pane. It grows out of [from], or out of
 /// the free place in the picture, and goes back there.

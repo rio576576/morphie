@@ -2,15 +2,15 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/services/autoplay_taste.dart';
-import 'package:mornye/services/library_mixes.dart';
-import 'package:mornye/services/library_queue_store.dart';
-import 'package:mornye/services/library_schema.dart';
-import 'package:mornye/services/library_shadow_sql.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/sqlite_helpers.dart' show normalizeLookupText;
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/services/autoplay_taste.dart';
+import 'package:morphie/services/library_mixes.dart';
+import 'package:morphie/services/library_queue_store.dart';
+import 'package:morphie/services/library_schema.dart';
+import 'package:morphie/services/library_shadow_sql.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/sqlite_helpers.dart' show normalizeLookupText;
 
 import 'support/sqlite_process_database.dart';
 

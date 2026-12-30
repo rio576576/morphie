@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/material_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
 
 /// Known chips: how many cores run at which top speed in MHz, whether they
 /// are ARMv8.2 or newer, and how the app has to see them.

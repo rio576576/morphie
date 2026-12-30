@@ -9,9 +9,9 @@
 #include <string>
 
 // Set for the one restart, so a preload that did not take cannot loop.
-static const char kRestarted[] = "MORNYE_UNWINDER_RESTARTED";
+static const char kRestarted[] = "morphie_UNWINDER_RESTARTED";
 // The LD_PRELOAD the app was started with, given back after the restart.
-static const char kOwnPreload[] = "MORNYE_UNWINDER_OWN_PRELOAD";
+static const char kOwnPreload[] = "morphie_UNWINDER_OWN_PRELOAD";
 static const char kSystemUnwinder[] = "libgcc_s.so.1";
 
 // Whether a library that asks for the unwinder gets the engine's copy.
@@ -39,7 +39,7 @@ void use_system_unwinder(char** argv) {
     unsetenv(kRestarted);
     if (engine_unwinder_comes_first()) {
       fprintf(stderr,
-              "mornye: %s could not be preloaded; an error inside a system "
+              "morphie: %s could not be preloaded; an error inside a system "
               "library may close the app.\n",
               kSystemUnwinder);
     }

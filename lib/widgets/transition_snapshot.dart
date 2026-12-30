@@ -2,8 +2,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart' show PaintingContextCallback;
 import 'package:flutter/widgets.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/motion_header_banner.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/motion_header_banner.dart';
 
 /// Holds a picture only for the duration of a transition. The live child
 /// takes over if Android removes the surface or a video starts playing.

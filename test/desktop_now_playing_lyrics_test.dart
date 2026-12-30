@@ -9,32 +9,32 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/transcript_provider.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_now_playing.dart';
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/transcript_provider.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_now_playing.dart';
+import 'package:morphie/widgets/desktop/desktop_shortcuts.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show DesktopWindowMode, desktopWindowFullScreen, desktopWindowMode;
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_kinds/player_transcript.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
+import 'package:morphie/widgets/morphie_player_queue.dart';
+import 'package:morphie/widgets/playback_tempo_sheet.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/player_kinds/player_transcript.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
+import 'package:morphie/widgets/player_playback_controls.dart';
+import 'package:morphie/widgets/player_volume_control.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/empty_lyrics_sidecar.dart';
@@ -83,9 +83,9 @@ void main() {
     desktopInspectorPanel.value = null;
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'desktop opens bilingual transcripts without chapters ($mornye)',
+      'desktop opens bilingual transcripts without chapters ($morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(1520, 1000);
         tester.view.devicePixelRatio = 1;
@@ -114,8 +114,8 @@ void main() {
               speechModelInstalledProvider.overrideWith((ref) async => false),
             ],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.dark(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -143,7 +143,7 @@ void main() {
     );
 
     testWidgets(
-      '${mornye ? 'Mornye' : 'Material'} hidden lyrics stop word sweep frames',
+      '${morphie ? 'morphie' : 'Material'} hidden lyrics stop word sweep frames',
       (tester) async {
         tester.view.physicalSize = const Size(1520, 1000);
         tester.view.devicePixelRatio = 1;
@@ -173,8 +173,8 @@ void main() {
               systemVolumeProvider.overrideWith((ref) => Stream.value(0.5)),
             ],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.dark(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -226,12 +226,12 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
         expect(repaints, greaterThan(0));
 
-        // Mornye closes the panel side and its words move while it fades
+        // morphie closes the panel side and its words move while it fades
         // out; Material turns to Up next, which hides the lyrics at once.
         desktopInspectorPanel.value = null;
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 100));
-        expect(tester.widget<SyncedLyricsView>(view).animateWords, mornye);
+        expect(tester.widget<SyncedLyricsView>(view).animateWords, morphie);
         await tester.pump(const Duration(milliseconds: 500));
         await tester.pump();
         expect(tester.widget<SyncedLyricsView>(view).animateWords, isFalse);
@@ -422,7 +422,7 @@ void main() {
     Future<void> pumpPage(
       WidgetTester tester, {
       required Future<Map<String, dynamic>> Function() readMetadata,
-      bool mornye = false,
+      bool morphie = false,
       Size window = const Size(1520, 1000),
       bool shortcuts = false,
     }) async {
@@ -456,8 +456,8 @@ void main() {
             ],
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -514,9 +514,9 @@ void main() {
 
     Future<Map<String, dynamic>> withLyrics() async => {'lyrics': _lrc};
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('borderless controls leave the lyrics and artwork in place '
-          '(Mornye: $mornye)', (tester) async {
+          '(morphie: $morphie)', (tester) async {
         desktopWindowMode.value = DesktopWindowMode.borderless;
         desktopNowPlayingOpen.value = true;
         addTearDown(() {
@@ -526,7 +526,7 @@ void main() {
         await pumpPage(
           tester,
           readMetadata: withLyrics,
-          mornye: mornye,
+          morphie: morphie,
           shortcuts: true,
         );
         desktopInspectorPanel.value = DesktopInspectorPanel.lyrics;
@@ -593,14 +593,14 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
       });
 
-      testWidgets('${mornye ? 'Mornye' : 'Material'} with none chosen', (
+      testWidgets('${morphie ? 'morphie' : 'Material'} with none chosen', (
         tester,
       ) async {
-        await pumpPage(tester, readMetadata: withLyrics, mornye: mornye);
+        await pumpPage(tester, readMetadata: withLyrics, morphie: morphie);
         expect(showsLyrics(tester), isFalse);
-        if (mornye) {
-          // Mornye's cover column stands alone.
-          expect(find.byType(MornyePlayerQueue), findsNothing);
+        if (morphie) {
+          // morphie's cover column stands alone.
+          expect(find.byType(morphiePlayerQueue), findsNothing);
         } else {
           // Material shows Up next beside the player.
           expect(showsQueue(tester), isTrue);
@@ -683,7 +683,7 @@ void main() {
       }
     });
 
-    testWidgets('Mornye keeps the player in its half beside the lyrics', (
+    testWidgets('morphie keeps the player in its half beside the lyrics', (
       tester,
     ) async {
       // The smallest window at the default size, then at 1.3.
@@ -691,7 +691,7 @@ void main() {
         await pumpPage(
           tester,
           readMetadata: withLyrics,
-          mornye: true,
+          morphie: true,
           window: window,
         );
         desktopInspectorPanel.value = DesktopInspectorPanel.lyrics;
@@ -920,13 +920,13 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
-    testWidgets('Mornye and a one pane window keep Up next on the stored '
+    testWidgets('morphie and a one pane window keep Up next on the stored '
         'choice', (tester) async {
-      await pumpPage(tester, readMetadata: withLyrics, mornye: true);
-      expect(find.byType(MornyePlayerQueue), findsNothing);
+      await pumpPage(tester, readMetadata: withLyrics, morphie: true);
+      expect(find.byType(morphiePlayerQueue), findsNothing);
       await press(tester, upNextTip);
       expect(desktopInspectorPanel.value, DesktopInspectorPanel.upNext);
-      expect(find.byType(MornyePlayerQueue), findsWidgets);
+      expect(find.byType(morphiePlayerQueue), findsWidgets);
       await press(tester, upNextTip);
       expect(desktopInspectorPanel.value, isNull);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -950,8 +950,8 @@ void main() {
     });
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('${mornye ? 'Mornye' : 'Material'} desktop shows a changed '
+  for (final morphie in [false, true]) {
+    testWidgets('${morphie ? 'morphie' : 'Material'} desktop shows a changed '
         'speed and opens Speed and pitch as a dialog', (tester) async {
       tester.view.physicalSize = const Size(1520, 1000);
       tester.view.devicePixelRatio = 1;
@@ -974,8 +974,8 @@ void main() {
             systemVolumeProvider.overrideWith((ref) => Stream.value(0.5)),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1016,7 +1016,7 @@ void main() {
       await settle();
       expect(find.byType(PlaybackTempoControls), findsNothing);
 
-      if (mornye) {
+      if (morphie) {
         await tester.tap(findAppIcon(CupertinoIcons.ellipsis).hitTestable());
         await settle();
         expect(find.text('Speed and pitch'), findsOneWidget);
@@ -1035,7 +1035,7 @@ void main() {
       }
       expect(
         find.byKey(const ValueKey('desktop-now-playing-tempo')),
-        mornye ? findsNothing : findsOneWidget,
+        morphie ? findsNothing : findsOneWidget,
       );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());

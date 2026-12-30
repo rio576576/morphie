@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/batch_convert_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/batch_convert_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
 
 Future<void> _pump(
   WidgetTester tester, {
@@ -23,7 +23,7 @@ Future<void> _pump(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: MornyeTheme.build(Brightness.light),
+        theme: morphieTheme.build(Brightness.light),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -44,7 +44,7 @@ Future<void> _pump(
 }
 
 void main() {
-  testWidgets('a Mornye computer shows the options as a labeled form', (
+  testWidgets('a morphie computer shows the options as a labeled form', (
     tester,
   ) async {
     String? converted;
@@ -58,7 +58,7 @@ void main() {
       },
     );
 
-    expect(find.byType(MornyeFilterChip), findsNothing);
+    expect(find.byType(morphieFilterChip), findsNothing);
     // Format, bit depth and sample rate, each a pop-up beside its label.
     expect(find.byType(SettingsFormPopUp), findsNWidgets(3));
     final label = tester.widget<Text>(find.text('Target Format'));
@@ -100,10 +100,10 @@ void main() {
     );
   });
 
-  testWidgets('a Mornye phone keeps its chips and wide button', (tester) async {
+  testWidgets('a morphie phone keeps its chips and wide button', (tester) async {
     await _pump(tester, desktop: false);
 
-    expect(find.byType(MornyeFilterChip), findsWidgets);
+    expect(find.byType(morphieFilterChip), findsWidgets);
     expect(find.byType(SettingsFormPopUp), findsNothing);
     expect(find.byType(DesktopPushButton), findsNothing);
   });

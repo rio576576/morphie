@@ -9,35 +9,35 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/collection_suggestions_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/services/collection_suggestions.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/preview_button.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/destructive_selection_button.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/collection_suggestions_provider.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/library_tracks_folder_screen.dart';
+import 'package:morphie/services/collection_suggestions.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/widgets/preview_button.dart';
+import 'package:morphie/widgets/song_row_tap.dart';
+import 'package:morphie/widgets/track_card.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/destructive_selection_button.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/fixed_settings.dart';
@@ -382,7 +382,7 @@ class _History extends DownloadHistoryNotifier {
 }
 
 Widget _folderApp(
-  bool mornye, {
+  bool morphie, {
   required List<Override> overrides,
   LibraryTracksFolderMode mode = LibraryTracksFolderMode.playlist,
   bool scaffold = false,
@@ -402,7 +402,7 @@ Widget _folderApp(
       ...overrides,
     ],
     child: MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+      theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
       locale: rtl ? const Locale('ar') : null,
       localizationsDelegates: rtl
           ? const [_EnglishStrings(), ...GlobalMaterialLocalizations.delegates]
@@ -416,7 +416,7 @@ Widget _folderApp(
 }
 
 Widget _selectionApp({
-  required bool mornye,
+  required bool morphie,
   required _Player player,
   required _Playback playback,
   _Collections? collections,
@@ -442,7 +442,7 @@ Widget _selectionApp({
     localLibraryFirstCoverProvider.overrideWith((ref, request) async => null),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+    theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
     localizationsDelegates: appLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: const SelectionOverlayHost(
@@ -552,11 +552,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final desktop in [false, true]) {
       for (final next in <bool?>[null, true, false]) {
         testWidgets(
-          'playlist selection plays or enqueues in order ($mornye, $desktop, $next)',
+          'playlist selection plays or enqueues in order ($morphie, $desktop, $next)',
           (tester) async {
             debugDesktopPlatformOverride = desktop;
             addTearDown(() => debugDesktopPlatformOverride = null);
@@ -568,7 +568,7 @@ void main() {
             final player = _Player();
             final playback = _Playback();
             await tester.pumpWidget(
-              _selectionApp(mornye: mornye, player: player, playback: playback),
+              _selectionApp(morphie: morphie, player: player, playback: playback),
             );
             await _selectAllTracks(tester);
             final action = await _selectionAction(
@@ -599,7 +599,7 @@ void main() {
 
     for (final desktop in [false, true]) {
       testWidgets(
-        'playlist queues eligible FLAC selections ($mornye, $desktop)',
+        'playlist queues eligible FLAC selections ($morphie, $desktop)',
         (tester) async {
           debugDesktopPlatformOverride = desktop;
           addTearDown(() => debugDesktopPlatformOverride = null);
@@ -629,7 +629,7 @@ void main() {
           final player = _Player();
           await tester.pumpWidget(
             _selectionApp(
-              mornye: mornye,
+              morphie: morphie,
               player: player,
               playback: _Playback(),
               library: library,
@@ -646,7 +646,7 @@ void main() {
           expect(find.text(l10n.queueFlacConfirmMessage(2)), findsOneWidget);
           await tester.tap(find.text('Cancel'));
           await tester.pumpAndSettle();
-          if (!mornye) {
+          if (!morphie) {
             // Cancel goes back to the menu.
             await tester.tapAt(const Offset(4, 4));
             await tester.pumpAndSettle();
@@ -683,8 +683,8 @@ void main() {
     for (final removed in [false, true]) {
       testWidgets(
         removed
-            ? 'playlist menu ignores a song removed during sync ($mornye)'
-            : 'playlist desktop menu acts on its clicked track ($mornye)',
+            ? 'playlist menu ignores a song removed during sync ($morphie)'
+            : 'playlist desktop menu acts on its clicked track ($morphie)',
         (tester) async {
           debugDesktopPlatformOverride = true;
           addTearDown(() => debugDesktopPlatformOverride = null);
@@ -695,7 +695,7 @@ void main() {
           final collections = _RemovalCollections((_, _) {});
           await tester.pumpWidget(
             _selectionApp(
-              mornye: mornye,
+              morphie: morphie,
               player: player,
               playback: _Playback(),
               collections: collections,
@@ -709,14 +709,14 @@ void main() {
             buttons: kSecondaryButton,
           );
           await tester.pumpAndSettle();
-          expect(find.text(mornye ? 'Add to queue' : 'Queue'), findsOneWidget);
+          expect(find.text(morphie ? 'Add to queue' : 'Queue'), findsOneWidget);
           expect(find.text('Delete 1 song'), findsOneWidget);
           expect(find.text('Remove from playlist (1)'), findsOneWidget);
           if (removed) {
             await collections.removeTracksFromPlaylist('playlist', ['First']);
             await tester.pumpAndSettle();
             // Only the open Material menu still names it.
-            expect(find.text('First'), mornye ? findsNothing : findsOneWidget);
+            expect(find.text('First'), morphie ? findsNothing : findsOneWidget);
           }
           await tester.tap(find.text('Play next'));
           await tester.pumpAndSettle();
@@ -731,7 +731,7 @@ void main() {
     }
 
     testWidgets('a desktop playlist row plays a song that is only a file, '
-        'not a download ($mornye)', (tester) async {
+        'not a download ($morphie)', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       tester.view.physicalSize = const Size(1000, 900);
@@ -740,7 +740,7 @@ void main() {
       // No row is in the download history; all but Unavailable have files.
       final playback = _RecordingPlayback();
       await tester.pumpWidget(
-        _selectionApp(mornye: mornye, player: _Player(), playback: playback),
+        _selectionApp(morphie: morphie, player: _Player(), playback: playback),
       );
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Selected'));
@@ -752,8 +752,8 @@ void main() {
       await gesture.up();
       await tester.pumpAndSettle();
       // The header's Play and the menu's; Material has both on a cover.
-      expect(find.text('Play'), mornye ? findsNWidgets(2) : findsNothing);
-      final play = mornye
+      expect(find.text('Play'), morphie ? findsNWidgets(2) : findsNothing);
+      final play = morphie
           ? find.text('Play').last
           : find.byKey(const ValueKey('song-menu-play'));
       await tester.tap(play);
@@ -776,7 +776,7 @@ void main() {
       );
       await unavailable.up();
       await tester.pumpAndSettle();
-      expect(find.text('Play'), mornye ? findsOneWidget : findsNothing);
+      expect(find.text('Play'), morphie ? findsOneWidget : findsNothing);
       expect(find.byKey(const ValueKey('song-menu-play')), findsNothing);
       expect(find.text('Show details'), findsNothing);
       expect(find.text('Download (1)'), findsOneWidget);
@@ -784,7 +784,7 @@ void main() {
     });
 
     testWidgets(
-      'playlist file deletion confirms and cleans both indexes ($mornye)',
+      'playlist file deletion confirms and cleans both indexes ($morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(390, 844);
         tester.view.devicePixelRatio = 1;
@@ -808,7 +808,7 @@ void main() {
         final history = _History();
         await tester.pumpWidget(
           _selectionApp(
-            mornye: mornye,
+            morphie: morphie,
             player: _Player(),
             playback: playback,
             library: library,
@@ -816,10 +816,10 @@ void main() {
           ),
         );
         await _selectAllTracks(tester);
-        // Mornye phones end the selection bar with the full-width delete
+        // morphie phones end the selection bar with the full-width delete
         // button; the Material phone bar lists it last in More.
         Future<void> tapDelete() async {
-          final delete = mornye
+          final delete = morphie
               ? find.widgetWithText(
                   DestructiveSelectionButton,
                   'Delete 2 songs',
@@ -843,7 +843,7 @@ void main() {
         expect(history.removedFiles, isEmpty);
 
         // A Material phone asked inside the menu, which is there again.
-        if (mornye) {
+        if (morphie) {
           await tapDelete();
         } else {
           await tester.tap(find.text('Delete 2 songs'));
@@ -871,7 +871,7 @@ void main() {
       },
     );
 
-    testWidgets('playlist queues CUE tracks but never deletes them ($mornye)', (
+    testWidgets('playlist queues CUE tracks but never deletes them ($morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(390, 844);
@@ -880,10 +880,10 @@ void main() {
       final playback = _Playback()..paths.clear();
       playback.paths['First'] = '/album.cue#track01';
       await tester.pumpWidget(
-        _selectionApp(mornye: mornye, player: _Player(), playback: playback),
+        _selectionApp(morphie: morphie, player: _Player(), playback: playback),
       );
       await _selectAllTracks(tester);
-      if (mornye) {
+      if (morphie) {
         final next = tester.widget<SelectionActionButton>(
           find.widgetWithText(SelectionActionButton, 'Play next'),
         );
@@ -905,7 +905,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('external player hides collection queue controls ($mornye)', (
+    testWidgets('external player hides collection queue controls ($morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(390, 844);
@@ -913,7 +913,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         _selectionApp(
-          mornye: mornye,
+          morphie: morphie,
           player: _Player(),
           playback: _Playback(),
           internalPlayer: false,
@@ -927,8 +927,8 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('large local playlist renders and scrolls ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('large local playlist renders and scrolls ($morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(400, 850);
@@ -938,7 +938,7 @@ void main() {
       final historyBatches = <int>[];
       await tester.pumpWidget(
         _folderApp(
-          mornye,
+          morphie,
           overrides: [
             libraryCollectionsProvider.overrideWith(_LocalCollections.new),
             collectionSuggestionsProvider.overrideWith((_, request) async {
@@ -979,7 +979,7 @@ void main() {
     });
 
     testWidgets('Wishlist enqueues one selection without the songs already '
-        'downloaded (Mornye: $mornye)', (tester) async {
+        'downloaded (morphie: $morphie)', (tester) async {
       tester.view.physicalSize = const Size(800, 1100);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -1024,8 +1024,8 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1065,8 +1065,8 @@ void main() {
   }
 
   for (final mode in LibraryTracksFolderMode.values) {
-    for (final mornye in [false, true]) {
-      testWidgets('empty ${mode.name} names its menu item (Mornye: $mornye)', (
+    for (final morphie in [false, true]) {
+      testWidgets('empty ${mode.name} names its menu item (morphie: $morphie)', (
         tester,
       ) async {
         tester.view.physicalSize = const Size(400, 850);
@@ -1074,7 +1074,7 @@ void main() {
         addTearDown(tester.view.reset);
         await tester.pumpWidget(
           _folderApp(
-            mornye,
+            morphie,
             mode: mode,
             overrides: [
               musicPlayerControllerProvider.overrideWithValue(_Player()),
@@ -1086,7 +1086,7 @@ void main() {
         await tester.pumpAndSettle();
         final action = switch (mode) {
           LibraryTracksFolderMode.wishlist => 'Add to Wishlist',
-          LibraryTracksFolderMode.loved => mornye ? 'Favorite' : 'Add to Loved',
+          LibraryTracksFolderMode.loved => morphie ? 'Favorite' : 'Add to Loved',
           LibraryTracksFolderMode.playlist => 'Add to playlist',
         };
         expect(find.byType(EmptyState), findsOneWidget);
@@ -1096,7 +1096,7 @@ void main() {
       });
 
       testWidgets(
-        'selection dispatches one ${mode.name} removal (Mornye: $mornye)',
+        'selection dispatches one ${mode.name} removal (morphie: $morphie)',
         (tester) async {
           tester.view.physicalSize = const Size(400, 850);
           tester.view.devicePixelRatio = 1;
@@ -1104,7 +1104,7 @@ void main() {
           final calls = <(String, List<String>)>[];
           await tester.pumpWidget(
             _folderApp(
-              mornye,
+              morphie,
               mode: mode,
               overrides: [
                 musicPlayerControllerProvider.overrideWithValue(_Player()),
@@ -1149,7 +1149,7 @@ void main() {
           await tester.tap(find.text('Unavailable'));
           await tester.pumpAndSettle();
           // The Material phone bar lists removal in its More sheet.
-          if (!mornye) {
+          if (!morphie) {
             await tester.tap(findByTooltip('More'));
             await tester.pumpAndSettle();
           }
@@ -1172,16 +1172,16 @@ void main() {
     }
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final tapPlays in [false, true]) {
       testWidgets('playlist row queues its neighbors from '
-          '${tapPlays ? 'a tap' : 'its Play button'} (Mornye: $mornye)', (
+          '${tapPlays ? 'a tap' : 'its Play button'} (morphie: $morphie)', (
         tester,
       ) async {
         final player = _Player();
         await tester.pumpWidget(
           _folderApp(
-            mornye,
+            morphie,
             overrides: [
               librarySongTapPlaysProvider.overrideWithValue(tapPlays),
               musicPlayerControllerProvider.overrideWithValue(player),
@@ -1231,7 +1231,7 @@ void main() {
       });
     }
 
-    testWidgets('playlist header shuffles every song (Mornye: $mornye)', (
+    testWidgets('playlist header shuffles every song (morphie: $morphie)', (
       tester,
     ) async {
       // A narrow phone, so Play, Shuffle and Download all must share it.
@@ -1241,7 +1241,7 @@ void main() {
       final player = _Player();
       await tester.pumpWidget(
         _folderApp(
-          mornye,
+          morphie,
           overrides: [
             musicPlayerControllerProvider.overrideWithValue(player),
             playbackProvider.overrideWith(_Playback.new),
@@ -1264,7 +1264,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a playlist song with no file offers its preview ($mornye)', (
+    testWidgets('a playlist song with no file offers its preview ($morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(360, 780);
@@ -1272,7 +1272,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         _folderApp(
-          mornye,
+          morphie,
           scaffold: true,
           overrides: [
             musicPlayerControllerProvider.overrideWithValue(_Player()),
@@ -1295,7 +1295,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('header shuffle without files keeps shuffle off ($mornye)', (
+    testWidgets('header shuffle without files keeps shuffle off ($morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(360, 780);
@@ -1305,7 +1305,7 @@ void main() {
       final playback = _Playback()..paths.clear();
       await tester.pumpWidget(
         _folderApp(
-          mornye,
+          morphie,
           scaffold: true,
           overrides: [
             musicPlayerControllerProvider.overrideWithValue(player),
@@ -1326,7 +1326,7 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
     });
 
-    testWidgets('playlist loads with a skeleton, fails with Retry ($mornye)', (
+    testWidgets('playlist loads with a skeleton, fails with Retry ($morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(360, 780);
@@ -1335,7 +1335,7 @@ void main() {
       final read = _PlaylistRead();
       await tester.pumpWidget(
         _folderApp(
-          mornye,
+          morphie,
           overrides: [
             musicPlayerControllerProvider.overrideWithValue(_Player()),
             playbackProvider.overrideWith(_Playback.new),
@@ -1368,7 +1368,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('playlist header mirrors in Arabic (Mornye: $mornye)', (
+    testWidgets('playlist header mirrors in Arabic (morphie: $morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(360, 780);
@@ -1376,7 +1376,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         _folderApp(
-          mornye,
+          morphie,
           rtl: true,
           overrides: [
             musicPlayerControllerProvider.overrideWithValue(_Player()),
@@ -1400,7 +1400,7 @@ void main() {
         find.byKey(const ValueKey('collection-shuffle')),
       );
       expect(download.dx, greaterThan(shuffle.dx));
-      if (mornye) {
+      if (morphie) {
         // Play stands between them, the only one with a label.
         final play = tester.getCenter(find.byType(HeaderFilledButton));
         expect(download.dx, greaterThan(play.dx));
@@ -1625,7 +1625,7 @@ void main() {
   test('external mode opens only the selected available file', () async {
     container.read(settingsProvider.notifier).setPlayerMode('external');
     final calls = <MethodCall>[];
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (call) async {
@@ -1651,7 +1651,7 @@ void main() {
   test('external mode skips unavailable and CUE candidates lazily', () async {
     container.read(settingsProvider.notifier).setPlayerMode('external');
     playback.paths['Selected'] = '/album.cue#track02';
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     final calls = <MethodCall>[];

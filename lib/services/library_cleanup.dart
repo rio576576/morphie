@@ -2,19 +2,19 @@ import 'dart:io';
 import 'dart:isolate';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/cache_maintenance_service.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_cover_snapshot.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/native_cache_maintenance.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playback_resume_store.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/app_state_database.dart';
+import 'package:morphie/services/cache_maintenance_service.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_collections_database.dart';
+import 'package:morphie/services/library_cover_snapshot.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/native_cache_maintenance.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/playback_resume_store.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
 
 /// Removes rows superseded by a staged scan inside the caller's transaction.
 /// On partial scans, an unreadable file is not evidence that it was deleted.

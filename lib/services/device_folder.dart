@@ -5,8 +5,8 @@ import 'dart:isolate';
 
 import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/saf_display_path.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/saf_display_path.dart';
 import 'package:path/path.dart' as p;
 
 enum DeviceWrite { copied, same, conflict }
@@ -81,7 +81,7 @@ class DeviceFolder {
     final name = parts.removeLast();
     if (playlistHeader != null &&
         (!(name.endsWith('.m3u8') || name.endsWith('.m3u')) ||
-            !playlistHeader.startsWith('#EXTM3U\n#MORNYE:'))) {
+            !playlistHeader.startsWith('#EXTM3U\n#morphie:'))) {
       throw const FormatException('Invalid playlist');
     }
     if (_document) {
@@ -123,7 +123,7 @@ class DeviceFolder {
         return DeviceWrite.conflict;
       }
     }
-    final staging = await Directory(parent).createTemp('.mornye-');
+    final staging = await Directory(parent).createTemp('.morphie-');
     try {
       final staged = await source.copy(p.join(staging.path, 'copy'));
       final size = await staged.length();

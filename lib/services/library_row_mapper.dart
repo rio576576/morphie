@@ -1,7 +1,7 @@
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/library_artist_name.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/library_artist_name.dart';
 
 /// Maps scan/domain metadata to storage rows without opening a database.
 abstract final class LibraryRowMapper {

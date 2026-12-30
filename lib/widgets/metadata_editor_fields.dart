@@ -1,17 +1,17 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/settings_form.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/settings_form.dart'
     show SettingsFormPushButton, settingsFormButtonFace;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/metadata_text_field.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/metadata_text_field.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Grouped option list used by the metadata editor pickers.
 class MetadataEditorOptions extends StatelessWidget {
@@ -21,14 +21,14 @@ class MetadataEditorOptions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       // Every option is one row of the connected group.
       return SettingsGroup(connected: children.isNotEmpty, children: children);
     }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Material(
-        color: MornyeTheme.controlFill(context),
+        color: morphieTheme.controlFill(context),
         borderRadius: BorderRadius.circular(28),
         clipBehavior: Clip.antiAlias,
         child: Column(mainAxisSize: MainAxisSize.min, children: children),
@@ -59,7 +59,7 @@ class MetadataEditorQuickSelectButton extends StatelessWidget {
         onPressed: fetching ? null : onTap,
       );
     }
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return CupertinoButton(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         onPressed: fetching ? null : onTap,
@@ -159,7 +159,7 @@ class MetadataEditorSwitchField extends StatelessWidget {
               value: value,
               onChanged: onChanged,
               contentPadding: EdgeInsets.symmetric(
-                horizontal: context.isMornye ? 4 : 16,
+                horizontal: context.ismorphie ? 4 : 16,
               ),
               title: Text(label, style: Theme.of(context).textTheme.bodyLarge),
               subtitle: Text(
@@ -170,7 +170,7 @@ class MetadataEditorSwitchField extends StatelessWidget {
               ),
             ),
           ),
-          if (context.isMornye) const Divider(height: 0.5),
+          if (context.ismorphie) const Divider(height: 0.5),
         ],
       ),
     );
@@ -254,7 +254,7 @@ class MetadataEditorSelectionField extends StatelessWidget {
         ),
       );
     }
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return Padding(
         padding: const EdgeInsets.only(bottom: 14),
         child: Column(
@@ -438,7 +438,7 @@ class MetadataEditorSectionCard extends StatelessWidget {
     final turn = AppMotion.spatialFast(
       context,
       still,
-      mornye: MornyeMotion.fast,
+      morphie: morphieMotion.fast,
     );
     final unfold = AppMotion.surface(context);
 
@@ -489,7 +489,7 @@ class MetadataEditorSectionCard extends StatelessWidget {
             duration: turn.duration,
             curve: turn.curve,
             child: Icon(
-              context.isMornye
+              context.ismorphie
                   ? CupertinoIcons.chevron_down
                   : Icons.expand_more,
               size: 22,
@@ -537,15 +537,15 @@ class MetadataEditorSectionCard extends StatelessWidget {
           );
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: context.isMornye
+      child: context.ismorphie
           ? Material(
-              color: MornyeTheme.controlFill(context),
+              color: morphieTheme.controlFill(context),
               borderRadius: BorderRadius.circular(28),
               clipBehavior: Clip.antiAlias,
               child: DividerTheme(
                 data: DividerTheme.of(
                   context,
-                ).copyWith(color: MornyeTheme.metadataDividerColor(context)),
+                ).copyWith(color: morphieTheme.metadataDividerColor(context)),
                 child: content,
               ),
             )

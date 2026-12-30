@@ -4,7 +4,7 @@
 //! permissions keep their access.
 
 use super::*;
-use mornye_link::{Permission, Permissions};
+use morphie_link::{Permission, Permissions};
 
 /// `permissions` with what each needs.
 fn granting(permissions: &[Permission]) -> Permissions {
@@ -112,7 +112,7 @@ fn assert_nothing_before_marker(fixture: &Fixture, socket: &mut Socket, device_i
     assert_eq!(fixture.run(next_json(socket)), marker);
 }
 
-const UPLOAD: &str = "/mornye/v1/files/0123456789abcdef0123456789abcdef.flac";
+const UPLOAD: &str = "/morphie/v1/files/0123456789abcdef0123456789abcdef.flac";
 
 fn upload(fixture: &Fixture, key: &str) -> Response {
     upload_for(fixture, key, "")
@@ -147,18 +147,18 @@ fn each_forwarded_op_needs_its_permission() {
         let device = format!("phone-{index}");
         let key = narrowed(&fixture, &device, &[permission]);
         let granted = granting(&[permission]);
-        let served = fixture.post_json(&format!("/mornye/v1/{op}"), Some(&key), &json!({}));
+        let served = fixture.post_json(&format!("/morphie/v1/{op}"), Some(&key), &json!({}));
         assert_eq!(served.status, 200, "{op}: {}", served.text());
         for (other, other_op) in cases {
             if granted.contains(other) {
                 continue;
             }
             let refused =
-                fixture.post_json(&format!("/mornye/v1/{other_op}"), Some(&key), &json!({}));
+                fixture.post_json(&format!("/morphie/v1/{other_op}"), Some(&key), &json!({}));
             assert_refused(&refused, other.name());
         }
         // An op this version does not list needs every permission.
-        let later = fixture.post_json("/mornye/v1/later/op", Some(&key), &json!({}));
+        let later = fixture.post_json("/morphie/v1/later/op", Some(&key), &json!({}));
         assert_refused(&later, "all");
         let reached = forwarded(&fixture, &device);
         assert!(
@@ -175,11 +175,11 @@ fn one_devices_permissions_leave_the_others_alone() {
     let fixture = Fixture::new();
     let narrow = narrowed(&fixture, "narrow", &[]);
     let full = fixture.pair("full");
-    assert_refused(&fixture.get("/mornye/v1/state", Some(&narrow)), "player");
-    assert_eq!(fixture.get("/mornye/v1/state", Some(&full)).status, 200);
+    assert_refused(&fixture.get("/morphie/v1/state", Some(&narrow)), "player");
+    assert_eq!(fixture.get("/morphie/v1/state", Some(&full)).status, 200);
     assert_eq!(
         fixture
-            .post_json("/mornye/v1/later/op", Some(&full), &json!({}))
+            .post_json("/morphie/v1/later/op", Some(&full), &json!({}))
             .status,
         200,
         "a device with every permission reaches ops listed later too"
@@ -308,7 +308,7 @@ fn what_a_subsonic_call_asks_the_app_follows_the_table_too() {
 fn a_device_may_always_cancel_its_own_file_jobs() {
     let fixture = Fixture::new();
     let key = narrowed(&fixture, "phone", &[Permission::Player]);
-    let jobs = "/mornye/v1/library/jobs";
+    let jobs = "/morphie/v1/library/jobs";
     let cancel = json!({"id": "job-00001", "cancel": true});
     assert_eq!(fixture.post_json(jobs, Some(&key), &cancel).status, 200);
     assert_refused(
@@ -348,7 +348,7 @@ fn a_refused_op_is_answered_before_its_body_is_read() {
         http::Request::builder()
             .method("POST")
             .uri(path)
-            .header("host", "mornye.local")
+            .header("host", "morphie.local")
             .header("authorization", format!("Bearer {key}"))
             .header("content-type", "application/json")
             .header("content-length", "64")
@@ -358,7 +358,7 @@ fn a_refused_op_is_answered_before_its_body_is_read() {
             >()))
             .unwrap()
     };
-    for path in ["/mornye/v1/preferences", "/mornye/v1/later/op"] {
+    for path in ["/morphie/v1/preferences", "/morphie/v1/later/op"] {
         let port = fixture.server().port();
         let fingerprint = fixture.server().fingerprint().to_owned();
         let request = request(path);
@@ -437,7 +437,7 @@ fn changes_reach_live_sessions_at_once() {
     let key = fixture.pair("phone");
     let (mut socket, welcome) = session_with(&fixture, "phone", &key, json!(["permissions"]));
     assert_eq!(welcome["permissions"], json!(Permissions::ALL.names()));
-    assert_eq!(fixture.get("/mornye/v1/state", Some(&key)).status, 200);
+    assert_eq!(fixture.get("/morphie/v1/state", Some(&key)).status, 200);
 
     let narrowed = fixture
         .server()
@@ -451,7 +451,7 @@ fn changes_reach_live_sessions_at_once() {
         fixture.run(next_json(&mut socket)),
         json!({"type": "permissions", "permissions": ["catalog"]})
     );
-    assert_refused(&fixture.get("/mornye/v1/state", Some(&key)), "player");
+    assert_refused(&fixture.get("/morphie/v1/state", Some(&key)), "player");
     let state = json!({"type": "player.state", "state": {}});
     assert_eq!(fixture.server().send(Some("phone"), state.clone()), 0);
 
@@ -460,10 +460,10 @@ fn changes_reach_live_sessions_at_once() {
         .set_permissions("phone", Permissions::ALL)
         .unwrap();
     assert_eq!(fixture.run(next_json(&mut socket))["type"], "permissions");
-    assert_eq!(fixture.get("/mornye/v1/state", Some(&key)).status, 200);
+    assert_eq!(fixture.get("/morphie/v1/state", Some(&key)).status, 200);
     assert_eq!(
         fixture
-            .post_json("/mornye/v1/later/op", Some(&key), &json!({}))
+            .post_json("/morphie/v1/later/op", Some(&key), &json!({}))
             .status,
         200,
         "every switch on again is everything, ops listed later included"
@@ -474,7 +474,7 @@ fn changes_reach_live_sessions_at_once() {
     fixture.run(next_json(&mut socket));
     fixture.server().revoke("phone").unwrap();
     assert_eq!(fixture.run(close_code(&mut socket)), 4401);
-    assert_eq!(fixture.get("/mornye/v1/state", Some(&key)).status, 401);
+    assert_eq!(fixture.get("/morphie/v1/state", Some(&key)).status, 401);
     assert!(
         fixture
             .server()
@@ -489,9 +489,9 @@ fn an_old_peer_works_with_what_it_may_and_fails_cleanly() {
     let key = narrowed(&fixture, "old", &[Permission::Player]);
     // An old phone names no features: no new fields or messages reach it.
     let mut socket = fixture.session("old", &key);
-    assert_eq!(fixture.get("/mornye/v1/state", Some(&key)).status, 200);
+    assert_eq!(fixture.get("/morphie/v1/state", Some(&key)).status, 200);
     assert_refused(
-        &fixture.get("/mornye/v1/collections", Some(&key)),
+        &fixture.get("/morphie/v1/collections", Some(&key)),
         "collections",
     );
     send_json(
@@ -539,13 +539,13 @@ fn subsonic_apps_reach_the_subsonic_api_only() {
             .status,
         200
     );
-    assert_refused(&fixture.get("/mornye/v1/state", Some(&key)), "mornye_api");
-    assert_refused(&upload(&fixture, &key), "mornye_api");
+    assert_refused(&fixture.get("/morphie/v1/state", Some(&key)), "morphie_api");
+    assert_refused(&upload(&fixture, &key), "morphie_api");
     let port = fixture.server().port();
     let fingerprint = fixture.server().fingerprint().to_owned();
     let request = http::Request::builder()
-        .uri("/mornye/v1/ws")
-        .header("host", "mornye.local")
+        .uri("/morphie/v1/ws")
+        .header("host", "morphie.local")
         .header("authorization", format!("Bearer {key}"))
         .header("connection", "Upgrade")
         .header("upgrade", "websocket")
@@ -553,7 +553,7 @@ fn subsonic_apps_reach_the_subsonic_api_only() {
         .header("sec-websocket-key", "dGhlIHNhbXBsZSBub25jZQ==")
         .body(Full::new(Bytes::new()))
         .unwrap();
-    assert_refused(&fixture.run(send(port, fingerprint, request)), "mornye_api");
+    assert_refused(&fixture.run(send(port, fingerprint, request)), "morphie_api");
 
     // The owner can still narrow an app key's Subsonic access.
     fixture
@@ -583,7 +583,7 @@ fn devices_paired_before_permissions_keep_their_access() {
     )
     .unwrap();
     // Read while stopped, as the Devices list does.
-    for device in mornye_link::stored_devices(&state_dir)
+    for device in morphie_link::stored_devices(&state_dir)
         .unwrap()
         .as_array()
         .unwrap()
@@ -599,7 +599,7 @@ fn devices_paired_before_permissions_keep_their_access() {
     for op in ["state", "collections", "library/jobs", "later/op"] {
         assert_eq!(
             fixture
-                .get(&format!("/mornye/v1/{op}"), Some(&phone_key))
+                .get(&format!("/morphie/v1/{op}"), Some(&phone_key))
                 .status,
             200,
             "{op}"
@@ -613,8 +613,8 @@ fn devices_paired_before_permissions_keep_their_access() {
         }
     }
     assert_refused(
-        &fixture.get("/mornye/v1/state", Some(&app_key)),
-        "mornye_api",
+        &fixture.get("/morphie/v1/state", Some(&app_key)),
+        "morphie_api",
     );
 }
 
@@ -628,7 +628,7 @@ fn pairing_again_keeps_a_narrowed_device_narrow() {
         json!(["player"])
     );
     assert_refused(
-        &fixture.get("/mornye/v1/collections", Some(&key)),
+        &fixture.get("/morphie/v1/collections", Some(&key)),
         "collections",
     );
 }
@@ -639,7 +639,7 @@ fn permissions_change_while_stopped_and_last_across_restarts() {
     fixture.pair("phone");
     fixture.stop();
     let state_dir = fixture.dir.path().join("link");
-    let set = mornye_link::set_permissions_stored(
+    let set = morphie_link::set_permissions_stored(
         &state_dir,
         "phone",
         Permissions::NONE
@@ -652,7 +652,7 @@ fn permissions_change_while_stopped_and_last_across_restarts() {
         json!({"permissions": ["player"], "chosen": ["player", "stream"]}),
         "streaming needs the Library"
     );
-    assert!(mornye_link::set_permissions_stored(&state_dir, "nobody", Permissions::ALL).is_err());
+    assert!(morphie_link::set_permissions_stored(&state_dir, "nobody", Permissions::ALL).is_err());
     fixture.start(free_port());
     assert_eq!(
         fixture.device("phone").unwrap()["permissions"],
@@ -665,7 +665,7 @@ fn permissions_change_while_stopped_and_last_across_restarts() {
 /// A request whose body never comes, answered within 5 s or the test fails.
 fn answered_without_body(fixture: &Fixture, request: http::request::Builder) -> Response {
     let request = request
-        .header("host", "mornye.local")
+        .header("host", "morphie.local")
         .header("content-length", "4")
         .body(StreamBody::new(futures_util::stream::pending::<
             Result<Frame<Bytes>, Infallible>,
@@ -713,7 +713,7 @@ fn a_proof_of_a_resumed_download_needs_stream() {
         let request = http::Request::builder()
             .method("GET")
             .uri(format!("/rest/download?id=s&f=json&apiKey={key}"))
-            .header("host", "mornye.local")
+            .header("host", "morphie.local")
             .header("range", "bytes=4095-")
             .header("want-repr-digest", "sha-256=1")
             .body(Full::new(Bytes::new()))

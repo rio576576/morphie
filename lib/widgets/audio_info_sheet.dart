@@ -6,38 +6,38 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/audio_route_info.dart';
-import 'package:mornye/services/link/link_source_names.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/services/usb_output.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/utils/usb_output_status_label.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/audio_analysis_widget.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/hires_check_card.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/playback_source_label.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/audio_route_info.dart';
+import 'package:morphie/services/link/link_source_names.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/services/usb_output.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/int_utils.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/utils/usb_output_status_label.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/audio_analysis_widget.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/hires_check_card.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/playback_source_label.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Technical details of the playing track, from the file through the
-/// processing chain to the output device. [linkSources] names the Mornye
+/// processing chain to the output device. [linkSources] names the morphie
 /// Link devices behind network sources (`linkSourceNamesProvider`).
 /// [showsSource] adds the playing song's [PlaybackSourceLabel] line under
 /// the quality, for a player that leaves it off its face.
@@ -344,7 +344,7 @@ class _AudioInfoSheetState extends State<_AudioInfoSheet>
               )
             else ...[
               SizedBox(height: context.tokens.gapLg),
-              if (context.isMornye)
+              if (context.ismorphie)
                 _FactGroup(
                   children: [
                     CupertinoButton(
@@ -405,14 +405,14 @@ class _AudioInfoSheetState extends State<_AudioInfoSheet>
   }
 }
 
-/// How far a group stands from the sheet's sides. A Mornye group shares its
+/// How far a group stands from the sheet's sides. A morphie group shares its
 /// edge with the sheet's title; Material groups keep the settings inset.
 double _groupInset(BuildContext context) =>
-    context.isMornye ? context.tokens.gapXl : context.tokens.gapLg;
+    context.ismorphie ? context.tokens.gapXl : context.tokens.gapLg;
 
-/// Mornye on a computer lists the facts as a small info panel: bold 13 pt
+/// morphie on a computer lists the facts as a small info panel: bold 13 pt
 /// headings, 13 pt rows with gray values and hairlines, no filled groups.
-bool _desktop(BuildContext context) => context.isMornye && isDesktopPlatform;
+bool _desktop(BuildContext context) => context.ismorphie && isDesktopPlatform;
 
 /// A section's header, on the row text of the group under it.
 class _SectionHeader extends StatelessWidget {
@@ -438,7 +438,7 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-/// Mornye sheets are glass, so a settings cell color would vanish into them;
+/// morphie sheets are glass, so a settings cell color would vanish into them;
 /// rows use the translucent control fill, like the track details page.
 class _FactGroup extends StatelessWidget {
   const _FactGroup({required this.children});
@@ -447,7 +447,7 @@ class _FactGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return SettingsGroup(connected: true, children: children);
     }
     if (_desktop(context)) {
@@ -462,7 +462,7 @@ class _FactGroup extends StatelessWidget {
         vertical: 4,
       ),
       child: Material(
-        color: MornyeTheme.controlFill(context),
+        color: morphieTheme.controlFill(context),
         borderRadius: BorderRadius.circular(28),
         clipBehavior: Clip.antiAlias,
         child: Column(mainAxisSize: MainAxisSize.min, children: children),
@@ -506,11 +506,11 @@ class _FactRow extends StatelessWidget {
     final colors = theme.colorScheme;
     if (_desktop(context)) return _buildDesktop(colors);
     final tokens = context.tokens;
-    final mornye = context.isMornye;
-    // Mornye rows line up with the section header, as in iOS inset lists.
-    final inset = mornye ? 16.0 : tokens.rowPaddingH;
+    final morphie = context.ismorphie;
+    // morphie rows line up with the section header, as in iOS inset lists.
+    final inset = morphie ? 16.0 : tokens.rowPaddingH;
     final valueStyle =
-        (mornye ? theme.textTheme.bodyLarge : theme.textTheme.bodyMedium)
+        (morphie ? theme.textTheme.bodyLarge : theme.textTheme.bodyMedium)
             ?.copyWith(
               color: fact.emphasis ? colors.primary : colors.onSurfaceVariant,
               fontWeight: fact.emphasis ? FontWeight.w600 : null,
@@ -566,9 +566,9 @@ class _FactRow extends StatelessWidget {
             Divider(
               height: 1,
               indent: inset,
-              endIndent: mornye ? 0 : inset,
-              color: mornye
-                  ? MornyeTheme.metadataDividerColor(context)
+              endIndent: morphie ? 0 : inset,
+              color: morphie
+                  ? morphieTheme.metadataDividerColor(context)
                   : colors.outlineVariant.withValues(alpha: 0.3),
             ),
         ],

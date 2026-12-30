@@ -2,21 +2,21 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/playback_gain_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/playback_settings_page.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/playback_gain_sheet.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _sliderKey = ValueKey('playback-gain-slider');
@@ -47,12 +47,12 @@ class _Player extends MusicPlayerController {
   void previewGain(double? db) => previews.add(db);
 }
 
-ThemeData _theme(bool mornye) =>
-    mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light();
+ThemeData _theme(bool morphie) =>
+    morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light();
 
 Future<ProviderContainer> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required _Player player,
   MediaItem? item,
   double? ownGain,
@@ -78,7 +78,7 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: _theme(mornye),
+        theme: _theme(morphie),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -145,14 +145,14 @@ void main() {
     expect(playbackGainSummary(en, settings), isNull);
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: the slider is heard live and saves on release', (
       tester,
     ) async {
       final player = _Player();
-      final container = await _pump(tester, mornye: mornye, player: player);
+      final container = await _pump(tester, morphie: morphie, player: player);
       await _open(tester);
       // Nothing plays, so there is nothing to remember it for.
       expect(find.byKey(_rememberKey), findsNothing);
@@ -182,7 +182,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         player: player,
         item: _song,
         settings: const AppSettings(playbackGain: 3),
@@ -200,7 +200,7 @@ void main() {
       final player = _Player();
       final container = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         player: player,
         item: _bookPart,
         ownGain: -5,
@@ -222,7 +222,7 @@ void main() {
     });
 
     testWidgets('$style: a station keeps none of its own', (tester) async {
-      await _pump(tester, mornye: mornye, player: _Player(), item: _station);
+      await _pump(tester, morphie: morphie, player: _Player(), item: _station);
       await _open(tester);
       expect(find.byKey(_rememberKey), findsNothing);
       expect(_slider(tester).onChanged, isNotNull);
@@ -233,7 +233,7 @@ void main() {
     ) async {
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         player: _Player(),
         item: _song,
         settings: const AppSettings(playbackGain: 3),
@@ -262,7 +262,7 @@ void main() {
       final player = _Player();
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         player: player,
         item: _song,
         size: const Size(1200, 800),
@@ -271,11 +271,11 @@ void main() {
       final remember = find.byKey(_rememberKey);
       expect(
         tester.widget(remember),
-        mornye ? isA<DesktopCheckRow>() : isA<SettingsSwitchItem>(),
+        morphie ? isA<DesktopCheckRow>() : isA<SettingsSwitchItem>(),
       );
       expect(
         tester.widget(find.byKey(_sliderKey)),
-        mornye ? isA<DesktopSlider>() : isA<AppSlider>(),
+        morphie ? isA<DesktopSlider>() : isA<AppSlider>(),
       );
       await tester.tap(remember);
       await tester.pumpAndSettle();
@@ -286,12 +286,12 @@ void main() {
     testWidgets('$style: Playback settings opens the sheet', (tester) async {
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         player: _Player(),
         settings: const AppSettings(playbackGain: 5),
         size: const Size(1200, 1600),
         home: PlaybackSettingsPage(
-          section: mornye ? null : PlaybackSettingsSection.sound,
+          section: morphie ? null : PlaybackSettingsSection.sound,
         ),
       );
       final row = find.byWidgetPredicate(

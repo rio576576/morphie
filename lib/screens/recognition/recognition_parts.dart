@@ -1,16 +1,16 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/screens/home_first/home_places.dart' show HomePlaceArt;
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart' show StagePress;
-import 'package:mornye/screens/recognition/recognition_stage.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_symbols.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/screens/home_first/home_places.dart' show HomePlaceArt;
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart' show StagePress;
+import 'package:morphie/screens/recognition/recognition_stage.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_symbols.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 
 IconData recognitionGlyph(IconData icon) =>
     materialSymbolFor(icon)?.icon ?? icon;

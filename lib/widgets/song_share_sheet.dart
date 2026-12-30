@@ -2,20 +2,20 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/cross_extension_share_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/cross_extension_share_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// The text a song is shared as: its title, then its artist when it has one.
@@ -197,7 +197,7 @@ Future<void> _showSongShare(
     title: context.l10n.trackMetadataShare,
     subtitle: text,
     builder: (sheetContext) {
-      final desktop = sheetContext.isMornye && isDesktopPlatform;
+      final desktop = sheetContext.ismorphie && isDesktopPlatform;
       void shareName(BuildContext rowContext) {
         final origin = shareOriginOf(rowContext);
         Navigator.pop(sheetContext);
@@ -225,7 +225,7 @@ Future<void> _showSongShare(
         builder: (rowContext) => desktop
             ? DesktopPlainRow(
                 key: const ValueKey('song-share-name'),
-                icon: mornyeIconFor(Icons.short_text_rounded),
+                icon: morphieIconFor(Icons.short_text_rounded),
                 title: rowContext.l10n.shareSongName,
                 onTap: () => shareName(rowContext),
               )
@@ -239,7 +239,7 @@ Future<void> _showSongShare(
               opacity: canLookUp ? 1 : 0.45,
               child: DesktopPlainRow(
                 key: const ValueKey('song-share-link'),
-                icon: mornyeIconFor(Icons.link_rounded),
+                icon: morphieIconFor(Icons.link_rounded),
                 title: rowContext.l10n.shareSongLink,
                 subtitle: _linkNote(rowContext.l10n, canLookUp, album),
                 rule: false,

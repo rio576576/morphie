@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/output_tuning.dart';
-import 'package:mornye/services/direct_usb_handover.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/output_tuning.dart';
+import 'package:morphie/services/direct_usb_handover.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/utils/logger.dart';
 
 import 'support/music_player_automix_harness.dart';
 
@@ -16,8 +16,8 @@ void main() {
   setUpMusicPlayerHarness();
 
   group('USB playback transport', () {
-    const methods = MethodChannel('com.zarz.mornye/usb_pcm');
-    const events = MethodChannel('com.zarz.mornye/usb_pcm/events');
+    const methods = MethodChannel('com.zarz.morphie/usb_pcm');
+    const events = MethodChannel('com.zarz.morphie/usb_pcm/events');
     late AudioplayersPlaybackDeck deck;
     late List<String> usbCalls;
     late int token;

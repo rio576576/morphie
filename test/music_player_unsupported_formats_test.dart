@@ -6,14 +6,14 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/file_access_check.dart';
-import 'package:mornye/services/media_kit_playback_deck.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/utils/user_facing_error.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/app_state_database.dart';
+import 'package:morphie/services/audio_analysis_jobs.dart';
+import 'package:morphie/services/file_access_check.dart';
+import 'package:morphie/services/media_kit_playback_deck.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/utils/user_facing_error.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_mpv_engine.dart';
@@ -182,7 +182,7 @@ void main() {
   SharedPreferences.setMockInitialValues({});
   late AudioNative native;
   late Directory folder;
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 

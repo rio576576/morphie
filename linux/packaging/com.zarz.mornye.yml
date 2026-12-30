@@ -1,9 +1,9 @@
-id: com.zarz.mornye
+id: com.zarz.morphie
 default-branch: stable
 runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
-command: mornye
+command: morphie
 finish-args:
   - --share=network
   - --share=ipc
@@ -17,8 +17,8 @@ finish-args:
   - --filesystem=xdg-run/app/com.discordapp.Discord/discord-ipc-0
   - --talk-name=org.freedesktop.Notifications
   - --talk-name=org.freedesktop.secrets
-  - --own-name=org.mpris.MediaPlayer2.mornye
-  - --own-name=org.mpris.MediaPlayer2.mornye.*
+  - --own-name=org.mpris.MediaPlayer2.morphie
+  - --own-name=org.mpris.MediaPlayer2.morphie.*
 
 modules:
   # media_kit opens libmpv at runtime. Host libraries are outside the sandbox.
@@ -58,7 +58,7 @@ modules:
         url: https://github.com/mpv-player/mpv/archive/v0.42.0.tar.gz
         sha256: bcfebbfa2b65a6d88dc97ea18117831072373e38b5785a2afb874ed4df5070dd
 
-  - name: mornye
+  - name: morphie
     buildsystem: simple
     build-options:
       no-debuginfo: true

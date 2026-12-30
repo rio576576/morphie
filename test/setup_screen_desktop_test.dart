@@ -6,18 +6,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_flow.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/screens/setup_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_flow.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/setup_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_folders.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_extension_backend.dart';
@@ -63,7 +63,7 @@ void main() {
   late Directory root;
 
   setUp(() {
-    root = Directory.systemTemp.createTempSync('mornye-setup-');
+    root = Directory.systemTemp.createTempSync('morphie-setup-');
     SharedPreferences.setMockInitialValues({});
     debugDesktopPlatformOverride = true;
     debugDesktopMusicDirectoryOverride = root.path;
@@ -104,7 +104,7 @@ void main() {
 
   Future<ProviderContainer> pumpSetup(
     WidgetTester tester, {
-    bool mornye = false,
+    bool morphie = false,
     _Library? library,
     Future<void>? backend,
   }) async {
@@ -119,7 +119,7 @@ void main() {
           localLibraryProvider.overrideWith(() => library ?? _Library()),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -133,17 +133,17 @@ void main() {
 
   Finder step(String title) => find.bySemanticsLabel(RegExp('^$title'));
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     testWidgets('a computer starts at the welcome and offers its own folder '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
       final library = _Library();
       final container = await pumpSetup(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         library: library,
       );
       expect(find.byType(OnboardingFlow), findsOneWidget);
-      expect(step('Welcome to Mornye'), findsOneWidget);
+      expect(step('Welcome to morphie'), findsOneWidget);
       // Past the languages, whose page speaks one after the other.
       for (var i = 0; i < 2; i++) {
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
@@ -155,8 +155,8 @@ void main() {
       expect(step('Add what you need'), findsOneWidget);
       // The folder is made, but one without music is no Library folder.
       final settings = container.read(settingsProvider);
-      expect(settings.downloadDirectory, '${root.path}/Mornye');
-      expect(Directory('${root.path}/Mornye').existsSync(), isTrue);
+      expect(settings.downloadDirectory, '${root.path}/morphie');
+      expect(Directory('${root.path}/morphie').existsSync(), isTrue);
       expect(library.added, isEmpty);
       expect(settings.isFirstLaunch, isTrue);
       await tester.pumpWidget(const SizedBox());
@@ -165,13 +165,13 @@ void main() {
     }, variant: mac);
 
     testWidgets('a computer adds a folder the person chose to the Library '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
       final chosen = folder('Chosen');
       resumeAtFolder(directory: chosen.path);
       final library = _Library();
       final container = await pumpSetup(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         library: library,
       );
       expect(step('Give your music a home'), findsOneWidget);
@@ -231,7 +231,7 @@ void main() {
   testWidgets('the offered folder joins the Library when it holds songs', (
     tester,
   ) async {
-    final offered = folder('Mornye', songs: 2);
+    final offered = folder('morphie', songs: 2);
     resumeAtFolder();
     final library = _Library();
     await pumpSetup(tester, library: library);

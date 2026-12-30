@@ -1,14 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/desk/desk_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_look.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/onboarding_stage.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/screens/onboarding/steps/look_step.dart';
-import 'package:mornye/screens/onboarding/steps/welcome_step.dart';
+import 'package:morphie/screens/onboarding/desk/desk_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_look.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/onboarding/steps/look_step.dart';
+import 'package:morphie/screens/onboarding/steps/welcome_step.dart';
 
 /// A colour floods the whole window from where it was chosen, and a small
 /// window of the app takes it on. It is the real setting of the app.
@@ -215,7 +215,7 @@ class DeskLookStep extends LookStep with DeskStep {
       (Icons.home, l10n.navHome),
       (Icons.library_music, l10n.navLibrary),
       (Icons.sensors, l10n.navRadio),
-      (Icons.search, l10n.mornyeSearch),
+      (Icons.search, l10n.morphieSearch),
     ];
     for (final (i, (icon, name)) in places.indexed) {
       final top = 82.0 + i * 32;

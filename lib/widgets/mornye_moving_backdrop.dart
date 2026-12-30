@@ -3,15 +3,15 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/mornye_artwork_contrast.dart'
-    show mornyeLabelBackgroundLuminance;
-import 'package:mornye/widgets/mornye_cover_effect.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/morphie_artwork_contrast.dart'
+    show morphieLabelBackgroundLuminance;
+import 'package:morphie/widgets/morphie_cover_effect.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
 
-/// The cover's colours drifting behind the Mornye player where no artwork
+/// The cover's colours drifting behind the morphie player where no artwork
 /// fills the page: a soft copy of the whole cover, and two softer patches
 /// of it that circle slowly over that.
 ///
@@ -19,12 +19,12 @@ import 'package:mornye/widgets/mornye_player_background.dart';
 /// places them and no filter runs while they move. They move on the shared
 /// decoration clock ([DecorativePhase]) and stand still unless [moving].
 ///
-/// It goes over [MornyePlayerBackground], whose gradient shows until the
+/// It goes over [morphiePlayerBackground], whose gradient shows until the
 /// cover is read and wherever this is not [visible]. One shade over the
 /// whole keeps the brightest cover dark enough for white labels. The
 /// Material player lays its own tint over it instead (not [shaded]).
-class MornyeMovingBackdrop extends StatefulWidget {
-  const MornyeMovingBackdrop({
+class morphieMovingBackdrop extends StatefulWidget {
+  const morphieMovingBackdrop({
     super.key,
     required this.artUri,
     required this.visible,
@@ -45,8 +45,8 @@ class MornyeMovingBackdrop extends StatefulWidget {
   /// Whether the black shade that white labels need lies over the colours.
   final bool shaded;
 
-  /// How one cover's colours give way to the next. Null follows the Mornye
-  /// player ([mornyePlayerPanelMotion]).
+  /// How one cover's colours give way to the next. Null follows the morphie
+  /// player ([morphiePlayerPanelMotion]).
   final AppMotionSpec? songChange;
 
   /// One round of the patches. Their turns are whole numbers of it, so the
@@ -54,7 +54,7 @@ class MornyeMovingBackdrop extends StatefulWidget {
   static const loop = Duration(seconds: 60);
 
   @override
-  State<MornyeMovingBackdrop> createState() => _MornyeMovingBackdropState();
+  State<morphieMovingBackdrop> createState() => _morphieMovingBackdropState();
 }
 
 /// One cover's soft copy and its two patches.
@@ -68,8 +68,8 @@ extension on _Fields {
   }
 }
 
-class _MornyeMovingBackdropState
-    extends MornyeCoverEffectState<MornyeMovingBackdrop>
+class _morphieMovingBackdropState
+    extends morphieCoverEffectState<morphieMovingBackdrop>
     with SingleTickerProviderStateMixin {
   /// The side of each drawn image: nothing in one is finer than its blur.
   static const _extent = 192;
@@ -88,13 +88,13 @@ class _MornyeMovingBackdropState
 
   /// The previous cover's fields, which give way to the new ones.
   _Fields? _outgoing;
-  late final _fade = MornyeCoverFade(vsync: this)
+  late final _fade = morphieCoverFade(vsync: this)
     ..addStatusListener((status) {
       if (status.isCompleted && _outgoing != null && mounted) {
         setState(_dropOutgoing);
       }
     });
-  final _drift = DecorativePhase(MornyeMovingBackdrop.loop);
+  final _drift = DecorativePhase(morphieMovingBackdrop.loop);
   AppMotionSpec _motion = const AppMotionSpec(Duration.zero, Curves.linear);
   bool _mayMove = false;
 
@@ -107,7 +107,7 @@ class _MornyeMovingBackdropState
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _motion = widget.songChange ?? mornyePlayerPanelMotion(context);
+    _motion = widget.songChange ?? morphiePlayerPanelMotion(context);
     _mayMove =
         !MediaQuery.disableAnimationsOf(context) &&
         TickerMode.valuesOf(context).enabled;
@@ -115,9 +115,9 @@ class _MornyeMovingBackdropState
   }
 
   @override
-  void didUpdateWidget(MornyeMovingBackdrop oldWidget) {
+  void didUpdateWidget(morphieMovingBackdrop oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _motion = widget.songChange ?? mornyePlayerPanelMotion(context);
+    _motion = widget.songChange ?? morphiePlayerPanelMotion(context);
     if (oldWidget.artUri != widget.artUri) resolveCover();
     _syncDrift();
   }
@@ -338,7 +338,7 @@ class _Drift extends CustomPainter {
       0,
       0,
       0,
-      1 - math.pow(mornyeLabelBackgroundLuminance, 1 / 2.2).toDouble(),
+      1 - math.pow(morphieLabelBackgroundLuminance, 1 / 2.2).toDouble(),
     );
   static final _whole = Paint()..filterQuality = FilterQuality.low;
   static final _patch = Paint()
@@ -348,8 +348,8 @@ class _Drift extends CustomPainter {
   static final _source = Rect.fromLTWH(
     0,
     0,
-    _MornyeMovingBackdropState._extent.toDouble(),
-    _MornyeMovingBackdropState._extent.toDouble(),
+    _morphieMovingBackdropState._extent.toDouble(),
+    _morphieMovingBackdropState._extent.toDouble(),
   );
 
   @override

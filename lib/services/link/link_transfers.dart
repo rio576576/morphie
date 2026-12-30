@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:morphie/services/link/link_protocol.dart';
 
-export 'package:mornye/services/link/link_protocol.dart'
+export 'package:morphie/services/link/link_protocol.dart'
     show LinkTransferState, LinkTransferStatus;
 
 enum LinkRetryRefusal {
@@ -13,7 +13,7 @@ enum LinkRetryRefusal {
   /// The other device took none of the songs.
   refused,
 
-  /// Mornye Link is not running here.
+  /// morphie Link is not running here.
   off,
 
   /// A Retry of the same transfer is starting.

@@ -1,7 +1,7 @@
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/duplicate_audio_verification.dart';
-import 'package:mornye/utils/path_match_keys.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/duplicate_audio_verification.dart';
+import 'package:morphie/utils/path_match_keys.dart';
 
 /// Never substitute a different survivor after the user reviews the paths.
 /// A playable copy in another ISRC group cannot authorize this deletion.

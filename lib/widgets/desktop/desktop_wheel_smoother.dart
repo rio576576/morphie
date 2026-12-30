@@ -4,7 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/widgets/desktop/sliver_wheel_zoom.dart';
+import 'package:morphie/widgets/desktop/sliver_wheel_zoom.dart';
 
 /// Turns desktop mouse wheel smoothing off with
 /// `--dart-define=DESKTOP_WHEEL_SMOOTHING=false`.

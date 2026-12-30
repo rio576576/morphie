@@ -4,16 +4,16 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/physics.dart' show SpringSimulation;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart' show mix;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart'
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart' show mix;
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart'
     show desktopNowPlayingOpen;
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/sleep_timer/desk/sleep_timer_card.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_pill.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/sleep_timer/desk/sleep_timer_card.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_pill.dart';
 
 /// The control a computer's sleep timer card grows out of.
 enum SleepCardOrigin {

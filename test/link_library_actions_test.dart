@@ -4,34 +4,34 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/screens/track_metadata_edit_sheet.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/desktop/link_library_jobs_host.dart';
-import 'package:mornye/services/link/features/link_library_jobs_client.dart';
-import 'package:mornye/services/link/features/link_library_reconcile.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/features/link_track_refs.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart' show ShimmerLoading;
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/link/link_library_actions.dart';
-import 'package:mornye/widgets/batch_convert_sheet.dart';
-import 'package:mornye/widgets/batch_progress_dialog.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/screens/track_metadata_edit_sheet.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/desktop/link_library_jobs_host.dart';
+import 'package:morphie/services/link/features/link_library_jobs_client.dart';
+import 'package:morphie/services/link/features/link_library_reconcile.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/features/link_track_refs.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_host_router.dart';
+import 'package:morphie/services/link/link_library_jobs.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/animation_utils.dart' show ShimmerLoading;
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/link/link_library_actions.dart';
+import 'package:morphie/widgets/batch_convert_sheet.dart';
+import 'package:morphie/widgets/batch_progress_dialog.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/utils/audio_conversion_utils.dart';
 
 import 'support/link_fakes.dart';
 import 'support/fixed_settings.dart';
@@ -80,14 +80,14 @@ void main() {
     ),
   );
 
-  for (final (mornye, anotherPlays) in const [
+  for (final (morphie, anotherPlays) in const [
     (false, false),
     (false, true),
     (true, false),
     (true, true),
   ]) {
     testWidgets(
-      'remote conversion sends chosen settings to the owner only after confirmation ($mornye, another plays: $anotherPlays)',
+      'remote conversion sends chosen settings to the owner only after confirmation ($morphie, another plays: $anotherPlays)',
       (tester) async {
         final client = FakeLinkClient(
           onGet: (_, _) => {
@@ -135,8 +135,8 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -213,8 +213,8 @@ void main() {
     );
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('desktop song menu offers remote file actions ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('desktop song menu offers remote file actions ($morphie)', (
       tester,
     ) async {
       final client = FakeLinkClient();
@@ -229,8 +229,8 @@ void main() {
             extensionProvider.overrideWith(_Extensions.new),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -249,7 +249,7 @@ void main() {
         'Remove ReplayGain',
         'Save Cover Art',
         'Save Lyrics (.lrc)',
-        if (mornye) 'Delete',
+        if (morphie) 'Delete',
       ]) {
         // The same words as the actions on this phone's songs.
         expect(find.text(label), findsOneWidget, reason: label);
@@ -261,7 +261,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
     testWidgets(
-      'remote deletion names target and only runs after confirmation ($mornye)',
+      'remote deletion names target and only runs after confirmation ($morphie)',
       (tester) async {
         late FakeLinkClient client;
         final executed = <String>[];
@@ -310,8 +310,8 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -676,7 +676,7 @@ void main() {
   Future<FakeLinkClient> pumpJobs(
     WidgetTester tester,
     List<LinkLibraryJob> jobs, {
-    bool mornye = false,
+    bool morphie = false,
     bool hold = false,
     bool refuseStop = false,
   }) async {
@@ -696,8 +696,8 @@ void main() {
       ProviderScope(
         overrides: [linkPhoneClientProvider.overrideWithValue(client)],
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -730,17 +730,17 @@ void main() {
   );
   final stopButton = findByTooltip('Stop after the current song');
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: file changes hold their rows while they load', (
       tester,
     ) async {
-      await pumpJobs(tester, const [], mornye: mornye, hold: true);
-      expect(find.byType(ShimmerLoading), mornye ? findsNothing : findsWidgets);
+      await pumpJobs(tester, const [], morphie: morphie, hold: true);
+      expect(find.byType(ShimmerLoading), morphie ? findsNothing : findsWidgets);
       expect(
         find.byType(AppLoadingIndicator),
-        mornye ? findsOneWidget : findsNothing,
+        morphie ? findsOneWidget : findsNothing,
       );
       await tester.pumpWidget(const SizedBox.shrink());
     });
@@ -749,7 +749,7 @@ void main() {
       final client = await pumpJobs(
         tester,
         const [running],
-        mornye: mornye,
+        morphie: morphie,
         refuseStop: true,
       );
       await tester.tap(stopButton);
@@ -771,7 +771,7 @@ void main() {
     testWidgets('$style: a stopped job shows the stop was taken', (
       tester,
     ) async {
-      await pumpJobs(tester, const [running], mornye: mornye);
+      await pumpJobs(tester, const [running], morphie: morphie);
       Finder spinner() => find.descendant(
         of: find.byType(SettingsItem),
         matching: find.byType(AppLoadingIndicator),
@@ -780,10 +780,10 @@ void main() {
       await tester.tap(stopButton);
       await tester.pump();
       // The computer finishes the current song first; Material says it
-      // heard the stop, Mornye keeps its button.
-      expect(spinner(), mornye ? findsNothing : findsOneWidget);
+      // heard the stop, morphie keeps its button.
+      expect(spinner(), morphie ? findsNothing : findsOneWidget);
       await frames(tester, 30);
-      expect(spinner(), mornye ? findsNothing : findsOneWidget);
+      expect(spinner(), morphie ? findsNothing : findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
     });
   }

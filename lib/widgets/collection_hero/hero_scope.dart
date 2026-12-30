@@ -2,11 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialPhoneLayout, materialRefreshedLayout;
 
 /// How a Material collection page sets its cover and its songs.
@@ -24,7 +24,7 @@ enum CollectionForm {
 
 /// The form of the collection page around [context], from the size of its
 /// pane. Null where the page keeps a small cover: a phone on its side, a
-/// television and the Mornye style.
+/// television and the morphie style.
 CollectionForm? collectionFormOf(BuildContext context) {
   if (!materialRefreshedLayout(context)) return null;
   final size = MediaQuery.sizeOf(context);
@@ -135,7 +135,7 @@ double collectionListInset(BuildContext context) =>
 /// The room over the first row of a collection page's songs. Beside the cover
 /// they start level with it.
 double collectionSongsTopGap(BuildContext context) =>
-    context.isMornye || collectionFormOf(context) == CollectionForm.pane
+    context.ismorphie || collectionFormOf(context) == CollectionForm.pane
     ? 0
     : context.tokens.gapMd;
 

@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.net.Uri
@@ -123,7 +123,7 @@ internal fun Context.copyUriToTemp(
         } catch (e: SecurityException) {
             if (isMediaStoreUri(uri)) {
                 android.util.Log.d(
-                    "Mornye",
+                    "morphie",
                     "SAF denied for MediaStore URI, trying MediaStore fallback: $uri",
                 )
                 val result = copyMediaStoreUriToTemp(coreBackend, uri, fallbackExt)
@@ -132,13 +132,13 @@ internal fun Context.copyUriToTemp(
                 }
             }
             android.util.Log.w(
-                "Mornye",
+                "morphie",
                 "SAF read denied for $uri: ${e.message}",
             )
             return null
         } catch (e: Exception) {
             android.util.Log.w(
-                "Mornye",
+                "morphie",
                 "Failed copying SAF uri $uri to temp: ${e.message}",
             )
             return null
@@ -155,13 +155,13 @@ internal fun Context.copyMediaStoreUriToTemp(coreBackend: CoreBackend, uri: Uri,
             } ?: return null
 
             android.util.Log.d(
-                "Mornye",
+                "morphie",
                 "MediaStore fallback succeeded for $uri",
             )
             return copied.absolutePath
         } catch (e: Exception) {
             android.util.Log.w(
-                "Mornye",
+                "morphie",
                 "MediaStore fallback also failed for $uri: ${e.message}",
             )
             return null
@@ -405,7 +405,7 @@ internal fun Context.safParentDir(childUri: Uri): DocumentFile? {
             val child = findSafChild(this, parent, name) ?: return null
             return parent.takeIf { DocumentsContract.getDocumentId(child.uri) == docId }
         } catch (e: Exception) {
-            android.util.Log.w("Mornye", "Failed to get SAF parent dir: ${e.message}")
+            android.util.Log.w("morphie", "Failed to get SAF parent dir: ${e.message}")
             return null
         }
     }
@@ -438,7 +438,7 @@ internal fun Context.writeSafSidecarFromPath(
         }
         return target.uri.toString()
     } catch (error: Exception) {
-        android.util.Log.w("Mornye", "Sidecar export failed: ${error.message}")
+        android.util.Log.w("morphie", "Sidecar export failed: ${error.message}")
         return null
     }
 }
@@ -471,7 +471,7 @@ internal fun Context.writeSafSidecar(audioUri: Uri, content: String, extension: 
     if (content.isBlank()) return false
     try {
         val parent = safParentDir(audioUri) ?: run {
-            android.util.Log.w("Mornye", "Sidecar: no SAF parent dir")
+            android.util.Log.w("morphie", "Sidecar: no SAF parent dir")
             return false
         }
         val name = safSidecarName(audioUri, extension) ?: return false
@@ -481,17 +481,17 @@ internal fun Context.writeSafSidecar(audioUri: Uri, content: String, extension: 
             "application/octet-stream",
             name
         ) ?: run {
-            android.util.Log.w("Mornye", "Sidecar: failed to create $name")
+            android.util.Log.w("morphie", "Sidecar: failed to create $name")
             return false
         }
 
         contentResolver.openOutputStream(target.uri, "wt")?.use { output ->
             output.write(content.toByteArray(Charsets.UTF_8))
         } ?: return false
-        android.util.Log.d("Mornye", "Sidecar written: $name")
+        android.util.Log.d("morphie", "Sidecar written: $name")
         return true
     } catch (e: Exception) {
-        android.util.Log.w("Mornye", "Sidecar write failed: ${e.message}")
+        android.util.Log.w("morphie", "Sidecar write failed: ${e.message}")
         return false
     }
 }
@@ -514,7 +514,7 @@ internal fun Context.readSafSidecar(
             input.readBytes().toString(Charsets.UTF_8)
         }
     } catch (e: Exception) {
-        android.util.Log.w("Mornye", "Sidecar read failed: ${e.message}")
+        android.util.Log.w("morphie", "Sidecar read failed: ${e.message}")
         null
     }
 }
@@ -534,7 +534,7 @@ internal fun Context.findSafSibling(audioUri: Uri, name: String): Map<String, An
             "modified" to sibling.lastModified(),
         )
     } catch (e: Exception) {
-        android.util.Log.w("Mornye", "Sibling lookup failed: ${e.message}")
+        android.util.Log.w("morphie", "Sibling lookup failed: ${e.message}")
         null
     }
 }
@@ -583,7 +583,7 @@ internal fun Context.findSafSiblings(
             },
         )
     } catch (e: Exception) {
-        android.util.Log.w("Mornye", "Sibling lookup failed: ${e.message}")
+        android.util.Log.w("morphie", "Sibling lookup failed: ${e.message}")
         null
     }
 }
@@ -606,7 +606,7 @@ internal fun Context.readSafText(uri: Uri, maxBytes: Int = 8 * 1024 * 1024): Str
             output.toByteArray().toString(Charsets.UTF_8)
         }
     } catch (e: Exception) {
-        android.util.Log.w("Mornye", "Sidecar read failed: ${e.message}")
+        android.util.Log.w("morphie", "Sidecar read failed: ${e.message}")
         null
     }
 }
@@ -653,7 +653,7 @@ internal fun Context.safSongFolders(audioUri: Uri): Map<String, Any>? {
             },
         )
     } catch (e: Exception) {
-        android.util.Log.w("Mornye", "Song folder lookup failed: ${e.message}")
+        android.util.Log.w("morphie", "Song folder lookup failed: ${e.message}")
         null
     }
 }
@@ -695,7 +695,7 @@ internal fun Context.listSafFolder(folderUri: Uri): List<Map<String, Any>>? {
             entries
         }
     } catch (e: Exception) {
-        android.util.Log.w("Mornye", "SAF folder listing failed: ${e.message}")
+        android.util.Log.w("morphie", "SAF folder listing failed: ${e.message}")
         null
     }
 }

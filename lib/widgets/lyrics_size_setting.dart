@@ -3,26 +3,26 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/lyrics_output_offset_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/lyrics_output_offset_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton, DesktopHairline;
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/lyrics_text_scale.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/slider_hold.dart' show SliderHoldScope;
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/lyrics_text_scale.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/slider_hold.dart' show SliderHoldScope;
+import 'package:morphie/widgets/slider_value_header.dart';
 
 /// A slider row's padding; a Material phone keeps the rows' 20 dp edge.
 EdgeInsetsGeometry _sliderRowPadding(BuildContext context) =>
@@ -273,7 +273,7 @@ class _LyricsOffsetSlider extends StatelessWidget {
     final semanticLabel = title == l10n.lyricsOffset
         ? title
         : '${l10n.lyricsOffset}, $title';
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _desktop(context, value, semanticLabel, format);
     }
     return Padding(
@@ -322,7 +322,7 @@ class _LyricsOffsetSlider extends StatelessWidget {
       // In Settings the row starts where the rows around it do.
       padding: EdgeInsets.symmetric(
         vertical: 12,
-        horizontal: MornyeSettingsTheme.desktopList(context)
+        horizontal: morphieSettingsTheme.desktopList(context)
             ? context.tokens.rowPaddingH
             : 0,
       ),
@@ -393,7 +393,7 @@ Future<void> showLyricsTimingSheet(
     title: l10n.lyricsOffset,
     maxHeightFactor: 0.85,
     dialogSize: AppDialogSize.compact,
-    builder: (sheetContext) => sheetContext.isMornye && isDesktopPlatform
+    builder: (sheetContext) => sheetContext.ismorphie && isDesktopPlatform
         ? _DesktopLyricsTiming(songKey: songKey, songTitle: songTitle)
         : SingleChildScrollView(
             padding: const EdgeInsets.only(bottom: 16),
@@ -458,7 +458,7 @@ class _DesktopLyricsTiming extends StatelessWidget {
   }
 }
 
-/// How strongly Mornye blurs the lyric lines around the current one. The
+/// How strongly morphie blurs the lyric lines around the current one. The
 /// preview's second line blurs as much as the line next to the current one.
 class LyricsBlurSetting extends ConsumerWidget {
   const LyricsBlurSetting({super.key});

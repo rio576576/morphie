@@ -4,24 +4,24 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/mornye_playback_button.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart'
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
+import 'package:morphie/widgets/expressive_playback_transport.dart';
+import 'package:morphie/widgets/morphie_playback_button.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart'
     show MediaKind;
-import 'package:mornye/widgets/player_lyrics_section.dart';
-import 'package:mornye/widgets/player_metadata_title.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
+import 'package:morphie/widgets/player_lyrics_section.dart';
+import 'package:morphie/widgets/player_metadata_title.dart';
+import 'package:morphie/widgets/player_playback_controls.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/empty_lyrics_sidecar.dart';
@@ -60,7 +60,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester,
     Widget child, {
-    bool mornye = false,
+    bool morphie = false,
   }) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -71,7 +71,7 @@ void main() {
           playbackStateProvider.overrideWith((_) => const Stream.empty()),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: child),
@@ -93,7 +93,7 @@ void main() {
             .opacity
             .value;
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     Future<void> reading(
       WidgetTester tester, {
       ValueNotifier<bool>? showing,
@@ -117,7 +117,7 @@ void main() {
                 builder: (_, enabled, child) =>
                     TickerMode(enabled: enabled, child: child!),
               ),
-        mornye: mornye,
+        morphie: morphie,
       );
     }
 
@@ -131,7 +131,7 @@ void main() {
         .opacity;
 
     testWidgets('reading lyrics waits quietly before fading in the spinner '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       await reading(tester);
       var requests = 0;
       const frame = Duration(microseconds: 8333);
@@ -150,7 +150,7 @@ void main() {
     });
 
     testWidgets('a hidden lyrics read resumes without restarting its wait '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final showing = ValueNotifier(true);
       addTearDown(showing.dispose);
       await reading(tester, showing: showing);
@@ -171,7 +171,7 @@ void main() {
     });
 
     testWidgets('a finished lyrics lookup never starts a leaving spinner '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       await reading(tester);
       await tester.pump(const Duration(milliseconds: 240));
       answer(1, {'lyrics': 'Words'});
@@ -184,7 +184,7 @@ void main() {
     });
 
     testWidgets('a new song cannot wake the previous lyrics spinner '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       await reading(tester);
       await tester.pump(const Duration(milliseconds: 220));
       answer(1, {'lyrics': 'Words'});
@@ -207,7 +207,7 @@ void main() {
     });
 
     testWidgets('a format read late fades into its own room '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final preview = PlaybackSeekPreview();
       addTearDown(preview.dispose);
       Widget controls(int number) => Align(
@@ -222,8 +222,8 @@ void main() {
         ),
       );
       unawaited(metadata.load(_song(1)));
-      await pump(tester, controls(1), mornye: mornye);
-      final pill = find.textContaining(mornye ? 'Lossless' : 'kHz');
+      await pump(tester, controls(1), morphie: morphie);
+      final pill = find.textContaining(morphie ? 'Lossless' : 'kHz');
       final height = tester.getSize(find.byType(PlayerPlaybackControls)).height;
       expect(shown(tester, pill), isNull);
 
@@ -244,7 +244,7 @@ void main() {
       // The next song's file is not read yet: the pill leaves the same way.
       final press = await tester.startGesture(tester.getCenter(pill));
       unawaited(metadata.load(_song(2)));
-      await pump(tester, controls(2), mornye: mornye);
+      await pump(tester, controls(2), morphie: morphie);
       expect(shown(tester, pill), greaterThan(0.5));
       expect(pill.hitTestable(), findsNothing);
       expect(audioInfo, findsNothing);
@@ -260,7 +260,7 @@ void main() {
     });
   }
 
-  testWidgets('an episode after a song leaves the Mornye play button alone', (
+  testWidgets('an episode after a song leaves the morphie play button alone', (
     tester,
   ) async {
     final preview = PlaybackSeekPreview();
@@ -274,20 +274,20 @@ void main() {
       phoneLayout: true,
       kind: kind,
     );
-    final buttons = find.byType(MornyePlaybackButton);
+    final buttons = find.byType(morphiePlaybackButton);
     State button(String tooltip) => tester.state(
       find.byWidgetPredicate(
-        (widget) => widget is MornyePlaybackButton && widget.tooltip == tooltip,
+        (widget) => widget is morphiePlaybackButton && widget.tooltip == tooltip,
       ),
     );
-    await pump(tester, controls(MediaKind.song), mornye: true);
+    await pump(tester, controls(MediaKind.song), morphie: true);
     expect(buttons, findsNWidgets(3));
     final play = button('Play');
-    await pump(tester, controls(MediaKind.episode), mornye: true);
+    await pump(tester, controls(MediaKind.episode), morphie: true);
     expect(buttons, findsNWidgets(5));
     // Taken for another button, it would change its size and its glyph.
     expect(button('Play'), same(play));
-    await pump(tester, controls(MediaKind.song), mornye: true);
+    await pump(tester, controls(MediaKind.song), morphie: true);
     expect(button('Play'), same(play));
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));

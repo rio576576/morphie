@@ -2,18 +2,18 @@ import 'package:flutter/gestures.dart' show kPressTimeout;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart' show desktopReadingMaxWidth;
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/editorial_notes.dart';
-import 'package:mornye/widgets/album_description.dart';
-import 'package:mornye/widgets/album_detail_header.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart' show desktopReadingMaxWidth;
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/editorial_notes.dart';
+import 'package:morphie/widgets/album_description.dart';
+import 'package:morphie/widgets/album_detail_header.dart'
     show HeaderCircleButton;
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -54,11 +54,11 @@ void main() {
     },
   );
 
-  for (final style in ['mornye-light', 'mornye-dark', 'material']) {
+  for (final style in ['morphie-light', 'morphie-dark', 'material']) {
     testWidgets('short album notes have no More action ($style)', (
       tester,
     ) async {
-      final mornye = style.startsWith('mornye');
+      final morphie = style.startsWith('morphie');
       tester.view.physicalSize = const Size(393, 700);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -69,8 +69,8 @@ void main() {
       ]) {
         await tester.pumpWidget(
           MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(
+            theme: morphie
+                ? morphieTheme.build(
                     style.endsWith('light')
                         ? Brightness.light
                         : Brightness.dark,
@@ -82,7 +82,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text(mornye ? 'MORE' : 'More'), findsNothing);
+        expect(find.text(morphie ? 'MORE' : 'More'), findsNothing);
         final tap = tester.widget<InkWell>(find.byType(InkWell));
         expect(tap.onTap, isNull);
         expect(tester.takeException(), isNull);
@@ -92,7 +92,7 @@ void main() {
     testWidgets('More responds to album preview width and text size ($style)', (
       tester,
     ) async {
-      final mornye = style.startsWith('mornye');
+      final morphie = style.startsWith('morphie');
       final scale = ValueNotifier(1.0);
       addTearDown(scale.dispose);
       tester.view.physicalSize = const Size(393, 700);
@@ -100,8 +100,8 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(
+          theme: morphie
+              ? morphieTheme.build(
                   style.endsWith('light') ? Brightness.light : Brightness.dark,
                 )
               : ThemeData(),
@@ -123,7 +123,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final more = find.text(mornye ? 'MORE' : 'More');
+      final more = find.text(morphie ? 'MORE' : 'More');
       expect(more, findsNothing);
       tester.view.physicalSize = const Size(180, 700);
       await tester.pumpAndSettle();
@@ -142,12 +142,12 @@ void main() {
     ) async {
       await tester.binding.setSurfaceSize(const Size(393, 700));
       addTearDown(() => tester.binding.setSurfaceSize(null));
-      final mornye = style.startsWith('mornye');
+      final morphie = style.startsWith('morphie');
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(
+            theme: morphie
+                ? morphieTheme.build(
                     style.endsWith('light')
                         ? Brightness.light
                         : Brightness.dark,
@@ -207,7 +207,7 @@ void main() {
         isTrue,
       );
 
-      await tester.tap(find.text(mornye ? 'MORE' : 'More'));
+      await tester.tap(find.text(morphie ? 'MORE' : 'More'));
       await tester.pumpAndSettle();
       expect(find.text('Example Album'), findsOneWidget);
       expect(find.byType(SelectionArea), findsOneWidget);
@@ -348,7 +348,7 @@ void main() {
     expect(editorialNotesLine(''), '');
   });
 
-  testWidgets('a Mornye computer shows 13 pt notes, a More link and a '
+  testWidgets('a morphie computer shows 13 pt notes, a More link and a '
       'panel with a Close capsule', (tester) async {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
@@ -357,7 +357,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -422,7 +422,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(

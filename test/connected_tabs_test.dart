@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/connected_tabs.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/connected_tabs.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
 
 class _OnPaint extends CustomPainter {
   _OnPaint(this.onPaint);

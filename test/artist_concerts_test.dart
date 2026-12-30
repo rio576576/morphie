@@ -2,17 +2,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/artist_concert.dart';
-import 'package:mornye/screens/artist_concerts_screen.dart';
-import 'package:mornye/screens/concert_detail_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_shape.dart' show AppShapeClip;
-import 'package:mornye/widgets/artist_concerts_button.dart';
-import 'package:mornye/widgets/desktop/artist_album_sections.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
-import 'package:mornye/widgets/top_bar_frost.dart' show FrostedBarSpace;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/artist_concert.dart';
+import 'package:morphie/screens/artist_concerts_screen.dart';
+import 'package:morphie/screens/concert_detail_screen.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_shape.dart' show AppShapeClip;
+import 'package:morphie/widgets/artist_concerts_button.dart';
+import 'package:morphie/widgets/desktop/artist_album_sections.dart';
+import 'package:morphie/widgets/morphie_artist_header.dart';
+import 'package:morphie/widgets/top_bar_frost.dart' show FrostedBarSpace;
 
 import 'support/tooltip_finder.dart';
 
@@ -29,10 +29,10 @@ Map<String, dynamic> event({
   'url': 'https://example.com/events/$id',
 };
 
-Widget app(Widget child, {bool mornye = true, String language = 'en'}) =>
+Widget app(Widget child, {bool morphie = true, String language = 'en'}) =>
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : ThemeData(),
         locale: Locale(language),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -104,9 +104,9 @@ void main() {
     );
   });
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     testWidgets(
-      'concert badge opens a generic schedule and back restores artist ($mornye)',
+      'concert badge opens a generic schedule and back restores artist ($morphie)',
       (tester) async {
         final concerts = ArtistConcert.parseList([event()]);
         await tester.pumpWidget(
@@ -119,7 +119,7 @@ void main() {
                 ),
               ),
             ),
-            mornye: mornye,
+            morphie: morphie,
           ),
         );
         await tester.tap(find.text('Upcoming Concerts'));
@@ -139,7 +139,7 @@ void main() {
   }
 
   testWidgets(
-    'a Mornye computer lists dates as quiet rows without date chips',
+    'a morphie computer lists dates as quiet rows without date chips',
     (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
@@ -215,7 +215,7 @@ void main() {
         Scaffold(
           body: CustomScrollView(
             slivers: [
-              MornyeArtistHeader(
+              morphieArtistHeader(
                 name: 'Example Artist',
                 artwork: const SizedBox.expand(),
                 showTitle: false,
@@ -315,7 +315,7 @@ void main() {
           artistName: 'Example Artist',
           concerts: ArtistConcert.parseList([event()]),
         ),
-        mornye: false,
+        morphie: false,
       ),
     );
     await tester.pumpAndSettle();
@@ -365,7 +365,7 @@ void main() {
                 },
             ]),
           ),
-          mornye: false,
+          morphie: false,
         ),
       );
       await tester.pumpAndSettle();

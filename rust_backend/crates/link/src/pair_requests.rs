@@ -1,4 +1,4 @@
-//! Pairing without a PIN (`POST /mornye/v1/pair/request`, `pair/reveal` and
+//! Pairing without a PIN (`POST /morphie/v1/pair/request`, `pair/reveal` and
 //! `pair/wait`). A phone asks, and a person allows or denies it on this
 //! computer after comparing the [`compare::code`] both screens show. Pinning
 //! the certificate alone does not help here: someone in between can ask in

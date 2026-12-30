@@ -1,17 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/app.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/holiday_snow.dart';
+import 'package:morphie/app.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/holiday_snow.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -282,13 +282,13 @@ void main() {
     expect(_falls(tester), isFalse);
   });
 
-  testWidgets('it does not snow with reduced motion, on Mornye, a computer '
+  testWidgets('it does not snow with reduced motion, on morphie, a computer '
       'or a television', (tester) async {
     await tester.pumpWidget(_holiday(reducedMotion: true));
     expect(_falls(tester), isFalse);
 
     await tester.pumpWidget(
-      _holiday(theme: MornyeTheme.build(Brightness.dark)),
+      _holiday(theme: morphieTheme.build(Brightness.dark)),
     );
     expect(_falls(tester), isFalse);
 

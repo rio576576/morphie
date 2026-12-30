@@ -1,4 +1,4 @@
-import 'package:mornye/models/settings.dart';
+import 'package:morphie/models/settings.dart';
 
 /// What songs play through. The settings keep it as switches from before it
 /// was one choice, so saved ones and backups still mean the same.

@@ -430,7 +430,7 @@ extension _TrackMetadataConvertAndCueSplit on _TrackMetadataScreenState {
         final musicDir = Directory(
           '${externalDir.parent.parent.parent.parent.path}'
           '${Platform.pathSeparator}Music'
-          '${Platform.pathSeparator}Mornye',
+          '${Platform.pathSeparator}morphie',
         );
         await musicDir.create(recursive: true);
         return musicDir;
@@ -439,7 +439,7 @@ extension _TrackMetadataConvertAndCueSplit on _TrackMetadataScreenState {
 
     final docsDir = await getApplicationDocumentsDirectory();
     final fallbackDir = Directory(
-      '${docsDir.path}${Platform.pathSeparator}Mornye',
+      '${docsDir.path}${Platform.pathSeparator}morphie',
     );
     await fallbackDir.create(recursive: true);
     return fallbackDir;
@@ -783,7 +783,7 @@ class CueSplitSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye && isDesktopPlatform) return _desktop(context);
+    if (context.ismorphie && isDesktopPlatform) return _desktop(context);
     if (materialPhoneLayout(context) || SheetPageScope.isIn(context)) {
       return _phone(context);
     }

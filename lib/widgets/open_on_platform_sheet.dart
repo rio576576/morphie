@@ -1,23 +1,23 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoColors, CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart' show PromptNotice;
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart' show PromptNotice;
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/error_card.dart' show EmptyState;
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/song_action_sheet.dart' show SheetGroupInset;
-import 'package:mornye/widgets/track_card.dart' show connectedRunTitleInset;
+import 'package:morphie/widgets/song_action_sheet.dart' show SheetGroupInset;
+import 'package:morphie/widgets/track_card.dart' show connectedRunTitleInset;
 import 'package:flutter/services.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/platform_bridge.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Bottom sheet listing every streaming platform song.link resolves for a
@@ -129,7 +129,7 @@ class _OpenOnPlatformSheetState extends State<OpenOnPlatformSheet> {
     if (mounted && !opened) setState(() => _openFailed = true);
   }
 
-  /// Mornye on a computer: 13 pt rows with hairlines and an arrow, quiet
+  /// morphie on a computer: 13 pt rows with hairlines and an arrow, quiet
   /// gray notes, and push buttons at the bottom end.
   Widget _buildDesktop(
     BuildContext context,
@@ -297,7 +297,7 @@ class _OpenOnPlatformSheetState extends State<OpenOnPlatformSheet> {
     return FutureBuilder<Map<String, String>>(
       future: _links,
       builder: (context, snapshot) {
-        if (context.isMornye && isDesktopPlatform) {
+        if (context.ismorphie && isDesktopPlatform) {
           return _buildDesktop(context, snapshot);
         }
         if (materialRefreshedLayout(context)) {

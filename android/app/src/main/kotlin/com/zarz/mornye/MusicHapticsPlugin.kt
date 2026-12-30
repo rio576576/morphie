@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.media.AudioAttributes
@@ -59,7 +59,7 @@ class MusicHapticsPlugin : FlutterPlugin {
                     .build()
             }
         }
-        channel = MethodChannel(binding.binaryMessenger, "com.zarz.mornye/haptics")
+        channel = MethodChannel(binding.binaryMessenger, "com.zarz.morphie/haptics")
         channel.setMethodCallHandler { call, result ->
             if (call.method != "pulse") return@setMethodCallHandler result.notImplemented()
             runCatching {

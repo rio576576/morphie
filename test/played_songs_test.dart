@@ -2,25 +2,25 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/library_artist_songs_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/played_songs_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/screens/listening_statistics_screen.dart';
-import 'package:mornye/services/listening_chart.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_spans.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/library_artist_songs_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/played_songs_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/listening_rewind_screen.dart';
+import 'package:morphie/screens/listening_statistics_screen.dart';
+import 'package:morphie/services/listening_chart.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_spans.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -69,7 +69,7 @@ Future<void> _toLastPage(WidgetTester tester) async {
 Future<_Playback> _pump(
   WidgetTester tester,
   Widget page, {
-  required bool mornye,
+  required bool morphie,
   required Size size,
   List<String> requested = const [],
   bool inLibrary = true,
@@ -139,7 +139,7 @@ Future<_Playback> _pump(
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -162,13 +162,13 @@ const _computer = Size(1400, 1600);
 void main() {
   tearDown(() => debugDesktopPlatformOverride = null);
 
-  for (final (mornye, desktop) in [
+  for (final (morphie, desktop) in [
     (false, false),
     (true, false),
     (false, true),
     (true, true),
   ]) {
-    final where = '${mornye ? 'Mornye' : 'Material'}, computer: $desktop';
+    final where = '${morphie ? 'morphie' : 'Material'}, computer: $desktop';
 
     testWidgets('a top song plays with the listed songs after it ($where)', (
       tester,
@@ -177,12 +177,12 @@ void main() {
       final playback = await _pump(
         tester,
         const ListeningStatisticsScreen(),
-        mornye: mornye,
+        morphie: morphie,
         size: desktop ? _computer : _phone,
       );
       // A Material computer has columns for them.
       expect(
-        find.text(desktop && !mornye ? '8 plays' : 'Artist b · 8 plays'),
+        find.text(desktop && !morphie ? '8 plays' : 'Artist b · 8 plays'),
         findsOneWidget,
       );
       await tester.tap(find.text('Song b'));
@@ -207,12 +207,12 @@ void main() {
       await _pump(
         tester,
         const ListeningStatisticsScreen(),
-        mornye: mornye,
+        morphie: morphie,
         size: desktop ? _computer : _phone,
         requested: requested,
       );
       await tester.tap(
-        mornye
+        morphie
             ? find.text('Save as playlist')
             : findByTooltip('Save as playlist'),
       );
@@ -230,12 +230,12 @@ void main() {
       final playback = await _pump(
         tester,
         const ListeningRewindScreen(period: ListeningRewindPeriod.weeks),
-        mornye: mornye,
+        morphie: morphie,
         size: desktop ? _computer : const Size(390, 844),
         requested: requested,
       );
       Finder action(String label) =>
-          mornye && desktop ? find.text(label) : findByTooltip(label);
+          morphie && desktop ? find.text(label) : findByTooltip(label);
       expect(action('Play'), findsNothing);
       await _toLastPage(tester);
       await tester.tap(action('Play'));
@@ -254,7 +254,7 @@ void main() {
     final playback = await _pump(
       tester,
       const ListeningStatisticsScreen(),
-      mornye: false,
+      morphie: false,
       size: _phone,
       inLibrary: false,
     );
@@ -277,7 +277,7 @@ void main() {
     final playback = await _pump(
       tester,
       const ListeningRewindScreen(period: ListeningRewindPeriod.weeks),
-      mornye: false,
+      morphie: false,
       size: const Size(960, 540),
     );
     await _toLastPage(tester);

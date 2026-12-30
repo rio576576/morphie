@@ -5,7 +5,7 @@ use crate::auth::{AuthRegistry, PendingAuthRequest};
 use crate::environment::PackageSource;
 use crate::manifest::SignedSession;
 use crate::storage::StorageMasterKey;
-use mornye_network::{HttpRequest, HttpResponse, NetworkSession};
+use morphie_network::{HttpRequest, HttpResponse, NetworkSession};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -89,7 +89,7 @@ pub struct SignedRegistry {
     devices: Mutex<BTreeMap<catalog::Scope, Arc<device::Device>>>,
     master: Option<Arc<StorageMasterKey>>,
     logs: Arc<crate::logging::LogBuffer>,
-    pub(crate) progress: Arc<mornye_core::progress::ProgressRegistry>,
+    pub(crate) progress: Arc<morphie_core::progress::ProgressRegistry>,
     pub(super) power: super::power::PowerBudget,
     closed: AtomicBool,
 }
@@ -494,7 +494,7 @@ impl SignedSessionClient {
                     body,
                     headers,
                     default_json: false,
-                    user_agent: format!("Mornye/{}", self.config.app_version),
+                    user_agent: format!("morphie/{}", self.config.app_version),
                 },
                 timeout,
                 || self.check(check),
@@ -533,12 +533,12 @@ impl SignedSessionClient {
         for (key, value) in extras {
             let key = key.to_ascii_lowercase();
             if (headers.contains_key(&key) && key != "content-type")
-                || key.starts_with("x-mornye-device-")
-                || key.starts_with("x-mornye-pow")
+                || key.starts_with("x-morphie-device-")
+                || key.starts_with("x-morphie-pow")
                 || super::pow::host_header(&key)
                 || matches!(
                     key.as_str(),
-                    "x-mornye-auth-intent" | "x-mornye-package-sha256"
+                    "x-morphie-auth-intent" | "x-morphie-package-sha256"
                 )
                 || matches!(
                     key.as_str(),

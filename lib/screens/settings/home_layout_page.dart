@@ -1,25 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/home_sections.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/reorder_lift.dart';
-import 'package:mornye/widgets/reorderable_priority_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews.dart';
-import 'package:mornye/widgets/settings_previews_appearance.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/home_sections.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/reorder_lift.dart';
+import 'package:morphie/widgets/reorderable_priority_item.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews.dart';
+import 'package:morphie/widgets/settings_previews_appearance.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
 
 /// Brings back Home as it ships, once the person says so.
 Future<void> confirmHomeReset(BuildContext context, WidgetRef ref) async {
@@ -28,9 +28,9 @@ Future<void> confirmHomeReset(BuildContext context, WidgetRef ref) async {
     context: context,
     builder: (context) => AppAlertDialog(
       title: Text(l10n.homeReset),
-      // Mornye's Home has no Shortcuts to bring back.
+      // morphie's Home has no Shortcuts to bring back.
       content: Text(
-        context.isMornye
+        context.ismorphie
             ? l10n.homeResetMessageNoShortcuts
             : l10n.homeResetMessage,
       ),
@@ -54,7 +54,7 @@ Future<void> confirmHomeReset(BuildContext context, WidgetRef ref) async {
 
 /// Where the person arranges Home: which sections show and in what order.
 /// Every change applies at once. The Material Home folds into the same list
-/// by itself; Settings, the Mornye style and TV open this page.
+/// by itself; Settings, the morphie style and TV open this page.
 class HomeLayoutPage extends ConsumerWidget {
   const HomeLayoutPage({super.key});
 
@@ -72,7 +72,7 @@ class HomeLayoutPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     // Visibility belongs to each row. Only the order, the available sections
     // and the Top Picks, which take Continue listening in, change the list.
     final (radio, _, _) = ref.watch(
@@ -85,7 +85,7 @@ class HomeLayoutPage extends ConsumerWidget {
       ),
     );
     final home = HomeArrangement(
-      mornye: mornye,
+      morphie: morphie,
       stage: materialRefreshedLayout(context),
       player: ref.watch(playerUiEnabledProvider),
       radio: radio,
@@ -93,7 +93,7 @@ class HomeLayoutPage extends ConsumerWidget {
     final computer = home.keepsShortcuts;
     final sections = home.listed(ref.read(settingsProvider).homeLayout);
     final side = wideListInset(context);
-    final form = MornyeSettingsForm.of(context);
+    final form = morphieSettingsForm.of(context);
     _SectionRow row(HomeSection section, {int? index}) => _SectionRow(
       key: ValueKey(section),
       section: section,
@@ -329,7 +329,7 @@ class _SectionRow extends ConsumerWidget {
             padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 4, 10),
             child: Row(
               children: [
-                if (!context.isMornye) ...[
+                if (!context.ismorphie) ...[
                   // A phone keeps the glyphs plain; the switch shows the state.
                   AppIcon(
                     icon,

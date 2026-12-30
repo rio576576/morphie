@@ -152,7 +152,7 @@ extension _HomeTabCsvImport on _HomeTabState {
                   children: [
                     Text(l10n.dialogImportPlaylistMessage(tracks.length)),
                     const SizedBox(height: 12),
-                    if (dialogCtx.isMornye && isDesktopPlatform)
+                    if (dialogCtx.ismorphie && isDesktopPlatform)
                       // A computer's alert asks with a small check box.
                       DesktopCheckRow(
                         title: l10n.homeSkipAlreadyDownloaded,
@@ -161,7 +161,7 @@ extension _HomeTabCsvImport on _HomeTabState {
                           skipDownloaded = value;
                         }),
                       )
-                    else if (dialogCtx.isMornye)
+                    else if (dialogCtx.ismorphie)
                       AppSwitchListTile(
                         contentPadding: EdgeInsets.zero,
                         title: Text(l10n.homeSkipAlreadyDownloaded),

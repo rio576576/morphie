@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/outside/notice.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/outside/notice.dart';
 
 /// The songs of a run of downloads. The queue lets go of a song once it is
 /// in, while the progress outside the app still shows it.

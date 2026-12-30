@@ -3,12 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart' show debugAndroidTvOverride;
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart' show debugAndroidTvOverride;
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
 
 const _app = Key('app');
 
@@ -18,7 +18,7 @@ const _spot = Offset(200, 60);
 Future<void> _pumpPage(
   WidgetTester tester, {
   bool still = false,
-  bool mornye = false,
+  bool morphie = false,
   required Future<void> Function(BuildContext context) show,
 }) async {
   tester.view.physicalSize = const Size(420, 900);
@@ -29,8 +29,8 @@ Future<void> _pumpPage(
       child: RepaintBoundary(
         key: _app,
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -220,13 +220,13 @@ void main() {
 
   Future<void> checkTint(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     bool dialog = false,
   }) async {
     const content = Key('dialog');
     await _pumpPage(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       show: dialog
           ? (context) => showAppDialog<void>(
               context: context,
@@ -278,22 +278,22 @@ void main() {
 
   testWidgets(
     'Material dialogs keep their dismissal target while the tint changes',
-    (tester) => checkTint(tester, mornye: false, dialog: true),
+    (tester) => checkTint(tester, morphie: false, dialog: true),
   );
 
   testWidgets(
     'Material: only the tint changes as the sheet rises',
-    (tester) => checkTint(tester, mornye: false),
+    (tester) => checkTint(tester, morphie: false),
   );
   testWidgets(
-    'Mornye changes only the tint as its sheet rises',
-    (tester) => checkTint(tester, mornye: true),
+    'morphie changes only the tint as its sheet rises',
+    (tester) => checkTint(tester, morphie: true),
   );
 
   testWidgets(
-    'Mornye keeps the start of a late sheet entrance and follows a drag',
+    'morphie keeps the start of a late sheet entrance and follows a drag',
     (tester) async {
-      await _pumpPage(tester, mornye: true, show: showSheet);
+      await _pumpPage(tester, morphie: true, show: showSheet);
       await tester.tap(find.text('open'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 120));
@@ -318,10 +318,10 @@ void main() {
     },
   );
 
-  testWidgets('Mornye with reduced motion opens and closes the sheet at once', (
+  testWidgets('morphie with reduced motion opens and closes the sheet at once', (
     tester,
   ) async {
-    await _pumpPage(tester, mornye: true, still: true, show: showSheet);
+    await _pumpPage(tester, morphie: true, still: true, show: showSheet);
     await tester.tap(find.text('open'));
     await tester.pump();
     final sheet = find.byType(BottomSheet);

@@ -2,11 +2,11 @@ import 'package:flutter/rendering.dart' show RenderTransform;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/motion_header_banner.dart';
-import 'package:mornye/widgets/player_underlay.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/motion_header_banner.dart';
+import 'package:morphie/widgets/player_underlay.dart';
 
 void main() {
   tearDown(() {
@@ -92,7 +92,7 @@ void main() {
   testWidgets(
     'a player picture follows the surface and releases on memory pressure',
     (tester) async {
-      const surface = MethodChannel('com.zarz.mornye/surface');
+      const surface = MethodChannel('com.zarz.morphie/surface');
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(surface, (_) async => true);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);

@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 /// A continuous player track with no thumb in either gesture state, or with
 /// a pill [knob].
-class MornyePlayerSlider extends StatelessWidget {
+class morphiePlayerSlider extends StatelessWidget {
   static const horizontalInset = 8.0;
 
-  const MornyePlayerSlider({
+  const morphiePlayerSlider({
     super.key,
     required this.value,
     required this.onChanged,
@@ -54,10 +54,10 @@ class MornyePlayerSlider extends StatelessWidget {
         trackGap: 0,
         trackShape: knob == null
             ? const RoundedRectSliderTrackShape()
-            : MornyeKnobTrack(knob!.width / 2),
+            : morphieKnobTrack(knob!.width / 2),
         thumbShape: knob == null
             ? SliderComponentShape.noThumb
-            : MornyePillThumb(knob!, knobColor),
+            : morphiePillThumb(knob!, knobColor),
         overlayShape: SliderComponentShape.noOverlay,
         showValueIndicator: label == null
             ? ShowValueIndicator.never
@@ -80,11 +80,11 @@ class MornyePlayerSlider extends StatelessWidget {
 
 /// A track that maps values [reach] inside its painted ends, so a knob of
 /// twice [reach] stays on it at both ends.
-class MornyeKnobTrack extends SliderTrackShape {
-  const MornyeKnobTrack(this.reach) : centered = false, _desktop = false;
+class morphieKnobTrack extends SliderTrackShape {
+  const morphieKnobTrack(this.reach) : centered = false, _desktop = false;
 
   /// The thinner settings track also paints the theme's disabled colours.
-  const MornyeKnobTrack.desktop(this.reach, {required this.centered})
+  const morphieKnobTrack.desktop(this.reach, {required this.centered})
     : _desktop = true;
 
   final double reach;
@@ -163,11 +163,11 @@ class MornyeKnobTrack extends SliderTrackShape {
 }
 
 /// A [size] pill in [color] with a faint shadow under it.
-class MornyePillThumb extends SliderComponentShape {
-  const MornyePillThumb(this.size, Color this.color);
+class morphiePillThumb extends SliderComponentShape {
+  const morphiePillThumb(this.size, Color this.color);
 
   /// Settings use a tighter shadow and a white knob that dims to grey.
-  const MornyePillThumb.desktop(this.size) : color = null;
+  const morphiePillThumb.desktop(this.size) : color = null;
 
   final Size size;
   final Color? color;

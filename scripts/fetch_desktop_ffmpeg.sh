@@ -15,9 +15,9 @@
 #   Linux, Windows: FFmpeg-Builds (formerly BtbN) static "lgpl" variants (no
 #     GPL or nonfree parts; includes libmp3lame, libopus, libsoxr and TLS).
 #     The archive is checked against the checksums.sha256 file of the same
-#     release. MORNYE_FFMPEG_BTBN_TAG selects the release, defaulting to a
-#     pinned month-end autobuild, MORNYE_FFMPEG_BTBN_BUILD the build name in
-#     its archives, and MORNYE_FFMPEG_BTBN_ASSET overrides the archive name.
+#     release. morphie_FFMPEG_BTBN_TAG selects the release, defaulting to a
+#     pinned month-end autobuild, morphie_FFMPEG_BTBN_BUILD the build name in
+#     its archives, and morphie_FFMPEG_BTBN_ASSET overrides the archive name.
 #   macOS: built from source (FFmpeg, LAME, Opus, SoX Resampler) with pinned
 #     SHA-256 sums. No known prebuilt macOS FFmpeg is LGPL. Needs the Xcode
 #     command line tools, cmake and pkg-config. The FFmpeg configure line is
@@ -32,13 +32,13 @@
 #
 # Bundle layout (the desktop bundling must place the staged files here; the
 # app resolves them in lib/services/ffmpeg_desktop.dart):
-#   macOS:   Mornye.app/Contents/Resources/ffmpeg/{ffmpeg,ffprobe}
+#   macOS:   morphie.app/Contents/Resources/ffmpeg/{ffmpeg,ffprobe}
 #            (Contents/MacOS/{ffmpeg,ffprobe} is also accepted)
 #   Windows: <folder of the .exe>\ffmpeg\{ffmpeg.exe,ffprobe.exe}
 #   Linux:   <folder of the executable>/lib/ffmpeg/{ffmpeg,ffprobe}
 # Ship LICENSE.txt and SOURCE.txt next to the binaries.
 #
-# Runtime lookup order: $MORNYE_FFMPEG_DIR, then the bundle layout above,
+# Runtime lookup order: $morphie_FFMPEG_DIR, then the bundle layout above,
 # then PATH. PATH is a developer fallback only: a package manager FFmpeg
 # (for example Homebrew's) is usually built with --enable-gpl and must never
 # be bundled. This script refuses to stage a build whose configuration
@@ -62,8 +62,8 @@ NASM_VERSION="3.02"
 NASM_SHA256="87336eba53b4acfe917424ab5d500d2b0054d9f5148d35c2273ccf2cfb712f0d"
 BTBN_BRANCH="9.1"
 # "latest" is replaced daily and drops old branches; month-end autobuilds stay.
-BTBN_TAG="${MORNYE_FFMPEG_BTBN_TAG:-autobuild-2026-11-30-12-45}"
-BTBN_BUILD="${MORNYE_FFMPEG_BTBN_BUILD:-n9.1-7-gb19b76de55}"
+BTBN_TAG="${morphie_FFMPEG_BTBN_TAG:-autobuild-2026-11-30-12-45}"
+BTBN_BUILD="${morphie_FFMPEG_BTBN_BUILD:-n9.1-7-gb19b76de55}"
 BTBN_REPO="https://github.com/FFmpeg-Builds/FFmpeg-Builds"
 MACOS_MIN_VERSION="12.0"
 
@@ -73,7 +73,7 @@ MACOS_MIN_VERSION="12.0"
 MACOS_ENCODERS="aac,alac,flac,libmp3lame,libopus,opus,vorbis"
 MACOS_ENCODERS+=",pcm_s16le,pcm_s16be,pcm_s24le,pcm_s24be,pcm_s32le"
 MACOS_ENCODERS+=",pcm_f32le,pcm_u8,mjpeg,png,rawvideo,wrapped_avframe"
-# Drop large standalone video decoders Mornye never needs, while retaining
+# Drop large standalone video decoders morphie never needs, while retaining
 # every audio decoder, H.264/HEVC motion artwork, and cover image decoders.
 MACOS_DISABLED_VIDEO_DECODERS="vp8,vp9,av1,mpeg1video,mpeg2video,mpeg4"
 MACOS_DISABLED_VIDEO_DECODERS+=",msmpeg4v1,msmpeg4v2,msmpeg4v3,wmv1,wmv2,wmv3,vc1"
@@ -166,7 +166,7 @@ fetch_btbn() {
     windows-x64) platform=win64 ext=zip ;;
     windows-arm64) platform=winarm64 ext=zip ;;
   esac
-  asset="${MORNYE_FFMPEG_BTBN_ASSET:-ffmpeg-$BTBN_BUILD-$platform-lgpl-shared-$BTBN_BRANCH.$ext}"
+  asset="${morphie_FFMPEG_BTBN_ASSET:-ffmpeg-$BTBN_BUILD-$platform-lgpl-shared-$BTBN_BRANCH.$ext}"
   base="$BTBN_REPO/releases/download/$BTBN_TAG"
 
   # Always fetch the checksums of the same release as the archive.

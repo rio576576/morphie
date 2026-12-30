@@ -2,17 +2,17 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_list_screens.dart';
-import 'package:mornye/widgets/browse_widgets.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/podcasts/podcast_shelves.dart';
-import 'package:mornye/widgets/podcasts/podcast_show_tiles.dart';
-import 'package:mornye/widgets/radio/media_wall.dart';
-import 'package:mornye/widgets/spoken/spoken_press.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/screens/podcasts/podcast_list_screens.dart';
+import 'package:morphie/widgets/browse_widgets.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/podcasts/podcast_common.dart';
+import 'package:morphie/widgets/podcasts/podcast_shelves.dart';
+import 'package:morphie/widgets/podcasts/podcast_show_tiles.dart';
+import 'package:morphie/widgets/radio/media_wall.dart';
+import 'package:morphie/widgets/spoken/spoken_press.dart';
 
 /// The Podcasts page on a computer: the listener's own shows, the popular
 /// ones and the categories in a column at the start, and what is chosen as

@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews.dart';
-import 'package:mornye/widgets/settings_previews_lyrics.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews.dart';
+import 'package:morphie/widgets/settings_previews_lyrics.dart';
 
 import 'support/preview_ink.dart';
 
@@ -37,8 +37,8 @@ void main() {
       ('Google Sans Flex', 'assets/fonts/GoogleSansFlex.ttf'),
       ('Inter', 'assets/fonts/InterVariable.ttf'),
       (
-        'packages/mornye_symbols/MornyeSymbolsRounded',
-        'packages/mornye_symbols/fonts/MornyeSymbolsRounded.ttf',
+        'packages/morphie_symbols/morphieSymbolsRounded',
+        'packages/morphie_symbols/fonts/morphieSymbolsRounded.ttf',
       ),
     ]) {
       await (FontLoader(family)..addFont(rootBundle.load(asset))).load();

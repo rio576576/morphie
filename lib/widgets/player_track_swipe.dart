@@ -5,12 +5,12 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/player_drag_region.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/player_drag_region.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/swipe_commit_haptic.dart';
+import 'package:morphie/widgets/swipe_commit_haptic.dart';
 
 /// Shares one horizontal gesture between artwork and metadata. Only the
 /// titles translate; artwork, menus and the rest of the player stay anchored.
@@ -115,7 +115,7 @@ class _PlayerTrackSwipeState extends State<PlayerTrackSwipe>
     ratio: 1,
   );
 
-  /// Moves the titles to [target] on the style's spring (Mornye's standard
+  /// Moves the titles to [target] on the style's spring (morphie's standard
   /// one has no bounce either), starting from the [velocity] they had when
   /// the finger let go, in pixels a second. Reduced motion puts them there
   /// at once.
@@ -124,8 +124,8 @@ class _PlayerTrackSwipeState extends State<PlayerTrackSwipe>
       _offset.value = target;
       return TickerFuture.complete();
     }
-    final spring = context.isMornye
-        ? MornyeMotion.standardSpring
+    final spring = context.ismorphie
+        ? morphieMotion.standardSpring
         : MotionPace.spring(_materialSpring);
     final offset = _offset.value;
     var start = velocity;

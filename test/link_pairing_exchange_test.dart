@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/client/link_pairing_exchange.dart';
+import 'package:morphie/services/link/client/link_pairing_exchange.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/link');
+  const channel = MethodChannel('com.zarz.morphie/link');
   const exchange = ChannelLinkPairingExchange();
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

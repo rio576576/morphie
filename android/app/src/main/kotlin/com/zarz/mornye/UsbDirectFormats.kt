@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import java.nio.ByteBuffer
 import java.nio.ByteOrder

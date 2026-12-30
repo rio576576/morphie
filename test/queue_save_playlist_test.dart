@@ -3,17 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/player_queue_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/morphie_player_queue.dart';
+import 'package:morphie/widgets/player_queue_sheet.dart';
 
 class _Settings extends SettingsNotifier {
   @override
@@ -49,11 +49,11 @@ const _playlist = PlaylistPickerSummary(
 
 Future<_Collections> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required List<MediaItem> queue,
 }) async {
   final collections = _Collections();
-  final theme = mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light();
+  final theme = morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -86,8 +86,8 @@ Future<_Collections> _pump(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: mornye
-              ? MornyePlayerQueue(colorScheme: theme.colorScheme)
+          body: morphie
+              ? morphiePlayerQueue(colorScheme: theme.colorScheme)
               : PlayerQueueSheet(
                   colorScheme: theme.colorScheme,
                   scrollController: ScrollController(),
@@ -106,13 +106,13 @@ final _more = find.byKey(const ValueKey('queue-more'));
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  for (final mornye in [false, true]) {
-    testWidgets('the queue saves as a playlist in its order ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('the queue saves as a playlist in its order ($morphie)', (
       tester,
     ) async {
       final collections = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         queue: [
           for (final name in ['Current', 'Next', 'Last'])
             MediaItem(id: name, title: name, artist: 'Artist'),
@@ -124,7 +124,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Evening'));
       await tester.pump();
-      if (mornye) {
+      if (morphie) {
         // The picker's Done is the last action; the queue has its own below.
         tester
             .widget<AppActionButton>(find.byType(AppActionButton).last)
@@ -137,21 +137,21 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('the header fits a narrow phone ($mornye)', (tester) async {
+    testWidgets('the header fits a narrow phone ($morphie)', (tester) async {
       tester.view.physicalSize = const Size(320, 640);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         queue: [MediaItem(id: 'one', title: 'One', artist: 'Artist')],
       );
       expect(_more, findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('an empty queue has nothing to save ($mornye)', (tester) async {
-      await _pump(tester, mornye: mornye, queue: const []);
+    testWidgets('an empty queue has nothing to save ($morphie)', (tester) async {
+      await _pump(tester, morphie: morphie, queue: const []);
       expect(_more, findsNothing);
       expect(tester.takeException(), isNull);
     });

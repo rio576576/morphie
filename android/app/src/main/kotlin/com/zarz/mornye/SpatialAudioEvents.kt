@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.media.AudioDeviceCallback
@@ -12,7 +12,7 @@ import androidx.annotation.RequiresApi
 import io.flutter.plugin.common.EventChannel
 
 /**
- * `com.zarz.mornye/spatial_audio`: the spatializer facts of
+ * `com.zarz.morphie/spatial_audio`: the spatializer facts of
  * [AudioRouteInfo.spatializer] on listen, then again whenever the
  * spatializer's state or head tracker changes (Android 12L and 13 listeners)
  * or an output device comes or goes. Read-only; main thread only.

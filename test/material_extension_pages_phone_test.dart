@@ -2,15 +2,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/repo/extension_details_screen.dart';
-import 'package:mornye/screens/settings/extensions_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/repo/extension_details_screen.dart';
+import 'package:morphie/screens/settings/extensions_page.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -88,10 +88,10 @@ Future<void> _pump(
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({});
   const paths = MethodChannel('plugins.flutter.io/path_provider');
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-  messenger.setMockMethodCallHandler(paths, (_) async => '/tmp/mornye-test');
+  messenger.setMockMethodCallHandler(paths, (_) async => '/tmp/morphie-test');
   messenger.setMockMethodCallHandler(
     backend,
     (call) async => call.method == 'getExtensionSettings' ? '{}' : null,

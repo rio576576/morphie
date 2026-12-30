@@ -1,15 +1,15 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/link/desktop/link_arriving_files.dart';
-import 'package:mornye/services/link/desktop/link_catalog_index.dart';
-import 'package:mornye/services/link/desktop/link_desktop_ops.dart';
-import 'package:mornye/services/link/desktop/link_player.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/playable_media.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/link/desktop/link_arriving_files.dart';
+import 'package:morphie/services/link/desktop/link_catalog_index.dart';
+import 'package:morphie/services/link/desktop/link_desktop_ops.dart';
+import 'package:morphie/services/link/desktop/link_player.dart';
+import 'package:morphie/services/link/link_host_router.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/playable_media.dart';
 
 import 'support/link_desktop_fakes.dart';
 
@@ -896,7 +896,7 @@ void main() {
     expect(await call(LinkOps.open, {'url': 'https://example.com/t/1'}), {
       'ok': true,
     });
-    expect(await call(LinkOps.open, {'url': 'mornye://callback?x=1'}), {
+    expect(await call(LinkOps.open, {'url': 'morphie://callback?x=1'}), {
       'ok': true,
     });
     for (final url in [
@@ -910,7 +910,7 @@ void main() {
         reason: url,
       );
     }
-    expect(opened, ['https://example.com/t/1', 'mornye://callback?x=1']);
+    expect(opened, ['https://example.com/t/1', 'morphie://callback?x=1']);
   });
 
   test('resolve maps refs to song ids in order', () async {

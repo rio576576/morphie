@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Mornye TrackInfoView's vertically stacked label and value.
-class MornyeMetadataRow extends StatelessWidget {
-  const MornyeMetadataRow({
+/// morphie TrackInfoView's vertically stacked label and value.
+class morphieMetadataRow extends StatelessWidget {
+  const morphieMetadataRow({
     super.key,
     required this.label,
     required this.value,

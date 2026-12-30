@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
 
 /// The room the picture of the devices has, and what stands where in it.
 @immutable

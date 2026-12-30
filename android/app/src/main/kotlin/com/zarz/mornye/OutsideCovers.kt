@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -30,7 +30,7 @@ internal object OutsideCovers {
     private val waiting = HashMap<String, MutableList<() -> Unit>>()
     private val failed = HashMap<String, Long>()
     private val loader = Executors.newFixedThreadPool(2) { task ->
-        Thread(task, "mornye-outside-covers").apply { isDaemon = true; priority = Thread.MIN_PRIORITY }
+        Thread(task, "morphie-outside-covers").apply { isDaemon = true; priority = Thread.MIN_PRIORITY }
     }
 
     /**

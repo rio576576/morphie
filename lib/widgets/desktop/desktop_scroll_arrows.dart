@@ -1,14 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_glass_press.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_glass_press.dart';
 
 /// Builds a horizontal list that scrolls with [controller].
 typedef DesktopScrollArrowsBuilder =
@@ -123,12 +123,12 @@ class _DesktopScrollArrowsState extends State<DesktopScrollArrows> {
           ValueListenableBuilder<bool>(
             valueListenable: _hovered,
             builder: (context, hovered, _) {
-              // Mornye fades on its effects springs and leaves faster.
-              if (context.isMornye) {
+              // morphie fades on its effects springs and leaves faster.
+              if (context.ismorphie) {
                 return _ArrowsFade(
                   hovered: hovered,
-                  enter: MornyeMotion.effects,
-                  exit: MornyeMotion.effectsFast,
+                  enter: morphieMotion.effects,
+                  exit: morphieMotion.effectsFast,
                   child: _arrows(context),
                 );
               }
@@ -172,7 +172,7 @@ class _DesktopScrollArrowsState extends State<DesktopScrollArrows> {
     );
   }
 
-  /// How far Mornye's glass inspector reaches over this shelf, so the forward
+  /// How far morphie's glass inspector reaches over this shelf, so the forward
   /// paddle stays beside it instead of beneath it. It measures the shelf
   /// itself, laid out already when the paddles are first built.
   double _glassCover() {
@@ -186,17 +186,17 @@ class _DesktopScrollArrowsState extends State<DesktopScrollArrows> {
         AdaptiveUiScale.fromWindow(context, box.localToGlobal(Offset(x, 0))).dx;
     if (Directionality.of(context) == TextDirection.rtl) {
       final shelfStart = edgeX(0);
-      return math.max(0, mornyeGlassInspectorWidth - shelfStart);
+      return math.max(0, morphieGlassInspectorWidth - shelfStart);
     }
     final shelfEnd = edgeX(box.size.width);
-    return math.max(0, shelfEnd - (windowWidth - mornyeGlassInspectorWidth));
+    return math.max(0, shelfEnd - (windowWidth - morphieGlassInspectorWidth));
   }
 
   Widget _arrow(BuildContext context, {required bool forward}) {
     final l10n = context.l10n;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final colorScheme = Theme.of(context).colorScheme;
-    if (mornye) {
+    if (morphie) {
       // A tall glass paddle stays close to the edge of the shelf.
       return PositionedDirectional(
         start: forward ? null : 6,
@@ -211,9 +211,9 @@ class _DesktopScrollArrowsState extends State<DesktopScrollArrows> {
             child: SizedBox(
               width: 28,
               height: 52,
-              child: MornyeGlassPress(
+              child: morphieGlassPress(
                 radius: 14,
-                child: MornyeGlassPanel(
+                child: morphieGlassPanel(
                   radius: 14,
                   child: Material(
                     type: MaterialType.transparency,

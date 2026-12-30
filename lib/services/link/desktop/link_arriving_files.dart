@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('LinkArrivingFiles');
 

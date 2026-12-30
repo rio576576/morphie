@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -11,7 +11,7 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class ExtensionAuthCallbacksTest {
-    private val uri = Uri.parse("mornye://session-grant?state=nonce&grant=grant")
+    private val uri = Uri.parse("morphie://session-grant?state=nonce&grant=grant")
 
     @Test
     fun coldCallbackWaitsForReadyBackendAndDrainsOnlyOnce() = runBlocking {
@@ -57,11 +57,11 @@ class ExtensionAuthCallbacksTest {
         val callbacks = ExtensionAuthCallbacks()
         for (invalid in listOf(
             "https://session-grant?state=nonce&grant=grant",
-            "mornye://unknown?state=nonce&code=code",
-            "mornye://session-grant?grant=grant",
-            "mornye://callback?state=nonce",
+            "morphie://unknown?state=nonce&code=code",
+            "morphie://session-grant?grant=grant",
+            "morphie://callback?state=nonce",
         )) assertFalse(callbacks.offer(Uri.parse(invalid)))
-        assertTrue(callbacks.offer(Uri.parse("mornye://callback?state=oauth&code=code")))
+        assertTrue(callbacks.offer(Uri.parse("morphie://callback?state=oauth&code=code")))
         callbacks.drain {
             assertEquals("oauth", it.state)
             assertEquals("code", it.code)

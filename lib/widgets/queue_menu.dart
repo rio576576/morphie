@@ -1,21 +1,21 @@
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_menu_button.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show ContextMenuAction;
-import 'package:mornye/widgets/queue_actions.dart';
-import 'package:mornye/widgets/queue_save_playlist.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/queue_actions.dart';
+import 'package:morphie/widgets/queue_save_playlist.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/song_menu/menu_kind.dart';
-import 'package:mornye/widgets/song_menu/song_menu_sheet.dart';
+import 'package:morphie/widgets/song_menu/menu_kind.dart';
+import 'package:morphie/widgets/song_menu/song_menu_sheet.dart';
 
 enum QueueAction {
   savePlaylist,

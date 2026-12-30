@@ -4,15 +4,15 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/extension_storage_service.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/providers/settings_provider.dart';
+import 'package:morphie/models/extension.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/extension_storage_service.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/providers/settings_provider.dart';
 
-export 'package:mornye/models/extension.dart';
+export 'package:morphie/models/extension.dart';
 
 part 'extension_provider_priority.dart';
 

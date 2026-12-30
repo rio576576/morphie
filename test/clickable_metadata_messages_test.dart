@@ -2,18 +2,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_chrome.dart' show MornyeGlassPanel;
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_chrome.dart' show morphieGlassPanel;
 
 Widget _app(
   Locale locale,
   void Function(BuildContext) onPressed, {
-  bool mornye = false,
+  bool morphie = false,
 }) => ProviderScope(
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+    theme: morphie ? morphieTheme.build(Brightness.light) : null,
     locale: locale,
     localizationsDelegates: appLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
@@ -81,14 +81,14 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('the message uses the Mornye glass in the Mornye style', (
+  testWidgets('the message uses the morphie glass in the morphie style', (
     tester,
   ) async {
     await tester.pumpWidget(
       _app(
         const Locale('en'),
         (context) => navigateToArtistCredits(context, artistNames: ' '),
-        mornye: true,
+        morphie: true,
       ),
     );
     await tester.tap(find.text('Open'));
@@ -96,7 +96,7 @@ void main() {
     final message = find.text('Artist information not available');
     expect(message, findsOneWidget);
     expect(
-      find.ancestor(of: message, matching: find.byType(MornyeGlassPanel)),
+      find.ancestor(of: message, matching: find.byType(morphieGlassPanel)),
       findsOneWidget,
     );
     await tester.pumpWidget(const SizedBox());

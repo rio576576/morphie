@@ -1,20 +1,20 @@
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/library_song_reads.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/autoplay_personalization.dart'
+import 'package:morphie/providers/library_song_reads.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/autoplay_personalization.dart'
     show AutoplayFeedbackKind;
-import 'package:mornye/services/autoplay_taste.dart' show AutoplayTastePlay;
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/sqlite_helpers.dart'
+import 'package:morphie/services/autoplay_taste.dart' show AutoplayTastePlay;
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/sqlite_helpers.dart'
     show normalizeLookupText, readWriteStamp;
-import 'package:mornye/utils/audio_format_utils.dart'
+import 'package:morphie/utils/audio_format_utils.dart'
     show normalizeAudioFormatValue;
-import 'package:mornye/utils/genre_tags.dart';
+import 'package:morphie/utils/genre_tags.dart';
 import 'package:sqflite/sqflite.dart' show Database, DatabaseExecutor;
 
 /// A genre and the time spent listening to its songs.

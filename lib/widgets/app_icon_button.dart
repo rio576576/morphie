@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/expressive_pressable.dart' show PhonePressGive;
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/expressive_pressable.dart' show PhonePressGive;
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
-export 'package:mornye/widgets/motion/glyph_swap.dart' show GlyphSwapKind;
+export 'package:morphie/widgets/motion/glyph_swap.dart' show GlyphSwapKind;
 
 enum _AppIconButtonVariant { standard, filled, tonal }
 
 /// Drop-in [IconButton] with the Material 3 Expressive shape and press motion.
 ///
-/// Mornye, reduced motion and dense buttons ([padding], [constraints],
+/// morphie, reduced motion and dense buttons ([padding], [constraints],
 /// [visualDensity] or a sizing [style]) keep the exact [IconButton] layout.
 class AppIconButton extends StatelessWidget {
   const AppIconButton({

@@ -3,22 +3,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/row_action_reveal.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/row_action_reveal.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
 
 final _current = Provider<MediaPlaybackUi>(
   (ref) => (isCurrent: true, isPlaying: false, isLoading: false),
 );
 
-Widget _app(Widget child, {bool mornye = false}) => ProviderScope(
+Widget _app(Widget child, {bool morphie = false}) => ProviderScope(
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+    theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -194,9 +194,9 @@ void main() {
     expect(_shown(tester, 'b'), 0);
   });
 
-  for (final (desktop, mornye) in [(false, false), (true, true)]) {
-    testWidgets('a tablet and the Mornye style keep every action showing '
-        '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+  for (final (desktop, morphie) in [(false, false), (true, true)]) {
+    testWidgets('a tablet and the morphie style keep every action showing '
+        '(desktop: $desktop, morphie: $morphie)', (tester) async {
       debugDesktopPlatformOverride = desktop;
       tester.view.physicalSize = const Size(1200, 600);
       tester.view.devicePixelRatio = 1;
@@ -211,7 +211,7 @@ void main() {
               const Expanded(child: _Table()),
             ],
           ),
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       await tester.pumpAndSettle();

@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/sleep_timer/desk/sleep_timer_host.dart';
-import 'package:mornye/widgets/sleep_timer/sleep_timer_pill.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/sleep_timer/desk/sleep_timer_host.dart';
+import 'package:morphie/widgets/sleep_timer/sleep_timer_pill.dart';
 
 /// The sleep timer at the open player's [controls]: the running timer's pill
 /// beside them, and its card over them.

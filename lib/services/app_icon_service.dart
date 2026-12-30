@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/models/app_icon_variant.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/models/app_icon_variant.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 @immutable
 class AppIconPlatformState {
@@ -41,11 +41,11 @@ class AppIconPlatformState {
   }
 }
 
-/// The launcher icon through `com.zarz.mornye/app_icon`: activity aliases on
+/// The launcher icon through `com.zarz.morphie/app_icon`: activity aliases on
 /// Android, alternate icons on iOS. Computers and TVs have no choice.
 class AppIconService {
   AppIconService({MethodChannel? channel})
-    : _channel = channel ?? const MethodChannel('com.zarz.mornye/app_icon') {
+    : _channel = channel ?? const MethodChannel('com.zarz.morphie/app_icon') {
     _channel.setMethodCallHandler(_handle);
   }
 

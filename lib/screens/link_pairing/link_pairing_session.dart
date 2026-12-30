@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/settings/link_pairing_dialogs.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/settings/link_pairing_dialogs.dart'
     show linkPairingErrorMessage;
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/client/link_client_discovery.dart';
-import 'package:mornye/services/link/client/link_client_pairing.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_pairing_code.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/client/link_client_discovery.dart';
+import 'package:morphie/services/link/client/link_client_pairing.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_pairing_code.dart';
 
 /// Where another device can be reached, and what is known about it.
 @immutable

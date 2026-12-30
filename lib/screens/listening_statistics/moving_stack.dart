@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
 
 /// A child of a [MovingStack], known by its [id] wherever it goes.
 class MovingItem {

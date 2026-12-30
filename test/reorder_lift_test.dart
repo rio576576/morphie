@@ -5,12 +5,12 @@ import 'package:flutter/rendering.dart'
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart' show debugAndroidTvOverride;
-import 'package:mornye/widgets/reorder_lift.dart';
-import 'package:mornye/widgets/scaled_drag_proxy.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart' show debugAndroidTvOverride;
+import 'package:morphie/widgets/reorder_lift.dart';
+import 'package:morphie/widgets/scaled_drag_proxy.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 const _scale = 2.0;
 const _app = Key('app');
@@ -94,7 +94,7 @@ Key _row(int index) => ValueKey('row-$index');
 /// primary unless [groupFill], so a shadow is never taken for a row.
 Future<void> _host(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   bool dark = false,
   bool groupFill = false,
   bool reducedMotion = false,
@@ -108,8 +108,8 @@ Future<void> _host(
     RepaintBoundary(
       key: _app,
       child: MaterialApp(
-        theme: mornye
-            ? MornyeTheme.build(Brightness.light)
+        theme: morphie
+            ? morphieTheme.build(Brightness.light)
             : dark
             ? AppTheme.dark()
             : AppTheme.light(),
@@ -329,11 +329,11 @@ void main() {
 
   Future<void> expectUnchanged(
     WidgetTester tester, {
-    bool mornye = false,
+    bool morphie = false,
   }) async {
     _realShadows();
     final played = _haptics(tester);
-    await _host(tester, mornye: mornye);
+    await _host(tester, morphie: morphie);
     final rest = tester.getRect(find.byKey(_row(2)));
     final before = await _frame(tester);
     final gesture = await tester.startGesture(rest.center);
@@ -350,8 +350,8 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('Mornye drags the row as it is, without a tick', (tester) async {
-    await expectUnchanged(tester, mornye: true);
+  testWidgets('morphie drags the row as it is, without a tick', (tester) async {
+    await expectUnchanged(tester, morphie: true);
   });
 
   testWidgets('TV drags the row as it is, without a tick', (tester) async {

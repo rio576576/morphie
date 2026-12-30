@@ -2,30 +2,30 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/bar_back_button.dart' show barControlStyle;
-import 'package:mornye/widgets/control_surface.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/picture_sheet/sheet_frame.dart';
-import 'package:mornye/widgets/picture_sheet/sheet_pen.dart';
-import 'package:mornye/widgets/picture_sheet/sheet_stage.dart';
-import 'package:mornye/widgets/scroll_edge_fade.dart';
-import 'package:mornye/widgets/eased_size.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart' show SheetPageScope;
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/bar_back_button.dart' show barControlStyle;
+import 'package:morphie/widgets/control_surface.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/picture_sheet/sheet_frame.dart';
+import 'package:morphie/widgets/picture_sheet/sheet_pen.dart';
+import 'package:morphie/widgets/picture_sheet/sheet_stage.dart';
+import 'package:morphie/widgets/scroll_edge_fade.dart';
+import 'package:morphie/widgets/eased_size.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart' show SheetPageScope;
 
-export 'package:mornye/widgets/picture_sheet/sheet_frame.dart'
+export 'package:morphie/widgets/picture_sheet/sheet_frame.dart'
     show PictureSheetShape;
-export 'package:mornye/widgets/picture_sheet/sheet_pen.dart'
+export 'package:morphie/widgets/picture_sheet/sheet_pen.dart'
     show SheetMoment, SheetPicture;
 
 part 'sheet_page.dart';
@@ -37,7 +37,7 @@ part 'sheet_words.dart';
 /// sheet while that goes on: the picture moves with [moment] and [progress],
 /// the words change and the sheet follows with its size.
 ///
-/// Material only; Mornye and the TV keep their own prompts.
+/// Material only; morphie and the TV keep their own prompts.
 class PictureSheet extends StatelessWidget {
   const PictureSheet({
     super.key,

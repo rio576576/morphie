@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/utils/artist_utils.dart';
 
 void main() {
   test('lock screen lyrics default to the original and restore by name', () {
@@ -320,7 +320,7 @@ void main() {
       expect(settings.lyricsProviders, [
         'apple_music',
         'lrcred',
-        'mornye_lyrics',
+        'morphie_lyrics',
         'lyricsplus',
         'lrclib',
       ]);
@@ -349,12 +349,12 @@ void main() {
           'lrclib',
           'spotiflac_lyrics',
           'apple_music',
-          'mornye_lyrics',
+          'morphie_lyrics',
         ],
       });
       expect(settings.lyricsProviders, [
         'lrclib',
-        'mornye_lyrics',
+        'morphie_lyrics',
         'apple_music',
       ]);
     });
@@ -495,8 +495,8 @@ void main() {
         seedColorValue: 0xff123456,
         useAmoled: true,
         softLightBackground: true,
-        style: AppThemeStyle.mornye,
-        mornyeAccent: MornyeAccent.blue,
+        style: AppThemeStyle.morphie,
+        morphieAccent: morphieAccent.blue,
         useSystemFont: true,
       );
 
@@ -511,20 +511,20 @@ void main() {
       expect(copied.softLightBackground, isTrue);
       expect(decoded.copyWith(softLightBackground: false), isNot(decoded));
       expect(ThemeSettings.fromJson({}).softLightBackground, isFalse);
-      expect(decoded.style, AppThemeStyle.mornye);
-      expect(decoded.mornyeAccent, MornyeAccent.blue);
-      expect(copied.mornyeAccent, MornyeAccent.blue);
+      expect(decoded.style, AppThemeStyle.morphie);
+      expect(decoded.morphieAccent, morphieAccent.blue);
+      expect(copied.morphieAccent, morphieAccent.blue);
       expect(decoded.useSystemFont, isTrue);
       expect(copied.useSystemFont, isTrue);
       expect(ThemeSettings.fromJson({}).useSystemFont, isFalse);
-      expect(ThemeSettings.fromJson({}).mornyeAccent, MornyeAccent.blue);
+      expect(ThemeSettings.fromJson({}).morphieAccent, morphieAccent.blue);
       expect(
-        ThemeSettings.fromJson({kMornyeAccentKey: 'unknown'}).mornyeAccent,
-        MornyeAccent.blue,
+        ThemeSettings.fromJson({kmorphieAccentKey: 'unknown'}).morphieAccent,
+        morphieAccent.blue,
       );
       expect(
-        ThemeSettings.fromJson({kMornyeAccentKey: 'red'}).mornyeAccent,
-        MornyeAccent.red,
+        ThemeSettings.fromJson({kmorphieAccentKey: 'red'}).morphieAccent,
+        morphieAccent.red,
         reason: 'a saved choice stays',
       );
       expect(

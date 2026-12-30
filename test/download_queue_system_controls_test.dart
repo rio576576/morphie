@@ -4,12 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/app_actions.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/app_actions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Settings extends SettingsNotifier {
@@ -56,11 +56,11 @@ void main() {
   final messenger =
       TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
   const channels = [
-    MethodChannel('com.zarz.mornye/backend'),
+    MethodChannel('com.zarz.morphie/backend'),
     MethodChannel('com.tekartik.sqflite'),
     MethodChannel('plugins.flutter.io/path_provider'),
     MethodChannel('dev.fluttercommunity.plus/connectivity_status'),
-    MethodChannel('com.zarz.mornye/download_progress_stream'),
+    MethodChannel('com.zarz.morphie/download_progress_stream'),
     MethodChannel('dexterous.com/flutter/local_notifications'),
   ];
   setUpAll(AndroidFlutterLocalNotificationsPlugin.registerWith);

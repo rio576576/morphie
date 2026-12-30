@@ -5,22 +5,22 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/models/app_icon_variant.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/app_icon_service.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/client/link_client_pairing.dart';
-import 'package:mornye/services/link/client/link_client_session.dart';
-import 'package:mornye/services/link/desktop/link_catalog_exporter.dart';
-import 'package:mornye/services/link/desktop/link_catalog_index.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/desktop/link_phone_host_backend.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:morphie/models/app_icon_variant.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/app_icon_service.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/client/link_client_pairing.dart';
+import 'package:morphie/services/link/client/link_client_session.dart';
+import 'package:morphie/services/link/desktop/link_catalog_exporter.dart';
+import 'package:morphie/services/link/desktop/link_catalog_index.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/desktop/link_phone_host_backend.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../test/support/link_desktop_fakes.dart';
@@ -46,11 +46,11 @@ Future<void> _until(bool Function() ready, String step) async {
 }
 
 /// Use android_link_background_driver.dart on a dedicated emulator with
-/// --dart-define=MORNYE_TEST_LINK_BACKGROUND=true. The host never starts
+/// --dart-define=morphie_TEST_LINK_BACKGROUND=true. The host never starts
 /// playback. The temporary library and pairing are isolated.
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  const driven = bool.fromEnvironment('MORNYE_TEST_LINK_BACKGROUND');
+  const driven = bool.fromEnvironment('morphie_TEST_LINK_BACKGROUND');
   testWidgets('Android keeps a silent Link host and the original peer', (
     tester,
   ) async {

@@ -1,9 +1,9 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.util.Log
-import com.zarz.mornye.SafDownloadHandler.normalizeExt
-import com.zarz.mornye.NativeFinalizationPolicy.normalizeAudioCodec
+import com.zarz.morphie.SafDownloadHandler.normalizeExt
+import com.zarz.morphie.NativeFinalizationPolicy.normalizeAudioCodec
 import java.io.File
 import java.util.Locale
 

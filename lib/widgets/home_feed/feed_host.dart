@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/preview_player_provider.dart';
-import 'package:mornye/widgets/preview_button.dart' show SongPreview;
-import 'package:mornye/widgets/search_sleeves/sleeve_button.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/preview_player_provider.dart';
+import 'package:morphie/widgets/preview_button.dart' show SongPreview;
+import 'package:morphie/widgets/search_sleeves/sleeve_button.dart'
     show SleeveAction;
 
 /// Where a song of a home extension stands: not here yet, on its way, or in

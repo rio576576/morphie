@@ -2,23 +2,23 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/collection_suggestions_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/collection_suggestions.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/collection_suggestions_section.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/preview_button.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/collection_suggestions_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/collection_suggestions.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/collection_suggestions_section.dart';
+import 'package:morphie/widgets/desktop/track_list_table.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/preview_button.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -88,11 +88,11 @@ class _Collections extends LibraryCollectionsNotifier {
 Widget _app(
   ProviderContainer container,
   Widget child, {
-  required bool mornye,
+  required bool morphie,
 }) => UncontrolledProviderScope(
   container: container,
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+    theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -141,9 +141,9 @@ void main() {
   });
 
   for (final desktop in [false, true]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets(
-        'reuses filtering on parent builds, desktop=$desktop Mornye=$mornye',
+        'reuses filtering on parent builds, desktop=$desktop morphie=$morphie',
         (tester) async {
           debugDesktopPlatformOverride = desktop;
           addTearDown(() => debugDesktopPlatformOverride = null);
@@ -184,7 +184,7 @@ void main() {
                   ],
                 ),
               ),
-              mornye: mornye,
+              morphie: morphie,
             ),
           );
           await tester.pumpAndSettle();
@@ -234,8 +234,8 @@ void main() {
     }
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('suggestions on a computer, Mornye=$mornye', (tester) async {
+  for (final morphie in [false, true]) {
+    testWidgets('suggestions on a computer, morphie=$morphie', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       tester.view.physicalSize = const Size(1000, 700);
@@ -281,38 +281,38 @@ void main() {
               ),
             ],
           ),
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       await tester.pumpAndSettle();
 
-      // Mornye continues the table above: one column header, no number.
-      expect(find.text('Artist'), mornye ? findsOneWidget : findsNWidgets(2));
-      expect(find.text('1'), mornye ? findsOneWidget : findsNWidgets(2));
+      // morphie continues the table above: one column header, no number.
+      expect(find.text('Artist'), morphie ? findsOneWidget : findsNWidgets(2));
+      expect(find.text('1'), morphie ? findsOneWidget : findsNWidgets(2));
       final title = tester.widget<Text>(find.text('Suggested songs'));
-      expect(title.style?.fontSize, mornye ? 15 : isNot(15));
+      expect(title.style?.fontSize, morphie ? 15 : isNot(15));
       // The columns stay under those of the table above.
       expect(
         tester.getTopLeft(find.text('Fresh artist')).dx,
-        mornye
+        morphie
             ? tester.getTopLeft(find.text('Own artist')).dx
             : lessThan(tester.getTopLeft(find.text('Own artist')).dx),
       );
-      if (mornye) {
+      if (morphie) {
         expect(
           tester.getTopLeft(find.text('Suggested songs')).dx,
           tester.getTopLeft(find.text('Title')).dx,
         );
       }
 
-      // Mornye shows the add button on every row, at the row's end under
+      // morphie shows the add button on every row, at the row's end under
       // the refresh button; Material shows it with the pointer on the row.
       final add = findByTooltip('Add to playlist');
       final fade = find.ancestor(
         of: add,
         matching: find.byType(AnimatedOpacity),
       );
-      if (mornye) {
+      if (morphie) {
         expect(fade, findsNothing);
         expect(
           tester.getCenter(add).dx,
@@ -333,7 +333,7 @@ void main() {
   }
 
   for (final ownQuality in [null, 'FLAC']) {
-    testWidgets('on a Mornye computer suggestions keep the columns of the '
+    testWidgets('on a morphie computer suggestions keep the columns of the '
         'table above (its quality: $ownQuality)', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
@@ -391,7 +391,7 @@ void main() {
               ),
             ],
           ),
-          mornye: true,
+          morphie: true,
         ),
       );
       await tester.pumpAndSettle();
@@ -411,7 +411,7 @@ void main() {
     });
   }
 
-  testWidgets('the add button follows a change of theme on a Mornye computer', (
+  testWidgets('the add button follows a change of theme on a morphie computer', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
@@ -437,7 +437,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: MornyeTheme.build(brightness),
+            theme: morphieTheme.build(brightness),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const Scaffold(
@@ -467,17 +467,17 @@ void main() {
     await pump(Brightness.light);
     expect(
       ink(),
-      MornyeTheme.build(Brightness.light).colorScheme.onSurfaceVariant,
+      morphieTheme.build(Brightness.light).colorScheme.onSurfaceVariant,
     );
     await pump(Brightness.dark);
     expect(
       ink(),
-      MornyeTheme.build(Brightness.dark).colorScheme.onSurfaceVariant,
+      morphieTheme.build(Brightness.dark).colorScheme.onSurfaceVariant,
     );
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('under an album list a Mornye computer follows its insets', (
+  testWidgets('under an album list a morphie computer follows its insets', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
@@ -510,7 +510,7 @@ void main() {
             ),
           ],
         ),
-        mornye: true,
+        morphie: true,
       ),
     );
     await tester.pumpAndSettle();
@@ -596,7 +596,7 @@ void main() {
             ),
           ],
         ),
-        mornye: true,
+        morphie: true,
       ),
     );
     await tester.pumpAndSettle();
@@ -640,7 +640,7 @@ void main() {
             ),
           ],
         ),
-        mornye: false,
+        morphie: false,
       ),
     );
     await tester.pumpAndSettle();
@@ -655,7 +655,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('adding a suggestion answers in the Mornye message style', (
+  testWidgets('adding a suggestion answers in the morphie message style', (
     tester,
   ) async {
     final collections = _KeptCollections();
@@ -685,7 +685,7 @@ void main() {
             ),
           ],
         ),
-        mornye: true,
+        morphie: true,
       ),
     );
     collections.publish([]);
@@ -693,7 +693,7 @@ void main() {
     await tester.tap(findByTooltip('Add to this playlist'));
     await tester.pumpAndSettle();
     expect(find.text('Already in "Example playlist"'), findsOneWidget);
-    expect(find.byType(MornyeGlassPanel), findsOneWidget);
+    expect(find.byType(morphieGlassPanel), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });

@@ -12,7 +12,7 @@ struct IMFTransform;
 // -31 LUFS, while most music is mastered at -14 LUFS or louder, so Dolby
 // songs come out far quieter than the rest of a library.
 //
-// Mornye registers an in-process stand-in for each Dolby decoder. When the
+// morphie registers an in-process stand-in for each Dolby decoder. When the
 // media engine needs a decoder, the stand-in creates the system's own
 // decoder and sets its level before the engine sets it up.
 enum class DolbyLoudness {

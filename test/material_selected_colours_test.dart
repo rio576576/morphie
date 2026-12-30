@@ -6,14 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3ENavigationRail;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/shell_navigation_service.dart' show ShellTab;
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/shell_navigation_service.dart' show ShellTab;
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_shape.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
 
 import 'support/search_results_fixture.dart';
 
@@ -293,7 +293,7 @@ void main() {
         await pumpSearchFixture(
           tester,
           size: size,
-          mornye: false,
+          morphie: false,
           desktop: desktop,
           brightness: brightness,
         );

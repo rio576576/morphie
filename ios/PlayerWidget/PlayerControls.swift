@@ -24,7 +24,7 @@ struct PlaybackControl: ControlWidget {
 @available(iOS 18.0, *)
 struct ShuffleLibraryControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "MornyeShuffleLibrary") {
+        StaticControlConfiguration(kind: "morphieShuffleLibrary") {
             ControlWidgetButton(action: ShuffleLibraryIntent()) {
                 Label("Shuffle the Library", systemImage: "shuffle")
             }
@@ -37,7 +37,7 @@ struct ShuffleLibraryControl: ControlWidget {
 @available(iOS 18.0, *)
 struct IdentifySongControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "MornyeIdentifySong") {
+        StaticControlConfiguration(kind: "morphieIdentifySong") {
             ControlWidgetButton(action: OpenAppActionIntent(.identify)) {
                 Label("Identify a Song", systemImage: "waveform")
             }

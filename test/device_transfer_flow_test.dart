@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/services/device_folder.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/device_transfer_sheet.dart';
+import 'package:morphie/services/device_folder.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/device_transfer_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/menu_flow.dart';

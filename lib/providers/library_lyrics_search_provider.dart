@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/library_source.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_lyrics_search.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/playback_metadata.dart';
-import 'package:mornye/services/source_metadata_events.dart';
+import 'package:morphie/models/library_source.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_search_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_lyrics_search.dart';
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/services/playback_metadata.dart';
+import 'package:morphie/services/source_metadata_events.dart';
 
 final FutureProvider<LibraryLyricsSearchStore>
 libraryLyricsSearchStoreProvider = FutureProvider<LibraryLyricsSearchStore>((

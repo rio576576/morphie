@@ -1,14 +1,14 @@
 // ignore_for_file: invalid_use_of_protected_member
 part of 'artist_screen.dart';
 
-double get _mornyeSectionInset => mornyePageMargin();
+double get _morphieSectionInset => morphiePageMargin();
 
-const double _mornyeHighlightGap = 16;
+const double _morphieHighlightGap = 16;
 
 /// Width of a highlight column: two fit the pane, and the right margin shows
 /// the edge of the next one.
-double _mornyeHighlightColumn(double paneWidth) => math.max(
-  (paneWidth - _mornyeSectionInset * 2 - _mornyeHighlightGap) / 2,
+double _morphieHighlightColumn(double paneWidth) => math.max(
+  (paneWidth - _morphieSectionInset * 2 - _morphieHighlightGap) / 2,
   260,
 );
 
@@ -73,7 +73,7 @@ class _ArtistShelfSliverState extends State<_ArtistShelfSliver> {
 }
 
 /// The sections under the artist's header, in the songs' column of a wide
-/// Material page and centered on a Mornye computer.
+/// Material page and centered on a morphie computer.
 class _ArtistSections extends StatelessWidget {
   const _ArtistSections({required this.sliver});
 
@@ -146,8 +146,8 @@ extension _ArtistScreenSections on _ArtistScreenState {
       ),
     );
 
-    // Mornye keeps the full-pane hero on desktop.
-    if (context.isMornye) {
+    // morphie keeps the full-pane hero on desktop.
+    if (context.ismorphie) {
       final showPlayer = ref.watch(playerUiEnabledProvider);
       final artwork = hasValidImage
           ? DownloadableCover(
@@ -169,7 +169,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
               ),
             )
           : const Center(child: Icon(CupertinoIcons.person, size: 80));
-      return MornyeArtistHeader(
+      return morphieArtistHeader(
         name: widget.artistName,
         logoUrl: _headerLogoUrl ?? widget.headerLogoUrl,
         badge: _concerts.isEmpty || isSelectionMode ? null : _concertsButton(),
@@ -791,7 +791,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
 
   /// Latest Release and Top Songs share one row of equal
   /// columns that scroll sideways together, each snapping to the left edge.
-  Widget _buildMornyeDesktopHighlights(
+  Widget _buildmorphieDesktopHighlights(
     BuildContext context,
     ColorScheme colorScheme,
     ArtistAlbum? latest,
@@ -822,7 +822,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
       if (slot == 0 && latest != null) {
         return column(
           heading: context.l10n.artistLatestRelease,
-          child: _buildMornyeLatestRelease(context, latest, contentExtent),
+          child: _buildmorphieLatestRelease(context, latest, contentExtent),
         );
       }
       final start = (slot - releaseColumns) * rowsPerColumn;
@@ -852,9 +852,9 @@ extension _ArtistScreenSections on _ArtistScreenState {
       padding: const EdgeInsets.only(top: 28),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final width = _mornyeHighlightColumn(constraints.maxWidth);
-          final step = width + _mornyeHighlightGap;
-          const gutter = _mornyeHighlightGap / 2;
+          final width = _morphieHighlightColumn(constraints.maxWidth);
+          final step = width + _morphieHighlightGap;
+          const gutter = _morphieHighlightGap / 2;
           return SizedBox(
             height: headingExtent + contentExtent,
             child: DesktopScrollArrows(
@@ -866,7 +866,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
                 // A jump to the far end can skip the intervening columns.
                 itemExtent: step,
                 padding: EdgeInsets.symmetric(
-                  horizontal: _mornyeSectionInset - gutter,
+                  horizontal: _morphieSectionInset - gutter,
                 ),
                 itemCount:
                     releaseColumns + (tracks.length / rowsPerColumn).ceil(),
@@ -882,7 +882,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
     );
   }
 
-  Widget _buildMornyeLatestRelease(
+  Widget _buildmorphieLatestRelease(
     BuildContext context,
     ArtistAlbum album,
     double extent,
@@ -963,7 +963,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
     final history = _historySnapshot.pagedHistoryFor(tracks);
     const rowsPerPage = 5;
     // The Material style joins a page's rows into one connected list, 2dp
-    // apart; Mornye lists plain rows.
+    // apart; morphie lists plain rows.
     final joined = materialRefreshedLayout(context);
     final rowGap = joined ? 2.0 : 0.0;
     // Two lines of text, which large type makes taller than the cover.
@@ -1138,10 +1138,10 @@ extension _ArtistScreenSections on _ArtistScreenState {
     bool first = false,
     bool last = false,
   }) {
-    // A filled row of a connected list in the Material style; Mornye rows
+    // A filled row of a connected list in the Material style; morphie rows
     // are plain.
     final joined = materialRefreshedLayout(context) && !compact;
-    final materialPhone = !context.isMornye && !isDesktopPlatform;
+    final materialPhone = !context.ismorphie && !isDesktopPlatform;
     return Consumer(
       builder: (context, ref, child) {
         final isInHistory = ref.watch(history);
@@ -1179,7 +1179,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
                 // The cover saves on a long press; a Material computer
                 // offers it here too.
                 onSaveCover:
-                    context.isMornye || track.coverUrl?.isNotEmpty != true
+                    context.ismorphie || track.coverUrl?.isNotEmpty != true
                     ? null
                     : () => saveCoverArt(
                         context,
@@ -1211,7 +1211,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
                     : joined
                     ? const EdgeInsetsDirectional.fromSTEB(12, 8, 6, 8)
                     : EdgeInsetsDirectional.fromSTEB(
-                        context.isMornye ? 20 : 16,
+                        context.ismorphie ? 20 : 16,
                         8,
                         materialPhone ? 4 : 10,
                         8,
@@ -1219,7 +1219,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
                 child: Row(
                   children: [
                     // A Material phone leaves the rank to the order.
-                    if (!context.isMornye && !materialPhone) ...[
+                    if (!context.ismorphie && !materialPhone) ...[
                       SizedBox(
                         width: 24,
                         child: Text(
@@ -1287,12 +1287,12 @@ extension _ArtistScreenSections on _ArtistScreenState {
                                 ?.copyWith(
                                   fontSize: compact
                                       ? 14
-                                      : context.isMornye
+                                      : context.ismorphie
                                       ? 17
                                       : materialPhone
                                       ? 16
                                       : null,
-                                  fontWeight: context.isMornye
+                                  fontWeight: context.ismorphie
                                       ? FontWeight.w400
                                       : FontWeight.w500,
                                 ),
@@ -1319,7 +1319,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
                                             color: colorScheme.onSurfaceVariant,
                                             fontSize: compact
                                                 ? 13
-                                                : context.isMornye
+                                                : context.ismorphie
                                                 ? 15
                                                 : materialPhone
                                                 ? 14
@@ -1371,7 +1371,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
             ),
           );
         }
-        if (!context.isMornye || !separated) return row;
+        if (!context.ismorphie || !separated) return row;
         return Stack(
           children: [
             row,
@@ -1478,13 +1478,13 @@ extension _ArtistScreenSections on _ArtistScreenState {
         showTypeBadge: showTypeBadge,
       ),
     );
-    if (isDesktopPlatform && context.isMornye) {
+    if (isDesktopPlatform && context.ismorphie) {
       // Four covers to the pane's width: two line up under each highlight
       // column above.
       return LayoutBuilder(
         builder: (context, constraints) {
-          final column = _mornyeHighlightColumn(constraints.maxWidth);
-          final tile = (column - _mornyeHighlightGap) / 2;
+          final column = _morphieHighlightColumn(constraints.maxWidth);
+          final tile = (column - _morphieHighlightGap) / 2;
           return _albumShelf(
             context,
             title,
@@ -1503,17 +1503,17 @@ extension _ArtistScreenSections on _ArtistScreenState {
               context,
             ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             headingPadding: EdgeInsets.fromLTRB(
-              _mornyeSectionInset,
+              _morphieSectionInset,
               28,
-              _mornyeSectionInset,
+              _morphieSectionInset,
               12,
             ),
-            listPadding: _mornyeSectionInset - 4,
+            listPadding: _morphieSectionInset - 4,
           );
         },
       );
     }
-    if (!context.isMornye && !isDesktopPlatform) {
+    if (!context.ismorphie && !isDesktopPlatform) {
       // A Material phone shelf: 148 dp covers 12 dp apart under a heading
       // with no count, 32 dp below the section above.
       const tile = 148.0;
@@ -1571,7 +1571,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
     required EdgeInsets headingPadding,
     required double listPadding,
   }) {
-    final materialPhone = !context.isMornye && !isDesktopPlatform;
+    final materialPhone = !context.ismorphie && !isDesktopPlatform;
     final gap = materialPhone ? _materialShelfGap : 8.0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1599,7 +1599,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
                           )
                         : heading
                   // A chevron after the title opens the whole list.
-                  : context.isMornye || materialPhone
+                  : context.ismorphie || materialPhone
                   ? Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: _AlbumShelfChevronHeading(
@@ -1880,7 +1880,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
       margin: EdgeInsets.symmetric(
         horizontal: _isMaterialPhone(context) ? _materialShelfGap / 2 : 4,
       ),
-      child: MornyeZoomSource(
+      child: morphieZoomSource(
         radius: _albumCoverRadius(context),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

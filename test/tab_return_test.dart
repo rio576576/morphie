@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/utils/tab_return.dart';
-import 'package:mornye/widgets/pinned_section_sliver_list.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/utils/tab_return.dart';
+import 'package:morphie/widgets/pinned_section_sliver_list.dart';
 
 void main() {
   final tab = GlobalKey<NavigatorState>();

@@ -6,35 +6,35 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart' show pushPage;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/transcript_provider.dart';
-import 'package:mornye/screens/settings/lyrics_ai_translation_page.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/lyrics_translation_languages.dart';
-import 'package:mornye/services/spoken_transcript.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/lyrics_options_button.dart';
-import 'package:mornye/widgets/lyrics_size_setting.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/player_kinds/player_chapters_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
-import 'package:mornye/widgets/song_menu/song_menu_sheet.dart';
+import 'package:morphie/controllers/clickable_metadata.dart' show pushPage;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/transcript_provider.dart';
+import 'package:morphie/screens/settings/lyrics_ai_translation_page.dart';
+import 'package:morphie/services/lyrics_ai_client.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/services/lyrics_translation_languages.dart';
+import 'package:morphie/services/spoken_transcript.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_menu_button.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/lyrics_options_button.dart';
+import 'package:morphie/widgets/lyrics_size_setting.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/player_kinds/player_chapters_sheet.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/song_menu/song_menu_sheet.dart';
 
 /// What the transcript of [media] is stored and found under.
 TranscriptItem transcriptItemOf(MediaItem media) => (
@@ -540,20 +540,20 @@ class _TranscriptOptionsButtonState
     _setOpen(true);
     TranscriptAction? action;
     try {
-      final anchor = mornyeMenuAnchor(buttonContext);
-      if (context.isMornye) {
-        action = await showMornyeContextMenu<TranscriptAction>(
+      final anchor = morphieMenuAnchor(buttonContext);
+      if (context.ismorphie) {
+        action = await showmorphieContextMenu<TranscriptAction>(
           context: buttonContext,
           anchor: anchor,
           preferAbove: true,
           maxWidth: menuWidth,
-          builder: (menuContext) => MornyeContextMenu(
+          builder: (menuContext) => morphieContextMenu(
             dense: true,
             groups: [
               for (final group in groups)
                 [
                   for (final (value, label, icon, destructive) in group)
-                    MornyeMenuAction(
+                    morphieMenuAction(
                       icon: icon,
                       label: label,
                       destructive: destructive,

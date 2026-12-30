@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/widgets/track_detail_actions.dart';
 
 Future<BuildContext> _pumpLocale(WidgetTester tester, Locale locale) async {
   await tester.pumpWidget(

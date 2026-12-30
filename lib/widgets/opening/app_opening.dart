@@ -6,26 +6,26 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/app_icon_variant.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon_mark.dart';
-import 'package:mornye/widgets/collection_hero/hero_shapes.dart';
-import 'package:mornye/widgets/opening/opening_beat.dart';
-import 'package:mornye/widgets/opening/opening_keep.dart';
-import 'package:mornye/widgets/opening/opening_places.dart';
-import 'package:mornye/widgets/page_ground.dart';
+import 'package:morphie/models/app_icon_variant.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon_mark.dart';
+import 'package:morphie/widgets/collection_hero/hero_shapes.dart';
+import 'package:morphie/widgets/opening/opening_beat.dart';
+import 'package:morphie/widgets/opening/opening_keep.dart';
+import 'package:morphie/widgets/opening/opening_places.dart';
+import 'package:morphie/widgets/page_ground.dart';
 
-part 'mornye_opening.dart';
+part 'morphie_opening.dart';
 
 /// The icon in whose colours the system started the app, for [AppOpening] to
 /// go on in. `main` sets it; without it the app is there at once.
@@ -41,8 +41,8 @@ final openingShownProvider = Provider<Future<void>?>((ref) => null);
 /// go to their places on the page.
 ///
 /// A Home without covers, and any other tab the app starts on, opens through
-/// a soft shape that grows from behind the mark. The Mornye style has a way of
-/// its own ([_MornyeOpening]). The first run, a TV, a slow device and reduced
+/// a soft shape that grows from behind the mark. The morphie style has a way of
+/// its own ([_morphieOpening]). The first run, a TV, a slow device and reduced
 /// motion only fade.
 class AppOpening extends ConsumerStatefulWidget {
   const AppOpening({super.key, required this.child});
@@ -79,7 +79,7 @@ class _AppOpeningState extends ConsumerState<AppOpening>
   bool _decided = false;
   bool _fetching = false;
   bool _overBar = true;
-  late final bool _mornye;
+  late final bool _morphie;
   late final MaterialMotionTier _tier;
   final _pageMove = ValueNotifier<_PageMove>(_pageRests);
   late final Ticker _ticker = createTicker(_tick);
@@ -103,7 +103,7 @@ class _AppOpeningState extends ConsumerState<AppOpening>
       final settings = ref.read(settingsProvider);
       _wrapped = true;
       _tier = MaterialMotionScope.of(context);
-      _mornye = context.isMornye;
+      _morphie = context.ismorphie;
       final quiet =
           isAndroidTv ||
           settings.isFirstLaunch ||
@@ -111,8 +111,8 @@ class _AppOpeningState extends ConsumerState<AppOpening>
           ref.read(lowEndDeviceProvider) ||
           _tier == MaterialMotionTier.low ||
           MaterialMotionScope.reduced(context);
-      final opening = _opening = _mornye && !quiet
-          ? _MornyeOpening(icon)
+      final opening = _opening = _morphie && !quiet
+          ? _morphieOpening(icon)
           : _Opening(icon, quiet: quiet);
       if (!opening.quiet && _flies && settings.startupTab == StartupTab.home) {
         unawaited(_fetchKept(opening));
@@ -125,7 +125,7 @@ class _AppOpeningState extends ConsumerState<AppOpening>
       }
       _ticker.start();
     } else if ((_opening != null || _pendingKeep != null) &&
-        (context.isMornye != _mornye ||
+        (context.ismorphie != _morphie ||
             MaterialMotionScope.reduced(context) ||
             !MaterialMotionScope.of(context).atLeast(_tier))) {
       // A late software rendering report can arrive during the flight or
@@ -154,7 +154,7 @@ class _AppOpeningState extends ConsumerState<AppOpening>
     _fetching = true;
     final kept = await ref
         .read(openingKeepProvider)
-        .load(maxPictures: _mornye ? math.min(_coverLimit, 8) : _coverLimit);
+        .load(maxPictures: _morphie ? math.min(_coverLimit, 8) : _coverLimit);
     _fetching = false;
     if (_opening == opening && opening.time == null && kept.length >= _fewest) {
       opening.kept = kept;
@@ -228,8 +228,8 @@ class _AppOpeningState extends ConsumerState<AppOpening>
     _nextCheck = waited + _checkEvery;
     final (:covers, :waiting) = _look(home.context, root);
     final count = covers.length;
-    // The large cards of the Mornye style leave a phone room for four covers.
-    final some = count >= (_mornye ? _fewest : _fewest + 2);
+    // The large cards of the morphie style leave a phone room for four covers.
+    final some = count >= (_morphie ? _fewest : _fewest + 2);
     final enough =
         count == _most(root) ||
         // As many as last time will do: an album may have no cover at all.
@@ -245,8 +245,8 @@ class _AppOpeningState extends ConsumerState<AppOpening>
 
   static bool _isPhone(RenderBox root) => root.size.shortestSide < 600;
   int _most(RenderBox root) => math.min(_coverLimit, switch (_isPhone(root)) {
-    true => _mornye ? 6 : 8,
-    false => _mornye ? 8 : 12,
+    true => _morphie ? 6 : 8,
+    false => _morphie ? 8 : 12,
   });
 
   ({List<OpeningCover> covers, int waiting}) _look(
@@ -326,8 +326,8 @@ class _AppOpeningState extends ConsumerState<AppOpening>
     Widget? field;
     if (opening != null) {
       field = CustomPaint(
-        painter: opening is _MornyeOpening
-            ? _MornyeOpeningPainter(opening)
+        painter: opening is _morphieOpening
+            ? _morphieOpeningPainter(opening)
             : _OpeningPainter(opening),
       );
       if (_overBar) {
@@ -341,7 +341,7 @@ class _AppOpeningState extends ConsumerState<AppOpening>
       fit: StackFit.expand,
       children: [
         // Through the shape the page comes to rest from a little closer, or
-        // from far away in the Mornye style.
+        // from far away in the morphie style.
         ValueListenableBuilder<_PageMove>(
           valueListenable: _pageMove,
           builder: (context, move, page) => Transform(

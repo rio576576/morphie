@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import org.json.JSONArray
@@ -47,7 +47,7 @@ private object CoreFFmpegStaging {
     private val directories = mutableSetOf<String>()
     // No leading dot: some file systems keep a dot name's hidden attribute
     // through the rename onto the song. Library scans skip `.partial.<ext>`.
-    private val prefix = "mornye-ffmpeg-${BuildConfig.APPLICATION_ID}-"
+    private val prefix = "morphie-ffmpeg-${BuildConfig.APPLICATION_ID}-"
 
     /** Earlier versions' prefix, still swept after an interrupted run. */
     private val legacyPrefix = ".$prefix"

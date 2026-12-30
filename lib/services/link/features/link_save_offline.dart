@@ -6,18 +6,18 @@ import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/cover_download_service.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/services/link/features/link_download_partials.dart';
-import 'package:mornye/services/link/features/link_track_refs.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/file_access.dart' show deleteFile;
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/cover_download_service.dart';
+import 'package:morphie/services/folder_path_template.dart';
+import 'package:morphie/services/link/features/link_download_partials.dart';
+import 'package:morphie/services/link/features/link_track_refs.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/file_access.dart' show deleteFile;
 
 /// A Library original from Link or network storage, which this device can save.
 class LinkOfflineSong {
@@ -687,7 +687,7 @@ class LinkSessionUptime {
 
 /// [LinkOfflineDestination] for the download folder the settings choose:
 /// Android's storage access tree in `saf` mode, else the download directory
-/// (through its security-scoped bookmark on iOS), else `Documents/Mornye`.
+/// (through its security-scoped bookmark on iOS), else `Documents/morphie`.
 class LinkDownloadFolderDestination implements OfflineRollbackDestination {
   const LinkDownloadFolderDestination(this.settings);
 

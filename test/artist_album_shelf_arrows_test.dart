@@ -5,12 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/screens/artist_screen.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -25,7 +25,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.binding.setSurfaceSize(const Size(1200, 1600));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (_) async => null);
@@ -101,7 +101,7 @@ void main() {
   Future<void> open(
     WidgetTester tester, {
     required List<ArtistAlbum> albums,
-    required bool mornye,
+    required bool morphie,
     Size size = const Size(430, 900),
     List<Track> topTracks = const [
       Track(
@@ -117,7 +117,7 @@ void main() {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (_) async => null);
@@ -125,7 +125,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+          theme: morphie ? morphieTheme.build(Brightness.dark) : null,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: ArtistScreen(
@@ -140,26 +140,26 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('a title of two lines shows whole (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('a title of two lines shows whole (morphie: $morphie)', (
       tester,
     ) async {
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       const name = 'An Example Album With a Rather Long Name (Edit) - Single';
       // The albums themselves have no shelf in the Material style.
-      final shelf = ValueKey(mornye ? 'artist-albums' : 'artist-singles');
+      final shelf = ValueKey(morphie ? 'artist-albums' : 'artist-singles');
       await open(
         tester,
-        mornye: mornye,
-        size: mornye ? const Size(430, 900) : const Size(800, 1280),
+        morphie: morphie,
+        size: morphie ? const Size(430, 900) : const Size(800, 1280),
         albums: [
           ArtistAlbum(
             id: 'long',
             name: name,
             releaseDate: '2020-01-01',
             totalTracks: 10,
-            albumType: mornye ? 'album' : 'single',
+            albumType: morphie ? 'album' : 'single',
             artists: 'Example Artist',
           ),
         ],
@@ -176,19 +176,19 @@ void main() {
       expect(title.size.height, title.getMaxIntrinsicHeight(title.size.width));
     });
 
-    testWidgets('a long shelf opens every album in a grid (Mornye: $mornye)', (
+    testWidgets('a long shelf opens every album in a grid (morphie: $morphie)', (
       tester,
     ) async {
       await open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         albums: [
           for (var i = 0; i < 9; i++) album(i, 'album'),
           album(0, 'single'),
         ],
       );
       final albums = find.byKey(
-        ValueKey(mornye ? 'artist-albums' : 'artist-album-carousel'),
+        ValueKey(morphie ? 'artist-albums' : 'artist-album-carousel'),
       );
       await tester.scrollUntilVisible(
         albums,
@@ -226,7 +226,7 @@ void main() {
   testWidgets('a shelf that fits its pane offers no grid', (tester) async {
     await open(
       tester,
-      mornye: false,
+      morphie: false,
       albums: [for (var i = 0; i < 2; i++) album(i, 'album')],
     );
     await tester.scrollUntilVisible(
@@ -250,13 +250,13 @@ void main() {
       ),
   ];
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('distant artist shelves reserve their space before building '
-        'covers and keep their position (Mornye: $mornye)', (tester) async {
+        'covers and keep their position (morphie: $morphie)', (tester) async {
       debugDesktopPlatformOverride = false;
       await open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         size: const Size(390, 740),
         albums: [
           for (final type in ['album', 'single', 'compilation'])
@@ -312,24 +312,24 @@ void main() {
   bool enabled(WidgetTester tester, Finder button) =>
       tester.widget<IconButton>(button).onPressed != null;
 
-  for (final (look, desktop, mornye) in [
+  for (final (look, desktop, morphie) in [
     ('Material computer', true, false),
     ('Material tablet', false, false),
-    ('Mornye computer', true, true),
+    ('morphie computer', true, true),
   ]) {
     testWidgets('Popular past one page steps with arrows by its heading '
         '($look)', (tester) async {
       debugDesktopPlatformOverride = desktop;
       await open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         size: const Size(1280, 1600),
         albums: [album(0, 'album')],
         topTracks: songs(24),
       );
       final back = pagerButton('Scroll back');
       final forward = pagerButton('Scroll forward');
-      if (!desktop || mornye) {
+      if (!desktop || morphie) {
         expect(forward, findsNothing);
         expect(back, findsNothing);
         await tester.pumpWidget(const SizedBox());
@@ -372,7 +372,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await open(
         tester,
-        mornye: false,
+        morphie: false,
         size: const Size(1280, 1600),
         albums: [album(0, 'album')],
         topTracks: songs(5),

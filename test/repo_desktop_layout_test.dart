@@ -2,18 +2,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/screens/repo/extension_details_screen.dart';
-import 'package:mornye/screens/repo/repo_desktop_catalog.dart';
-import 'package:mornye/screens/repo_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/extension_repo_card.dart';
-import 'package:mornye/widgets/extension_row.dart';
-import 'package:mornye/widgets/radio/radio_common.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/screens/repo/extension_details_screen.dart';
+import 'package:morphie/screens/repo/repo_desktop_catalog.dart';
+import 'package:morphie/screens/repo_tab.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/extension_repo_card.dart';
+import 'package:morphie/widgets/extension_row.dart';
+import 'package:morphie/widgets/radio/radio_common.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -97,7 +97,7 @@ class _Extensions extends ExtensionNotifier {
 Future<_Repo> _pump(
   WidgetTester tester,
   Widget home, {
-  required bool mornye,
+  required bool morphie,
   required bool desktop,
   List<RepoExtension>? entries,
 }) async {
@@ -111,7 +111,7 @@ Future<_Repo> _pump(
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-  messenger.setMockMethodCallHandler(paths, (_) async => '/tmp/mornye-test');
+  messenger.setMockMethodCallHandler(paths, (_) async => '/tmp/morphie-test');
   addTearDown(() => messenger.setMockMethodCallHandler(paths, null));
   final repo = _Repo(entries ?? _extensions);
   await tester.pumpWidget(
@@ -121,7 +121,7 @@ Future<_Repo> _pump(
         extensionProvider.overrideWith(_Extensions.new),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -134,12 +134,12 @@ Future<_Repo> _pump(
 }
 
 void main() {
-  testWidgets('Mornye desktop store lists rows in one list with small '
+  testWidgets('morphie desktop store lists rows in one list with small '
       'capsules and no cards', (tester) async {
     final repo = await _pump(
       tester,
       const RepoTab(),
-      mornye: true,
+      morphie: true,
       desktop: true,
     );
 
@@ -193,17 +193,17 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye phone store keeps its rows and full search field', (
+  testWidgets('morphie phone store keeps its rows and full search field', (
     tester,
   ) async {
-    await _pump(tester, const RepoTab(), mornye: true, desktop: false);
+    await _pump(tester, const RepoTab(), morphie: true, desktop: false);
     expect(find.byType(ExtensionRow), findsNWidgets(3));
     expect(find.byType(RepoDesktopRow), findsNothing);
     expect(find.byKey(const ValueKey('store-toolbar-search')), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye phone store builds visible rows on demand', (
+  testWidgets('morphie phone store builds visible rows on demand', (
     tester,
   ) async {
     final entries = [
@@ -213,7 +213,7 @@ void main() {
     await _pump(
       tester,
       const RepoTab(),
-      mornye: true,
+      morphie: true,
       desktop: false,
       entries: entries,
     );
@@ -236,12 +236,12 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye desktop extension page sets a 26 pt name on the page '
+  testWidgets('morphie desktop extension page sets a 26 pt name on the page '
       'with its actions in reach', (tester) async {
     await _pump(
       tester,
       ExtensionDetailsScreen(extension: _extensions[2]),
-      mornye: true,
+      morphie: true,
       desktop: true,
     );
     final title = tester.widget<Text>(find.text('Example lyrics'));
@@ -255,13 +255,13 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye desktop extension page installs from its pill', (
+  testWidgets('morphie desktop extension page installs from its pill', (
     tester,
   ) async {
     final repo = await _pump(
       tester,
       ExtensionDetailsScreen(extension: _extensions[0]),
-      mornye: true,
+      morphie: true,
       desktop: true,
     );
     await tester.tap(find.text('Install'));
@@ -270,13 +270,13 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye phone extension page keeps its card layout', (
+  testWidgets('morphie phone extension page keeps its card layout', (
     tester,
   ) async {
     await _pump(
       tester,
       ExtensionDetailsScreen(extension: _extensions[2]),
-      mornye: true,
+      morphie: true,
       desktop: false,
     );
     expect(find.byType(ExtensionRepoCard), findsWidgets);

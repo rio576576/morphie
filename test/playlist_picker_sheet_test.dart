@@ -2,15 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
 
 class _Settings extends SettingsNotifier {
   @override
@@ -49,15 +49,15 @@ const _track = Track(
 
 Future<void> _open(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required Future<List<PlaylistPickerSummary>> Function() load,
   LibraryCollectionsNotifier Function()? collections,
   String? prefill,
 }) async {
   // Of the Material devices only a television still shows this picker.
-  debugAndroidTvOverride = !mornye;
+  debugAndroidTvOverride = !morphie;
   addTearDown(() => debugAndroidTvOverride = null);
-  final theme = mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light();
+  final theme = morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -93,13 +93,13 @@ Future<void> _open(
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  for (final mornye in [false, true]) {
-    testWidgets('a failed load is not shown as no playlists ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('a failed load is not shown as no playlists ($morphie)', (
       tester,
     ) async {
       await _open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         load: () async => throw StateError('unreadable'),
       );
       expect(find.text("Couldn't load your playlists"), findsOneWidget);
@@ -107,18 +107,18 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('no playlists says so ($mornye)', (tester) async {
-      await _open(tester, mornye: mornye, load: () async => const []);
+    testWidgets('no playlists says so ($morphie)', (tester) async {
+      await _open(tester, morphie: morphie, load: () async => const []);
       expect(find.text('No playlists yet'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a failed new playlist says so in the sheet ($mornye)', (
+    testWidgets('a failed new playlist says so in the sheet ($morphie)', (
       tester,
     ) async {
       await _open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         load: () async => const [],
         collections: _FailingCollections.new,
       );
@@ -137,11 +137,11 @@ void main() {
     });
 
     testWidgets('a new playlist starts with the given name, which can still '
-        'be changed ($mornye)', (tester) async {
+        'be changed ($morphie)', (tester) async {
       _RecordingCollections.created.clear();
       await _open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         load: () async => const [],
         collections: _RecordingCollections.new,
         prefill: albumPlaylistName(album: 'Album', artist: 'Artist'),
@@ -161,10 +161,10 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('without a name to start from the field is empty ($mornye)', (
+    testWidgets('without a name to start from the field is empty ($morphie)', (
       tester,
     ) async {
-      await _open(tester, mornye: mornye, load: () async => const []);
+      await _open(tester, morphie: morphie, load: () async => const []);
       await tester.tap(find.text('Create playlist').last);
       await tester.pumpAndSettle();
       expect(

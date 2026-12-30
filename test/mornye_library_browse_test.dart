@@ -3,25 +3,25 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/services/album_completeness.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/desktop/desktop_album_grid.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
-import 'package:mornye/widgets/library_search_results.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_search_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/morphie_library_screen.dart';
+import 'package:morphie/services/album_completeness.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/desktop/desktop_album_grid.dart';
+import 'package:morphie/widgets/desktop/hover_play_button.dart';
+import 'package:morphie/widgets/library_search_results.dart';
+import 'package:morphie/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/empty_library_lyrics.dart';
@@ -84,12 +84,12 @@ void main() {
                 }),
               ],
               child: MaterialApp(
-                theme: MornyeTheme.build(Brightness.light),
+                theme: morphieTheme.build(Brightness.light),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 home: Scaffold(
-                  body: MornyeLibraryScreen(
-                    page: MornyeLibraryPage.albums,
+                  body: morphieLibraryScreen(
+                    page: morphieLibraryPage.albums,
                     onOpenSection: (_) {},
                   ),
                 ),
@@ -101,7 +101,7 @@ void main() {
 
         await pumpAlbums();
         final l10n = AppLocalizations.of(
-          tester.element(find.byType(MornyeLibraryScreen)),
+          tester.element(find.byType(morphieLibraryScreen)),
         );
         await tester.tap(findByTooltip(l10n.searchSortTitle));
         await tester.pumpAndSettle();
@@ -126,7 +126,7 @@ void main() {
   }
 
   testWidgets(
-    'Mornye albums filter incomplete and unknown tags without losing search',
+    'morphie albums filter incomplete and unknown tags without losing search',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
@@ -164,12 +164,12 @@ void main() {
             }),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
-              body: MornyeLibraryScreen(
-                page: MornyeLibraryPage.albums,
+              body: morphieLibraryScreen(
+                page: morphieLibraryPage.albums,
                 onOpenSection: (_) {},
               ),
             ),
@@ -224,12 +224,12 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeLibraryScreen(
-              page: MornyeLibraryPage.artists,
+            body: morphieLibraryScreen(
+              page: morphieLibraryPage.artists,
               onOpenSection: (_) {},
             ),
           ),
@@ -264,10 +264,10 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(body: MornyeLibraryScreen(onOpenSection: (_) {})),
+          home: Scaffold(body: morphieLibraryScreen(onOpenSection: (_) {})),
         ),
       ),
     );
@@ -295,12 +295,12 @@ void main() {
           }),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeLibraryScreen(
-              page: MornyeLibraryPage.albums,
+            body: morphieLibraryScreen(
+              page: morphieLibraryPage.albums,
               onOpenSection: (_) {},
             ),
           ),
@@ -366,12 +366,12 @@ void main() {
           }),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeLibraryScreen(
-              page: MornyeLibraryPage.albums,
+            body: morphieLibraryScreen(
+              page: morphieLibraryPage.albums,
               onOpenSection: (_) {},
             ),
           ),
@@ -423,12 +423,12 @@ void main() {
           }),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeLibraryScreen(
-              page: MornyeLibraryPage.albums,
+            body: morphieLibraryScreen(
+              page: morphieLibraryPage.albums,
               onOpenSection: (_) {},
             ),
           ),
@@ -500,12 +500,12 @@ void main() {
           }),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeLibraryScreen(
-              page: MornyeLibraryPage.recent,
+            body: morphieLibraryScreen(
+              page: morphieLibraryPage.recent,
               onOpenSection: (_) {},
             ),
           ),
@@ -586,12 +586,12 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeLibraryScreen(
-              page: MornyeLibraryPage.albums,
+            body: morphieLibraryScreen(
+              page: morphieLibraryPage.albums,
               onOpenSection: (_) {},
             ),
           ),
@@ -638,12 +638,12 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeLibraryScreen(
-              page: MornyeLibraryPage.albums,
+            body: morphieLibraryScreen(
+              page: morphieLibraryPage.albums,
               onOpenSection: (_) {},
             ),
           ),
@@ -729,11 +729,11 @@ void main() {
             libraryTypoSearchProvider.overrideWith((ref, request) async => []),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(brightness),
+            theme: morphieTheme.build(brightness),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
-              body: MornyeLibraryScreen(onOpenSection: opened.add),
+              body: morphieLibraryScreen(onOpenSection: opened.add),
             ),
           ),
         ),
@@ -799,12 +799,12 @@ void main() {
           }),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeLibraryScreen(
-              page: MornyeLibraryPage.albums,
+            body: morphieLibraryScreen(
+              page: morphieLibraryPage.albums,
               onOpenSection: (_) {},
             ),
           ),
@@ -877,10 +877,10 @@ void main() {
           libraryTypoSearchProvider.overrideWith((ref, request) async => []),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(body: MornyeLibraryScreen(onOpenSection: (_) {})),
+          home: Scaffold(body: morphieLibraryScreen(onOpenSection: (_) {})),
         ),
       ),
     );

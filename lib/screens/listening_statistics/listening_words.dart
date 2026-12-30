@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/listening_chart.dart';
-import 'package:mornye/services/listening_statistics.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/listening_chart.dart';
+import 'package:morphie/services/listening_statistics.dart';
 
 /// Listening time as "38 min", "2 h 46 min" or, under a minute, its seconds.
 String listeningTime(AppLocalizations l10n, int milliseconds) {

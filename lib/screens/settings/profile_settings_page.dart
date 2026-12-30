@@ -3,42 +3,42 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart'
+import 'package:morphie/controllers/clickable_metadata.dart'
     show openLibraryArtist;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_counts_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/profile_overview_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/screens/listening_statistics_screen.dart';
-import 'package:mornye/screens/settings/profile/profile_page.dart';
-import 'package:mornye/screens/settings/profile/profile_route.dart';
-import 'package:mornye/screens/settings/profile_edit_page.dart';
-import 'package:mornye/screens/settings/profile_share_screen.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/string_utils.dart' show formatClock;
-import 'package:mornye/widgets/animation_utils.dart' show slidePageRoute;
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/hires_report_view.dart' show HiResSongColors;
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/played_songs_actions.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
-import 'package:mornye/widgets/tv_navigation.dart' show TvTapTarget;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_counts_provider.dart';
+import 'package:morphie/providers/library_genres_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/profile_overview_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/screens/listening_statistics_screen.dart';
+import 'package:morphie/screens/settings/profile/profile_page.dart';
+import 'package:morphie/screens/settings/profile/profile_route.dart';
+import 'package:morphie/screens/settings/profile_edit_page.dart';
+import 'package:morphie/screens/settings/profile_share_screen.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/user_profile_store.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/utils/string_utils.dart' show formatClock;
+import 'package:morphie/widgets/animation_utils.dart' show slidePageRoute;
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_shape.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/hires_report_view.dart' show HiResSongColors;
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/played_songs_actions.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/profile_avatar.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
+import 'package:morphie/widgets/tv_navigation.dart' show TvTapTarget;
 
 part 'profile_sections.dart';
 
@@ -69,7 +69,7 @@ class ProfileSettingsPage extends ConsumerWidget {
     final overview = recording ? ref.watch(profileOverviewProvider) : null;
     final data = overview?.value;
     final heard = data != null && !data.allTime.isEmpty;
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
@@ -433,7 +433,7 @@ class _Header extends StatelessWidget {
             AppActionButton(
               onPressed: () => Navigator.of(context).push(
                 slidePageRoute<void>(
-                  page: MornyeSettingsTheme(
+                  page: morphieSettingsTheme(
                     child: ProfileEditPage(profile: profile),
                   ),
                 ),

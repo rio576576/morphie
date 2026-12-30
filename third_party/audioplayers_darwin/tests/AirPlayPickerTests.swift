@@ -10,7 +10,7 @@ private final class Messenger: NSObject, FlutterBinaryMessenger {
   }
 
   func send(onChannel channel: String, message: Data?, binaryReply callback: FlutterBinaryReply?) {
-    assert(channel == "com.zarz.mornye/airplay/17")
+    assert(channel == "com.zarz.morphie/airplay/17")
     let call = FlutterStandardMethodCodec.sharedInstance().decodeMethodCall(message!)
     assert(call.method == "presenting")
     presented.append(call.arguments as! Bool)
@@ -28,7 +28,7 @@ private final class Messenger: NSObject, FlutterBinaryMessenger {
   func call(_ method: String, _ arguments: Any? = nil, view: Int = 17) -> Any? {
     let codec = FlutterStandardMethodCodec.sharedInstance()
     var answer: Any?
-    handlers["com.zarz.mornye/airplay/\(view)"]!(
+    handlers["com.zarz.morphie/airplay/\(view)"]!(
       codec.encode(FlutterMethodCall(methodName: method, arguments: arguments))
     ) { reply in
       answer = reply.map { codec.decodeEnvelope($0) } ?? nil

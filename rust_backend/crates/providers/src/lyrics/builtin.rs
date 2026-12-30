@@ -10,9 +10,9 @@ use super::{
     http::{LyricsHttp, Params, Request, pairs},
     lrclib::LrcLibClient,
 };
-use mornye_core::app_version::AppVersion;
-use mornye_core::lyrics::{LyricsResponse, errors, matching, models, text_from_bytes};
-use mornye_network::NetworkService;
+use morphie_core::app_version::AppVersion;
+use morphie_core::lyrics::{LyricsResponse, errors, matching, models, text_from_bytes};
+use morphie_network::NetworkService;
 use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 
@@ -59,7 +59,7 @@ impl BuiltinLyricsClient {
         match provider {
             "lrclib" => self.lrclib.fetch_lyrics(request, check),
             "apple_music" => self.paxsenix(request, check),
-            "mornye_lyrics" | "spotiflac_lyrics" => self.zarz_lrc_lyrics(request, check),
+            "morphie_lyrics" | "spotiflac_lyrics" => self.zarz_lrc_lyrics(request, check),
             "lyricsplus" => self.lyrics_plus(request, "", check),
             "qqmusic" | "kugou" | "genius" => self.direct(provider, request, check, false),
             "lrcred" => self.lrc_red(request, check),

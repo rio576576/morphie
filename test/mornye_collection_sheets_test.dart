@@ -6,22 +6,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/track_collection_quick_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/widgets/track_collection_quick_actions.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -119,7 +119,7 @@ class _PopObserver extends NavigatorObserver {
   }
 }
 
-VoidCallback? _doneAction(WidgetTester tester, bool mornye) => mornye
+VoidCallback? _doneAction(WidgetTester tester, bool morphie) => morphie
     ? tester.widget<AppActionButton>(find.byType(AppActionButton)).onPressed
     : tester.widget<ExpressiveButton>(find.byType(ExpressiveButton)).onPressed;
 
@@ -135,7 +135,7 @@ Widget _app(
   Widget child,
   _Collections collections, {
   required Brightness brightness,
-  bool mornye = true,
+  bool morphie = true,
   double textScale = 1,
   List<NavigatorObserver> navigatorObservers = const [],
 }) => ProviderScope(
@@ -149,7 +149,7 @@ Widget _app(
   ],
   child: MaterialApp(
     navigatorObservers: navigatorObservers,
-    theme: mornye ? MornyeTheme.build(brightness) : ThemeData(),
+    theme: morphie ? morphieTheme.build(brightness) : ThemeData(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     builder: (context, child) => MediaQuery(
@@ -174,8 +174,8 @@ void main() {
         .load();
   });
 
-  void testCopyLink(bool mornye, Track track, String origin, String url) {
-    testWidgets('track menu copies the $origin link (Mornye: $mornye)', (
+  void testCopyLink(bool morphie, Track track, String origin, String url) {
+    testWidgets('track menu copies the $origin link (morphie: $morphie)', (
       tester,
     ) async {
       String? copied;
@@ -199,12 +199,12 @@ void main() {
           TrackCollectionQuickActions(track: track),
           _Collections(),
           brightness: Brightness.light,
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       await tester.tap(find.byType(TrackCollectionQuickActions));
       await tester.pumpAndSettle();
-      if (!mornye) {
+      if (!morphie) {
         // Material keeps the copy choices one tap away.
         await tester.ensureVisible(find.text('Copy'));
         await tester.pumpAndSettle();
@@ -230,15 +230,15 @@ void main() {
     'external_urls': regionalPage,
   }, source: 'regional-catalog');
   final savedSong = _track.copyWith(id: '102', source: 'regional-catalog');
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     testCopyLink(
-      mornye,
+      morphie,
       _track.copyWith(deezerId: '42'),
       'legacy',
       'https://www.deezer.com/track/42',
     );
     testCopyLink(
-      mornye,
+      morphie,
       Track.fromBackendMap({
         'id': 'song-1',
         'name': 'Example track',
@@ -247,9 +247,9 @@ void main() {
       'catalog',
       'https://music.example.org/tracks/song-1',
     );
-    testCopyLink(mornye, regionalSong, 'regional album track', regionalPage);
+    testCopyLink(morphie, regionalSong, 'regional album track', regionalPage);
     testCopyLink(
-      mornye,
+      morphie,
       savedSong,
       'saved song',
       'https://music.example.org/us/song/102',
@@ -280,7 +280,7 @@ void main() {
         const TrackCollectionQuickActions(track: _track),
         _Collections(),
         brightness: Brightness.dark,
-        mornye: false,
+        morphie: false,
       ),
     );
     await tester.tap(find.byType(TrackCollectionQuickActions));
@@ -334,7 +334,7 @@ void main() {
           const TrackCollectionQuickActions(track: _track),
           collections,
           brightness: Brightness.light,
-          mornye: false,
+          morphie: false,
         ),
       );
       await tester.tap(find.byType(TrackCollectionQuickActions));
@@ -417,7 +417,7 @@ void main() {
         const TrackCollectionQuickActions(track: _track),
         _Collections(),
         brightness: Brightness.light,
-        mornye: false,
+        morphie: false,
       ),
     );
     await tester.tap(find.byType(TrackCollectionQuickActions));
@@ -466,7 +466,7 @@ void main() {
         const TrackCollectionQuickActions(track: long),
         _Collections(),
         brightness: Brightness.dark,
-        mornye: false,
+        morphie: false,
       ),
     );
     await tester.tap(find.byType(TrackCollectionQuickActions));
@@ -499,7 +499,7 @@ void main() {
       );
       await tester.tap(find.byIcon(CupertinoIcons.ellipsis));
       await tester.pumpAndSettle();
-      expect(find.byType(MornyeGlassPanel), findsOneWidget);
+      expect(find.byType(morphieGlassPanel), findsOneWidget);
       expect(find.byType(ListTile), findsNothing);
       expect(find.byIcon(CupertinoIcons.doc_on_doc), findsNWidgets(2));
 
@@ -507,7 +507,7 @@ void main() {
       await tester.tap(find.text('Add to playlist'));
       await tester.pumpAndSettle();
       expect(find.text('No playlists yet'), findsOneWidget);
-      expect(find.byType(MornyeGlassPanel), findsOneWidget);
+      expect(find.byType(morphieGlassPanel), findsOneWidget);
       expect(find.text('Done').hitTestable(), findsOneWidget);
 
       await tester.tap(find.text('Create playlist'));
@@ -530,22 +530,22 @@ void main() {
       final added = find.text('Added to "Evening music"');
       expect(added, findsOneWidget);
       expect(
-        find.ancestor(of: added, matching: find.byType(MornyeGlassPanel)),
+        find.ancestor(of: added, matching: find.byType(morphieGlassPanel)),
         findsOneWidget,
       );
-      expect(find.byType(MornyeGlassPanel), findsOneWidget);
+      expect(find.byType(morphieGlassPanel), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     // Of the Material devices only a television still shows this picker.
     void onItsDevice() {
-      debugAndroidTvOverride = !mornye;
+      debugAndroidTvOverride = !morphie;
       addTearDown(() => debugAndroidTvOverride = null);
     }
 
-    testWidgets('picker submits and closes once (Mornye: $mornye)', (
+    testWidgets('picker submits and closes once (morphie: $morphie)', (
       tester,
     ) async {
       onItsDevice();
@@ -565,7 +565,7 @@ void main() {
           ),
           collections,
           brightness: Brightness.light,
-          mornye: mornye,
+          morphie: morphie,
           navigatorObservers: [observer],
         ),
       );
@@ -573,13 +573,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Road trip'));
       await tester.pump();
-      final submit = _doneAction(tester, mornye)!;
+      final submit = _doneAction(tester, morphie)!;
       // A repeated callback can arrive before the disabled button is rebuilt.
       submit();
       submit();
       await tester.pump();
       expect(collections.additions, ['Road trip']);
-      expect(_doneAction(tester, mornye), isNull);
+      expect(_doneAction(tester, morphie), isNull);
       expect(observer.pops, 0);
 
       addition.complete();
@@ -593,7 +593,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('picker retains selections after failure (Mornye: $mornye)', (
+    testWidgets('picker retains selections after failure (morphie: $morphie)', (
       tester,
     ) async {
       onItsDevice();
@@ -614,7 +614,7 @@ void main() {
           ),
           collections,
           brightness: Brightness.light,
-          mornye: mornye,
+          morphie: morphie,
           navigatorObservers: [observer],
         ),
       );
@@ -629,7 +629,7 @@ void main() {
       secondAddition.completeError(StateError('write failed'));
       await tester.pump();
       expect(observer.pops, 0);
-      expect(_doneAction(tester, mornye), isNotNull);
+      expect(_doneAction(tester, morphie), isNotNull);
 
       // Retrying keeps the failed selection and skips the persisted playlist.
       await tester.tap(find.text('Done'));
@@ -643,7 +643,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('picker adds only new selections (Mornye: $mornye)', (
+    testWidgets('picker adds only new selections (morphie: $morphie)', (
       tester,
     ) async {
       onItsDevice();
@@ -664,7 +664,7 @@ void main() {
           ),
           collections,
           brightness: Brightness.light,
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       await tester.tap(find.text('Open'));

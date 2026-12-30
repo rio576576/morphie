@@ -5,20 +5,20 @@ import 'package:flutter/physics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassBackdropGroup;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_glass_press.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_glass_press.dart';
 
 /// Deliberate vertical drags minimize the chrome until the page returns to its
 /// top. Horizontal rows, programmatic scrolling and bounce must not minimize it.
-class MornyeChromeController extends ValueNotifier<bool> {
-  MornyeChromeController() : super(false);
+class morphieChromeController extends ValueNotifier<bool> {
+  morphieChromeController() : super(false);
 
   double _distance = 0;
 
@@ -80,8 +80,8 @@ class _TabOpacity extends Animatable<double> {
 
 /// A single mini-player survives the transition, preserving its artwork Hero,
 /// playback controls and track swipe gestures as the tabs fold away.
-class MornyeBottomBar extends ConsumerStatefulWidget {
-  const MornyeBottomBar({
+class morphieBottomBar extends ConsumerStatefulWidget {
+  const morphieBottomBar({
     super.key,
     required this.collapsed,
     required this.destinations,
@@ -101,10 +101,10 @@ class MornyeBottomBar extends ConsumerStatefulWidget {
   final bool blurEnabled;
 
   @override
-  ConsumerState<MornyeBottomBar> createState() => _MornyeBottomBarState();
+  ConsumerState<morphieBottomBar> createState() => _morphieBottomBarState();
 }
 
-class _MornyeBottomBarState extends ConsumerState<MornyeBottomBar>
+class _morphieBottomBarState extends ConsumerState<morphieBottomBar>
     with SingleTickerProviderStateMixin {
   /// Runs past 0 and 1 by the Liquid Glass morph spring's subtle overshoot.
   late final _controller = AnimationController.unbounded(
@@ -184,7 +184,7 @@ class _MornyeBottomBarState extends ConsumerState<MornyeBottomBar>
     _target = target;
     _controller.animateWith(
       SpringSimulation(
-        MornyeMotion.glassMorphSpring,
+        morphieMotion.glassMorphSpring,
         _controller.value,
         target,
         _controller.velocity,
@@ -205,7 +205,7 @@ class _MornyeBottomBarState extends ConsumerState<MornyeBottomBar>
   }
 
   @override
-  void didUpdateWidget(MornyeBottomBar oldWidget) {
+  void didUpdateWidget(morphieBottomBar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.collapsed != widget.collapsed) _updateCollapse();
   }
@@ -254,27 +254,27 @@ class _MornyeBottomBarState extends ConsumerState<MornyeBottomBar>
         ref.watch(
           currentMediaItemProvider.select((item) => item.value != null),
         );
-    final shaderFiltersSupported = MornyeGlass.shaderFiltersSupported;
-    final phoneGlassLevel = MornyeGlass.phoneChromeLevel;
-    final glassLevel = phoneGlassLevel ?? ref.watch(mornyeGlassLevelProvider);
-    final liquidGlass = glassLevel == MornyeGlassLevel.liquid;
+    final shaderFiltersSupported = morphieGlass.shaderFiltersSupported;
+    final phoneGlassLevel = morphieGlass.phoneChromeLevel;
+    final glassLevel = phoneGlassLevel ?? ref.watch(morphieGlassLevelProvider);
+    final liquidGlass = glassLevel == morphieGlassLevel.liquid;
     final fullGlass =
-        phoneGlassLevel == MornyeGlassLevel.liquid &&
+        phoneGlassLevel == morphieGlassLevel.liquid &&
         ref.watch(
-          themeProvider.select((settings) => settings.mornyeFullLiquidGlass),
+          themeProvider.select((settings) => settings.morphieFullLiquidGlass),
         );
     final blurEnabled = widget.blurEnabled || fullGlass;
     // A flat phone bar keeps the same capsule, touch targets and fold.
-    // MornyeMovingGlass supplies its actual material to every surface below.
+    // morphieMovingGlass supplies its actual material to every surface below.
     final phoneCapsule =
-        blurEnabled || phoneGlassLevel == MornyeGlassLevel.liquid;
+        blurEnabled || phoneGlassLevel == morphieGlassLevel.liquid;
     // Animated glass tabs already reserve 8px above their visible capsule.
-    final glassTabs = MornyeTabBar.usesLiquidGlass(
+    final glassTabs = morphieTabBar.usesLiquidGlass(
       context,
       blurEnabled: phoneCapsule,
       liquidGlass: liquidGlass,
       contrastBlocked: ref.watch(
-        mornyeGlassContrastBlockedProvider(MediaQuery.highContrastOf(context)),
+        morphieGlassContrastBlockedProvider(MediaQuery.highContrastOf(context)),
       ),
     );
     final tabGap = glassTabs ? 0.0 : 8.0;
@@ -282,17 +282,17 @@ class _MornyeBottomBarState extends ConsumerState<MornyeBottomBar>
         blurEnabled &&
         glassTabs &&
         shaderFiltersSupported &&
-        MornyeTheme.glassClarityOf(context) > 0.2;
+        morphieTheme.glassClarityOf(context) > 0.2;
     final useAdaptiveBlur =
-        blurEnabled && phoneGlassLevel == MornyeGlassLevel.liquid && !fullGlass;
+        blurEnabled && phoneGlassLevel == morphieGlassLevel.liquid && !fullGlass;
     // These contents do not depend on animation progress. Retain their widget
     // instances so folding only updates geometry and foreground opacity. A
     // backdrop inside a fading layer loses access to the page behind the bar.
     Widget sideSurface(Key key) => RepaintBoundary(
       key: key,
-      child: MornyeGlass.navigation(
+      child: morphieGlass.navigation(
         blurEnabled: blurEnabled,
-        tintOpacity: MornyeTheme.navigationOpacity(context),
+        tintOpacity: morphieTheme.navigationOpacity(context),
         radius: 26,
         child: const SizedBox.expand(),
       ),
@@ -322,7 +322,7 @@ class _MornyeBottomBarState extends ConsumerState<MornyeBottomBar>
     Widget tabs({required bool hideMovingIcons}) => TickerMode(
       enabled: !collapsed,
       child: RepaintBoundary(
-        child: MornyeTabBar(
+        child: morphieTabBar(
           destinations: destinations,
           selectedIndex: selectedIndex,
           onSelected: (index) =>
@@ -351,11 +351,11 @@ class _MornyeBottomBarState extends ConsumerState<MornyeBottomBar>
         color: Colors.transparent,
         child: IconButton(
           key: ValueKey(
-            leading ? 'mornye-compact-leading' : 'mornye-compact-search',
+            leading ? 'morphie-compact-leading' : 'morphie-compact-search',
           ),
           tooltip: leading
               ? destinations[leadingIndex].label
-              : context.l10n.mornyeSearch,
+              : context.l10n.morphieSearch,
           iconSize: 25,
           // Keep the compact colours ready for the next fold without running
           // a theme animation behind the full tabs on every Search switch.
@@ -388,7 +388,7 @@ class _MornyeBottomBarState extends ConsumerState<MornyeBottomBar>
       final compact = amount == 1;
       final visible = leading ? compact : shown;
       final surface = leading ? leadingSurface : searchSurface;
-      return controls[(leading, shown, compact)] ??= MornyeGlassPress(
+      return controls[(leading, shown, compact)] ??= morphieGlassPress(
         radius: _compactSize / 2,
         child: Stack(
           alignment: Alignment.center,
@@ -577,12 +577,12 @@ class _MornyeBottomBarState extends ConsumerState<MornyeBottomBar>
               ),
             );
             layout = phoneGlassLevel != null
-                ? MornyeMovingGlass(
+                ? morphieMovingGlass(
                     moving: useAdaptiveBlur && moving,
                     alwaysAdaptiveBlur: useAdaptiveBlur,
                     glassLevel: blurEnabled
                         ? glassLevel
-                        : MornyeGlassLevel.flat,
+                        : morphieGlassLevel.flat,
                     child: glass,
                   )
                 : glass;

@@ -30,7 +30,7 @@ final class WidgetCovers: @unchecked Sendable {
     init(prefix: String, side: Int) {
         self.prefix = prefix
         self.side = side
-        files = DispatchQueue(label: "com.zarz.mornye.widget-covers.\(prefix)", qos: .utility)
+        files = DispatchQueue(label: "com.zarz.morphie.widget-covers.\(prefix)", qos: .utility)
     }
 
     /// The file of the cover at `source`, whether it is there yet or not.

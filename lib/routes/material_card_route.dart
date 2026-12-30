@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/card_page_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/android_tv.dart';
+import 'package:morphie/routes/card_page_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/android_tv.dart';
 
 /// A Material phone page that grows out of the card it was opened from.
 ///

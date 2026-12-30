@@ -2,15 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/screens/favorite_artists_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/screens/favorite_artists_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/error_card.dart' show EmptyState;
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -71,9 +71,9 @@ class _LastArtist extends LibraryCollectionsNotifier {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    testWidgets('the empty state ${mornye ? 'takes' : 'fades in over'} the '
-        'last artist taken out (Mornye=$mornye)', (tester) async {
+  for (final morphie in [false, true]) {
+    testWidgets('the empty state ${morphie ? 'takes' : 'fades in over'} the '
+        'last artist taken out (morphie=$morphie)', (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -84,8 +84,8 @@ void main() {
             libraryCollectionsProvider.overrideWith(_LastArtist.new),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -105,7 +105,7 @@ void main() {
         of: find.byType(EmptyState),
         matching: find.byType(SliverFadeTransition),
       );
-      if (mornye) {
+      if (morphie) {
         expect(fades, findsNothing);
         expect(find.text('Last Artist'), findsNothing);
       } else {
@@ -122,9 +122,9 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('favorite artists name their extension '
-        '(Mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -132,8 +132,8 @@ void main() {
             libraryCollectionsProvider.overrideWith(_Collections.new),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -188,7 +188,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye computer sets favorites as round photos in a grid', (
+  testWidgets('a morphie computer sets favorites as round photos in a grid', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
@@ -203,7 +203,7 @@ void main() {
           libraryCollectionsProvider.overrideWith(_Collections.new),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const FavoriteArtistsScreen(),

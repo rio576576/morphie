@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/song_value_store.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/song_value_store.dart';
 
 /// The speed, Keep pitch and pitch one song plays at in place of the
 /// app's settings.

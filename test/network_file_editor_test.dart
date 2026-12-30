@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/network_audio_analysis_input.dart';
-import 'package:mornye/services/network_file_editor.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:morphie/services/metadata_cover_resources.dart';
+import 'package:morphie/services/metadata_persistence_service.dart';
+import 'package:morphie/services/network_audio_analysis_input.dart';
+import 'package:morphie/services/network_file_editor.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/utils/artist_utils.dart';
 
 import 'support/network_edit_fixture.dart';
 
@@ -159,7 +159,7 @@ void main() {
           final source = NetworkStorageService.source('edit-nas', name);
           var interrupted = false;
           nas.beforeMove = (from, to) {
-            if (from.startsWith('mornye-edit-') && to == name) {
+            if (from.startsWith('morphie-edit-') && to == name) {
               interrupted = true;
               throw const SocketException('offline');
             }
@@ -318,7 +318,7 @@ void main() {
         nas.rejectPublish = true;
         var restores = 0;
         nas.beforeMove = (from, to) {
-          if (from.startsWith('mornye-original-') && restores++ == 0) {
+          if (from.startsWith('morphie-original-') && restores++ == 0) {
             throw const SocketException('offline');
           }
         };
@@ -333,7 +333,7 @@ void main() {
           jsonEncode({...original, 'title': 'Other editor'}),
         );
         nas.beforeMove = (from, to) {
-          if (from == 'song.flac' && to.startsWith('mornye-original-')) {
+          if (from == 'song.flac' && to.startsWith('morphie-original-')) {
             nas.files[from] = external;
           }
         };

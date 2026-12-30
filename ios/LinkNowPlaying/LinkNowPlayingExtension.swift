@@ -4,7 +4,7 @@ import NowPlaying
 import Observation
 import os
 
-private let log = Logger(subsystem: "com.zarz.mornye.LinkNowPlaying", category: "session")
+private let log = Logger(subsystem: "com.zarz.morphie.LinkNowPlaying", category: "session")
 
 /// An error's kind for the device log, without the URLs or keys it may carry.
 private func describe(_ error: Error) -> String {

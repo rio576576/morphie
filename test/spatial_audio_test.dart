@@ -4,22 +4,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/spatial_audio.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/playback_settings_page.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/spatial_audio.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 const _title = 'Spatial audio';
-const _events = EventChannel('com.zarz.mornye/spatial_audio');
+const _events = EventChannel('com.zarz.morphie/spatial_audio');
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -53,11 +53,11 @@ Map<String, Object?> _android({
   },
 };
 
-/// Playback in Mornye; in Material, the part with the output rows at
+/// Playback in morphie; in Material, the part with the output rows at
 /// every size.
 Future<ProviderContainer> _pumpPage(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   AppSettings settings = const AppSettings(),
 }) async {
   SharedPreferences.setMockInitialValues({});
@@ -72,14 +72,14 @@ Future<ProviderContainer> _pumpPage(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye
-            ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+        theme: morphie
+            ? morphieTheme.build(Brightness.dark, accent: morphieAccent.blue)
             : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: PlaybackSettingsPage(
-          section: mornye
+          section: morphie
               ? null
               : playbackSectionFor(_l10n, _l10n.sectionAudioOutput),
         ),
@@ -90,12 +90,12 @@ Future<ProviderContainer> _pumpPage(
   return container;
 }
 
-/// The row's description and its notes: Mornye's long description in
+/// The row's description and its notes: morphie's long description in
 /// paragraphs, Material's short hint a line each.
-String _subtitle(bool mornye, List<String> notes) => [
-  mornye ? _l10n.spatialAudioDescription : _l10n.spatialAudioHint,
+String _subtitle(bool morphie, List<String> notes) => [
+  morphie ? _l10n.spatialAudioDescription : _l10n.spatialAudioHint,
   ...notes,
-].join(mornye ? '\n\n' : '\n');
+].join(morphie ? '\n\n' : '\n');
 
 Finder get _row => find.byWidgetPredicate(
   (widget) => widget is SettingsSwitchItem && widget.title == _title,
@@ -343,8 +343,8 @@ void main() {
     });
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('Android shows the live status and turns it off ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Android shows the live status and turns it off ($morphie)', (
       tester,
     ) async {
       debugAndroidAudioSettingsOverride = true;
@@ -352,12 +352,12 @@ void main() {
       // The media3 engine applies the switch live, so no next-song note.
       final container = await _pumpPage(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         settings: const AppSettings(media3Engine: true),
       );
       var item = await _scrollToRow(tester);
       expect(item.value, isTrue);
-      expect(item.subtitle, startsWith(_subtitle(mornye, const [])));
+      expect(item.subtitle, startsWith(_subtitle(morphie, const [])));
       expect(
         item.subtitle,
         endsWith('Stereo music is spatialized, with head tracking available.'),
@@ -378,7 +378,7 @@ void main() {
       expect(container.read(settingsProvider).spatialAudio, isFalse);
       item = tester.widget<SettingsSwitchItem>(_row);
       expect(item.value, isFalse);
-      expect(item.subtitle, _subtitle(mornye, const []));
+      expect(item.subtitle, _subtitle(morphie, const []));
       expect(tester.takeException(), isNull);
     });
   }
@@ -390,7 +390,7 @@ void main() {
     _mockState(_android(enabled: false, stereo: true));
     await _pumpPage(
       tester,
-      mornye: false,
+      morphie: false,
       settings: const AppSettings(media3Engine: false),
     );
     final item = await _scrollToRow(tester);
@@ -408,7 +408,7 @@ void main() {
     debugAndroidAudioSettingsOverride = true;
     debugAndroidTvOverride = true;
     _mockState(_android(stereo: true));
-    await _pumpPage(tester, mornye: false);
+    await _pumpPage(tester, morphie: false);
     // The direct USB row follows it in the Audio output group.
     await tester.scrollUntilVisible(
       find.text(_l10n.usbBitPerfect),
@@ -432,7 +432,7 @@ void main() {
       ),
     );
     addTearDown(() => _messenger.setMockStreamHandler(_events, null));
-    await _pumpPage(tester, mornye: false);
+    await _pumpPage(tester, morphie: false);
     var item = await _scrollToRow(tester);
     expect(item.subtitle, endsWith(_l10n.spatialAudioMultichannelOnly));
     sink!.success(_android(available: false));
@@ -441,11 +441,11 @@ void main() {
     expect(item.subtitle, endsWith(_l10n.spatialAudioUnavailable));
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('iOS has its own Audio output group ($mornye)', (tester) async {
+  for (final morphie in [false, true]) {
+    testWidgets('iOS has its own Audio output group ($morphie)', (tester) async {
       debugSpatialAudioPlatformOverride = SpatialAudioPlatform.ios;
       _mockState(const {'platform': 'ios', 'enabled': false});
-      await _pumpPage(tester, mornye: mornye);
+      await _pumpPage(tester, morphie: morphie);
       final item = await _scrollToRow(tester);
       expect(item.value, isTrue);
       expect(item.subtitle, endsWith(_l10n.spatialAudioOutputOff));
@@ -461,7 +461,7 @@ void main() {
       debugDesktopPlatformOverride = true;
       await _pumpPage(
         tester,
-        mornye: false,
+        morphie: false,
         settings: const AppSettings(exclusiveOutput: true),
       );
       final item = await _scrollToRow(tester);
@@ -478,7 +478,7 @@ void main() {
     }),
     (tester) async {
       debugDesktopPlatformOverride = true;
-      await _pumpPage(tester, mornye: false);
+      await _pumpPage(tester, morphie: false);
       for (var i = 0; i < 10; i++) {
         await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
         await tester.pumpAndSettle();

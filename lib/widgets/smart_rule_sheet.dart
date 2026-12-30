@@ -1,20 +1,20 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/smart_playlist.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/smart_playlist_labels.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/smart_playlist.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/smart_playlist_labels.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_text_field.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Day counts offered beside the field of a rule that counts days back.
 const smartRuleDayChoices = [7, 30, 90, 365];
@@ -171,7 +171,7 @@ class _SmartRuleFormState extends State<_SmartRuleForm> {
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye && isDesktopPlatform) return _buildDesktop(context);
+    if (context.ismorphie && isDesktopPlatform) return _buildDesktop(context);
     final l10n = context.l10n;
     final edge = context.tokens.gapXl;
     final heading = Theme.of(
@@ -327,7 +327,7 @@ class _SmartRuleFormState extends State<_SmartRuleForm> {
         _ => const [],
       };
 
-  /// Mornye on a computer: right-aligned labels with a pop-up or a field
+  /// morphie on a computer: right-aligned labels with a pop-up or a field
   /// each, as the Library filters, and Cancel and Done below.
   Widget _buildDesktop(BuildContext context) {
     final l10n = context.l10n;

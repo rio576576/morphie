@@ -3,26 +3,26 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/desktop/desktop_media_row.dart'
     show DesktopMediaRowLayout;
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart'
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart'
     show DesktopPlainRow, desktopPlainRule;
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/track_card.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
 
 /// The start inset of a Live radio heading, in line with the row titles. The
 /// refreshed Material look sets it at the large title's 24, as Home does.
@@ -320,10 +320,10 @@ class MediaSectionHeading extends StatelessWidget {
   }
 }
 
-/// How far a Mornye computer moves the Radio tab's pages in, lining them up
+/// How far a morphie computer moves the Radio tab's pages in, lining them up
 /// with Home's columns as the reference app does.
 double radioDesktopShift(BuildContext context) =>
-    context.isMornye && isDesktopPlatform ? 14 : 0;
+    context.ismorphie && isDesktopPlatform ? 14 : 0;
 
 /// The list inset of the Radio tab's pages.
 double radioPageInset(BuildContext context) =>
@@ -385,7 +385,7 @@ class _RadioGenreSwitcherState extends State<RadioGenreSwitcher> {
 }
 
 /// A section title of the Radio tab's pages. A link to the whole list is the
-/// Show all button in Material and a chevron after the title in Mornye, as
+/// Show all button in Material and a chevron after the title in morphie, as
 /// on the album pages' shelves. [trailing] sits at the end of the row.
 class RadioSectionHeading extends StatelessWidget {
   const RadioSectionHeading({
@@ -411,14 +411,14 @@ class RadioSectionHeading extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final inset = this.inset ?? radioHeadingInset(context);
     final heading = Text(
       title,
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
-      // Mornye sets these as Home sets its section titles.
-      style: mornye
+      // morphie sets these as Home sets its section titles.
+      style: morphie
           ? theme.textTheme.titleMedium?.copyWith(
               color: colors.onSurface,
               fontSize: isDesktopPlatform ? 15 : null,
@@ -432,7 +432,7 @@ class RadioSectionHeading extends StatelessWidget {
     final onShowAll = this.onShowAll;
     Widget lead = Semantics(header: true, child: heading);
     Widget? end = trailing;
-    if (onShowAll != null && mornye) {
+    if (onShowAll != null && morphie) {
       lead = Semantics(
         button: true,
         header: true,
@@ -614,11 +614,11 @@ class RadioStationSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final mornye = context.isMornye;
-    final fill = mornye
+    final morphie = context.ismorphie;
+    final fill = morphie
         ? Theme.of(context).scaffoldBackgroundColor
         : settingsGroupColor(context);
-    if (mornye && isDesktopPlatform) {
+    if (morphie && isDesktopPlatform) {
       // The measures of a computer's station row, so the list does not
       // jump when it loads.
       final textStart = DesktopMediaRowLayout.textStart(cover: true);
@@ -730,7 +730,7 @@ class RadioStationSkeleton extends StatelessWidget {
         ],
       ),
     );
-    if (mornye) {
+    if (morphie) {
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: tokens.gapSm, vertical: 2),
         child: Column(
@@ -799,7 +799,7 @@ Widget radioStationSkeletonSliver(
       RadioStationSkeleton(index: index, count: count),
 );
 
-/// A loading genre or country row of a Mornye computer, in the measures of
+/// A loading genre or country row of a morphie computer, in the measures of
 /// its plain row: 44 pt, a 16 pt glyph, two lines and a hairline.
 class RadioPlainRowSkeleton extends StatelessWidget {
   const RadioPlainRowSkeleton({

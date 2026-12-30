@@ -2,21 +2,21 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/radio/radio_browse_screen.dart';
-import 'package:mornye/screens/radio/radio_screen.dart';
-import 'package:mornye/screens/radio/radio_station_list_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/radio/radio_common.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/radio/radio_browse_screen.dart';
+import 'package:morphie/screens/radio/radio_screen.dart';
+import 'package:morphie/screens/radio/radio_station_list_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/desktop/desktop_media_row.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/radio/radio_common.dart';
+import 'package:morphie/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -102,7 +102,7 @@ class _Directory extends RadioDirectory {
 Future<void> _pump(
   WidgetTester tester,
   Widget home, {
-  required bool mornye,
+  required bool morphie,
   required _Radio radio,
   required _Directory directory,
 }) async {
@@ -122,7 +122,7 @@ Future<void> _pump(
         ),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
@@ -137,8 +137,8 @@ Future<void> _pump(
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    group(mornye ? 'Mornye' : 'Material', () {
+  for (final morphie in [false, true]) {
+    group(morphie ? 'morphie' : 'Material', () {
       testWidgets('a station list loads the next page near its end', (
         tester,
       ) async {
@@ -150,7 +150,7 @@ void main() {
             title: 'Jazz',
             query: RadioStationQuery(tag: 'jazz'),
           ),
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: directory,
         );
@@ -179,7 +179,7 @@ void main() {
         await _pump(
           tester,
           const RadioGenresScreen(),
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: directory,
         );
@@ -194,9 +194,9 @@ void main() {
         );
         expect(
           row.style,
-          mornye ? isNot(TrackCardStyle.filled) : TrackCardStyle.filled,
+          morphie ? isNot(TrackCardStyle.filled) : TrackCardStyle.filled,
         );
-        if (!mornye) expect(row.leadingWidth, materialRowCoverSize);
+        if (!morphie) expect(row.leadingWidth, materialRowCoverSize);
 
         await tester.enterText(find.byType(EditableText), 'ne');
         await tester.pumpAndSettle();
@@ -213,7 +213,7 @@ void main() {
         await _pump(
           tester,
           const RadioCountriesScreen(),
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: directory,
         );
@@ -230,7 +230,7 @@ void main() {
         await _pump(
           tester,
           const RadioScreen(),
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: directory,
         );
@@ -256,7 +256,7 @@ void main() {
         await _pump(
           tester,
           const RadioScreen(),
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(total: 0),
         );
@@ -286,7 +286,7 @@ void main() {
         expect(find.text('Drag stations to change their order.'), findsNothing);
       });
 
-      testWidgets('a computer lists genres as plain rows only in Mornye', (
+      testWidgets('a computer lists genres as plain rows only in morphie', (
         tester,
       ) async {
         debugDesktopPlatformOverride = true;
@@ -295,12 +295,12 @@ void main() {
         await _pump(
           tester,
           const RadioGenresScreen(),
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: directory,
         );
         final rows = find.byType(DesktopPlainRow);
-        if (!mornye) {
+        if (!morphie) {
           expect(rows, findsNothing);
           expect(find.byType(TrackCard), findsNWidgets(2));
           return;
@@ -325,13 +325,13 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      if (mornye) {
+      if (morphie) {
         testWidgets('a loading genre row has the plain row height', (
           tester,
         ) async {
           await tester.pumpWidget(
             MaterialApp(
-              theme: MornyeTheme.build(Brightness.dark),
+              theme: morphieTheme.build(Brightness.dark),
               home: const Scaffold(
                 body: Column(
                   children: [RadioPlainRowSkeleton(index: 0, count: 2)],
@@ -347,7 +347,7 @@ void main() {
         });
       }
 
-      testWidgets('a computer lists stations as small rows only in Mornye', (
+      testWidgets('a computer lists stations as small rows only in morphie', (
         tester,
       ) async {
         debugDesktopPlatformOverride = true;
@@ -359,12 +359,12 @@ void main() {
             title: 'Jazz',
             query: RadioStationQuery(tag: 'jazz'),
           ),
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(total: 3),
         );
         final rows = find.byType(DesktopMediaRow);
-        if (!mornye) {
+        if (!morphie) {
           expect(rows, findsNothing);
           expect(find.byType(TrackCard), findsNWidgets(3));
           return;
@@ -393,8 +393,8 @@ void main() {
         addTearDown(() => debugDesktopPlatformOverride = null);
         await tester.pumpWidget(
           MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             home: const Scaffold(
               body: Column(
@@ -404,8 +404,8 @@ void main() {
           ),
         );
         final height = tester.getSize(find.byType(RadioStationSkeleton)).height;
-        // Mornye matches its 48 pt desktop row; Material keeps its card row.
-        expect(height, mornye ? 48 : greaterThan(48));
+        // morphie matches its 48 pt desktop row; Material keeps its card row.
+        expect(height, morphie ? 48 : greaterThan(48));
         expect(tester.takeException(), isNull);
       });
     });

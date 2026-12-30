@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/home_feed/feed_opening.dart';
-import 'package:mornye/widgets/home_feed/feed_sections.dart';
-import 'package:mornye/widgets/home_feed/feed_shelves.dart';
-import 'package:mornye/widgets/home_feed/feed_songs.dart';
-import 'package:mornye/widgets/home_stage/stage_layout.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/home_feed/feed_opening.dart';
+import 'package:morphie/widgets/home_feed/feed_sections.dart';
+import 'package:morphie/widgets/home_feed/feed_shelves.dart';
+import 'package:morphie/widgets/home_feed/feed_songs.dart';
+import 'package:morphie/widgets/home_stage/stage_layout.dart';
 
 /// Stands where the page of a home extension will: its opening, a run of
 /// songs and a row of people, or the shelves of a page behind it.

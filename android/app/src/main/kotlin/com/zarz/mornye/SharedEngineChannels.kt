@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import io.flutter.embedding.engine.FlutterEngine
@@ -66,6 +66,6 @@ internal object SharedEngineChannels {
         }
     }
 
-    private const val BACKEND_CHANNEL = "com.zarz.mornye/backend"
-    private const val COVERS_CHANNEL = "com.zarz.mornye/covers"
+    private const val BACKEND_CHANNEL = "com.zarz.morphie/backend"
+    private const val COVERS_CHANNEL = "com.zarz.morphie/covers"
 }

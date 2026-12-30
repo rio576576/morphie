@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/services/lyrics_output.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/services/lyrics_output.dart';
 
 /// Most outputs that keep their own equalizer setting; past it the one bound
 /// longest ago gives its setting up.

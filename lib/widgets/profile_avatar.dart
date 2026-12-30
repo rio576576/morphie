@@ -3,12 +3,12 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/widgets/mornye_bar_anchor.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/widgets/morphie_bar_anchor.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// The size of the photo at the top of Settings, out of which the profile
@@ -178,7 +178,7 @@ class HomeProfileButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(userProfileProvider).value;
     // Stays put while its tab's page slides, as the glass buttons do.
-    return MornyeBarAnchor(
+    return morphieBarAnchor(
       child: IconButton(
         tooltip: context.l10n.settingsTitle,
         iconSize: 44,

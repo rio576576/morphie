@@ -6,25 +6,25 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassBackdropGroup;
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopOwnTitleBarPlatform;
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
 
 /// Share the same artwork-derived dark surface while loading and after the
 /// artist metadata arrives, including when the app itself uses light mode.
-class MornyeArtistSurface extends StatefulWidget {
-  const MornyeArtistSurface({
+class morphieArtistSurface extends StatefulWidget {
+  const morphieArtistSurface({
     super.key,
     required this.imageSource,
     required this.child,
@@ -42,10 +42,10 @@ class MornyeArtistSurface extends StatefulWidget {
   final bool neutralActions;
 
   @override
-  State<MornyeArtistSurface> createState() => _MornyeArtistSurfaceState();
+  State<morphieArtistSurface> createState() => _morphieArtistSurfaceState();
 }
 
-class _MornyeArtistSurfaceState extends State<MornyeArtistSurface> {
+class _morphieArtistSurfaceState extends State<morphieArtistSurface> {
   // Page rebuilds reuse the derived themes while their inputs are unchanged.
   ThemeData? _baseTheme;
   TargetPlatform? _basePlatform;
@@ -116,7 +116,7 @@ class _MornyeArtistSurfaceState extends State<MornyeArtistSurface> {
       _baseTheme = baseTheme;
       _basePlatform = defaultTargetPlatform;
       _innerKey = null;
-      _darkTheme = MornyeTheme.fromContext(
+      _darkTheme = morphieTheme.fromContext(
         context,
         brightness: Brightness.dark,
       );
@@ -284,10 +284,10 @@ class _SharedBackdrop extends StatelessWidget {
       : GlassBackdropGroup(child: BackdropGroup(child: child));
 }
 
-/// Portrait and centered identity from Mornye's MobileArtistView. Actions stay
+/// Portrait and centered identity from morphie's MobileArtistView. Actions stay
 /// supplied by the screen so remote artists retain download/favorite behavior.
-class MornyeArtistHeader extends StatelessWidget {
-  const MornyeArtistHeader({
+class morphieArtistHeader extends StatelessWidget {
+  const morphieArtistHeader({
     super.key,
     required this.name,
     required this.artwork,
@@ -405,7 +405,7 @@ class MornyeArtistHeader extends StatelessWidget {
             leading: back,
             actions: toolbarActions.isEmpty
                 ? null
-                : [MornyeActionCapsule(children: toolbarActions)],
+                : [morphieActionCapsule(children: toolbarActions)],
             actionsPadding: EdgeInsetsDirectional.only(
               end: isDesktopPlatform ? 8 : 12,
             ),
@@ -443,9 +443,9 @@ class MornyeArtistHeader extends StatelessWidget {
                     alignment: Alignment.bottomCenter,
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
-                        mornyePageMargin(),
+                        morphiePageMargin(),
                         0,
-                        mornyePageMargin(),
+                        morphiePageMargin(),
                         32,
                       ),
                       child: Column(
@@ -597,7 +597,7 @@ class _ArtistCollapsingArtwork extends ConsumerWidget {
     final blurEnabled =
         !MediaQuery.disableAnimationsOf(context) &&
         // The collapse blur and masked backdrop re-filter on every scroll frame.
-        ref.watch(mornyeLiquidGlassProvider);
+        ref.watch(morphieLiquidGlassProvider);
     final applyBlur = blurEnabled && blur > 0 && fade < 1;
 
     return ClipRect(

@@ -6,31 +6,31 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/link_permissions.dart';
-import 'package:mornye/services/link/link_protocol.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/link_permissions.dart';
+import 'package:morphie/services/link/link_protocol.dart'
     show linkTransferNoSpace;
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/control_cursor.dart';
-import 'package:mornye/widgets/desktop/desktop_download_row.dart';
-import 'package:mornye/widgets/expressive_pressable.dart'
+import 'package:morphie/services/link/link_transfers.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/control_cursor.dart';
+import 'package:morphie/widgets/desktop/desktop_download_row.dart';
+import 'package:morphie/widgets/expressive_pressable.dart'
     show ExpressivePressable, PhonePressable, PressTracker;
-import 'package:mornye/widgets/mornye_squircle_border.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/morphie_squircle_border.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/track_card.dart' show TrackCoverPlaceholder;
+import 'package:morphie/widgets/track_card.dart' show TrackCoverPlaceholder;
 
 /// Separates the parts of a transfer's status line.
 const _separator = ' · ';
@@ -237,7 +237,7 @@ class LinkTransferRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     return ExcludeSemantics(
       child: _Eased(
         value: value,
@@ -247,7 +247,7 @@ class LinkTransferRing extends StatelessWidget {
           strokeCap: StrokeCap.round,
           wavy: false,
           color: scheme.primary,
-          trackColor: mornye
+          trackColor: morphie
               ? scheme.surfaceContainerHighest
               : scheme.secondaryContainer,
         ),
@@ -257,7 +257,7 @@ class LinkTransferRing extends StatelessWidget {
 }
 
 /// The linear progress of transfers, easing between status updates: the
-/// expressive track on Material, a thin capsule on Mornye.
+/// expressive track on Material, a thin capsule on morphie.
 class LinkTransferProgressBar extends StatelessWidget {
   const LinkTransferProgressBar({super.key, required this.value});
 
@@ -269,7 +269,7 @@ class LinkTransferProgressBar extends StatelessWidget {
     return ExcludeSemantics(
       child: _Eased(
         value: value,
-        builder: (value) => context.isMornye
+        builder: (value) => context.ismorphie
             ? AppProgressIndicator.linear(
                 value: value,
                 minHeight: 4,
@@ -298,7 +298,7 @@ class LinkTransferGlyph extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final status = transfer.status;
     final active = transfer.active;
     final failed =
@@ -306,16 +306,16 @@ class LinkTransferGlyph extends ConsumerWidget {
         status.state == LinkTransferState.done &&
             status.total > 0 &&
             status.failed.length >= status.total;
-    // Mornye's accent may be red, so only a failure is colored once the
+    // morphie's accent may be red, so only a failure is colored once the
     // transfer stopped.
     final (Color fill, Color ink) = active
         ? (Colors.transparent, scheme.primary)
         : failed
-        ? mornye
+        ? morphie
               ? (scheme.surfaceContainerHighest, scheme.error)
               : (scheme.errorContainer, scheme.onErrorContainer)
         : status.state == LinkTransferState.done
-        ? mornye
+        ? morphie
               ? (scheme.surfaceContainerHighest, scheme.onSurface)
               : (scheme.secondaryContainer, scheme.onSecondaryContainer)
         : (scheme.surfaceContainerHighest, scheme.onSurfaceVariant);
@@ -372,7 +372,7 @@ class LinkTransferGlyph extends ConsumerWidget {
                   color: ink,
                 ),
                 AppIcon(
-                  mornye ? mornyeArrowForward : Icons.arrow_forward_rounded,
+                  morphie ? morphieArrowForward : Icons.arrow_forward_rounded,
                   size: size * 0.2,
                   color: ink,
                 ),
@@ -410,7 +410,7 @@ class LinkTransferTile extends ConsumerWidget {
   /// Clips the tap feedback to the row's surface.
   final BorderRadius inkRadius;
 
-  /// Draws a hairline under the row; Mornye on a computer only.
+  /// Draws a hairline under the row; morphie on a computer only.
   final bool rule;
 
   /// Below this width the row of an active transfer moves its progress and
@@ -422,7 +422,7 @@ class LinkTransferTile extends ConsumerWidget {
     final retry = ref.read(linkTransfersProvider.notifier).canRetry(transfer.id)
         ? () => unawaited(retryLinkTransfer(context, ref, transfer))
         : null;
-    if (isDesktopPlatform && context.isMornye) {
+    if (isDesktopPlatform && context.ismorphie) {
       return _LinkTransferDesktopRow(
         transfer: transfer,
         expanded: expanded,
@@ -437,12 +437,12 @@ class LinkTransferTile extends ConsumerWidget {
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final status = transfer.status;
     final active = transfer.active;
     final running = status.state == LinkTransferState.running;
     final subtitleStyle =
-        (mornye ? theme.textTheme.bodySmall : theme.textTheme.bodyMedium)
+        (morphie ? theme.textTheme.bodySmall : theme.textTheme.bodyMedium)
             ?.copyWith(
               color: status.state == LinkTransferState.failed
                   ? scheme.error
@@ -484,7 +484,7 @@ class LinkTransferTile extends ConsumerWidget {
         duration: turn.duration,
         curve: turn.curve,
         child: AppIcon(
-          mornye ? CupertinoIcons.chevron_down : Icons.expand_more_rounded,
+          morphie ? CupertinoIcons.chevron_down : Icons.expand_more_rounded,
           size: tokens.rowChevronSize,
           color: scheme.onSurfaceVariant,
         ),
@@ -496,9 +496,9 @@ class LinkTransferTile extends ConsumerWidget {
       children: [
         Text(
           linkTransferTitle(l10n, transfer),
-          // Material keeps the device name in a narrow column, as Mornye
+          // Material keeps the device name in a narrow column, as morphie
           // does once the progress takes its own line.
-          maxLines: mornye && withProgress ? 2 : 3,
+          maxLines: morphie && withProgress ? 2 : 3,
           overflow: TextOverflow.ellipsis,
           style: theme.textTheme.bodyLarge,
         ),
@@ -657,7 +657,7 @@ class _StopButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tooltip = context.l10n.linkTransfersStop;
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return AppIconButton(
         key: const ValueKey('link-transfer-stop'),
         tooltip: tooltip,
@@ -684,7 +684,7 @@ class _StopButton extends StatelessWidget {
 }
 
 /// Starts failed songs again: the Downloads queue's tonal Retry in
-/// Material (plain on a song row), a round glyph in Mornye.
+/// Material (plain on a song row), a round glyph in morphie.
 class _RetryButton extends StatelessWidget {
   const _RetryButton({
     super.key,
@@ -702,7 +702,7 @@ class _RetryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    if (isDesktopPlatform && context.isMornye) {
+    if (isDesktopPlatform && context.ismorphie) {
       // Outlined, as the row's Stop.
       return DesktopDownloadGlyphButton(
         icon: CupertinoIcons.arrow_clockwise_circle,
@@ -711,7 +711,7 @@ class _RetryButton extends StatelessWidget {
         onPressed: onPressed,
       );
     }
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return AppIconButton(
         tooltip: tooltip,
         icon: AppIcon(
@@ -743,14 +743,14 @@ class _RetryButton extends StatelessWidget {
   }
 }
 
-/// Where an open transfer's songs start on a Mornye computer: under the
+/// Where an open transfer's songs start on a morphie computer: under the
 /// transfer's title.
 const double _desktopSongIndent =
     DesktopDownloadLayout.gutter +
     DesktopDownloadLayout.cover +
     DesktopDownloadLayout.coverGap;
 
-/// A transfer on a Mornye computer, as a Downloads row: a gray direction
+/// A transfer on a morphie computer, as a Downloads row: a gray direction
 /// glyph in the cover slot, a 13 pt title over an 11 pt gray line, the
 /// 3 pt bar in the status column, a gray stop glyph and the disclosure
 /// chevron. No ripple or fill.
@@ -966,7 +966,7 @@ class LinkTransferSliver extends StatefulWidget {
   final bool expanded;
   final VoidCallback onToggle;
 
-  /// Draws a hairline under the transfer's row on a Mornye computer.
+  /// Draws a hairline under the transfer's row on a morphie computer.
   final bool rule;
 
   /// The transfer's own surface; null when its group draws one.
@@ -1025,7 +1025,7 @@ class _LinkTransferSliverState extends State<LinkTransferSliver>
     final transfer = widget.transfer;
     final tokens = context.tokens;
     final radius = widget.borderRadius;
-    final desktop = isDesktopPlatform && context.isMornye;
+    final desktop = isDesktopPlatform && context.ismorphie;
     final songs = SliverPadding(
       padding: EdgeInsets.only(bottom: tokens.gapSm),
       sliver: SliverList.builder(
@@ -1165,7 +1165,7 @@ class _TransferSongRow extends ConsumerWidget {
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final fraction = this.fraction;
     final transfers = ref.read(linkTransfersProvider.notifier);
     final retry =
@@ -1197,22 +1197,22 @@ class _TransferSongRow extends ConsumerWidget {
       LinkTransferEntryState.pending =>
         stopped ? l10n.linkTransfersSongNotCopied : l10n.linkTransfersWaiting,
     };
-    final desktop = isDesktopPlatform && mornye;
+    final desktop = isDesktopPlatform && morphie;
     final glyph = desktop ? 14.0 : 20.0;
     final Widget? trailing = switch (state) {
-      // Mornye's accent may be red, which would read as a failure.
+      // morphie's accent may be red, which would read as a failure.
       LinkTransferEntryState.saved => AppIcon(
-        mornye ? CupertinoIcons.checkmark_circle_fill : Icons.check_circle,
+        morphie ? CupertinoIcons.checkmark_circle_fill : Icons.check_circle,
         size: glyph,
-        color: mornye ? scheme.onSurface : scheme.primary,
+        color: morphie ? scheme.onSurface : scheme.primary,
       ),
       LinkTransferEntryState.skipped => AppIcon(
-        mornye ? CupertinoIcons.checkmark_circle : Icons.check_circle_outline,
+        morphie ? CupertinoIcons.checkmark_circle : Icons.check_circle_outline,
         size: glyph,
         color: scheme.onSurfaceVariant,
       ),
       LinkTransferEntryState.failed => AppIcon(
-        mornye
+        morphie
             ? CupertinoIcons.exclamationmark_circle_fill
             : Icons.error_outline,
         size: glyph,
@@ -1243,7 +1243,7 @@ class _TransferSongRow extends ConsumerWidget {
             children: [
               ClipPath(
                 clipper: const ShapeBorderClipper(
-                  shape: MornyeSquircleBorder(3),
+                  shape: morphieSquircleBorder(3),
                 ),
                 child: _TransferCover(path: entry.coverPath, size: 24),
               ),

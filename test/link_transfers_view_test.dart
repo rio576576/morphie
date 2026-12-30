@@ -1,21 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/link_protocol.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/link_protocol.dart'
     show linkTransferNoSpace;
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_download_row.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/link/link_transfer_tile.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/services/link/link_transfers.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/desktop_download_row.dart';
+import 'package:morphie/widgets/error_card.dart' show EmptyState;
+import 'package:morphie/widgets/link/link_transfer_tile.dart';
+import 'package:morphie/widgets/link/link_transfers_view.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
 
 import 'support/link_fakes.dart';
 
@@ -115,14 +115,14 @@ final _failed = LinkTransfer(
 
 final _all = [_queued, _running, _done, _cancelled, _failed];
 
-ThemeData _theme(bool mornye) =>
-    mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light();
+ThemeData _theme(bool morphie) =>
+    morphie ? morphieTheme.build(Brightness.light) : AppTheme.light();
 
 /// Pumps [home] (the Transfers page by default) over a store holding
 /// [transfers]; cancel requests land in [cancelled].
 Future<ProviderContainer> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   List<LinkTransfer> transfers = const [],
   List<String>? cancelled,
   List<(String, List<int>)>? retried,
@@ -152,7 +152,7 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: _theme(mornye),
+        theme: _theme(morphie),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
@@ -182,13 +182,13 @@ Finder _tile(String title) => find.ancestor(
 );
 
 void main() {
-  for (final mornye in [false, true]) {
-    testWidgets('transfer group padding survives scroll frames ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('transfer group padding survives scroll frames ($morphie)', (
       tester,
     ) async {
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         // A 400 tall window keeps the title in the toolbar, so the list
         // needs every kind of transfer to scroll past 100.
         transfers: [_running, _queued, _done, _cancelled, _failed],
@@ -358,13 +358,13 @@ void main() {
     });
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: lists transfers in progress, then finished ones', (
       tester,
     ) async {
-      await _pump(tester, mornye: mornye, transfers: _all);
+      await _pump(tester, morphie: morphie, transfers: _all);
 
       expect(find.text(_l10n.linkTransfersInProgress), findsOneWidget);
       expect(find.text(_l10n.linkTransfersFinished), findsOneWidget);
@@ -418,7 +418,7 @@ void main() {
     testWidgets('$style: opens a transfer to its songs and closes it', (
       tester,
     ) async {
-      await _pump(tester, mornye: mornye, transfers: _all);
+      await _pump(tester, morphie: morphie, transfers: _all);
       expect(find.text('Song 1'), findsNothing);
 
       await tester.tap(find.text('Sending 12 songs to Studio'));
@@ -454,7 +454,7 @@ void main() {
     testWidgets('$style: a transfer gives under a press in Material only', (
       tester,
     ) async {
-      await _pump(tester, mornye: mornye, transfers: _all);
+      await _pump(tester, morphie: morphie, transfers: _all);
       await _settle(tester);
       final row = _tile('12 songs to Studio');
       final laid = tester.renderObject<RenderBox>(row).size.width;
@@ -465,7 +465,7 @@ void main() {
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }
-      expect(tester.getRect(row).width, mornye ? laid : lessThan(laid));
+      expect(tester.getRect(row).width, morphie ? laid : lessThan(laid));
       await gesture.up();
       await _settle(tester);
       expect(tester.getRect(row).width, laid);
@@ -475,7 +475,7 @@ void main() {
     testWidgets('$style: shows the progress label beside the bar', (
       tester,
     ) async {
-      await _pump(tester, mornye: mornye, transfers: [_running]);
+      await _pump(tester, morphie: morphie, transfers: [_running]);
       await _settle(tester);
       final bar = find.byKey(const ValueKey('link-transfer-progress'));
       final label = find.text('3 of 12 · 20%');
@@ -493,7 +493,7 @@ void main() {
       final cancelled = <String>[];
       await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         transfers: _all,
         cancelled: cancelled,
       );
@@ -515,7 +515,7 @@ void main() {
       final retried = <(String, List<int>)>[];
       final container = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         transfers: _all,
         retried: retried,
       );
@@ -565,7 +565,7 @@ void main() {
       ) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           transfers: [_failed],
           retried: [],
           retryRefusal: refusal,
@@ -583,7 +583,7 @@ void main() {
     }
 
     testWidgets('$style: clears the finished transfers', (tester) async {
-      final container = await _pump(tester, mornye: mornye, transfers: _all);
+      final container = await _pump(tester, morphie: morphie, transfers: _all);
       await tester.tap(find.byKey(const ValueKey('link-transfers-clear')));
       await _settle(tester);
       expect(container.read(linkTransfersProvider), hasLength(2));
@@ -596,7 +596,7 @@ void main() {
     testWidgets('$style: says how to start a transfer when there is none', (
       tester,
     ) async {
-      await _pump(tester, mornye: mornye);
+      await _pump(tester, morphie: morphie);
       expect(find.byType(EmptyState), findsOneWidget);
       expect(find.text(_l10n.linkTransfersEmptyTitle), findsOneWidget);
       expect(find.text(_l10n.linkTransfersEmptyMessage), findsOneWidget);
@@ -609,7 +609,7 @@ void main() {
     ) async {
       final container = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         transfers: [_running],
       );
       await tester.tap(find.text('Sending 12 songs to Studio'));
@@ -637,12 +637,12 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
     testWidgets('a narrow $style row keeps its title and a readable bar', (
       tester,
     ) async {
-      await _pump(tester, mornye: mornye, transfers: [_running]);
+      await _pump(tester, morphie: morphie, transfers: [_running]);
       final bar = find.byKey(const ValueKey('link-transfer-progress'));
       final label = find.text('3 of 12 · 20%');
       final title = find.text('Sending 12 songs to Studio');
@@ -672,7 +672,7 @@ void main() {
   testWidgets('a Material row squares its fill onto its open songs', (
     tester,
   ) async {
-    await _pump(tester, mornye: false, transfers: [_done]);
+    await _pump(tester, morphie: false, transfers: [_done]);
     final row = _tile('12 songs to Studio');
     final fill = find
         .descendant(
@@ -742,7 +742,7 @@ void main() {
   });
 
   testWidgets('opens at once under reduced motion', (tester) async {
-    await _pump(tester, mornye: false, transfers: [_done], reduceMotion: true);
+    await _pump(tester, morphie: false, transfers: [_done], reduceMotion: true);
     await tester.tap(find.text('12 songs to Studio'));
     await tester.pump();
     expect(find.text('Song 12'), findsOneWidget);
@@ -763,7 +763,7 @@ void main() {
     );
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       transfers: [transfer],
       reduceMotion: true,
     );
@@ -781,7 +781,7 @@ void main() {
   testWidgets('pushes the Transfers page on phones', (tester) async {
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       transfers: [_running],
       home: Builder(
         builder: (context) => Scaffold(
@@ -803,9 +803,9 @@ void main() {
     setUp(() => debugDesktopPlatformOverride = true);
     tearDown(() => debugDesktopPlatformOverride = null);
 
-    testWidgets('Mornye: Retry is a glyph beside the chevron', (tester) async {
+    testWidgets('morphie: Retry is a glyph beside the chevron', (tester) async {
       final retried = <(String, List<int>)>[];
-      await _pump(tester, mornye: true, transfers: _all, retried: retried);
+      await _pump(tester, morphie: true, transfers: _all, retried: retried);
       final retry = find.byKey(const ValueKey('link-transfer-retry'));
       expect(retry, findsNWidgets(2));
       expect(
@@ -827,13 +827,13 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    for (final mornye in [false, true]) {
-      final style = mornye ? 'Mornye' : 'Material';
+    for (final morphie in [false, true]) {
+      final style = morphie ? 'morphie' : 'Material';
 
       testWidgets('$style: opens the list in a dialog', (tester) async {
         final container = await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           transfers: _all,
           home: Builder(
             builder: (context) => Scaffold(
@@ -859,7 +859,7 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('Sending 12 songs to Studio'), findsOneWidget);
-        if (mornye) {
+        if (morphie) {
           // Downloads rows on the panel: no group fill, a 3 pt bar and
           // small gray glyph buttons.
           expect(find.byType(DecoratedSliver), findsNothing);

@@ -4,26 +4,26 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/album_gap_fill_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_album_artwork_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_album_artwork.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_track_tile.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/library_album_rows.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/album_gap_fill_provider.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_album_artwork_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/player_motion_artwork_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/downloaded_album_screen.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/library_album_artwork.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/motion_artwork_store.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/album_track_tile.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/library_album_rows.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -96,8 +96,8 @@ void main() {
     );
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('downloaded album order survives empty and reload ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('downloaded album order survives empty and reload ($morphie)', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({});
@@ -125,8 +125,8 @@ void main() {
             }),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -194,14 +194,14 @@ void main() {
     for (final tapPlays in [false, true]) {
       testWidgets(
         'album row opens metadata on ${tapPlays ? 'its info button' : 'a tap'} '
-        'and plays on ${tapPlays ? 'a tap' : 'Play'} ($mornye)',
+        'and plays on ${tapPlays ? 'a tap' : 'Play'} ($morphie)',
         (tester) =>
-            _albumRowTapTest(tester, mornye: mornye, tapPlays: tapPlays),
+            _albumRowTapTest(tester, morphie: morphie, tapPlays: tapPlays),
       );
     }
 
     testWidgets('artwork lookups that find nothing keep the album rows '
-        '($mornye)', (tester) async {
+        '($morphie)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       tester.view.physicalSize = const Size(430, 1200);
       tester.view.devicePixelRatio = 1;
@@ -223,8 +223,8 @@ void main() {
             )).overrideWith((ref) => motion.future),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -260,7 +260,7 @@ void main() {
 
 Future<void> _albumRowTapTest(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required bool tapPlays,
 }) async {
   SharedPreferences.setMockInitialValues({});
@@ -298,7 +298,7 @@ Future<void> _albumRowTapTest(
       ],
       child: MaterialApp(
         navigatorKey: navigator,
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: LocalAlbumScreen(
@@ -317,16 +317,16 @@ Future<void> _albumRowTapTest(
   final button = find.descendant(of: row, matching: find.byType(IconButton));
   expect(
     find.descendant(of: row, matching: findByTooltip('Show details')),
-    tapPlays && !mornye ? findsOneWidget : findsNothing,
+    tapPlays && !morphie ? findsOneWidget : findsNothing,
   );
-  // A Mornye phone row's More glyph opens a menu with details and Play.
+  // A morphie phone row's More glyph opens a menu with details and Play.
   Future<void> tapButton(String menuLabel) async {
     await tester.tap(button);
-    if (!mornye) return;
+    if (!morphie) return;
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
-        of: find.byType(MornyeContextMenu),
+        of: find.byType(morphieContextMenu),
         matching: find.text(menuLabel),
       ),
     );

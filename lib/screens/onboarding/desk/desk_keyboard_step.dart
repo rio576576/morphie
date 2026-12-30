@@ -3,11 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/desk/desk_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_stage.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/screens/onboarding/desk/desk_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
 
 enum _Key {
   // From the left of the picture, in the order they come up.
@@ -338,7 +338,7 @@ class DeskKeyboardStep extends OnboardingStep with DeskStep {
   @override
   Widget build(BuildContext context) {
     final rows = [
-      (l10n.mornyeSearch, DesktopCommand.search),
+      (l10n.morphieSearch, DesktopCommand.search),
       (l10n.desktopMenuMiniPlayer, DesktopCommand.miniPlayer),
       (l10n.desktopWindowFullscreen, DesktopCommand.fullScreen),
     ];

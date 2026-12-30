@@ -5,17 +5,17 @@ import 'package:audio_service_platform_interface/audio_service_platform_interfac
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/lyrics_output_offset_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/services/lyrics_romanization.dart';
-import 'package:mornye/services/media_session_filter.dart';
-import 'package:mornye/services/romanization/text_romanizer.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/lyrics_timeline.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/lyrics_output_offset_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/services/lyrics_romanization.dart';
+import 'package:morphie/services/media_session_filter.dart';
+import 'package:morphie/services/romanization/text_romanizer.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/utils/lyrics_timeline.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _log = AppLogger('LockScreenLyrics');
@@ -332,11 +332,11 @@ bool _afterPunctuation(List<int> runes, int index) {
 
 /// Whether the lock screen is showing. Android reports the screen on with
 /// the keyguard up. iOS tells an app nothing about the lock screen, so
-/// there it is whether Mornye is in the background, which includes it.
+/// there it is whether morphie is in the background, which includes it.
 Stream<bool> lockScreenShowing() {
   if (defaultTargetPlatform == TargetPlatform.android) {
     return const EventChannel(
-      'com.zarz.mornye/lock_screen',
+      'com.zarz.morphie/lock_screen',
     ).receiveBroadcastStream().map((showing) => showing == true);
   }
   return _inBackground();
@@ -347,7 +347,7 @@ Stream<bool> lockScreenShowing() {
 Stream<bool> screenInteractive() {
   if (defaultTargetPlatform == TargetPlatform.android) {
     return const EventChannel(
-      'com.zarz.mornye/screen_interactive',
+      'com.zarz.morphie/screen_interactive',
     ).receiveBroadcastStream().map((interactive) => interactive != false);
   }
   return Stream<bool>.value(true);

@@ -5,31 +5,31 @@ import 'package:flutter/gestures.dart' show kPressTimeout;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/audiobooks/audiobook_folders_screen.dart';
-import 'package:mornye/screens/audiobooks/audiobook_network_folder_screen.dart';
-import 'package:mornye/screens/audiobooks/audiobook_screen.dart';
-import 'package:mornye/screens/audiobooks/audiobooks_screen.dart';
-import 'package:mornye/services/media_chapters.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_add_folder.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_view_data.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_widgets.dart';
-import 'package:mornye/widgets/audiobooks/audiobooks_view.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/audiobooks/audiobook_folders_screen.dart';
+import 'package:morphie/screens/audiobooks/audiobook_network_folder_screen.dart';
+import 'package:morphie/screens/audiobooks/audiobook_screen.dart';
+import 'package:morphie/screens/audiobooks/audiobooks_screen.dart';
+import 'package:morphie/services/media_chapters.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_add_folder.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_view_data.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_widgets.dart';
+import 'package:morphie/widgets/audiobooks/audiobooks_view.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/desktop/network_desktop_list.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart' show Database;
 
@@ -234,7 +234,7 @@ class _Harness {
 
 Future<_Harness> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required AudiobooksState state,
   void Function(_Store store)? progress,
   Widget home = const AudiobooksScreen(),
@@ -279,7 +279,7 @@ Future<_Harness> _pump(
         playbackPlayingProvider.overrideWith((ref) => false),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -299,13 +299,13 @@ Future<void> _step(WidgetTester tester) async {
 
 void _forBothStyles(
   String description,
-  Future<void> Function(WidgetTester tester, bool mornye) body,
+  Future<void> Function(WidgetTester tester, bool morphie) body,
 ) {
-  for (final mornye in [false, true]) {
-    testWidgets('$description (${mornye ? 'Mornye' : 'Material'})', (
+  for (final morphie in [false, true]) {
+    testWidgets('$description (${morphie ? 'morphie' : 'Material'})', (
       tester,
     ) async {
-      await body(tester, mornye);
+      await body(tester, morphie);
     });
   }
 }
@@ -313,11 +313,11 @@ void _forBothStyles(
 void main() {
   _forBothStyles('first use explains a folder and adds one from the device', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       state: AudiobooksState(isLoaded: true),
       picked: (
         kind: AudiobookFolderKind.localPath,
@@ -350,11 +350,11 @@ void main() {
 
   _forBothStyles('a folder on network storage is browsed and added', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       state: AudiobooksState(isLoaded: true),
     );
     await tester.pumpAndSettle();
@@ -385,11 +385,11 @@ void main() {
 
   _forBothStyles('going back up a server shows the folders at once', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       home: const AudiobookNetworkFolderScreen(),
       state: AudiobooksState(isLoaded: true),
     );
@@ -414,14 +414,14 @@ void main() {
 
   _forBothStyles('books show their progress and Continue resumes a book', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final started = _book('Started', added: DateTime(2026, 3, 1));
     final finished = _book('Heard', added: DateTime(2026, 2, 1));
     final fresh = _book('Fresh', added: DateTime(2026, 1, 1));
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       state: AudiobooksState(
         isLoaded: true,
         folders: [_folder],
@@ -476,10 +476,10 @@ void main() {
     expect(play.items.first.collectionId, started.id);
   });
 
-  _forBothStyles('sort from More reorders the grid', (tester, mornye) async {
+  _forBothStyles('sort from More reorders the grid', (tester, morphie) async {
     await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       state: AudiobooksState(
         isLoaded: true,
         folders: [_folder],
@@ -526,11 +526,11 @@ void main() {
 
   _forBothStyles('a search field filters many books by title and author', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       state: AudiobooksState(
         isLoaded: true,
         folders: [_folder],
@@ -563,12 +563,12 @@ void main() {
 
   _forBothStyles('the books wait for the ones to go on with', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final book = _book('Novel');
     await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       progress: (store) => store
         ..wait = const Duration(milliseconds: 100)
         ..put(
@@ -588,12 +588,12 @@ void main() {
 
   _forBothStyles('a press on a book reads what its page shows', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final book = _book('Novel');
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       state: AudiobooksState(isLoaded: true, folders: [_folder], books: [book]),
     );
     await tester.pumpAndSettle();
@@ -615,7 +615,7 @@ void main() {
     final book = _book('Novel');
     final harness = await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       state: AudiobooksState(isLoaded: true, folders: [_folder], books: [book]),
     );
     await tester.pumpAndSettle();
@@ -640,13 +640,13 @@ void main() {
 
   _forBothStyles('the scan shows a quiet progress line', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final book = _book('Novel');
     late _Store store;
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       progress: (value) => store = value,
       state: AudiobooksState(isLoaded: true, folders: [_folder], books: [book]),
     );
@@ -701,11 +701,11 @@ void main() {
 
   _forBothStyles('a book in the grid answers a press on a phone', (
     tester,
-    mornye,
+    morphie,
   ) async {
     await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       state: AudiobooksState(
         isLoaded: true,
         folders: [_folder],
@@ -724,8 +724,8 @@ void main() {
     }
     final pressed = tester.getRect(title).width / width;
     final inked = find.ancestor(of: title, matching: find.byType(InkWell));
-    if (mornye) {
-      // Mornye keeps its plain tile.
+    if (morphie) {
+      // morphie keeps its plain tile.
       expect(pressed, 1);
       expect(inked, findsNothing);
     } else {
@@ -740,11 +740,11 @@ void main() {
 
   _forBothStyles('More rescans and opens the folders page', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       state: AudiobooksState(
         isLoaded: true,
         folders: [_folder],
@@ -769,7 +769,7 @@ void main() {
 
   _forBothStyles('only the scanning folder rebuilds as files are read', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final other = AudiobookFolder.create(
       kind: AudiobookFolderKind.localPath,
@@ -778,7 +778,7 @@ void main() {
     );
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       home: const AudiobookFoldersScreen(),
       state: AudiobooksState(
         isLoaded: true,
@@ -816,11 +816,11 @@ void main() {
 
   _forBothStyles('the folders page confirms a removal and keeps the files', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       home: const AudiobookFoldersScreen(),
       state: AudiobooksState(
         isLoaded: true,
@@ -851,13 +851,13 @@ void main() {
 
   _forBothStyles('the folders page is a plain list on a computer', (
     tester,
-    mornye,
+    morphie,
   ) async {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       home: const AudiobookFoldersScreen(),
       state: AudiobooksState(
         isLoaded: true,
@@ -867,7 +867,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    if (!mornye) {
+    if (!morphie) {
       expect(find.byType(DesktopPlainRow), findsNothing);
       expect(find.byType(SettingsGroup), findsWidgets);
       return;
@@ -899,11 +899,11 @@ void main() {
 
   _forBothStyles('a folder that cannot be read offers a retry', (
     tester,
-    mornye,
+    morphie,
   ) async {
     final harness = await _pump(
       tester,
-      mornye: mornye,
+      morphie: morphie,
       state: AudiobooksState(
         isLoaded: true,
         folders: [_folder],
@@ -932,7 +932,7 @@ void main() {
   ) async {
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       home: const Scaffold(body: AudiobooksView(showHeader: false)),
       state: AudiobooksState(
         isLoaded: true,
@@ -960,7 +960,7 @@ void main() {
         '${fromMenu ? 'More' : 'the page'}', (tester) async {
       final harness = await _pump(
         tester,
-        mornye: false,
+        morphie: false,
         home: fromMenu
             ? const Scaffold(body: AudiobooksView(showHeader: false))
             : const AudiobooksScreen(),
@@ -1036,7 +1036,7 @@ void main() {
       addTearDown(() => debugDesktopPlatformOverride = null);
       await _pump(
         tester,
-        mornye: false,
+        morphie: false,
         home: home,
         size: const Size(1440, 900),
         state: AudiobooksState(isLoaded: true, folders: [_folder]),
@@ -1061,7 +1061,7 @@ void main() {
     ];
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       home: const Scaffold(body: AudiobooksView(showHeader: false)),
       size: const Size(1000, 1200),
       state: AudiobooksState(isLoaded: true, folders: [_folder], books: books),

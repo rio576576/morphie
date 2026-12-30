@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:mornye/services/listening_chart.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:morphie/services/listening_chart.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/utils/artist_utils.dart';
 import 'package:sqflite/sqflite.dart';
 
 /// The time one song took in one bar of a chart.

@@ -2,27 +2,27 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart'
     show desktopNowPlayingOpen;
-import 'package:mornye/widgets/desktop/desktop_now_playing.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/desktop/desktop_window_buttons.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/widgets/desktop/desktop_now_playing.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/desktop/desktop_window_buttons.dart';
+import 'package:morphie/widgets/settings_choice_item.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 String desktopWindowModeLabel(BuildContext context, DesktopWindowMode mode) =>
     switch (mode) {
@@ -72,7 +72,7 @@ class DesktopWindowModeSetting extends StatelessWidget {
       ValueListenableBuilder<DesktopWindowMode>(
         valueListenable: desktopWindowMode,
         // The desktop Settings form picks the mode from a pop-up.
-        builder: (context, mode, _) => MornyeSettingsForm.of(context)
+        builder: (context, mode, _) => morphieSettingsForm.of(context)
             ? SettingsChoiceItem<DesktopWindowMode>(
                 icon: Icons.desktop_windows_outlined,
                 title: context.l10n.desktopWindowMode,
@@ -294,7 +294,7 @@ class _AutoHideTitleBarState extends State<_AutoHideTitleBar> {
     final fade = AppMotion.effectsFast(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.effectsFast,
+      morphie: morphieMotion.effectsFast,
     );
     return MouseRegion(
       hitTestBehavior: _visible

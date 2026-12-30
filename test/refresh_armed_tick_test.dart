@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart' show debugAndroidTvOverride;
-import 'package:mornye/widgets/app_refresh_indicator.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart' show debugAndroidTvOverride;
+import 'package:morphie/widgets/app_refresh_indicator.dart';
 
 const _list = Key('list');
 
@@ -20,7 +20,7 @@ void main() {
 
   Future<void> pumpPage(
     WidgetTester tester, {
-    bool mornye = false,
+    bool morphie = false,
     bool still = false,
   }) async {
     tester.view.physicalSize = const Size(420, 900);
@@ -41,7 +41,7 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(disableAnimations: still),
           child: child!,
@@ -133,14 +133,14 @@ void main() {
   });
 
   // Reduced motion keeps the plain indicator, which reports no armed state.
-  for (final (name, mornye, tv, still) in [
-    ('Mornye', true, false, false),
+  for (final (name, morphie, tv, still) in [
+    ('morphie', true, false, false),
     ('TV', false, true, false),
     ('Material with reduced motion', false, false, true),
   ]) {
     testWidgets('$name refreshes with no tick', (tester) async {
       debugAndroidTvOverride = tv;
-      await pumpPage(tester, mornye: mornye, still: still);
+      await pumpPage(tester, morphie: morphie, still: still);
       await pull(tester, 80);
       expect(refreshes, 1);
       expect(played, isEmpty);

@@ -6,35 +6,35 @@ import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/control_surface.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/control_surface.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show
         ContextMenuAction,
         WideMenuTransition,
         contextMenuPositionBelow,
         materialPointerMenuRowHeight,
         menuWindowButtonRow;
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/playlist_pocket/pocket_flight.dart'
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/playlist_pocket/pocket_flight.dart'
     show HandGive;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_lift.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
-import 'package:mornye/widgets/song_action_sheet.dart';
-import 'package:mornye/widgets/song_menu/lifted_cover.dart';
-import 'package:mornye/widgets/song_menu/menu_accents.dart';
-import 'package:mornye/widgets/song_menu/menu_buttons.dart';
-import 'package:mornye/widgets/song_menu/menu_kind.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_lift.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/song_action_sheet.dart';
+import 'package:morphie/widgets/song_menu/lifted_cover.dart';
+import 'package:morphie/widgets/song_menu/menu_accents.dart';
+import 'package:morphie/widgets/song_menu/menu_buttons.dart';
+import 'package:morphie/widgets/song_menu/menu_kind.dart';
 
 part 'menu_card.dart';
 part 'pointer_menu.dart';

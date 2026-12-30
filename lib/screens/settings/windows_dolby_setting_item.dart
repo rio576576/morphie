@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/windows_media_playback_deck.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/windows_media_playback_deck.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Windows: the "Dolby Atmos through Windows" switch, with what this PC
 /// offers it. Windows includes the Dolby Digital Plus (E-AC-3) decoder, the

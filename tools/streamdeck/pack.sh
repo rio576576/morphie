@@ -6,7 +6,7 @@ out="$PWD/build/streamdeck"
 mkdir -p "$out"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
-plugin=com.zarz.mornye.sdPlugin
+plugin=com.zarz.morphie.sdPlugin
 cp -R "tools/streamdeck/$plugin" "$stage/"
 icons=macos/Runner/Assets.xcassets/AppIcon.appiconset
 cp "$icons/app_icon_256.png" "$stage/$plugin/icon.png"

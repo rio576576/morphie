@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/release_notes.dart';
-import 'package:mornye/widgets/connected_tabs.dart';
-import 'package:mornye/widgets/eased_size.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
-import 'package:mornye/widgets/scroll_edge_fade.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/release_notes.dart';
+import 'package:morphie/widgets/connected_tabs.dart';
+import 'package:morphie/widgets/eased_size.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/widgets/scroll_edge_fade.dart';
 
 /// A tab of a [ReleaseNotesPage], with headings when it has more than one
 /// section.

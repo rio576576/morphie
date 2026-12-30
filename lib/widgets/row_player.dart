@@ -7,23 +7,23 @@ import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/routes/player_morph.dart'
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/routes/player_morph.dart'
     show MiniPlayerTitle, PlayerMorphCopy, playerMorphsParts;
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart'
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart'
     show wideCollection;
-import 'package:mornye/widgets/expressive_navigation_bar.dart'
+import 'package:morphie/widgets/expressive_navigation_bar.dart'
     show FloatingChromeSurface;
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/row_player_face.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/row_player_face.dart';
 
 /// The floating mini player, as the song rows see it.
 abstract interface class RowPlayerDock {
@@ -737,7 +737,7 @@ class _RowPlayerScopeState extends ConsumerState<RowPlayerScope> {
   @override
   Widget build(BuildContext context) {
     final holds =
-        !context.isMornye &&
+        !context.ismorphie &&
         !isDesktopPlatform &&
         (playerMorphsParts(context) || wideCollection(context));
     // The floating card names the device a song plays on; a row cannot.

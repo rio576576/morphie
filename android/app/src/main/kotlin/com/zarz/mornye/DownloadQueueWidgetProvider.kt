@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -89,7 +89,7 @@ class DownloadQueueWidgetProvider : AppWidgetProvider() {
 
     companion object {
         private val executor = Executors.newSingleThreadExecutor { task ->
-            Thread(task, "mornye-download-widget").apply { isDaemon = true }
+            Thread(task, "morphie-download-widget").apply { isDaemon = true }
         }
         private const val KEY_ENABLED = "enabled"
         private const val KEY_RUN = "run"

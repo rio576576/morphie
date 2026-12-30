@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
 
 /// A row that opens a Settings page on a phone: the shared round badge,
 /// the title and one plain line about what is inside.

@@ -1,8 +1,8 @@
-/// Mornye Link profile sync: the name, the picture and its shape a user
+/// morphie Link profile sync: the name, the picture and its shape a user
 /// gave their profile travel between the phone and the paired computer
 /// while the phone's "Sync profile" switch is on.
 ///
-/// Items (`POST /mornye/v1/preferences/profile`, the exchange of
+/// Items (`POST /morphie/v1/preferences/profile`, the exchange of
 /// link_sound_sync_protocol.dart):
 ///   `profile`/`name`, `data` = `{"value": the name}`, empty when unset.
 ///   `profile`/`photo`, `data` = `{"sha256": hex, "size": bytes}` of the
@@ -27,12 +27,12 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_handlers.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_protocol.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_runner.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_store.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/services/link/link_host_router.dart';
+import 'package:morphie/services/link/sync/link_sound_sync_handlers.dart';
+import 'package:morphie/services/link/sync/link_sound_sync_protocol.dart';
+import 'package:morphie/services/link/sync/link_sound_sync_runner.dart';
+import 'package:morphie/services/link/sync/link_sound_sync_store.dart';
 
 const _photoId = (LinkSoundKinds.profile, LinkProfileKeys.photo);
 const _nameId = (LinkSoundKinds.profile, LinkProfileKeys.name);

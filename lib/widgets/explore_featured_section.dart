@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 typedef ExploreItemTap =
@@ -31,7 +31,7 @@ class ExploreFeaturedSection extends StatelessWidget {
     this.first = false,
   });
 
-  /// Material sets the plain heading of Search's other sections; Mornye and
+  /// Material sets the plain heading of Search's other sections; morphie and
   /// TV (directional navigation) keep theirs.
   static bool _plain(BuildContext context) =>
       materialRefreshedLayout(context) &&

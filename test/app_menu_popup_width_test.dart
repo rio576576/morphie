@@ -1,10 +1,10 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_menu_button.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
 
 // Wider than the menu's usual 224dp beside an icon button, as on a phone.
 const _long = 'Hide Translation Lines';

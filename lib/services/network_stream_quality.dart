@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:mornye/services/connectivity_monitor.dart';
+import 'package:morphie/services/connectivity_monitor.dart';
 
 /// The streaming qualities a Subsonic connection offers, in kb/s; 0 plays
 /// songs as they are stored. As on a Jellyfin client, Wi-Fi and mobile
@@ -30,7 +30,7 @@ String networkStreamCodec({bool? apple}) =>
     (apple ?? (Platform.isIOS || Platform.isMacOS)) ? 'mp3' : 'opus';
 
 /// The Subsonic `stream` arguments for a song of [suffix] at [kbps] (0 for
-/// the file as stored). The server decides (Mornye-Python and the Mornye
+/// the file as stored). The server decides (morphie-Python and the morphie
 /// desktop server share the rules): a lossy song within [kbps] goes as it
 /// is, anything else is converted at [kbps] at most.
 Map<String, String> subsonicStreamArguments({

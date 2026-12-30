@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:mornye/services/dolby_audio_file.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/dolby_audio_file.dart';
+import 'package:morphie/services/ffmpeg_models.dart';
+import 'package:morphie/services/ffmpeg_support.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('FFmpeg');
 
@@ -92,7 +92,7 @@ abstract final class FFmpegDecryption {
     Uint8List entry,
     String output,
   ) async {
-    final work = await File(output).parent.createTemp('mornye-ac4-');
+    final work = await File(output).parent.createTemp('morphie-ac4-');
     try {
       final result = await FFmpegExecution.arguments([
         '-v',

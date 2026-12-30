@@ -3,14 +3,14 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/file_access_check.dart';
-import 'package:mornye/services/song_file_ahead.dart';
+import 'package:morphie/services/file_access_check.dart';
+import 'package:morphie/services/song_file_ahead.dart';
 
 const _song = 'content://library/document/song.flac';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late List<String> asked;

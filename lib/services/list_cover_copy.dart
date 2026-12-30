@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:mornye/services/ffmpeg_metadata.dart';
+import 'package:morphie/services/ffmpeg_metadata.dart';
 
 /// The longer side of the copy of a cover that lists decode.
 const listCoverSize = 640;

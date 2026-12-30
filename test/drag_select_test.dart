@@ -1,10 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/selection_mode_mixin.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/ordered_range_selection.dart';
-import 'package:mornye/widgets/drag_select.dart';
+import 'package:morphie/controllers/selection_mode_mixin.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/ordered_range_selection.dart';
+import 'package:morphie/widgets/drag_select.dart';
 
 const _rowHeight = 60.0;
 

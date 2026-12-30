@@ -1,18 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/app_backup_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/backup_restore_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/services/auto_backup.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/app_backup_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/backup_restore_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/services/auto_backup.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -61,7 +61,7 @@ class _Extensions extends ExtensionNotifier {
 
 Future<ProviderContainer> _pump(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   bool extensions = false,
   AppSettings settings = const AppSettings(),
   Size size = _phone,
@@ -87,11 +87,11 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: mornye
+        home: morphie
             ? const BackupRestorePage()
             : const SettingsPartPage(SettingsPart.backup),
       ),
@@ -228,8 +228,8 @@ void main() {
     expect(frequency(), autoBackupWeekly);
   });
 
-  testWidgets('Mornye keeps the page without drawings', (tester) async {
-    await _pump(tester, mornye: true);
+  testWidgets('morphie keeps the page without drawings', (tester) async {
+    await _pump(tester, morphie: true);
     expect(find.byType(SettingsPreviewRow), findsNothing);
     expect(_row(l10n.backupExportSectionTitle), findsOneWidget);
     expect(_row(l10n.backupRestoreHint), findsNothing);

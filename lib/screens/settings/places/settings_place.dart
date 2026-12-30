@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// The places of Settings, a tile each. Every option lives in one part of one
 /// place; only what needs a whole page, such as the equalizer, opens one.

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_bar_stage.dart';
-import 'package:mornye/screens/listening_statistics/listening_words.dart';
-import 'package:mornye/services/listening_chart.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_bar_stage.dart';
+import 'package:morphie/screens/listening_statistics/listening_words.dart';
+import 'package:morphie/services/listening_chart.dart';
 
 /// How a label under the bars is written.
 enum DeskLabelTone {

@@ -5,7 +5,7 @@ BEGIN {
   key["shuffle"] = "nowPlayingShuffleLibrary"
   key["loved"] = "appActionLoved"
   key["recognize"] = "appActionRecognize"
-  key["search"] = "mornyeSearch"
+  key["search"] = "morphieSearch"
   for (action in key) wanted[key[action]] = 1
 }
 

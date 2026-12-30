@@ -18,30 +18,30 @@ import 'package:flutter/scheduler.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoButton, CupertinoDynamicColor, kCupertinoModalBarrierColor;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/control_surface.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/control_surface.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart'
     show desktopPlainRule;
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_page_sheet.dart';
-import 'package:mornye/widgets/motion/material_motion_route.dart';
-import 'package:mornye/widgets/output_waves_glyph.dart';
-import 'package:mornye/widgets/player_underlay.dart'
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_page_sheet.dart';
+import 'package:morphie/widgets/motion/material_motion_route.dart';
+import 'package:morphie/widgets/output_waves_glyph.dart';
+import 'package:morphie/widgets/player_underlay.dart'
     show OverlayUnderlayRoute, SheetRecede;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_choice_settle.dart';
-import 'package:mornye/widgets/sheet_drag.dart';
-import 'package:mornye/widgets/sheet_lift.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
-import 'package:mornye/theme/mornye_icons.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_choice_settle.dart';
+import 'package:morphie/widgets/sheet_drag.dart';
+import 'package:morphie/widgets/sheet_lift.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
+import 'package:morphie/theme/morphie_icons.dart';
 
 /// The drag handle shown at the top of every modal sheet.
 ///
@@ -191,7 +191,7 @@ class _AppSheetHandleState extends State<AppSheetHandle>
     final margin =
         widget.margin ??
         EdgeInsets.only(top: tokens.gapMd, bottom: tokens.gapSm);
-    // Mornye and TV keep the still line.
+    // morphie and TV keep the still line.
     if (!materialRefreshedLayout(context)) {
       return ExcludeSemantics(
         child: Center(
@@ -304,7 +304,7 @@ class AppBottomSheet extends StatelessWidget {
     final closes =
         titleTrailing == null &&
         isDesktopPlatform &&
-        !context.isMornye &&
+        !context.ismorphie &&
         SheetPageFrame.of(context) != SheetPageForm.panel;
     final trailing = closes ? const SheetDialogCloseButton() : titleTrailing;
     // A page after the first has the way back beside its title.
@@ -336,9 +336,9 @@ class AppBottomSheet extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title!,
-                    // A Mornye computer panel's title is 15 pt bold.
+                    // A morphie computer panel's title is 15 pt bold.
                     // A Material phone sheet leads with a bold heading.
-                    style: isDesktopPlatform && context.isMornye
+                    style: isDesktopPlatform && context.ismorphie
                         ? theme.textTheme.titleMedium?.copyWith(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
@@ -369,9 +369,9 @@ class AppBottomSheet extends StatelessWidget {
               subtitle!,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              // A Mornye computer panel's note is 12 pt.
+              // A morphie computer panel's note is 12 pt.
               style: theme.textTheme.bodyMedium?.copyWith(
-                fontSize: isDesktopPlatform && context.isMornye ? 12 : null,
+                fontSize: isDesktopPlatform && context.ismorphie ? 12 : null,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
@@ -942,7 +942,7 @@ class _AppChoiceSheetBodyState<T> extends State<_AppChoiceSheetBody<T>>
 ///
 /// Desktop windows present the sheet as a centered dialog instead
 /// ([showAppSheetDialog]) of [dialogSize]; there is no edge to slide from or
-/// drag to. Mornye draws the sheet on overlay glass unless [mornyeGlass] is
+/// drag to. morphie draws the sheet on overlay glass unless [morphieGlass] is
 /// false for content that brings its own.
 ///
 /// A Material phone ignores [backgroundColor] and takes the theme's sheet
@@ -961,7 +961,7 @@ Future<T?> showAppModalBottomSheet<T>({
   bool useRootNavigator = false,
   bool useSafeArea = false,
   bool? showDragHandle,
-  bool mornyeGlass = true,
+  bool morphieGlass = true,
   BoxConstraints? constraints,
   Color? backgroundColor,
   bool keepBackgroundColor = false,
@@ -983,13 +983,13 @@ Future<T?> showAppModalBottomSheet<T>({
       isScrollControlled: isScrollControlled,
       isDismissible: isDismissible,
       topInset: showDragHandle == true,
-      mornyeGlass: mornyeGlass,
+      morphieGlass: morphieGlass,
       backgroundColor: backgroundColor,
       sizesItself: sizesItself,
       dialogSize: dialogSize,
     );
   }
-  final mornye = context.isMornye;
+  final morphie = context.ismorphie;
   // A Material phone sheet keeps the theme's sheet colour, so its groups
   // show one step off it; a caller's colour stays only on request.
   final sheetColor = materialPhoneLayout(context) && !keepBackgroundColor
@@ -1070,12 +1070,12 @@ Future<T?> showAppModalBottomSheet<T>({
   }
   // A choice sheet opened from Settings covers the whole page sheet.
   final rootNavigator =
-      useRootNavigator || MornyePageSheetScope.maybeOf(context) != null;
-  if (mornye) {
+      useRootNavigator || morphiePageSheetScope.maybeOf(context) != null;
+  if (morphie) {
     final navigator = Navigator.of(context, rootNavigator: rootNavigator);
     final localizations = MaterialLocalizations.of(context);
     return navigator.push(
-      _MornyeSheetRoute<T>(
+      _morphieSheetRoute<T>(
         capturedThemes: InheritedTheme.capture(
           from: context,
           to: navigator.context,
@@ -1099,8 +1099,8 @@ Future<T?> showAppModalBottomSheet<T>({
           final content = Builder(builder: builder);
           final sheet = sizesItself ? content : _SheetResize(child: content);
           // It can cover the screen, so its glass is the blur, not the lens.
-          return mornyeGlass
-              ? MornyeGlassPanel.overlay(refracts: false, child: sheet)
+          return morphieGlass
+              ? morphieGlassPanel.overlay(refracts: false, child: sheet)
               : sheet;
         },
       ),
@@ -1141,8 +1141,8 @@ Widget _sheetSurface(BuildContext context, Color? color, Widget child) {
 
 /// Paint only the changing tint, keeping the dismissal target and its
 /// accessibility actions in place while the sheet slides or follows a drag.
-class _MornyeSheetRoute<T> extends ModalBottomSheetRoute<T> {
-  _MornyeSheetRoute({
+class _morphieSheetRoute<T> extends ModalBottomSheetRoute<T> {
+  _morphieSheetRoute({
     required super.builder,
     super.capturedThemes,
     required super.isScrollControlled,
@@ -1840,7 +1840,7 @@ enum AppDialogSize {
 /// [DraggableScrollableSheet], lays out unchanged: its header stays put and
 /// its body scrolls.
 ///
-/// Mornye draws the dialog on overlay glass unless [mornyeGlass] is false
+/// morphie draws the dialog on overlay glass unless [morphieGlass] is false
 /// for content that brings its own; Material uses `surfaceContainerHigh`.
 /// [topInset] replaces the space of a drag handle the sheet would show.
 Future<T?> showAppSheetDialog<T>({
@@ -1849,12 +1849,12 @@ Future<T?> showAppSheetDialog<T>({
   bool isScrollControlled = false,
   bool isDismissible = true,
   bool topInset = false,
-  bool mornyeGlass = true,
+  bool morphieGlass = true,
   Color? backgroundColor,
   bool sizesItself = false,
   AppDialogSize dialogSize = AppDialogSize.medium,
 }) {
-  // Presented like [showAppDialog], so Mornye glass is frosted from the
+  // Presented like [showAppDialog], so morphie glass is frosted from the
   // first frame (no opacity layer over its backdrop) and Material shares
   // the expressive dialog motion.
   return showAppDialog<T>(
@@ -1864,7 +1864,7 @@ Future<T?> showAppSheetDialog<T>({
       child: AppSheetDialog(
         isScrollControlled: isScrollControlled,
         topInset: topInset,
-        mornyeGlass: mornyeGlass,
+        morphieGlass: morphieGlass,
         backgroundColor: backgroundColor,
         dialogSize: dialogSize,
         child: sizesItself
@@ -1882,7 +1882,7 @@ class AppSheetDialog extends StatelessWidget {
     required this.child,
     this.isScrollControlled = false,
     this.topInset = false,
-    this.mornyeGlass = true,
+    this.morphieGlass = true,
     this.backgroundColor,
     this.dialogSize = AppDialogSize.medium,
   });
@@ -1890,19 +1890,19 @@ class AppSheetDialog extends StatelessWidget {
   final Widget child;
   final bool isScrollControlled;
   final bool topInset;
-  final bool mornyeGlass;
+  final bool morphieGlass;
   final Color? backgroundColor;
   final AppDialogSize dialogSize;
 
-  /// Mornye's sheet token is the 32pt iOS sheet corner; its dialogs keep
+  /// morphie's sheet token is the 32pt iOS sheet corner; its dialogs keep
   /// the corner they have always had.
-  static const double _mornyeRadius = 28;
+  static const double _morphieRadius = 28;
   static const double _margin = 24;
 
   @override
   Widget build(BuildContext context) {
-    final mornye = context.isMornye;
-    final radius = mornye ? _mornyeRadius : context.tokens.radiusSheet;
+    final morphie = context.ismorphie;
+    final radius = morphie ? _morphieRadius : context.tokens.radiusSheet;
     final window = MediaQuery.sizeOf(context);
     final width = (window.width - _margin * 2).clamp(0.0, dialogSize.width);
     final maxHeight =
@@ -1918,11 +1918,11 @@ class AppSheetDialog extends StatelessWidget {
         child: child,
       ),
     );
-    if (mornye && mornyeGlass) {
+    if (morphie && morphieGlass) {
       content = isDesktopPlatform
-          ? MornyeGlassPanel.desktopPanel(radius: radius, child: content)
-          : MornyeGlassPanel.overlay(radius: radius, child: content);
-    } else if (!mornye) {
+          ? morphieGlassPanel.desktopPanel(radius: radius, child: content)
+          : morphieGlassPanel.overlay(radius: radius, child: content);
+    } else if (!morphie) {
       // Desktop scrollbars normally fade out when idle. In a dialog the
       // body's bar stays visible, so a cut-off list reads as scrollable.
       content = ScrollbarTheme(
@@ -1935,9 +1935,9 @@ class AppSheetDialog extends StatelessWidget {
     return Dialog(
       key: const ValueKey('app-sheet-dialog'),
       insetPadding: const EdgeInsets.all(_margin),
-      backgroundColor: mornye ? Colors.transparent : dialogColor,
+      backgroundColor: morphie ? Colors.transparent : dialogColor,
       surfaceTintColor: Colors.transparent,
-      elevation: mornye ? 0 : null,
+      elevation: morphie ? 0 : null,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radius),
       ),
@@ -1954,7 +1954,7 @@ class AppSheetDialog extends StatelessWidget {
 }
 
 /// The options of a sheet as one group: Material joins them as connected
-/// rows, Mornye lists them on the sheet's glass.
+/// rows, morphie lists them on the sheet's glass.
 class AppSheetOptions extends StatelessWidget {
   const AppSheetOptions({super.key, required this.children});
 
@@ -1962,7 +1962,7 @@ class AppSheetOptions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return SettingsGroup(connected: true, children: children);
     }
     // A computer's panel parts its rows with hairlines.
@@ -2043,7 +2043,7 @@ class AppSheetOption extends StatelessWidget {
               ? AppIcon(Icons.check, color: scheme.primary)
               : null
         : this.trailing;
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       // On a phone the option's box, or the option alone, gives under a
       // press, as a settings row does.
       final live = enabled && onTap != null;
@@ -2092,7 +2092,7 @@ class AppSheetOption extends StatelessWidget {
       };
       if (icon != null) {
         return Icon(
-          mornyeIconFor(icon),
+          morphieIconFor(icon),
           size: size,
           color: enabled ? color ?? plain : theme.disabledColor,
         );

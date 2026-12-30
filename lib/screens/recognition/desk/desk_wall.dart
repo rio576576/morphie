@@ -1,20 +1,20 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/screens/recognition/desk/desk_cell.dart';
-import 'package:mornye/screens/recognition/desk/desk_layout.dart';
-import 'package:mornye/screens/recognition/desk/desk_row.dart' show coverEdgeOn;
-import 'package:mornye/screens/recognition/desk/desk_words.dart';
-import 'package:mornye/screens/recognition/recognition_flow.dart';
-import 'package:mornye/screens/recognition/recognition_parts.dart';
-import 'package:mornye/screens/recognition/recognition_stage.dart';
-import 'package:mornye/screens/recognition/recognition_swaps.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/control_cursor.dart';
-import 'package:mornye/widgets/desktop/list_tab_stop.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/screens/recognition/desk/desk_cell.dart';
+import 'package:morphie/screens/recognition/desk/desk_layout.dart';
+import 'package:morphie/screens/recognition/desk/desk_row.dart' show coverEdgeOn;
+import 'package:morphie/screens/recognition/desk/desk_words.dart';
+import 'package:morphie/screens/recognition/recognition_flow.dart';
+import 'package:morphie/screens/recognition/recognition_parts.dart';
+import 'package:morphie/screens/recognition/recognition_stage.dart';
+import 'package:morphie/screens/recognition/recognition_swaps.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/control_cursor.dart';
+import 'package:morphie/widgets/desktop/list_tab_stop.dart';
 
 /// Every identified song in lines, those of a day beside its name.
 class DeskWallPlaces {

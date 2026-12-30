@@ -4,16 +4,16 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart' show MornyeZoomSource;
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/utils/adaptive_layout.dart' show PageColumn;
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_hero/album_carousel.dart';
-import 'package:mornye/widgets/collection_hero/hero_shapes.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialPhoneLayout;
+import 'package:morphie/routes/morphie_zoom_route.dart' show morphieZoomSource;
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/utils/adaptive_layout.dart' show PageColumn;
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/collection_hero/album_carousel.dart';
+import 'package:morphie/widgets/collection_hero/hero_shapes.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialPhoneLayout;
 
 /// An artist's albums above their songs: turned by hand on a phone, side by
 /// side where the page has the room.
@@ -393,7 +393,7 @@ class _RowCover extends StatelessWidget {
       onTap: enabled ? album.onOpen : null,
       onLongPress: menu == null ? null : () => menu(null),
       excludeSemantics: true,
-      child: MornyeZoomSource(
+      child: morphieZoomSource(
         radius: 34,
         child: PhonePressGive(
           enabled: enabled,

@@ -7,7 +7,7 @@ enum WorkKind {
 }
 
 /// What a Live Activity of downloads, an action on many songs or a
-/// Mornye Link transfer shows. The app writes it, the widget extension draws it.
+/// morphie Link transfer shows. The app writes it, the widget extension draws it.
 @available(iOS 17.0, *)
 struct WorkActivityAttributes: ActivityAttributes {
     enum Phase: String, Codable {

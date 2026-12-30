@@ -1,27 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/screens/settings/appearance_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/selection_buttons_page.dart';
-import 'package:mornye/services/frame_boost.dart';
-import 'package:mornye/theme/dynamic_color_wrapper.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/desktop/desktop_window_controls.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/screens/settings/appearance_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/selection_buttons_page.dart';
+import 'package:morphie/services/frame_boost.dart';
+import 'package:morphie/theme/dynamic_color_wrapper.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/desktop/desktop_window_controls.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/settings_part_page.dart';
 
-/// [part] of Settings, or the whole Appearance page in the Mornye style.
+/// [part] of Settings, or the whole Appearance page in the morphie style.
 Future<ProviderContainer> _open(
   WidgetTester tester, {
   SettingsPart part = SettingsPart.theme,
@@ -53,8 +53,8 @@ Future<ProviderContainer> _open(
           themeMode: mode,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: prefs[kThemeStyleKey] == 'mornye'
-              ? const MornyeSettingsTheme(child: AppearanceSettingsPage())
+          home: prefs[kThemeStyleKey] == 'morphie'
+              ? const morphieSettingsTheme(child: AppearanceSettingsPage())
               : SettingsPartPage(part, target: search),
         ),
       ),
@@ -102,7 +102,7 @@ final _l10n = lookupAppLocalizations(const Locale('en'));
 /// Every option of each part, as a Material phone in the dark shows it.
 const _themeRows = [
   'Material',
-  'Mornye',
+  'morphie',
   'AMOLED Dark',
   'Dynamic Color',
   'App Language',
@@ -179,9 +179,9 @@ void main() {
 
   test('softer background is searchable only for Material', () {
     final label = _l10n.appearanceSoftLightBackground;
-    for (final mornye in [false, true]) {
-      final entries = SettingsSearchCatalog(_l10n, mornye: mornye).appearance;
-      expect(entries.any((item) => item.targetLabel == label), !mornye);
+    for (final morphie in [false, true]) {
+      final entries = SettingsSearchCatalog(_l10n, morphie: morphie).appearance;
+      expect(entries.any((item) => item.targetLabel == label), !morphie);
     }
   });
 
@@ -333,7 +333,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final style in ['material', 'mornye']) {
+  for (final style in ['material', 'morphie']) {
     testWidgets('performance mode is on until it is turned off, in $style', (
       tester,
     ) async {
@@ -409,7 +409,7 @@ void main() {
     final all = {for (final rows in _rows.values) ...rows};
     for (final entry in SettingsSearchCatalog(
       _l10n,
-      mornye: false,
+      morphie: false,
     ).appearance) {
       // The section labels lead their groups; the rest are rows.
       if (!all.contains(entry.targetLabel)) continue;
@@ -440,10 +440,10 @@ void main() {
     );
   });
 
-  testWidgets('Mornye keeps its page without drawings or Advanced', (
+  testWidgets('morphie keeps its page without drawings or Advanced', (
     tester,
   ) async {
-    await _open(tester, prefs: {kThemeStyleKey: 'mornye'});
+    await _open(tester, prefs: {kThemeStyleKey: 'morphie'});
     expect(find.byType(SettingsPreviewRow, skipOffstage: false), findsNothing);
     expect(find.byKey(_advancedKey, skipOffstage: false), findsNothing);
     await _show(tester, find.text('Use system font'));
@@ -476,12 +476,12 @@ void main() {
     expect(loadBootstrapSettings(prefs).coverSearch, isTrue);
 
     // Search in Settings leads to it, but not where the sleeves never show.
-    bool listed({bool mornye = false}) => SettingsSearchCatalog(
+    bool listed({bool morphie = false}) => SettingsSearchCatalog(
       _l10n,
-      mornye: mornye,
+      morphie: morphie,
     ).appearance.any((e) => e.title == _l10n.appearanceCoverSearch);
     expect(listed(), isTrue);
-    expect(listed(mornye: true), isFalse);
+    expect(listed(morphie: true), isFalse);
     expect(
       appearanceSectionFor(_l10n, _l10n.appearanceCoverSearch),
       AppearanceSettingsSection.layout,
@@ -509,14 +509,14 @@ void main() {
     expect(loadBootstrapSettings(prefs).desktopPlayerExpanded, isTrue);
 
     // Search leads to it, and leaves it out where no such player shows.
-    bool listed({bool mornye = false, bool builtInPlayer = true}) =>
+    bool listed({bool morphie = false, bool builtInPlayer = true}) =>
         SettingsSearchCatalog(
           _l10n,
-          mornye: mornye,
+          morphie: morphie,
           builtInPlayer: builtInPlayer,
         ).appearance.any((e) => e.title == _l10n.desktopPlayerExpanded);
     expect(listed(), isTrue);
-    expect(listed(mornye: true), isFalse);
+    expect(listed(morphie: true), isFalse);
     expect(listed(builtInPlayer: false), isFalse);
     expect(
       appearanceSectionFor(_l10n, _l10n.desktopPlayerExpanded),

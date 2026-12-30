@@ -4,27 +4,27 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/headphone_correction.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/screens/equalizer/equalizer_line.dart';
-import 'package:mornye/screens/equalizer/sound_shape.dart';
-import 'package:mornye/services/headphones/autoeq_directory.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/models/headphone_correction.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/screens/equalizer/equalizer_line.dart';
+import 'package:morphie/screens/equalizer/sound_shape.dart';
+import 'package:morphie/services/headphones/autoeq_directory.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 final autoEqDirectoryProvider = Provider<AutoEqDirectory>(
@@ -478,7 +478,7 @@ class _ChosenPair extends ConsumerWidget {
           ),
         ),
         SettingsItem(
-          icon: context.isMornye ? null : Icons.close,
+          icon: context.ismorphie ? null : Icons.close,
           iconColor: colors.error,
           title: l10n.dialogRemove,
           titleColor: colors.error,

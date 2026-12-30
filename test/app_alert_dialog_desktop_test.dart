@@ -6,19 +6,19 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/artist_screen.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/artist_screen.dart'
     show DiscographyFetchingDialog;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/batch_progress_dialog.dart';
-import 'package:mornye/widgets/desktop/desktop_alert_panel.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/batch_progress_dialog.dart';
+import 'package:morphie/widgets/desktop/desktop_alert_panel.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
 
 import 'support/reduced_motion.dart';
 
@@ -26,7 +26,7 @@ late BuildContext _page;
 
 Future<void> _pump(
   WidgetTester tester, {
-  bool mornye = true,
+  bool morphie = true,
   Widget body = const SizedBox.expand(),
 }) async {
   tester.view.physicalSize = const Size(1200, 800);
@@ -35,7 +35,7 @@ Future<void> _pump(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -97,7 +97,7 @@ void main() {
   setUp(() => debugDesktopPlatformOverride = true);
   tearDown(() => debugDesktopPlatformOverride = null);
 
-  testWidgets('a Mornye computer draws the alert as a 440 pt panel', (
+  testWidgets('a morphie computer draws the alert as a 440 pt panel', (
     tester,
   ) async {
     await _pump(tester);
@@ -106,7 +106,7 @@ void main() {
 
     expect(find.byType(DesktopAlertPanel), findsOneWidget);
     expect(
-      tester.getSize(find.byType(MornyeGlassPanel)).width,
+      tester.getSize(find.byType(morphieGlassPanel)).width,
       desktopAlertPanelWidth,
     );
     // The app's mark stands in for a missing icon beside a title.
@@ -138,7 +138,7 @@ void main() {
     );
     expect(
       tester.getRect(confirm).right,
-      lessThan(tester.getRect(find.byType(MornyeGlassPanel)).right),
+      lessThan(tester.getRect(find.byType(morphieGlassPanel)).right),
     );
     expect(
       tester
@@ -285,13 +285,13 @@ void main() {
     expect(outcomes.first, outcomes.last);
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
-  for (final mornye in [false, true]) {
-    testWidgets('batch progress can be minimized and reopened ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('batch progress can be minimized and reopened ($morphie)', (
       tester,
     ) async {
       reduceMotion(tester);
-      await _pump(tester, mornye: mornye, body: const MinimizedBatchList());
-      final shown = find.byType(mornye ? BatchProgressDialog : PictureSheet);
+      await _pump(tester, morphie: morphie, body: const MinimizedBatchList());
+      final shown = find.byType(morphie ? BatchProgressDialog : PictureSheet);
       final advance = Completer<void>();
       final release = Completer<void>();
       final done = BatchProgressDialog.run(
@@ -319,8 +319,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 450));
       expect(shown, findsOneWidget);
-      expect(find.text(mornye ? '2 / 2' : '1 of 2'), findsOneWidget);
-      await tester.tap(find.text(mornye ? 'Cancel' : 'Stop'));
+      expect(find.text(morphie ? '2 / 2' : '1 of 2'), findsOneWidget);
+      await tester.tap(find.text(morphie ? 'Cancel' : 'Stop'));
       release.complete();
       expect(await done, isTrue);
       await tester.pumpAndSettle();
@@ -424,7 +424,7 @@ void main() {
         'prompt, with one bar (computer: $desktop)', (tester) async {
       debugDesktopPlatformOverride = desktop;
       addTearDown(() => debugDesktopPlatformOverride = null);
-      await _pump(tester, mornye: false);
+      await _pump(tester, morphie: false);
       var cancelled = 0;
       final key = GlobalKey();
       showAppDialog<void>(
@@ -450,18 +450,18 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('other layouts keep their dialogs (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('other layouts keep their dialogs (morphie: $morphie)', (
       tester,
     ) async {
-      // Material on a computer, or Mornye on a phone.
-      if (mornye) debugDesktopPlatformOverride = false;
-      await _pump(tester, mornye: mornye);
+      // Material on a computer, or morphie on a phone.
+      if (morphie) debugDesktopPlatformOverride = false;
+      await _pump(tester, morphie: morphie);
       _open(tester);
       await tester.pumpAndSettle();
       expect(find.byType(DesktopAlertPanel), findsNothing);
       expect(find.byType(DesktopPushButton), findsNothing);
-      expect(find.byType(AlertDialog), mornye ? findsNothing : findsOneWidget);
+      expect(find.byType(AlertDialog), morphie ? findsNothing : findsOneWidget);
     }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
   }
 }

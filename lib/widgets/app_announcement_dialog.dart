@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_alert_panel.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/picture_sheet/news_picture.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/desktop_alert_panel.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/picture_sheet/news_picture.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// The messages of the server, one after the other in the same sheet, each
@@ -140,7 +140,7 @@ class _AppAnnouncementDialogState extends State<AppAnnouncementDialog> {
     }
 
     final colorScheme = Theme.of(context).colorScheme;
-    final desktop = isDesktopPlatform && context.isMornye;
+    final desktop = isDesktopPlatform && context.ismorphie;
     final icon = AppIcon.adaptive(
       newsIcon(message.icon, urgent: isUrgent),
       size: desktop ? 32 : null,
@@ -177,7 +177,7 @@ class _AppAnnouncementDialogState extends State<AppAnnouncementDialog> {
       ],
     );
 
-    // A Mornye computer shows an alert panel: push buttons at the bottom
+    // A morphie computer shows an alert panel: push buttons at the bottom
     // right, the leading one last, instead of an X in the corner.
     if (desktop) {
       return PopScope(

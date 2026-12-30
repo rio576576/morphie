@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:isolate';
 
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/models/track.dart';
+import 'package:morphie/models/library_collections.dart';
+import 'package:morphie/models/track.dart';
 
 Future<List<Track>> playlistBatchFixture(int count) => Isolate.run(
   () => List.generate(

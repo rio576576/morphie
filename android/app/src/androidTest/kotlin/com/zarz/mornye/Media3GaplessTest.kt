@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.os.Handler
 import android.os.SystemClock
@@ -239,6 +239,6 @@ class Media3GaplessTest {
 
     private companion object {
         const val TAG = "Media3Gapless"
-        const val CHANNEL = "com.zarz.mornye/media3_player"
+        const val CHANNEL = "com.zarz.morphie/media3_player"
     }
 }

@@ -5,11 +5,11 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/client/link_client_discovery.dart';
-import 'package:mornye/services/link/client/link_client_http.dart';
-import 'package:mornye/services/link/client/link_client_pairing.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/client/link_client_discovery.dart';
+import 'package:morphie/services/link/client/link_client_http.dart';
+import 'package:morphie/services/link/client/link_client_pairing.dart';
+import 'package:morphie/services/link/link_protocol.dart';
 
 import 'support/link_client_fakes.dart';
 
@@ -61,7 +61,7 @@ Future<HttpServer> _desktop({
   server.listen((request) async {
     final response = request.response;
     response.headers.contentType = ContentType.json;
-    if (request.uri.path == '/mornye/v1/info') {
+    if (request.uri.path == '/morphie/v1/info') {
       response.write(
         jsonEncode({
           'serverId': 'server-1',
@@ -73,31 +73,31 @@ Future<HttpServer> _desktop({
           'features': ?features,
         }),
       );
-    } else if (request.uri.path == '/mornye/v1/pair/start' &&
+    } else if (request.uri.path == '/morphie/v1/pair/start' &&
         request.method == 'POST') {
       final body =
           jsonDecode(await utf8.decoder.bind(request).join())
               as Map<String, dynamic>;
       await (onPairStart ?? _answerStart)(request, body);
-    } else if (request.uri.path == '/mornye/v1/pair/finish' &&
+    } else if (request.uri.path == '/morphie/v1/pair/finish' &&
         request.method == 'POST') {
       final body =
           jsonDecode(await utf8.decoder.bind(request).join())
               as Map<String, dynamic>;
       await onPairFinish?.call(request, body);
-    } else if (request.uri.path == '/mornye/v1/pair/request' &&
+    } else if (request.uri.path == '/morphie/v1/pair/request' &&
         request.method == 'POST') {
       final body =
           jsonDecode(await utf8.decoder.bind(request).join())
               as Map<String, dynamic>;
       await (onPairRequest ?? _answerRequest)(request, body);
-    } else if (request.uri.path == '/mornye/v1/pair/reveal' &&
+    } else if (request.uri.path == '/morphie/v1/pair/reveal' &&
         request.method == 'POST') {
       final body =
           jsonDecode(await utf8.decoder.bind(request).join())
               as Map<String, dynamic>;
       await onPairReveal?.call(request, body);
-    } else if (request.uri.path == '/mornye/v1/pair/wait' &&
+    } else if (request.uri.path == '/morphie/v1/pair/wait' &&
         request.method == 'POST') {
       final body =
           jsonDecode(await utf8.decoder.bind(request).join())
@@ -136,7 +136,7 @@ void main() {
     });
     tearDown(() => server.close(force: true));
 
-    Uri info() => Uri.parse('https://127.0.0.1:${server.port}/mornye/v1/info');
+    Uri info() => Uri.parse('https://127.0.0.1:${server.port}/morphie/v1/info');
 
     test(
       'the second local interface must prove its TLS and device identity',
@@ -702,10 +702,10 @@ void main() {
           );
 
       expect(paths, [
-        '/mornye/v1/pair/request',
-        '/mornye/v1/pair/reveal',
-        '/mornye/v1/pair/wait',
-        '/mornye/v1/pair/wait',
+        '/morphie/v1/pair/request',
+        '/morphie/v1/pair/reveal',
+        '/morphie/v1/pair/wait',
+        '/morphie/v1/pair/wait',
       ]);
       expect(
         waitBodies,

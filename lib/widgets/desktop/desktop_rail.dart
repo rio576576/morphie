@@ -115,7 +115,7 @@ class _DesktopNavigationRailState extends ConsumerState<DesktopNavigationRail>
   }
 
   /// Library leaves an open playlist for the Library root, as the root link
-  /// does in the Mornye sidebar; switching tabs alone would show the
+  /// does in the morphie sidebar; switching tabs alone would show the
   /// playlist again.
   void _select(ShellTab tab) {
     final openLink = widget.onOpenLibraryLink;
@@ -247,7 +247,7 @@ class _DesktopNavigationRailState extends ConsumerState<DesktopNavigationRail>
       valueListenable: desktopSidebarLink,
       builder: (context, openId, _) {
         // An open playlist takes the selection from Library, as a link
-        // does in the Mornye sidebar.
+        // does in the morphie sidebar.
         final linkId = openLink != null && widget.selected == ShellTab.library
             ? openId
             : null;

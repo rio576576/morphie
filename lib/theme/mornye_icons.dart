@@ -1,11 +1,11 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 
 /// [CupertinoIcons.arrow_right] that points the other way in right-to-left
 /// layouts, as the chevrons [CupertinoIcons.back] and
 /// [CupertinoIcons.forward] do.
-const IconData mornyeArrowForward = IconData(
+const IconData morphieArrowForward = IconData(
   0xf50a,
   fontFamily: CupertinoIcons.iconFont,
   fontPackage: CupertinoIcons.iconFontPackage,
@@ -15,13 +15,13 @@ const IconData mornyeArrowForward = IconData(
 /// Cupertino counterparts for the shared Settings and extension UI symbols.
 /// Directional chevrons use the glyphs that mirror in right-to-left layouts
 /// ([CupertinoIcons.back], not [CupertinoIcons.chevron_back]).
-IconData mornyeIconFor(IconData icon) {
+IconData morphieIconFor(IconData icon) {
   if (icon.fontFamily == CupertinoIcons.iconFont) return icon;
   // The switch compares each pattern in turn; rows look icons up per build.
-  return _mornyeIcons[icon] ??= _cupertinoFor(icon);
+  return _morphieIcons[icon] ??= _cupertinoFor(icon);
 }
 
-final _mornyeIcons = <IconData, IconData>{};
+final _morphieIcons = <IconData, IconData>{};
 
 IconData _cupertinoFor(IconData icon) {
   return switch (icon) {
@@ -68,14 +68,14 @@ IconData _cupertinoFor(IconData icon) {
     Icons.favorite_outline || Icons.favorite_border => CupertinoIcons.heart,
     Icons.favorite => CupertinoIcons.heart_fill,
     Icons.push_pin_outlined => CupertinoIcons.pin,
-    // The filled pin marks Unpin, as the slashed pin does in Mornye.
+    // The filled pin marks Unpin, as the slashed pin does in morphie.
     Icons.push_pin => CupertinoIcons.pin_slash,
     Icons.vertical_align_top => CupertinoIcons.arrow_up_to_line,
     Icons.vertical_align_bottom => CupertinoIcons.arrow_down_to_line,
     Icons.vertical_align_center => CupertinoIcons.arrow_up_arrow_down,
     Icons.arrow_back || Icons.chevron_left => CupertinoIcons.back,
     Icons.chevron_right => CupertinoIcons.forward,
-    Icons.arrow_forward || Icons.arrow_forward_rounded => mornyeArrowForward,
+    Icons.arrow_forward || Icons.arrow_forward_rounded => morphieArrowForward,
     Icons.restart_alt ||
     Icons.restart_alt_rounded => CupertinoIcons.arrow_counterclockwise,
     Icons.cast || Icons.cast_connected => CupertinoIcons.tv,
@@ -327,7 +327,7 @@ IconData _cupertinoFor(IconData icon) {
   };
 }
 
-extension MornyeIconContext on BuildContext {
-  /// [icon] as-is, or its Cupertino counterpart when the Mornye theme is on.
-  IconData adaptiveIcon(IconData icon) => isMornye ? mornyeIconFor(icon) : icon;
+extension morphieIconContext on BuildContext {
+  /// [icon] as-is, or its Cupertino counterpart when the morphie theme is on.
+  IconData adaptiveIcon(IconData icon) => ismorphie ? morphieIconFor(icon) : icon;
 }

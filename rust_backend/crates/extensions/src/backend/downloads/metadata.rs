@@ -2,10 +2,10 @@
 
 use super::matching::{duration_matches, exact_identity, matches_track, strong_identity};
 use crate::manifest::ExtensionManifest;
-use mornye_core::downloads::DownloadRequest;
-use mornye_core::lyrics::matching::{normalize_loose_artist, normalize_title};
-use mornye_core::metadata::reenrich::text;
-use mornye_core::resolver::titles_match;
+use morphie_core::downloads::DownloadRequest;
+use morphie_core::lyrics::matching::{normalize_loose_artist, normalize_title};
+use morphie_core::metadata::reenrich::text;
+use morphie_core::resolver::titles_match;
 use serde_json::Value;
 use std::collections::BTreeMap;
 
@@ -130,7 +130,7 @@ pub(super) fn download_metadata_fields(
     if !album_type.is_empty() {
         fields.insert(
             "RELEASETYPE".into(),
-            mornye_core::matching::lowercase(album_type),
+            morphie_core::matching::lowercase(album_type),
         );
         if album_type.eq_ignore_ascii_case("compilation") {
             fields.insert("COMPILATION".into(), "1".into());

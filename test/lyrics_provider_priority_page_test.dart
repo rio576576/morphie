@@ -2,19 +2,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/lyrics_provider_priority_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/lyrics_provider_priority_page.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 class _Extensions extends ExtensionNotifier {
   @override
@@ -68,9 +68,9 @@ void main() {
     expect(find.text('extension:example'), findsNothing);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('built-in lyrics sources are not called extension providers '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       tester.view.physicalSize = const Size(430, 2600);
       tester.view.devicePixelRatio = 1;
@@ -82,8 +82,8 @@ void main() {
             extensionProvider.overrideWith(_Extensions.new),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -109,7 +109,7 @@ void main() {
     });
 
     testWidgets('the last source stays on with the style\'s message '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       tester.view.physicalSize = const Size(430, 2600);
       tester.view.devicePixelRatio = 1;
@@ -123,8 +123,8 @@ void main() {
             extensionProvider.overrideWith(_Extensions.new),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -141,21 +141,21 @@ void main() {
       await tester.tap(find.byType(AppSwitch).first);
       await tester.pump();
       expect(find.text(l10n.lyricsProvidersAtLeastOne), findsOneWidget);
-      // Mornye shows its glass message, not a Material snack bar.
+      // morphie shows its glass message, not a Material snack bar.
       expect(
         find.ancestor(
           of: find.text(l10n.lyricsProvidersAtLeastOne),
-          matching: find.byType(MornyeGlassPanel),
+          matching: find.byType(morphieGlassPanel),
         ),
-        mornye ? findsOneWidget : findsNothing,
+        morphie ? findsOneWidget : findsNothing,
       );
       expect(tester.takeException(), isNull);
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a phone priority page shows its style\'s back button and '
-        'note edge (Mornye: $mornye)', (tester) async {
+        'note edge (morphie: $morphie)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       tester.view.physicalSize = const Size(430, 2600);
       tester.view.devicePixelRatio = 1;
@@ -167,8 +167,8 @@ void main() {
             extensionProvider.overrideWith(_Extensions.new),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -190,7 +190,7 @@ void main() {
       // Material's round tonal button, as on the other settings pages.
       expect(
         back.style?.backgroundColor?.resolve({}),
-        mornye ? isNull : Theme.of(page).colorScheme.surfaceContainerHighest,
+        morphie ? isNull : Theme.of(page).colorScheme.surfaceContainerHighest,
       );
       // Material's note starts under the page title.
       expect(
@@ -199,7 +199,7 @@ void main() {
               find.text(AppLocalizations.of(page).lyricsProvidersDescription),
             )
             .dx,
-        mornye ? 16 : 24,
+        morphie ? 16 : 24,
       );
       expect(tester.takeException(), isNull);
     });
@@ -305,11 +305,11 @@ void main() {
           extensionProvider.overrideWith(_Extensions.new),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const MornyeSettingsForm(child: LyricsProviderPriorityPage()),
+          home: const morphieSettingsForm(child: LyricsProviderPriorityPage()),
         ),
       ),
     );

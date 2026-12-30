@@ -4,9 +4,9 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/media_session_art_cache.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/services/media_session_art_cache.dart';
+import 'package:morphie/utils/cover_art_utils.dart';
 
 /// Serves every address with its own path as the body, except the paths the
 /// test turns off.

@@ -126,7 +126,7 @@ Future<void> _toggleMiniPlayerLyrics({required bool resize}) async {
 /// floats above other apps while it shows; dragging anywhere but a control
 /// moves it.
 ///
-/// Material takes the track's artwork scheme on `surfaceContainer`; Mornye
+/// Material takes the track's artwork scheme on `surfaceContainer`; morphie
 /// uses the dark Now Playing background.
 class DesktopMiniPlayer extends ConsumerStatefulWidget {
   const DesktopMiniPlayer({
@@ -192,7 +192,7 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
   @override
   Widget build(BuildContext context) {
     final mediaItem = ref.watch(currentMediaItemProvider).value;
-    if (context.isMornye) {
+    if (context.ismorphie) {
       final panel = _buildPanel(context, mediaItem);
       if (!widget.windowed || !desktopTitleBarColorFollowed) return panel;
       // The window buttons over the panel read on its own dark ground.
@@ -201,7 +201,7 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
         keepsLast: true,
         builder: (context, sourceColor) => DesktopTitleBarColor(
           layer: 2,
-          color: mornyePlayerGradient(
+          color: morphiePlayerGradient(
             sourceColor,
             fullBleed: false,
           ).colors.first,
@@ -231,9 +231,9 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
   }
 
   Widget _buildPanel(BuildContext context, MediaItem? mediaItem) {
-    final mornye = context.isMornye;
-    final theme = mornye
-        ? MornyeTheme.fromContext(context, brightness: Brightness.dark)
+    final morphie = context.ismorphie;
+    final theme = morphie
+        ? morphieTheme.fromContext(context, brightness: Brightness.dark)
         : Theme.of(context);
     final colorScheme = theme.colorScheme;
     return Theme(
@@ -243,8 +243,8 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            if (mornye)
-              MornyePlayerBackground(artUri: mediaItem?.artUri)
+            if (morphie)
+              morphiePlayerBackground(artUri: mediaItem?.artUri)
             else
               PlayerArtworkSurface(surface: colorScheme.surfaceContainer),
             // Behind the content, so empty space and text drag the window
@@ -350,7 +350,7 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
     Size? room,
     double inset = 0,
   }) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final colorScheme = Theme.of(context).colorScheme;
     final l10n = context.l10n;
     final song = mediaKindOf(mediaItem).isSong;
@@ -388,7 +388,7 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
     final artwork = _Artwork(
       mediaItem: mediaItem,
       size: cover,
-      radius: cover > 120 ? (mornye ? 10 : 20) : (mornye ? 8 : 12),
+      radius: cover > 120 ? (morphie ? 10 : 20) : (morphie ? 8 : 12),
     );
     final title = _TitleAndArtist(mediaItem: mediaItem);
     final expand = widget.windowed
@@ -404,7 +404,7 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
             style: buttonStyle,
             color: colorScheme.onSurfaceVariant,
             icon: AppIcon(
-              mornye
+              morphie
                   ? CupertinoIcons.arrow_up_left_arrow_down_right
                   : Icons.open_in_full,
             ),
@@ -421,7 +421,7 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
             isSelected: lyrics,
             color: lyrics ? colorScheme.primary : colorScheme.onSurfaceVariant,
             icon: AppIcon(
-              mornye ? CupertinoIcons.quote_bubble : Icons.lyrics_outlined,
+              morphie ? CupertinoIcons.quote_bubble : Icons.lyrics_outlined,
             ),
             onPressed: () => _toggleMiniPlayerLyrics(resize: !widget.windowed),
           )
@@ -481,7 +481,7 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
           height: 16,
           child: OverflowBox(
             minHeight: 0,
-            maxHeight: mornye ? 10 : 48,
+            maxHeight: morphie ? 10 : 48,
             child: _SeekRow(mediaItem: mediaItem),
           ),
         ),
@@ -657,7 +657,7 @@ class _MiniPlayerLyricsState extends ConsumerState<_MiniPlayerLyrics>
           final lineFade = AppMotion.effects(
             context,
             const AppMotionSpec(Duration.zero, Curves.linear),
-            mornye: MornyeMotion.effects,
+            morphie: morphieMotion.effects,
           );
           return Padding(
             padding: const EdgeInsets.only(top: 10),

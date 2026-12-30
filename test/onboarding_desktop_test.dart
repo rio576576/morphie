@@ -5,23 +5,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/onboarding/onboarding_flow.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/screens/onboarding/stage_step.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_first_run.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/onboarding/onboarding_flow.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/onboarding/stage_step.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_first_run.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_onboarding_setup.dart';
 import 'support/pump_frames.dart';
 
 const _titles = {
-  OnboardingPage.welcome: 'Welcome to Mornye',
+  OnboardingPage.welcome: 'Welcome to morphie',
   OnboardingPage.language: 'Choose your language',
   OnboardingPage.folder: 'Give your music a home',
   OnboardingPage.extensions: 'Add what you need',
@@ -57,7 +57,7 @@ void main() {
     double textScale = 1,
     bool still = false,
     bool reader = false,
-    bool mornye = false,
+    bool morphie = false,
     int frames = 45,
   }) async {
     tester.view.physicalSize = size;
@@ -67,8 +67,8 @@ void main() {
       ProviderScope(
         key: UniqueKey(),
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           locale: locale,
           localizationsDelegates: appLocalizationsDelegates,
@@ -214,7 +214,7 @@ void main() {
   testWidgets('dropped folders are taken in, other files are not', (
     tester,
   ) async {
-    final root = Directory.systemTemp.createTempSync('mornye-drop-');
+    final root = Directory.systemTemp.createTempSync('morphie-drop-');
     addTearDown(() => root.deleteSync(recursive: true));
     final albums = Directory('${root.path}/Albums')..createSync();
     final live = Directory('${root.path}/Live')..createSync();
@@ -333,9 +333,9 @@ void main() {
     }, variant: windows);
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'every page fits every window, ${mornye ? 'Mornye' : 'Material'}'
+      'every page fits every window, ${morphie ? 'morphie' : 'Material'}'
       ' style',
       (tester) async {
         for (final (size, locale, scale) in [
@@ -354,7 +354,7 @@ void main() {
               size: size,
               locale: locale,
               textScale: scale,
-              mornye: mornye,
+              morphie: morphie,
               frames: 30,
             );
             expect(

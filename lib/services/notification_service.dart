@@ -4,20 +4,20 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/services/notification_link.dart';
-import 'package:mornye/services/outside/notice.dart';
-import 'package:mornye/services/outside/notice_details.dart';
-import 'package:mornye/services/outside/notice_pictures.dart';
-import 'package:mornye/services/outside/outside_bridge.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/player_widget_service.dart';
-import 'package:mornye/services/verification_notification.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/utils/user_facing_error.dart';
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/services/notification_link.dart';
+import 'package:morphie/services/outside/notice.dart';
+import 'package:morphie/services/outside/notice_details.dart';
+import 'package:morphie/services/outside/notice_pictures.dart';
+import 'package:morphie/services/outside/outside_bridge.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/player_widget_service.dart';
+import 'package:morphie/services/verification_notification.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/utils/user_facing_error.dart';
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
@@ -379,7 +379,7 @@ class NotificationService {
 
   /// Windows toast identity. Keep both values stable: Windows ties the
   /// notification settings and activation callback to them.
-  static const String windowsAppUserModelId = 'com.zarz.mornye';
+  static const String windowsAppUserModelId = 'com.zarz.morphie';
   static const String windowsNotificationGuid =
       '1a458cb1-f396-4430-8ee3-23d66b56e12f';
 
@@ -426,7 +426,7 @@ class NotificationService {
   Future<void> _register() async {
     // Use the notification mark without the adaptive launcher's padding.
     const androidSettings = AndroidInitializationSettings(
-      '@drawable/ic_notification_mornye',
+      '@drawable/ic_notification_morphie',
     );
     final appleSettings = DarwinInitializationSettings(
       requestAlertPermission: false,
@@ -629,7 +629,7 @@ class NotificationService {
         playSound: playSound,
         enableVibration: !inProgress,
         onlyAlertOnce: inProgress,
-        icon: '@drawable/ic_notification_mornye',
+        icon: '@drawable/ic_notification_morphie',
       ),
       iOS: DarwinNotificationDetails(
         presentAlert: !inProgress,

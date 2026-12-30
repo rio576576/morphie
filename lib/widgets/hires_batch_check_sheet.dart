@@ -2,35 +2,35 @@ import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/batch_work.dart';
-import 'package:mornye/services/hires_check_service.dart';
-import 'package:mornye/services/network_audio_analysis_input.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/hires_check_card.dart';
-import 'package:mornye/widgets/hires_report_content.dart';
-import 'package:mornye/widgets/hires_report_view.dart';
-import 'package:mornye/widgets/settings_form.dart' show SettingsFormPushButton;
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/services/audio_analysis_jobs.dart';
+import 'package:morphie/services/batch_work.dart';
+import 'package:morphie/services/hires_check_service.dart';
+import 'package:morphie/services/network_audio_analysis_input.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/hires_check_card.dart';
+import 'package:morphie/widgets/hires_report_content.dart';
+import 'package:morphie/widgets/hires_report_view.dart';
+import 'package:morphie/widgets/settings_form.dart' show SettingsFormPushButton;
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show ConnectedGroupRow, materialRefreshedLayout;
-import 'package:mornye/widgets/sheet_pages.dart' show SheetFlow;
+import 'package:morphie/widgets/sheet_pages.dart' show SheetFlow;
 import 'package:share_plus/share_plus.dart';
 
 /// The songs among [items] the check can read: FLAC, ALAC and WAV files.
@@ -268,7 +268,7 @@ class _HiResBatchCheckState extends State<HiResBatchCheck> {
     final cs = Theme.of(context).colorScheme;
     final l10n = context.l10n;
     final tokens = context.tokens;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final info = desktopInfoLayout(context);
     final total = _entries.length;
     final secondary = info
@@ -394,7 +394,7 @@ class _HiResBatchCheckState extends State<HiResBatchCheck> {
                         onPressed: _share,
                       ),
                     )
-                  : mornye
+                  : morphie
                   ? AppActionButton(
                       outlined: true,
                       tonal: true,
@@ -559,7 +559,7 @@ class _HiResBatchCheckState extends State<HiResBatchCheck> {
     );
     return [
       AppSheetOption(
-        // Each outcome pops in as the song's check ends. Mornye's sheet row
+        // Each outcome pops in as the song's check ends. morphie's sheet row
         // swaps a bare glyph for its symbol, so it gets the glyph alone.
         leading: materialRefreshedLayout(context)
             ? GlyphSwap(

@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 /** Reads only diagnostic fields from Android's tombstone protobuf, never memory dumps.
  * Schema: https://android.googlesource.com/platform/system/core/+/refs/heads/main/debuggerd/proto/tombstone.proto

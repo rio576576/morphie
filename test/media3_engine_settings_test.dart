@@ -2,23 +2,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/playback_settings_page.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/beta_badge.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 const _title = 'New playback engine';
 
 Future<ProviderContainer> _pumpPage(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   AppSettings settings = const AppSettings(),
 }) async {
   SharedPreferences.setMockInitialValues({});
@@ -33,15 +33,15 @@ Future<ProviderContainer> _pumpPage(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye
-            ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+        theme: morphie
+            ? morphieTheme.build(Brightness.dark, accent: morphieAccent.blue)
             : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         // Material's part with the output rows, at every size.
         home: PlaybackSettingsPage(
-          section: mornye
+          section: morphie
               ? null
               : playbackSectionFor(_l10n, _l10n.sectionAudioOutput),
         ),
@@ -74,12 +74,12 @@ void main() {
     );
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('Android offers the engine as a beta switch ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Android offers the engine as a beta switch ($morphie)', (
       tester,
     ) async {
       debugAndroidAudioSettingsOverride = true;
-      final container = await _pumpPage(tester, mornye: mornye);
+      final container = await _pumpPage(tester, morphie: morphie);
       await tester.scrollUntilVisible(
         _switchFinder,
         300,
@@ -89,11 +89,11 @@ void main() {
       final item = tester.widget<SettingsSwitchItem>(_switchFinder);
       expect(item.value, isFalse);
       expect(item.titleTrailing, isA<BetaBadge>());
-      // Mornye's long description, Material's short hint.
+      // morphie's long description, Material's short hint.
       expect(
         item.subtitle,
         startsWith(
-          mornye
+          morphie
               ? "Plays through the app's own engine instead of the phone's"
               : _l10n.newPlaybackEngineHint,
         ),
@@ -109,7 +109,7 @@ void main() {
 
   testWidgets('other platforms do not show it', (tester) async {
     debugAndroidAudioSettingsOverride = false;
-    await _pumpPage(tester, mornye: false);
+    await _pumpPage(tester, morphie: false);
     for (var i = 0; i < 10; i++) {
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
       await tester.pumpAndSettle();
@@ -155,14 +155,14 @@ void main() {
     (widget) => widget is SettingsSwitchItem && widget.title == 'Skip silence',
   );
 
-  for (final mornye in [false, true]) {
-    testWidgets('skip silence sits under the engine and needs it ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('skip silence sits under the engine and needs it ($morphie)', (
       tester,
     ) async {
       debugAndroidAudioSettingsOverride = true;
       final container = await _pumpPage(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         settings: const AppSettings(media3Engine: true),
       );
       await tester.scrollUntilVisible(
@@ -177,7 +177,7 @@ void main() {
       expect(
         item.subtitle,
         startsWith(
-          mornye ? 'Jumps over silent parts of songs.' : _l10n.skipSilenceHint,
+          morphie ? 'Jumps over silent parts of songs.' : _l10n.skipSilenceHint,
         ),
       );
 
@@ -198,7 +198,7 @@ void main() {
     debugAndroidAudioSettingsOverride = true;
     await _pumpPage(
       tester,
-      mornye: false,
+      morphie: false,
       settings: const AppSettings(
         media3Engine: true,
         autoMix: true,
@@ -218,7 +218,7 @@ void main() {
   testWidgets('greyed playback switches say why', (tester) async {
     await _pumpPage(
       tester,
-      mornye: true,
+      morphie: true,
       settings: const AppSettings(
         usbBitPerfect: true,
         playbackNormalization: true,
@@ -252,7 +252,7 @@ void main() {
     }
     final compact = await item('Compact player');
     expect(compact.enabled, isFalse);
-    expect(compact.subtitle, endsWith('\n\nNot used by the Mornye style.'));
+    expect(compact.subtitle, endsWith('\n\nNot used by the morphie style.'));
     expect(tester.takeException(), isNull);
   });
 
@@ -260,7 +260,7 @@ void main() {
     debugAndroidAudioSettingsOverride = true;
     debugAndroidTvOverride = true;
     addTearDown(() => debugAndroidTvOverride = null);
-    await _pumpPage(tester, mornye: false);
+    await _pumpPage(tester, morphie: false);
     await tester.scrollUntilVisible(
       _switchFinder,
       300,

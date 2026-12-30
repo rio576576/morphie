@@ -68,7 +68,7 @@ extension _QueueTabFilterSheet on _QueueTabState {
             _restackCovers(expectsChange: true, applyChoices);
           }
 
-          if (context.isMornye && isDesktopPlatform) {
+          if (context.ismorphie && isDesktopPlatform) {
             return AppBottomSheet(
               title: context.l10n.libraryFilterTitle,
               child: _desktopFilterForm(

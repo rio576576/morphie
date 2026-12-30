@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/page_choices.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/slider_hold.dart' show ScrubTime;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/page_choices.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/slider_hold.dart' show ScrubTime;
 
 /// The song's length at the end of the Material player's line. A tap counts
 /// down what is left instead, and the player keeps the choice.

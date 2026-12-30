@@ -113,7 +113,7 @@
 	<string>Listen to music playing nearby to identify the song. Only a sound fingerprint leaves your device.</string>
 	<key>NSBonjourServices</key>
 	<array>
-		<string>_mornye._tcp</string>
+		<string>_morphie._tcp</string>
 		<string>_googlecast._tcp</string>
 		<string>_fcast._tcp</string>
 		<string>_musc._tcp</string>
@@ -143,10 +143,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.zarz.mornye</string>
+			<string>com.zarz.morphie</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>mornye</string>
+				<string>morphie</string>
 				<string>discord-1549854098801692862</string>
 			</array>
 		</dict>

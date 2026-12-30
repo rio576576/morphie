@@ -3,17 +3,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/beta_badge.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 const _title = 'New playback engine';
 
 Future<void> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required double width,
   required double scale,
 }) async {
@@ -23,7 +23,7 @@ Future<void> _pump(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         builder: (context, child) =>
             AdaptiveUiScaler(userScale: scale, child: child!),
         home: Scaffold(
@@ -76,24 +76,24 @@ void main() {
     }
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: a narrow row never breaks a word of its title', (
       tester,
     ) async {
-      await _pump(tester, mornye: mornye, width: 360, scale: 1.3);
+      await _pump(tester, morphie: morphie, width: 360, scale: 1.3);
       expect(_brokenWords(tester), isEmpty);
       final title = tester.getRect(find.text(_title));
       final badge = tester.getRect(find.byType(BetaBadge));
       if (badge.top < title.bottom) {
-        // Mornye's smaller icon leaves "playback" room beside the badge.
+        // morphie's smaller icon leaves "playback" room beside the badge.
         expect(badge.left, greaterThan(title.right));
       } else {
         expect(badge.left, moreOrLessEquals(title.left));
       }
       // Material's row is too narrow for both, so the badge drops.
-      if (!mornye) expect(badge.top, greaterThanOrEqualTo(title.bottom));
+      if (!morphie) expect(badge.top, greaterThanOrEqualTo(title.bottom));
       expect(tester.takeException(), isNull);
     });
 
@@ -106,8 +106,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             home: Scaffold(
               body: SettingsGroup(
@@ -137,7 +137,7 @@ void main() {
     testWidgets('$style: a row with room keeps the badge after its title', (
       tester,
     ) async {
-      await _pump(tester, mornye: mornye, width: 411, scale: 1);
+      await _pump(tester, morphie: morphie, width: 411, scale: 1);
       expect(_brokenWords(tester), isEmpty);
       final title = tester.getRect(find.text(_title));
       final badge = tester.getRect(find.byType(BetaBadge));

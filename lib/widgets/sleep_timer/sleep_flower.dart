@@ -3,14 +3,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
-/// Whether the sleep timer is the flower: the Material style. Mornye and
+/// Whether the sleep timer is the flower: the Material style. morphie and
 /// televisions keep the list.
 bool sleepFlowerLayout(BuildContext context) =>
     materialRefreshedLayout(context);

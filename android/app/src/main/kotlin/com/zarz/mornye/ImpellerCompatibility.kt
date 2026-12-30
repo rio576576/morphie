@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.os.Build
 import java.util.Locale
@@ -43,25 +43,25 @@ internal fun hasKnownImpellerRasterCrash(sdk: Int, manufacturer: String, model: 
             model.equals("SM-S711B", ignoreCase = true)) ||
         (sdk == 33 && manufacturer.equals("sony", ignoreCase = true) &&
             model.equals("SOG04", ignoreCase = true)) ||
-        // Mornye #1210: the GLES blit pass aborted on the engine's IO thread.
+        // morphie #1210: the GLES blit pass aborted on the engine's IO thread.
         (sdk == 34 && manufacturer.equals("safaricom", ignoreCase = true) &&
             model.equals("Neon Smarta 2 T", ignoreCase = true)) ||
-        // Mornye #1131: Mali crashed during a Vulkan image readback.
+        // morphie #1131: Mali crashed during a Vulkan image readback.
         (sdk == 36 && manufacturer.equals("infinix", ignoreCase = true) &&
             model.equals("Infinix X6876", ignoreCase = true)) ||
-        // Mornye #1106: Mali aborted while signaling a destroyed fence.
+        // morphie #1106: Mali aborted while signaling a destroyed fence.
         (sdk == 37 && manufacturer.equals("google", ignoreCase = true) &&
             model.equals("Pixel 9a", ignoreCase = true))
 
-// Mornye 5.5.1 reported ANRs in FlutterJNI.nativeSurfaceDestroyed when
+// morphie 5.5.1 reported ANRs in FlutterJNI.nativeSurfaceDestroyed when
 // Android hid the window on these devices.
 internal fun hasReportedImpellerSurfaceAnr(sdk: Int, manufacturer: String, model: String): Boolean =
     (sdk == 34 && manufacturer.equals("xiaomi", ignoreCase = true) &&
         model.equals("22071219CG", ignoreCase = true)) ||
-        // Mornye #1228: surface teardown blocked the main thread for 16 seconds.
+        // morphie #1228: surface teardown blocked the main thread for 16 seconds.
         (sdk == 31 && manufacturer.equals("vivo", ignoreCase = true) &&
             model.equals("vivo 1920", ignoreCase = true)) ||
-        // Mornye #1131: surface teardown waited for a Mali GLES snapshot.
+        // morphie #1131: surface teardown waited for a Mali GLES snapshot.
         (sdk == 31 && manufacturer.equals("infinix", ignoreCase = true) &&
             model.equals("Infinix X676C", ignoreCase = true)) ||
         // #1122 and #1237: surface teardown stalled service and notification callbacks.
@@ -92,33 +92,33 @@ internal fun shouldDisableImpeller(): Boolean {
         hasReportedImpellerSurfaceAnr(Build.VERSION.SDK_INT, manufacturer, model) ||
         hasReportedPlayerFreeze(Build.VERSION.SDK_INT, manufacturer, model)
     ) {
-        android.util.Log.i("Mornye", "Using Skia for a reported renderer issue on $model")
+        android.util.Log.i("morphie", "Using Skia for a reported renderer issue on $model")
         return true
     }
 
     for (problematicManufacturer in PROBLEMATIC_MANUFACTURERS) {
         if (manufacturer.contains(problematicManufacturer)) {
-            android.util.Log.i("Mornye", "Matched problematic manufacturer: $problematicManufacturer")
+            android.util.Log.i("morphie", "Matched problematic manufacturer: $problematicManufacturer")
             return true
         }
     }
 
     for (problematicModel in PROBLEMATIC_MODELS) {
         if (model.contains(problematicModel) || device.contains(problematicModel)) {
-            android.util.Log.i("Mornye", "Matched problematic model: $problematicModel")
+            android.util.Log.i("morphie", "Matched problematic model: $problematicModel")
             return true
         }
     }
 
     for (chipset in PROBLEMATIC_CHIPSETS) {
         if (hardware.contains(chipset) || board.contains(chipset)) {
-            android.util.Log.i("Mornye", "Matched problematic chipset: $chipset")
+            android.util.Log.i("morphie", "Matched problematic chipset: $chipset")
             return true
         }
     }
 
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-        android.util.Log.i("Mornye", "Android < 8.0, using Skia for safety")
+        android.util.Log.i("morphie", "Android < 8.0, using Skia for safety")
         return true
     }
 

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
 
 /// The name to show for a phone asking to pair.
 String linkPairRequestName(LinkPairRequestAsked request) =>

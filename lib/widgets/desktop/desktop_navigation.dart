@@ -8,50 +8,50 @@ import 'package:flutter/rendering.dart'
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/app_icon_variant.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playing_playlist_provider.dart';
-import 'package:mornye/providers/playlist_order_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_icon_mark.dart';
-import 'package:mornye/widgets/app_snack_bar.dart'
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/app_icon_variant.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playing_playlist_provider.dart';
+import 'package:morphie/providers/playlist_order_provider.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/user_profile_store.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_icon_mark.dart';
+import 'package:morphie/widgets/app_snack_bar.dart'
     show messageLift, messagePane;
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_now_playing.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_row_ink.dart';
-import 'package:mornye/widgets/desktop/desktop_sidebar_playlist_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/desktop/song_drag.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/mornye_chrome.dart' show MornyeGlassPanel;
-import 'package:mornye/widgets/nav_destination_icons.dart';
-import 'package:mornye/widgets/no_scrollbars.dart';
-import 'package:mornye/widgets/opening/opening_places.dart';
-import 'package:mornye/widgets/page_ground.dart';
-import 'package:mornye/widgets/playlist_cover.dart';
-import 'package:mornye/widgets/playlist_pocket/library_pocket.dart';
-import 'package:mornye/widgets/playlist_pocket/navigation_pocket.dart';
-import 'package:mornye/widgets/playlist_pocket/playlist_pocket.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/scroll_edge_fade.dart';
-import 'package:mornye/widgets/sleep_timer/desk/sleep_timer_host.dart'
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_now_playing.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_row_ink.dart';
+import 'package:morphie/widgets/desktop/desktop_sidebar_playlist_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/desktop/song_drag.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/morphie_chrome.dart' show morphieGlassPanel;
+import 'package:morphie/widgets/nav_destination_icons.dart';
+import 'package:morphie/widgets/no_scrollbars.dart';
+import 'package:morphie/widgets/opening/opening_places.dart';
+import 'package:morphie/widgets/page_ground.dart';
+import 'package:morphie/widgets/playlist_cover.dart';
+import 'package:morphie/widgets/playlist_pocket/library_pocket.dart';
+import 'package:morphie/widgets/playlist_pocket/navigation_pocket.dart';
+import 'package:morphie/widgets/playlist_pocket/playlist_pocket.dart';
+import 'package:morphie/widgets/profile_avatar.dart';
+import 'package:morphie/widgets/scroll_edge_fade.dart';
+import 'package:morphie/widgets/sleep_timer/desk/sleep_timer_host.dart'
     show desktopSleepPillUp;
 
 part 'desktop_rail.dart';
@@ -60,7 +60,7 @@ part 'desktop_small_window.dart';
 /// Window width at which the Material rail shows labels beside its icons.
 const double desktopExpandedRailBreakpoint = 1200;
 
-/// A Library page or playlist in the Mornye sidebar.
+/// A Library page or playlist in the morphie sidebar.
 class DesktopSidebarLink {
   const DesktopSidebarLink({
     required this.id,
@@ -94,7 +94,7 @@ class DesktopSidebarLink {
   static const libraryRootId = 'library';
 }
 
-/// The Library link open in the Mornye sidebar, or null for the Library
+/// The Library link open in the morphie sidebar, or null for the Library
 /// root, which the first Library link stands for.
 final desktopSidebarLink = ValueNotifier<String?>(null);
 
@@ -112,7 +112,7 @@ final desktopSidebarPlaylistsProvider = Provider<List<UserPlaylistCollection>>((
       : playlists;
 });
 
-/// The profile in the Mornye sidebar's account row and on the Material
+/// The profile in the morphie sidebar's account row and on the Material
 /// rail's Settings, once it has loaded.
 final desktopSidebarProfileProvider = Provider<UserProfile?>((ref) {
   final profile = ref.watch(userProfileProvider).value;
@@ -174,7 +174,7 @@ class _RailProfilePicture extends ConsumerWidget {
 /// The desktop shell: navigation on the leading edge, the content pane and
 /// the trailing inspector.
 ///
-/// Material uses [DesktopNavigationRail], Mornye [DesktopSidebar], both the
+/// Material uses [DesktopNavigationRail], morphie [DesktopSidebar], both the
 /// full height of the window. The player floats over the bottom of the
 /// content pane, as a card or a glass capsule, and the pane pads its pages
 /// so their last rows scroll clear of it.
@@ -207,15 +207,15 @@ class DesktopShellLayout extends ConsumerWidget {
   final ValueChanged<ShellTab> onSelected;
   final Widget body;
 
-  /// Mornye: the Library pages listed under the sidebar's Library heading.
+  /// morphie: the Library pages listed under the sidebar's Library heading.
   /// The first stands for the Library destination itself.
   final List<DesktopSidebarLink> libraryLinks;
 
-  /// Opens a Library link or a playlist from the Mornye sidebar, or a
+  /// Opens a Library link or a playlist from the morphie sidebar, or a
   /// playlist from the expanded Material rail.
   final ValueChanged<String>? onOpenLibraryLink;
 
-  /// Mornye: opens the profile from the sidebar's account row.
+  /// morphie: opens the profile from the sidebar's account row.
   final VoidCallback? onOpenProfile;
   final Widget playerBar;
   final Widget nowPlaying;
@@ -375,7 +375,7 @@ class DesktopShellLayout extends ConsumerWidget {
         ),
       );
 
-  /// A native title bar takes the color it sits on: the Mornye sidebar's,
+  /// A native title bar takes the color it sits on: the morphie sidebar's,
   /// or the window's around the Material rail. The app's own window buttons
   /// sit on the page, or on the sidebar in a right-to-left language.
   Widget _titleBarColored(BuildContext context, Widget shell) =>
@@ -387,7 +387,7 @@ class DesktopShellLayout extends ConsumerWidget {
             surface: surface,
             builder: (context, ground, shell) => DesktopTitleBarColor(
               layer: 1,
-              color: !context.isMornye
+              color: !context.ismorphie
                   ? ground
                   : desktopOwnTitleBarFor(context) &&
                         !_underWindowButtons(context)
@@ -414,7 +414,7 @@ class DesktopShellLayout extends ConsumerWidget {
             onSelected: onSelected,
           )
         : null;
-    if (context.isMornye) {
+    if (context.ismorphie) {
       Widget sidebar({bool icons = false}) {
         // A choice in the drawer closes it.
         void left() => desktopSidebarDrawerOpen.value = false;
@@ -735,7 +735,7 @@ class DesktopNowPlayingProgress extends InheritedWidget {
 /// Opens and closes the full-window Now Playing over [shell]. Material fades
 /// it in on the effects spring while it rises 24dp on the slow spatial
 /// spring and exits with a shorter eased fade.
-/// Mornye slides it, opaque, up from the window's bottom and back down, as
+/// morphie slides it, opaque, up from the window's bottom and back down, as
 /// the reference app does. The shell keeps painting until the entrance ends and
 /// Now Playing stays mounted until the exit ends, so either can reverse
 /// midway (Esc during the entrance). Reduced motion swaps at once.
@@ -813,9 +813,9 @@ class _NowPlayingTransitionState extends State<_NowPlayingTransition>
       _controller.value = widget.open ? 1 : 0;
       return;
     }
-    // Mornye slides the whole player up from the window's bottom and back
+    // morphie slides the whole player up from the window's bottom and back
     // down, eased over 300 ms both ways, from where it is.
-    _slides = context.isMornye;
+    _slides = context.ismorphie;
     if (_slides) {
       final slide = MotionPace.duration(const Duration(milliseconds: 300));
       _controller.duration = slide;
@@ -834,7 +834,7 @@ class _NowPlayingTransitionState extends State<_NowPlayingTransition>
           : materialExpressiveEnabled(context)
           ? _rise
           : 0;
-      // Mornye only fades, so its entrance ends with the fade.
+      // morphie only fades, so its entrance ends with the fade.
       final entrance = _distance == 0 || _fade.duration > _move.duration
           ? _fade.duration
           : _move.duration;
@@ -845,11 +845,11 @@ class _NowPlayingTransitionState extends State<_NowPlayingTransition>
       _exitFrom = _controller.value;
       _exitOpacity = _entranceOpacity(_exitFrom);
       _exitOffset = _entranceOffset(_exitFrom);
-      _exitCurve = context.isMornye
-          ? MornyeMotion.effectsFast.curve
+      _exitCurve = context.ismorphie
+          ? morphieMotion.effectsFast.curve
           : Easing.standardAccelerate;
       _controller.reverseDuration = MotionPace.duration(
-        context.isMornye
+        context.ismorphie
             ? const Duration(milliseconds: 160)
             : const Duration(milliseconds: 200),
       );
@@ -1018,8 +1018,8 @@ class _PaneMediaQuery extends StatelessWidget {
   );
 }
 
-/// The narrowest pane that fits the Mornye capsule beside the glass inspector.
-const double _capsuleBesideInspectorWidth = mornyeGlassInspectorWidth + 520;
+/// The narrowest pane that fits the morphie capsule beside the glass inspector.
+const double _capsuleBesideInspectorWidth = morphieGlassInspectorWidth + 520;
 
 /// The content pane, the trailing inspector and the floating player. The top
 /// of the pane is the window's title bar row, where a drag moves the window.
@@ -1060,7 +1060,7 @@ class _DesktopContentArea extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final playerInset = _bottomInset(context);
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final pages = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1087,7 +1087,7 @@ class _DesktopContentArea extends StatelessWidget {
         final panel = showPlayer ? desktopInspectorPanel.value : null;
         // Material keeps the inspector beside a page with room left for it,
         // and floats it over the page as a side sheet otherwise.
-        if (!mornye) {
+        if (!morphie) {
           final panes = <bool, Widget>{};
           return LayoutBuilder(
             builder: (context, area) {
@@ -1113,10 +1113,10 @@ class _DesktopContentArea extends StatelessWidget {
   ) {
     final playerInset = _bottomInset(context);
     final navigationInset = _navigationInset(context);
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     Widget buildContent(bool beside) {
-      final inspectorRoom = mornye && beside && panel != null
-          ? mornyeGlassInspectorWidth
+      final inspectorRoom = morphie && beside && panel != null
+          ? morphieGlassInspectorWidth
           : 0.0;
       final stack = Stack(
         fit: StackFit.expand,
@@ -1151,7 +1151,7 @@ class _DesktopContentArea extends StatelessWidget {
                   _MessageRoom(lift: playerInset + room, end: inspectorRoom),
             ),
           ),
-          if (mornye && showPlayer)
+          if (morphie && showPlayer)
             Positioned(
               left: 0,
               right: 0,
@@ -1173,7 +1173,7 @@ class _DesktopContentArea extends StatelessWidget {
                 ),
               ),
             ),
-          if (!mornye) ...[
+          if (!morphie) ...[
             Positioned.fill(
               child: _InspectorScrim(open: overlayInspector && panel != null),
             ),
@@ -1207,7 +1207,7 @@ class _DesktopContentArea extends StatelessWidget {
             top: 0,
             bottom: beside ? 0 : playerInset,
             end: 0,
-            width: mornye ? mornyeGlassInspectorWidth : desktopInspectorWidth,
+            width: morphie ? morphieGlassInspectorWidth : desktopInspectorWidth,
             child: _WithSleepPill(
               builder: (context, room, inspector) {
                 final motion = AppMotion.surface(context);
@@ -1233,14 +1233,14 @@ class _DesktopContentArea extends StatelessWidget {
       return stack;
     }
 
-    // Mornye's glass runs the window's height and the capsule moves
+    // morphie's glass runs the window's height and the capsule moves
     // beside it, while the pane has room for the two.
     Widget? besideContent;
     Widget? stackedContent;
     final content = LayoutBuilder(
       builder: (context, pane) {
         final content =
-            mornye &&
+            morphie &&
                 overlayInspector &&
                 pane.maxWidth >= _capsuleBesideInspectorWidth
             ? (besideContent ??= buildContent(true))
@@ -1281,7 +1281,7 @@ class _DesktopContentArea extends StatelessWidget {
       children: [
         // Without a sidebar under them the traffic lights get a row of their
         // own over the page, in the page's colour.
-        if (navigation != null && !mornye)
+        if (navigation != null && !morphie)
           Positioned(
             top: 0,
             left: 0,
@@ -1329,7 +1329,7 @@ class _WithSleepPill extends StatelessWidget {
   );
 }
 
-/// Keeps the Mornye capsule clear of the glass inspector over its pane. It
+/// Keeps the morphie capsule clear of the glass inspector over its pane. It
 /// eases aside as the inspector opens; one that only starts or stops
 /// floating leaves the capsule where it is.
 class _CapsuleRoom extends StatefulWidget {
@@ -1439,7 +1439,7 @@ class _InspectorScrim extends StatelessWidget {
 int _positionOf(List<DesktopDestination> destinations, ShellTab tab) =>
     destinations.indexWhere((destination) => destination.tab == tab) + 1;
 
-/// The Mornye source-list sidebar: a rounded panel
+/// The morphie source-list sidebar: a rounded panel
 /// inset from the window edges, with the window controls on top, then Search
 /// and the top-level destinations, the Library pages and the user's playlists
 /// under section headings, and the account row pinned at the bottom with
@@ -1512,7 +1512,7 @@ class DesktopSidebar extends ConsumerWidget {
     // Pure black keeps the sidebar gray it had before 5.5.
     final base = !dark
         ? const Color(0xffefeff3)
-        : MornyeTheme.pureBlackOf(context)
+        : morphieTheme.pureBlackOf(context)
         ? const Color(0xff1e1e20)
         : const Color(0xff282828);
     if (tint == null) return base;
@@ -1682,7 +1682,7 @@ class DesktopSidebar extends ConsumerWidget {
                     decoration: BoxDecoration(
                       border: Border(
                         top: BorderSide(
-                          color: MornyeTheme.metadataDividerColor(context),
+                          color: morphieTheme.metadataDividerColor(context),
                           width: 0.5,
                         ),
                       ),
@@ -1729,12 +1729,12 @@ class _SidebarBackdrop extends StatelessWidget {
   /// Decoded width; the fewer pixels, the softer the enlarged image.
   static const int _decodeWidth = 48;
 
-  /// The artwork's crossfade, which the panel's tint follows: Mornye's
+  /// The artwork's crossfade, which the panel's tint follows: morphie's
   /// effects spring, or a cut with reduced motion.
   static AppMotionSpec crossFade(BuildContext context) =>
       MediaQuery.disableAnimationsOf(context)
       ? const AppMotionSpec(Duration.zero, Curves.linear)
-      : MornyeMotion.effects;
+      : morphieMotion.effects;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<String?>(
@@ -1776,7 +1776,7 @@ class _SidebarArtwork extends StatelessWidget {
     final window = MediaQuery.sizeOf(context);
     final hero = Size(
       window.width - sidebarWidth,
-      // MornyeArtistHeader's hero height on the desktop.
+      // morphieArtistHeader's hero height on the desktop.
       (window.height * 0.82).clamp(420.0, 820.0),
     );
     return ValueListenableBuilder<Color?>(
@@ -2014,7 +2014,7 @@ class _SidebarHeader extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
       icon: const AppIcon(CupertinoIcons.sidebar_left),
-      onPressed: () => toggleMornyeSidebar(MediaQuery.sizeOf(context).width),
+      onPressed: () => togglemorphieSidebar(MediaQuery.sizeOf(context).width),
     );
     // The window's own buttons fill the row over the icons, so there it
     // comes under them.
@@ -2067,7 +2067,7 @@ class _SidebarSectionHeader extends StatelessWidget {
               thickness: 0.5,
               indent: 12,
               endIndent: 12,
-              color: MornyeTheme.metadataDividerColor(context),
+              color: morphieTheme.metadataDividerColor(context),
             ),
           ],
         )

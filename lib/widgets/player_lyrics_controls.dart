@@ -1,9 +1,9 @@
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
 
 /// Tells [extent] how far the screen goes on under the top of the player's
-/// footer: the footer's height plus [below]. Mornye's lyrics run that far
+/// footer: the footer's height plus [below]. morphie's lyrics run that far
 /// behind the footer while it is hidden.
 class PlayerFooterExtent extends SingleChildRenderObjectWidget {
   const PlayerFooterExtent({
@@ -131,7 +131,7 @@ class PlayerLyricsControlsVisibility extends StatelessWidget {
   static AppMotionSpec motion(BuildContext context) => AppMotion.effects(
     context,
     const AppMotionSpec(Duration.zero, Curves.linear),
-    mornye: MornyeMotion.effects,
+    morphie: morphieMotion.effects,
   );
 
   @override

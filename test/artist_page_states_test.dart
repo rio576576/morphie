@@ -8,24 +8,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/screens/artist_screen.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart'
     show HeroMainButton;
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -55,7 +55,7 @@ const _topTracks = [
 
 Future<void> _pumpArtist(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required String artistId,
   List<ArtistAlbum>? albums,
   List<Track>? topTracks,
@@ -70,7 +70,7 @@ Future<void> _pumpArtist(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(channel, backend ?? (_) async => null);
@@ -83,7 +83,7 @@ Future<void> _pumpArtist(
         ...overrides,
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery.withClampedTextScaling(
@@ -153,7 +153,7 @@ void main() {
       'says so instead of "0 added"', (tester) async {
     await _pumpArtist(
       tester,
-      mornye: false,
+      morphie: false,
       artistId: 'all-downloaded',
       albums: const [_album],
       topTracks: _topTracks,
@@ -202,7 +202,7 @@ void main() {
     final queue = _Queue();
     await _pumpArtist(
       tester,
-      mornye: false,
+      morphie: false,
       artistId: 'no-default-service',
       albums: const [_album],
       topTracks: _topTracks,
@@ -246,7 +246,7 @@ void main() {
     final albums = Completer<Object?>();
     await _pumpArtist(
       tester,
-      mornye: false,
+      morphie: false,
       artistId: 'one-sheet',
       albums: const [_album],
       topTracks: _topTracks,
@@ -341,7 +341,7 @@ void main() {
     };
     await _pumpArtist(
       tester,
-      mornye: false,
+      morphie: false,
       artistId: 'select-releases',
       settings: const AppSettings(askQualityBeforeDownload: false),
       overrides: [
@@ -385,7 +385,7 @@ void main() {
   ) async {
     await _pumpArtist(
       tester,
-      mornye: false,
+      morphie: false,
       artistId: 'no-track-counts',
       albums: const [
         ArtistAlbum(
@@ -411,13 +411,13 @@ void main() {
     await _disposeArtist(tester);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('an artist with nothing to list says so '
-        '(Mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       await _pumpArtist(
         tester,
-        mornye: mornye,
-        artistId: 'empty-artist-$mornye',
+        morphie: morphie,
+        artistId: 'empty-artist-$morphie',
         backend: (call) async {
           if (call.method != 'getProviderMetadata') return null;
           return {'albums': <Object>[], 'top_tracks': <Object>[]};
@@ -432,11 +432,11 @@ void main() {
     });
 
     testWidgets('five popular songs have room for large text '
-        '(Mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       await _pumpArtist(
         tester,
-        mornye: mornye,
-        artistId: 'large-text-$mornye',
+        morphie: morphie,
+        artistId: 'large-text-$morphie',
         textScale: 2,
         size: const Size(430, 1600),
         albums: const [_album],
@@ -456,11 +456,11 @@ void main() {
     });
 
     testWidgets('an artist with only popular songs has no empty note '
-        '(Mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       await _pumpArtist(
         tester,
-        mornye: mornye,
-        artistId: 'songs-only-$mornye',
+        morphie: morphie,
+        artistId: 'songs-only-$morphie',
         topTracks: _topTracks,
         backend: (call) async {
           if (call.method != 'getProviderMetadata') return null;
@@ -483,7 +483,7 @@ void main() {
   ) async {
     await _pumpArtist(
       tester,
-      mornye: false,
+      morphie: false,
       artistId: 'captions',
       size: const Size(430, 1800),
       albums: const [
@@ -512,7 +512,7 @@ void main() {
         'tablet keeps one (desktop: $desktop)', (tester) async {
       await _pumpArtist(
         tester,
-        mornye: false,
+        morphie: false,
         artistId: 'popular-runs-$desktop',
         size: const Size(1280, 900),
         backend: (call) async {
@@ -563,15 +563,15 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'a ${mornye ? 'Mornye' : 'Material'} computer right click on '
-      'a Popular song ${mornye ? 'keeps its menu' : 'also saves its cover'}',
+      'a ${morphie ? 'morphie' : 'Material'} computer right click on '
+      'a Popular song ${morphie ? 'keeps its menu' : 'also saves its cover'}',
       (tester) async {
         await _pumpArtist(
           tester,
-          mornye: mornye,
-          artistId: 'popular-cover-$mornye',
+          morphie: morphie,
+          artistId: 'popular-cover-$morphie',
           size: const Size(1280, 900),
           topTracks: const [
             Track(
@@ -610,10 +610,10 @@ void main() {
         await gesture.up();
         await tester.pumpAndSettle();
         // The Material menu keeps it on its Copy page.
-        expect(find.text(mornye ? 'Copy artist' : 'Copy'), findsOneWidget);
+        expect(find.text(morphie ? 'Copy artist' : 'Copy'), findsOneWidget);
         expect(
           find.text('Save Cover Art'),
-          mornye ? findsNothing : findsOneWidget,
+          morphie ? findsNothing : findsOneWidget,
         );
         await tester.sendKeyEvent(LogicalKeyboardKey.escape);
         await tester.pumpAndSettle();
@@ -625,11 +625,11 @@ void main() {
     );
   }
 
-  testWidgets('the Mornye popular pager keeps its page when album '
+  testWidgets('the morphie popular pager keeps its page when album '
       'selection starts', (tester) async {
     await _pumpArtist(
       tester,
-      mornye: true,
+      morphie: true,
       artistId: 'popular-pager',
       albums: const [_album],
       topTracks: [
@@ -666,12 +666,12 @@ void main() {
     await _disposeArtist(tester);
   });
 
-  testWidgets('Mornye artist Shuffle with no Library songs says so on glass', (
+  testWidgets('morphie artist Shuffle with no Library songs says so on glass', (
     tester,
   ) async {
     await _pumpArtist(
       tester,
-      mornye: true,
+      morphie: true,
       artistId: 'shuffle-empty',
       albums: const [_album],
       topTracks: _topTracks,
@@ -682,7 +682,7 @@ void main() {
     expect(
       find.ancestor(
         of: find.text('No songs by this artist in your Library yet'),
-        matching: find.byType(MornyeGlassPanel),
+        matching: find.byType(morphieGlassPanel),
       ),
       findsOneWidget,
     );
@@ -690,11 +690,11 @@ void main() {
   });
 
   for (final player in ['internal', 'external']) {
-    testWidgets('Mornye artist Shuffle follows the built-in player '
+    testWidgets('morphie artist Shuffle follows the built-in player '
         '(player=$player)', (tester) async {
       await _pumpArtist(
         tester,
-        mornye: true,
+        morphie: true,
         artistId: 'shuffle-$player',
         albums: const [_album],
         topTracks: _topTracks,
@@ -709,11 +709,11 @@ void main() {
   }
 
   for (final desktop in [false, true]) {
-    testWidgets('Mornye discography options are panel rows only on a '
+    testWidgets('morphie discography options are panel rows only on a '
         'computer (desktop=$desktop)', (tester) async {
       await _pumpArtist(
         tester,
-        mornye: true,
+        morphie: true,
         artistId: 'discography-options-$desktop',
         albums: const [_album],
         topTracks: _topTracks,

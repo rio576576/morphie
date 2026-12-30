@@ -3,17 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/collection_hero/album_row.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/screens/artist_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/collection_hero/album_row.dart';
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -33,7 +33,7 @@ final _albums = [
 
 Future<void> _pumpArtist(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   List<ArtistAlbum>? albums,
 }) async {
   SharedPreferences.setMockInitialValues({});
@@ -41,7 +41,7 @@ Future<void> _pumpArtist(
   tester.view.physicalSize = const Size(1200, 1800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(channel, (_) async => null);
@@ -49,7 +49,7 @@ Future<void> _pumpArtist(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: ArtistScreen(
@@ -88,16 +88,16 @@ Future<void> _click(
   await tester.pumpAndSettle();
 }
 
-/// A hold selects on a Mornye shelf; in the Material row it opens the album's
+/// A hold selects on a morphie shelf; in the Material row it opens the album's
 /// menu, as on a phone.
 Future<void> _holdToSelect(
   WidgetTester tester,
   int index, {
-  required bool mornye,
+  required bool morphie,
 }) async {
   await tester.longPress(_card(index));
   await tester.pumpAndSettle();
-  if (mornye) return;
+  if (morphie) return;
   await tester.tap(find.text('Select Albums...'));
   await tester.pumpAndSettle();
 }
@@ -132,14 +132,14 @@ void main() {
     debugDesktopPlatformOverride = null;
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
     for (final platform in [TargetPlatform.windows, TargetPlatform.macOS]) {
       testWidgets(
         '$style $platform: modifier clicks select albums and keyboard clears them',
         (tester) async {
           debugDesktopPlatformOverride = true;
-          await _pumpArtist(tester, mornye: mornye);
+          await _pumpArtist(tester, morphie: morphie);
           final modifier = platform == TargetPlatform.macOS
               ? LogicalKeyboardKey.metaLeft
               : LogicalKeyboardKey.controlLeft;
@@ -178,7 +178,7 @@ void main() {
       tester,
     ) async {
       debugDesktopPlatformOverride = true;
-      await _pumpArtist(tester, mornye: mornye);
+      await _pumpArtist(tester, morphie: morphie);
       await _click(tester, 2, secondary: true);
       expect(find.byType(SelectionBottomBar), findsNothing);
       expect(find.byType(AnimatedSelectionCheckbox), findsNothing);
@@ -219,11 +219,11 @@ void main() {
             artists: 'Example Artist',
           ),
       ];
-      await _pumpArtist(tester, mornye: mornye, albums: albums);
-      // Mornye's highlights row scrolls too; the albums are the last shelf.
+      await _pumpArtist(tester, morphie: morphie, albums: albums);
+      // morphie's highlights row scrolls too; the albums are the last shelf.
       final shelf = find.byType(DesktopScrollArrows).last;
       final list = find.descendant(of: shelf, matching: find.byType(ListView));
-      if (!mornye) {
+      if (!morphie) {
         // The row of covers gives way to a shelf, which opens at the album
         // picked: the third of 24.
         await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
@@ -280,8 +280,8 @@ void main() {
       tester,
     ) async {
       debugDesktopPlatformOverride = false;
-      await _pumpArtist(tester, mornye: mornye);
-      await _holdToSelect(tester, 2, mornye: mornye);
+      await _pumpArtist(tester, morphie: morphie);
+      await _holdToSelect(tester, 2, morphie: morphie);
       _expectSelection(tester, {2});
       await tester.tap(_card(3));
       await tester.pumpAndSettle();
@@ -293,8 +293,8 @@ void main() {
       tester,
     ) async {
       debugDesktopPlatformOverride = false;
-      await _pumpArtist(tester, mornye: mornye);
-      await _holdToSelect(tester, 2, mornye: mornye);
+      await _pumpArtist(tester, morphie: morphie);
+      await _holdToSelect(tester, 2, morphie: morphie);
       SelectionBottomBar bar() =>
           tester.widget<SelectionBottomBar>(find.byType(SelectionBottomBar));
       expect(bar().allSelected, isFalse);

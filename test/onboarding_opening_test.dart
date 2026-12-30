@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_opening.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
+import 'package:morphie/screens/onboarding/onboarding_opening.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
 
 const _home = Key('home');
 const _frame = Duration(milliseconds: 16);
@@ -81,7 +81,7 @@ void main() {
   testWidgets('a replacement Android surface drops the old picture', (
     tester,
   ) async {
-    const surface = MethodChannel('com.zarz.mornye/surface');
+    const surface = MethodChannel('com.zarz.morphie/surface');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(surface, (_) async => true);
     addTearDown(() {

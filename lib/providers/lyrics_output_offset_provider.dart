@@ -4,10 +4,10 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('LyricsOutputOffsets');
 

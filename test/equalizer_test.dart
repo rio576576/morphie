@@ -4,26 +4,26 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/screens/equalizer/sound_shape.dart';
-import 'package:mornye/screens/equalizer_screen.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_level_slider.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/screens/equalizer/sound_shape.dart';
+import 'package:morphie/screens/equalizer_screen.dart';
+import 'package:morphie/services/playback_equalizer.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_menu_button.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_level_slider.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/slider_value_header.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -46,7 +46,7 @@ void main() {
     playbackEqualizerError.value = null;
   });
 
-  testWidgets('Mornye equalizer messages use the app glass', (tester) async {
+  testWidgets('morphie equalizer messages use the app glass', (tester) async {
     tester.view.physicalSize = const Size(1200, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -56,7 +56,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const EqualizerScreen(),
@@ -72,7 +72,7 @@ void main() {
     expect(
       find.ancestor(
         of: find.text('Preset saved'),
-        matching: find.byType(MornyeGlassPanel),
+        matching: find.byType(morphieGlassPanel),
       ),
       findsOneWidget,
     );
@@ -114,9 +114,9 @@ void main() {
     expect(savedPreamp(), -5);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'EQ drags retain unrelated controls and current edits ($mornye)',
+      'EQ drags retain unrelated controls and current edits ($morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(1200, 3000);
         tester.view.devicePixelRatio = 1;
@@ -127,8 +127,8 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -146,13 +146,13 @@ void main() {
         // The band count, under the Graphic or Parametric choice.
         final picker = find
             .byType(
-              mornye ? MornyeSegmentedControl : SettingsSegmentedChoice<int>,
+              morphie ? morphieSegmentedControl : SettingsSegmentedChoice<int>,
             )
             .last;
         final bandPicker = tester.widget(picker);
-        Widget bass() => mornye
+        Widget bass() => morphie
             ? tester
-                  .widgetList<MornyeLevelSlider>(find.byType(MornyeLevelSlider))
+                  .widgetList<morphieLevelSlider>(find.byType(morphieLevelSlider))
                   .firstWhere((slider) => slider.semanticLabel == 'Bass')
             : tester
                   .widgetList<AppSlider>(find.byType(AppSlider))
@@ -166,9 +166,9 @@ void main() {
         expect(bass(), same(bassSlider));
         // The refreshed Material page has its bands in one shape.
         void setFirstBand(double gain) {
-          if (mornye) {
+          if (morphie) {
             return tester
-                .widgetList<MornyeLevelSlider>(find.byType(MornyeLevelSlider))
+                .widgetList<morphieLevelSlider>(find.byType(morphieLevelSlider))
                 .first
                 .onChanged!(gain);
           }
@@ -192,7 +192,7 @@ void main() {
         setFirstBand(5);
         await tester.pump();
         expect(tester.widget<Scaffold>(find.byType(Scaffold)), same(page));
-        if (bassSlider is MornyeLevelSlider) {
+        if (bassSlider is morphieLevelSlider) {
           bassSlider.onChanged!(3);
         } else {
           (bassSlider as AppSlider).onChanged!(3);
@@ -207,7 +207,7 @@ void main() {
         await tester.pumpAndSettle();
         notifier.importPreset(
           jsonEncode({
-            'format': 'mornye-equalizer',
+            'format': 'morphie-equalizer',
             'version': 1,
             'name': 'Signed zero',
             'settings': EqualizerSettings(
@@ -248,9 +248,9 @@ void main() {
           container.read(equalizerProvider).settings.copyWith(balance: -0.0),
         );
         await tester.pump();
-        final bandValue = mornye
+        final bandValue = morphie
             ? tester
-                  .widgetList<MornyeLevelSlider>(find.byType(MornyeLevelSlider))
+                  .widgetList<morphieLevelSlider>(find.byType(morphieLevelSlider))
                   .first
                   .value
             : tester
@@ -396,11 +396,11 @@ void main() {
     final export = notifier.exportPreset('Portable');
     expect(
       (jsonDecode(export) as Map<String, dynamic>)['format'],
-      'mornye-equalizer',
+      'morphie-equalizer',
     );
     notifier.importPreset(export);
     notifier.importPreset(
-      export.replaceFirst('mornye-equalizer', 'spotiflac-equalizer'),
+      export.replaceFirst('morphie-equalizer', 'spotiflac-equalizer'),
     );
     expect(container.read(equalizerProvider).presets.map((v) => v.name), [
       'Headphones',
@@ -480,10 +480,10 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const MornyeSettingsForm(child: EqualizerScreen()),
+          home: const morphieSettingsForm(child: EqualizerScreen()),
         ),
       ),
     );
@@ -603,7 +603,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('a Mornye preset pick plays and closes the sheet at once', (
+  testWidgets('a morphie preset pick plays and closes the sheet at once', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(412, 915);
@@ -615,7 +615,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const EqualizerScreen(),
@@ -655,9 +655,9 @@ void main() {
     expect(find.text('1.0k'), findsNothing);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'EQ editing and dialogs fit a narrow screen with large text ($mornye)',
+      'EQ editing and dialogs fit a narrow screen with large text ($morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(320, 720);
         tester.view.devicePixelRatio = 1;
@@ -668,8 +668,8 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -686,8 +686,8 @@ void main() {
         await tester.pumpAndSettle();
         // The band count, not the Graphic or Parametric choice above it.
         final picker = find.byWidgetPredicate(
-          (widget) => mornye
-              ? widget is MornyeSegmentedControl && widget.labels.length == 4
+          (widget) => morphie
+              ? widget is morphieSegmentedControl && widget.labels.length == 4
               : widget is SettingsSegmentedChoice<int>,
         );
         await tester.scrollUntilVisible(
@@ -707,10 +707,10 @@ void main() {
         await tester.pumpAndSettle();
         expect(container.read(equalizerProvider).settings.gains.length, 31);
         expect(tester.takeException(), isNull);
-        if (mornye) {
+        if (morphie) {
           // The first slider on the page is the lowest band's fader.
           tester
-              .widgetList<MornyeLevelSlider>(find.byType(MornyeLevelSlider))
+              .widgetList<morphieLevelSlider>(find.byType(morphieLevelSlider))
               .first
               .onChanged!(5);
           await tester.pump();
@@ -723,7 +723,7 @@ void main() {
             .jumpTo(0);
         await tester.pumpAndSettle();
         final save = find.text('Save preset');
-        if (mornye) {
+        if (morphie) {
           await tester.scrollUntilVisible(
             save,
             150,

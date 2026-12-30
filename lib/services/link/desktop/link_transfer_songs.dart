@@ -3,24 +3,24 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/link/desktop/link_catalog_exporter.dart';
-import 'package:mornye/services/link/desktop/link_catalog_index.dart';
-import 'package:mornye/services/link/desktop/link_phone_catalogs.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/link/desktop/link_catalog_exporter.dart';
+import 'package:morphie/services/link/desktop/link_catalog_index.dart';
+import 'package:morphie/services/link/desktop/link_phone_catalogs.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/services/link/link_host_router.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/link/link_transfers.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/utils/desktop_folders.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/file_access.dart';
 import 'package:path/path.dart' as p;
 
 /// A phone song the desktop receives, with its cover when known.
@@ -338,7 +338,7 @@ DownloadHistoryItem linkReceivedHistory(
 }
 
 /// The desktop's download folder: the one the settings choose, else the
-/// desktop default (`<Music>/Mornye`), as downloads use it.
+/// desktop default (`<Music>/morphie`), as downloads use it.
 class LinkDesktopDownloadFolder implements LinkOfflineDestination {
   LinkDesktopDownloadFolder(
     this.settings, {

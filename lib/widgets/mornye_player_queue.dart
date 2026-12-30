@@ -4,28 +4,28 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show RenderSliverMultiBoxAdaptor;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_icons.dart' show mornyeIconFor;
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenuPress;
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_queue_panel_row.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_playback_controls.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_icons.dart' show morphieIconFor;
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/compact_menu.dart' show CompactMenuPress;
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_queue_panel_row.dart';
+import 'package:morphie/widgets/morphie_squircle_border.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_playback_controls.dart'
     show PlayerPlaybackMode, watchPlaybackMode;
-import 'package:mornye/widgets/player_queue_artwork.dart';
-import 'package:mornye/widgets/player_queue_dismissible.dart';
-import 'package:mornye/widgets/queue_actions.dart';
-import 'package:mornye/widgets/queue_save_playlist.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/scaled_drag_proxy.dart';
+import 'package:morphie/widgets/player_queue_artwork.dart';
+import 'package:morphie/widgets/player_queue_dismissible.dart';
+import 'package:morphie/widgets/queue_actions.dart';
+import 'package:morphie/widgets/queue_save_playlist.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/scaled_drag_proxy.dart';
 
 /// Upcoming tracks share the player's artwork backdrop and transport controls.
-class MornyePlayerQueue extends ConsumerStatefulWidget {
-  const MornyePlayerQueue({
+class morphiePlayerQueue extends ConsumerStatefulWidget {
+  const morphiePlayerQueue({
     super.key,
     required this.colorScheme,
     this.foreground = Colors.white,
@@ -48,11 +48,11 @@ class MornyePlayerQueue extends ConsumerStatefulWidget {
   final bool modeLabels;
 
   @override
-  ConsumerState<MornyePlayerQueue> createState() => _MornyePlayerQueueState();
+  ConsumerState<morphiePlayerQueue> createState() => _morphiePlayerQueueState();
 }
 
-class _MornyePlayerQueueState extends ConsumerState<MornyePlayerQueue> {
-  static const _placeId = ValueKey('mornye-player-queue-rows');
+class _morphiePlayerQueueState extends ConsumerState<morphiePlayerQueue> {
+  static const _placeId = ValueKey('morphie-player-queue-rows');
   final _listKey = GlobalKey();
 
   /// On the frame that opens the list where it was left, the rows above
@@ -115,14 +115,14 @@ class _MornyePlayerQueueState extends ConsumerState<MornyePlayerQueue> {
     BuildContext button,
     List<(IconData, String, VoidCallback)> actions,
   ) async {
-    final action = await showMornyeContextMenu<VoidCallback>(
+    final action = await showmorphieContextMenu<VoidCallback>(
       context: button,
-      builder: (menu) => MornyeContextMenu(
+      builder: (menu) => morphieContextMenu(
         dense: true,
         groups: [
           [
             for (final (icon, label, run) in actions)
-              MornyeMenuAction(
+              morphieMenuAction(
                 icon: icon,
                 label: label,
                 onPressed: () => Navigator.of(menu).pop(run),
@@ -275,7 +275,7 @@ class _MornyePlayerQueueState extends ConsumerState<MornyePlayerQueue> {
       Widget transport(PlayerPlaybackMode mode) {
         final action = watchPlaybackMode(context, ref, mode);
         return modeButton(
-          icon: mornyeIconFor(action.icon),
+          icon: morphieIconFor(action.icon),
           stateLabel: action.tooltip,
           selected: action.selected,
           onPressed: action.onPressed,
@@ -312,7 +312,7 @@ class _MornyePlayerQueueState extends ConsumerState<MornyePlayerQueue> {
     }
 
     final list = CustomScrollView(
-      key: const PageStorageKey('mornye-player-queue'),
+      key: const PageStorageKey('morphie-player-queue'),
       slivers: [
         SliverPadding(
           // The panel insets its rows itself, so its hairline runs edge to
@@ -353,7 +353,7 @@ class _MornyePlayerQueueState extends ConsumerState<MornyePlayerQueue> {
                           children: [
                             if (panelLook) const SizedBox(height: 3.75),
                             Text(
-                              context.l10n.mornyeContinuePlaying,
+                              context.l10n.morphieContinuePlaying,
                               maxLines: panelLook ? 1 : null,
                               overflow: panelLook
                                   ? TextOverflow.ellipsis
@@ -530,7 +530,7 @@ class _MornyePlayerQueueState extends ConsumerState<MornyePlayerQueue> {
                 }
                 if (panelLook) {
                   // The whole row drags; its menu removes it.
-                  final row = MornyeQueuePanelRow(
+                  final row = morphieQueuePanelRow(
                     item: item,
                     colorScheme: colorScheme,
                     foreground: fg,
@@ -571,7 +571,7 @@ class _MornyePlayerQueueState extends ConsumerState<MornyePlayerQueue> {
                     minVerticalPadding: 6,
                     leading: ClipPath(
                       clipper: const ShapeBorderClipper(
-                        shape: MornyeSquircleBorder(6),
+                        shape: morphieSquircleBorder(6),
                       ),
                       child: SizedBox.square(
                         dimension: 40,

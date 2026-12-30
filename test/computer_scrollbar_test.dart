@@ -1,11 +1,11 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/app.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/computer_scrollbar.dart';
+import 'package:morphie/app.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/computer_scrollbar.dart';
 
 Widget _app({ThemeData? theme, bool reduceMotion = false, bool rtl = false}) =>
     MaterialApp(
@@ -177,10 +177,10 @@ void main() {
     expect(_thumbColor(tester).a, greaterThan(0));
   });
 
-  testWidgets('Mornye on a computer follows, a tablet has none', (
+  testWidgets('morphie on a computer follows, a tablet has none', (
     tester,
   ) async {
-    await tester.pumpWidget(_app(theme: MornyeTheme.build(Brightness.light)));
+    await tester.pumpWidget(_app(theme: morphieTheme.build(Brightness.light)));
     await _wheel(tester);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));

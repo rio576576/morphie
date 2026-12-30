@@ -8,21 +8,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/swipe_glyph.dart';
-import 'package:mornye/widgets/swipe_progress_haptic.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/swipe_glyph.dart';
+import 'package:morphie/widgets/swipe_progress_haptic.dart';
 
 /// What a sideways swipe on a song row queues.
 ///
@@ -208,7 +208,7 @@ class QueueSwipe extends StatefulWidget {
 class _QueueSwipeState extends State<QueueSwipe>
     with SingleTickerProviderStateMixin {
   /// Critically damped, so the row never passes its rest position and
-  /// flashes the other action. Mornye returns on its standard spring, which
+  /// flashes the other action. morphie returns on its standard spring, which
   /// has no bounce either.
   static final _returnSpring = SpringDescription.withDampingRatio(
     mass: 1,
@@ -531,8 +531,8 @@ class _QueueSwipeState extends State<QueueSwipe>
       controller.value = 0;
       return;
     }
-    final spring = context.isMornye
-        ? MornyeMotion.standardSpring
+    final spring = context.ismorphie
+        ? morphieMotion.standardSpring
         : MotionPace.spring(_returnSpring);
     final limit = math.sqrt(spring.stiffness / spring.mass) * offset.abs();
     final start = velocity.sign == offset.sign || offset == 0
@@ -647,8 +647,8 @@ class _QueueSwipeState extends State<QueueSwipe>
     final icon = playNext ? Icons.playlist_play : Icons.queue_music;
     final align = fromLeft ? Alignment.centerLeft : Alignment.centerRight;
 
-    if (context.isMornye) {
-      // Mornye follows the iOS row actions: a full-height system colour
+    if (context.ismorphie) {
+      // morphie follows the iOS row actions: a full-height system colour
       // with a white symbol over its title.
       final color = CupertinoDynamicColor.resolve(
         playNext ? CupertinoColors.systemIndigo : CupertinoColors.systemOrange,

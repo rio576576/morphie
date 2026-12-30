@@ -3,15 +3,15 @@ import 'package:flutter/rendering.dart' show ClipRectLayer, OpacityLayer;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/player_track_crossfade.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/player_track_crossfade.dart';
 
-enum _Look { phone, reducedMotion, mornye, tablet, tv }
+enum _Look { phone, reducedMotion, morphie, tablet, tv }
 
 /// Pumps [build] for [look] and returns the value it is built from.
 Future<ValueNotifier<int>> _pump(
@@ -33,8 +33,8 @@ Future<ValueNotifier<int>> _pump(
   final value = ValueNotifier(0);
   await tester.pumpWidget(
     MaterialApp(
-      theme: look == _Look.mornye
-          ? MornyeTheme.build(Brightness.dark)
+      theme: look == _Look.morphie
+          ? morphieTheme.build(Brightness.dark)
           : AppTheme.dark(),
       home: Builder(
         builder: (context) => MediaQuery(
@@ -397,7 +397,7 @@ void main() {
       expect(tester.binding.hasScheduledFrame, isFalse);
     });
 
-    for (final look in [_Look.reducedMotion, _Look.mornye, _Look.tv]) {
+    for (final look in [_Look.reducedMotion, _Look.morphie, _Look.tv]) {
       testWidgets('${look.name} shows the new line at once', (tester) async {
         final value = await _pump(tester, _line, look: look);
         value.value = 1;
@@ -548,8 +548,8 @@ void main() {
       await _settle(tester);
     });
 
-    testWidgets('Mornye keeps the fade', (tester) async {
-      await _pump(tester, lines, look: _Look.mornye);
+    testWidgets('morphie keeps the fade', (tester) async {
+      await _pump(tester, lines, look: _Look.morphie);
       expect(find.byType(StepSwap), findsNothing);
       expect(find.byType(AnimatedSwitcher), findsOneWidget);
     });

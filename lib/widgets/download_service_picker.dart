@@ -4,26 +4,26 @@ import 'dart:io';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/string_utils.dart' show normalizeRemoteHttpUrl;
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/download_from/download_from_sheet.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart' show SheetFlow;
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/string_utils.dart' show normalizeRemoteHttpUrl;
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/download_from/download_from_sheet.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_squircle_border.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart' show SheetFlow;
+import 'package:morphie/widgets/tv_navigation.dart';
 
 class DownloadServicePicker extends ConsumerStatefulWidget {
   final String? trackName;
@@ -74,17 +74,17 @@ class DownloadServicePicker extends ConsumerStatefulWidget {
         onSelect: onSelect,
       );
     }
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     var picked = false;
 
     await showAppModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
       isScrollControlled: true,
-      showDragHandle: !mornye,
+      showDragHandle: !morphie,
       // Phones float the glass above the home indicator; the desktop dialog
       // draws its own glass around the picker.
-      mornyeGlass: isDesktopPlatform,
+      morphieGlass: isDesktopPlatform,
       // Explicit constraints replace the theme's, so repeat its tablet width.
       constraints: BoxConstraints(
         maxWidth: 640,
@@ -102,7 +102,7 @@ class DownloadServicePicker extends ConsumerStatefulWidget {
           },
           recommendedService: recommendedService,
         );
-        if (!context.isMornye) return picker;
+        if (!context.ismorphie) return picker;
         // The computer layout sets its own margins in the panel.
         if (isDesktopPlatform) return picker;
         final content = Column(
@@ -114,7 +114,7 @@ class DownloadServicePicker extends ConsumerStatefulWidget {
         );
         return Padding(
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-          child: MornyeGlassPanel.overlay(refracts: false, child: content),
+          child: morphieGlassPanel.overlay(refracts: false, child: content),
         );
       },
     );
@@ -183,7 +183,7 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
     }
     final hasProviders = downloadExtensions.isNotEmpty;
     final qualityOptions = _getQualityOptions(downloadExtensions);
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _buildDesktop(context, downloadExtensions, qualityOptions);
     }
     final qualityRows = [
@@ -229,7 +229,7 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
                 artistName: widget.artistName,
                 coverUrl: widget.coverUrl,
               ),
-              if (context.isMornye)
+              if (context.ismorphie)
                 Divider(
                   height: 1,
                   color: colorScheme.outlineVariant.withValues(alpha: 0.5),
@@ -276,9 +276,9 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
               Padding(
                 padding: EdgeInsets.fromLTRB(
                   24,
-                  context.isMornye ? 24 : 16,
+                  context.ismorphie ? 24 : 16,
                   24,
-                  context.isMornye ? 12 : 8,
+                  context.ismorphie ? 12 : 8,
                 ),
                 child: Text(
                   context.l10n.downloadSelectQuality,
@@ -287,7 +287,7 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
                   ),
                 ),
               ),
-              if (context.isMornye)
+              if (context.ismorphie)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: RepaintBoundary(
@@ -300,7 +300,7 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
                               height: 0.5,
                               indent: 52,
                               endIndent: 16,
-                              color: MornyeTheme.metadataDividerColor(context),
+                              color: morphieTheme.metadataDividerColor(context),
                             ),
                           qualityRows[i],
                         ],
@@ -319,7 +319,7 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
     );
   }
 
-  /// Mornye on a computer: a small panel with the song over a hairline,
+  /// morphie on a computer: a small panel with the song over a hairline,
   /// services as checked rows, qualities as plain rows that download, and
   /// Cancel at the bottom end.
   Widget _buildDesktop(
@@ -341,7 +341,7 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
         if (qualityOptionDisplay(context, quality) case final display)
           (
             quality.id,
-            mornyeIconFor(display.icon),
+            morphieIconFor(display.icon),
             display.label,
             display.description,
           ),
@@ -500,7 +500,7 @@ class _DesktopTrackHeader extends StatelessWidget {
     return Row(
       children: [
         ClipPath(
-          clipper: const ShapeBorderClipper(shape: MornyeSquircleBorder(4)),
+          clipper: const ShapeBorderClipper(shape: morphieSquircleBorder(4)),
           child: SizedBox.square(
             dimension: _cover,
             child: coverUrl == null
@@ -632,7 +632,7 @@ class _QualityOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return CupertinoButton(
         padding: const EdgeInsets.all(16),
         onPressed: onTap,
@@ -641,7 +641,7 @@ class _QualityOption extends StatelessWidget {
             SizedBox(
               width: 24,
               child: Icon(
-                mornyeIconFor(icon),
+                morphieIconFor(icon),
                 color: colorScheme.primary,
                 size: 22,
               ),
@@ -728,7 +728,7 @@ class _ServiceChip extends StatelessWidget {
       );
     }
 
-    if (context.isMornye) {
+    if (context.ismorphie) {
       final foreground = isSelected
           ? colorScheme.primary
           : colorScheme.onSurface;

@@ -2,19 +2,19 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart' show AppDialogSize;
-import 'package:mornye/widgets/desktop/desktop_alert_panel.dart';
-import 'package:mornye/widgets/desktop/link_text_input_dialog.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/update_dialog.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/update_checker.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart' show AppDialogSize;
+import 'package:morphie/widgets/desktop/desktop_alert_panel.dart';
+import 'package:morphie/widgets/desktop/link_text_input_dialog.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/update_dialog.dart';
 
 /// A page whose Open button runs [open].
 Widget _opener(void Function(BuildContext) open, {ThemeData? theme}) =>
@@ -298,9 +298,9 @@ void main() {
     expect(find.byType(AppDialogActionStack), findsNothing);
   });
 
-  testWidgets('Mornye on a computer keeps its alert panel', (tester) async {
+  testWidgets('morphie on a computer keeps its alert panel', (tester) async {
     _window(tester, const Size(1280, 800));
-    await _confirm(tester, theme: MornyeTheme.build(Brightness.dark));
+    await _confirm(tester, theme: morphieTheme.build(Brightness.dark));
 
     expect(find.byType(DesktopAlertPanel), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);

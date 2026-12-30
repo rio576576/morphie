@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/adaptive_layout.dart' show PageColumn;
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart';
+import 'package:morphie/utils/adaptive_layout.dart' show PageColumn;
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart';
 
 /// How wide a tablet's collection page draws its songs, or null where the
 /// rows keep to their title: on a phone, in other lists and in a computer's

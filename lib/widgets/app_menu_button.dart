@@ -2,20 +2,20 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/action_menu_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenuPress;
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/action_menu_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/compact_menu.dart' show CompactMenuPress;
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show WideMenuTransition, wideMaterialMenuTheme;
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialPhoneLayout, materialWideLayout;
-import 'package:mornye/widgets/song_menu/menu_kind.dart';
-import 'package:mornye/widgets/song_menu/song_menu_sheet.dart';
+import 'package:morphie/widgets/song_menu/menu_kind.dart';
+import 'package:morphie/widgets/song_menu/song_menu_sheet.dart';
 
 /// One row of an [AppMenuButton].
 class AppMenuItem<T extends Object> {
@@ -47,7 +47,7 @@ class AppMenuItem<T extends Object> {
 
 /// Overflow and picker menus. A Material phone opens the rows as a bottom
 /// sheet; a tablet or a computer opens the M3E menu from an icon button, and
-/// Mornye and reduced motion there keep the popup menu.
+/// morphie and reduced motion there keep the popup menu.
 class AppMenuButton<T extends Object> extends StatelessWidget {
   const AppMenuButton({
     super.key,
@@ -81,7 +81,7 @@ class AppMenuButton<T extends Object> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return Builder(
         builder: (buttonContext) => CompactMenuPress(
           builder: (context, onPressed) =>
@@ -89,14 +89,14 @@ class AppMenuButton<T extends Object> extends StatelessWidget {
           onOpen: items.isEmpty
               ? null
               : () async {
-                  final picked = await showMornyeContextMenu<T>(
+                  final picked = await showmorphieContextMenu<T>(
                     context: buttonContext,
-                    builder: (menuContext) => MornyeContextMenu(
+                    builder: (menuContext) => morphieContextMenu(
                       dense: true,
                       groups: [
                         [
                           for (final item in items)
-                            MornyeMenuAction(
+                            morphieMenuAction(
                               icon: switch (item.leading) {
                                 Icon(:final icon?) => icon,
                                 AppIcon(:final icon?) => icon,
@@ -357,7 +357,7 @@ Widget _menuOverlay(
 /// menus use; the package fills it with `surfaceContainerLow`, which barely
 /// lifts off a neutral dark page. A tablet or computer takes the wide menu,
 /// one family with the right-click menu. [fitted] is a theme from
-/// [menuFittingLabels]; Mornye and TV keep it.
+/// [menuFittingLabels]; morphie and TV keep it.
 M3EMenuTheme? appMenuPopupTheme(BuildContext context, [M3EMenuTheme? fitted]) {
   if (materialWideLayout(context)) {
     return wideMaterialMenuTheme(context, fitted);

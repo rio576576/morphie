@@ -3,16 +3,16 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/audio_analysis_cache.dart';
-import 'package:mornye/services/audio_analysis_ffmpeg.dart'
+import 'package:morphie/services/audio_analysis_cache.dart';
+import 'package:morphie/services/audio_analysis_ffmpeg.dart'
     show
         UnsupportedAudioAnalysisCodecException,
         unsupportedAudioAnalysisCodecLabel;
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/audio_analysis_models.dart';
-import 'package:mornye/services/audio_analysis_runner.dart';
-import 'package:mornye/services/hires_check_service.dart';
-import 'package:mornye/services/network_audio_analysis_input.dart';
+import 'package:morphie/services/audio_analysis_jobs.dart';
+import 'package:morphie/services/audio_analysis_models.dart';
+import 'package:morphie/services/audio_analysis_runner.dart';
+import 'package:morphie/services/hires_check_service.dart';
+import 'package:morphie/services/network_audio_analysis_input.dart';
 
 /// How loud a song is at each moment and each height of its sound, read from
 /// its spectrogram: [columns] moments, [rows] bands from 0 Hz up.

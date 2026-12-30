@@ -3,30 +3,30 @@ import 'dart:math' as math;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/artist_concert.dart';
-import 'package:mornye/screens/concert_detail_screen.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/cover_stand_in.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/desktop/artist_album_sections.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/artist_concert.dart';
+import 'package:morphie/screens/concert_detail_screen.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_shape.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/cover_stand_in.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/desktop/artist_album_sections.dart';
+import 'package:morphie/widgets/desktop/detail_header.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/radio/radio_common.dart'
     show MediaRowColumns, mediaRowColumns;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/top_bar_frost.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/shelf_tile_ink.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
 
 class ArtistConcertsScreen extends StatefulWidget {
   const ArtistConcertsScreen({
@@ -55,7 +55,7 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye) {
+    if (context.ismorphie) {
       final theme = Theme.of(context);
       final route = ModalRoute.of(context);
       if (route != null) {
@@ -67,11 +67,11 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
         );
       }
     }
-    if (context.isMornye && isDesktopPlatform) return _buildDesktop(context);
+    if (context.ismorphie && isDesktopPlatform) return _buildDesktop(context);
     return _buildPage(context);
   }
 
-  /// A Mornye computer lists the dates as the artist page sets its albums:
+  /// A morphie computer lists the dates as the artist page sets its albums:
   /// the name over a hairline, then quiet rows with a gray date column.
   Widget _buildDesktop(BuildContext context) {
     final theme = Theme.of(context);
@@ -153,7 +153,7 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
   Widget _buildPage(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final inset = wideListInset(context) + 24;
     // Material's run starts at the page margin, as other boxed lists do.
     final refreshed = materialRefreshedLayout(context);
@@ -307,7 +307,7 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
               padding: EdgeInsets.symmetric(horizontal: listInset),
               sliver: SliverList.separated(
                 itemCount: widget.concerts.length,
-                separatorBuilder: (_, _) => mornye
+                separatorBuilder: (_, _) => morphie
                     ? const Divider(height: 1, indent: 60)
                     : const SizedBox(height: 2),
                 itemBuilder: (context, index) => _row(
@@ -334,7 +334,7 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
   }) {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final locale = Localizations.localeOf(context).toString();
     final date = DateFormat.MMMEd(locale).format(concert.date);
     final details = [
@@ -345,9 +345,9 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
     ].join(' · ');
     final row = InkWell(
       onTap: () => _openConcert(context, concert),
-      borderRadius: mornye ? BorderRadius.circular(12) : null,
+      borderRadius: morphie ? BorderRadius.circular(12) : null,
       child: Padding(
-        padding: mornye
+        padding: morphie
             ? const EdgeInsets.symmetric(vertical: 5)
             : const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Row(
@@ -359,11 +359,11 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
                 width: 48,
                 padding: const EdgeInsets.symmetric(vertical: 3),
                 decoration: BoxDecoration(
-                  color: mornye
+                  color: morphie
                       ? scheme.surfaceContainerHigh
                       : scheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(9),
-                  border: mornye
+                  border: morphie
                       ? Border.all(color: scheme.outlineVariant)
                       : null,
                 ),
@@ -418,7 +418,7 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
         ),
       ),
     );
-    if (mornye) return row;
+    if (morphie) return row;
     return Material(
       color: settingsGroupColor(context),
       clipBehavior: Clip.antiAlias,
@@ -441,7 +441,7 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
   }
 }
 
-/// One date on a Mornye computer: the day in a gray column, the venue in
+/// One date on a morphie computer: the day in a gray column, the venue in
 /// 13 pt over its city, and a hairline under every row but the last.
 class _DesktopConcertRow extends StatelessWidget {
   const _DesktopConcertRow({

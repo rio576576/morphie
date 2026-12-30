@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Intent
 import android.content.IntentFilter
@@ -86,6 +86,6 @@ internal suspend fun MainActivity.handleReleaseMemoryUnderPressure(call: MethodC
     withContext(Dispatchers.IO) {
         coreBackend.releaseMemoryUnderPressure()
     }
-    android.util.Log.d("Mornye", "Backend memory pressure release completed")
+    android.util.Log.d("morphie", "Backend memory pressure release completed")
     result.success(null)
 }

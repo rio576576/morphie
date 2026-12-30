@@ -5,24 +5,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/folder_playlists_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_counts_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/genre_card.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/folder_playlists_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_counts_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/queue_tab.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/genre_card.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart'
@@ -120,7 +120,7 @@ void main() {
     }
   }
 
-  /// [section] opens that page of the Mornye Library. With [lateCount] the
+  /// [section] opens that page of the morphie Library. With [lateCount] the
   /// songs are read before their count.
   Future<void> open(
     WidgetTester tester, {
@@ -213,7 +213,7 @@ void main() {
         child: MaterialApp(
           theme: section == null
               ? AppTheme.dark()
-              : MornyeTheme.build(Brightness.dark),
+              : morphieTheme.build(Brightness.dark),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -447,7 +447,7 @@ void main() {
   });
 
   for (final lateCount in [false, true]) {
-    testWidgets('playlists over the Mornye songs come in where they stay '
+    testWidgets('playlists over the morphie songs come in where they stay '
         '(late count: $lateCount)', (tester) async {
       await open(tester, section: 'all', lateCount: lateCount);
       final list = find.text('Playlist');
@@ -466,7 +466,7 @@ void main() {
     });
   }
 
-  testWidgets('picking songs in Mornye slides the list, never jumps it', (
+  testWidgets('picking songs in morphie slides the list, never jumps it', (
     tester,
   ) async {
     await open(tester, section: 'all');

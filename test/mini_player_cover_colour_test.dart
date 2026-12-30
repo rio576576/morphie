@@ -7,21 +7,21 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/material_player_backdrop.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/expressive_playback_transport.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/material_player_backdrop.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -41,7 +41,7 @@ class _StaticPalette extends PlayerArtworkPalette {
 Widget _player(
   Stream<MediaItem?> items, {
   ValueListenable<bool>? shown,
-  bool mornye = true,
+  bool morphie = true,
   bool floating = false,
   String coverStyle = 'default',
   Stream<PlaybackState> states = const Stream.empty(),
@@ -49,14 +49,14 @@ Widget _player(
   overrides: [
     currentMediaItemProvider.overrideWithBuild((ref, notifier) => items),
     playbackStateProvider.overrideWith((ref) => states),
-    mornyeLiquidGlassProvider.overrideWithValue(false),
+    morphieLiquidGlassProvider.overrideWithValue(false),
     backdropBlurEnabledProvider.overrideWithValue(false),
     settingsProvider.overrideWith(
       () => FixedSettingsNotifier(AppSettings(playerCoverStyle: coverStyle)),
     ),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+    theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
@@ -136,7 +136,7 @@ void main() {
       )!.obtainKey(ImageConfiguration.empty);
       final cache = PaintingBinding.instance.imageCache;
       await tester.pumpWidget(
-        _player(Stream.value(item), mornye: false, coverStyle: coverStyle),
+        _player(Stream.value(item), morphie: false, coverStyle: coverStyle),
       );
       final key = await _fullCoverKey(tester, item);
       Future<void> decoded() async {
@@ -202,7 +202,7 @@ void main() {
         Stream.value(
           MediaItem(id: 'track', title: 'Track', artUri: Uri.file(cover.path)),
         ),
-        mornye: false,
+        morphie: false,
         floating: true,
       ),
     );
@@ -248,7 +248,7 @@ void main() {
             duration: Duration(minutes: 1),
           ),
         ),
-        mornye: false,
+        morphie: false,
         floating: true,
         states: states.stream,
       ),
@@ -305,7 +305,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye prepares the full player\'s cover before opening', (
+  testWidgets('morphie prepares the full player\'s cover before opening', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(720, 1600);
@@ -333,7 +333,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye mini player resolves the cover colour on track change', (
+  testWidgets('morphie mini player resolves the cover colour on track change', (
     tester,
   ) async {
     final teal = await _writeCover(tester, Colors.teal);
@@ -377,7 +377,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye mini player resolves the cover colour of the track it '
+  testWidgets('morphie mini player resolves the cover colour of the track it '
       'mounts with', (tester) async {
     final cover = await _writeCover(tester, Colors.teal);
     final shown = ValueNotifier(false);
@@ -413,8 +413,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
-        home: MornyePlayerBackground(artUri: artUri),
+        theme: morphieTheme.build(Brightness.dark),
+        home: morphiePlayerBackground(artUri: artUri),
       ),
     );
     final decoration =
@@ -422,7 +422,7 @@ void main() {
                 .widget<DecoratedBox>(
                   find
                       .descendant(
-                        of: find.byType(MornyePlayerBackground),
+                        of: find.byType(morphiePlayerBackground),
                         matching: find.byType(DecoratedBox),
                       )
                       .first,
@@ -434,12 +434,12 @@ void main() {
     // cover still being read.
     expect(
       gradient.colors.first.toARGB32(),
-      mornyePlayerGradient(source, fullBleed: false).colors.first.toARGB32(),
+      morphiePlayerGradient(source, fullBleed: false).colors.first.toARGB32(),
     );
     expect(
       gradient.colors.first.toARGB32(),
       isNot(
-        mornyePlayerGradient(null, fullBleed: false).colors.first.toARGB32(),
+        morphiePlayerGradient(null, fullBleed: false).colors.first.toARGB32(),
       ),
     );
     await tester.pumpWidget(const SizedBox.shrink());

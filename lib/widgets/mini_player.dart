@@ -14,64 +14,64 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassBackdropGroup;
 import 'package:material_3_expressive/components/progress_indicators/components/m3e_linear_progress_painter.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/player_artwork_video_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/routes/player_morph.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/player_motion_artwork_provider.dart';
+import 'package:morphie/providers/player_artwork_video_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/routes/player_morph.dart'
     show PlayerMorphCopy, playerMorphsParts;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/floating_chrome_row.dart' show PlayerBesideBar;
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/holiday_snow.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/screens/now_playing_screen.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/expressive_playback_transport.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/floating_chrome_row.dart' show PlayerBesideBar;
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/holiday_snow.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopSoftwareRenderingFor;
-import 'package:mornye/widgets/link/link_devices_sheet.dart';
-import 'package:mornye/widgets/overflow_marquee.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_drag_region.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_widgets.dart';
-import 'package:mornye/widgets/player_track_crossfade.dart';
-import 'package:mornye/widgets/player_track_swipe.dart';
-import 'package:mornye/widgets/player_underlay.dart';
-import 'package:mornye/widgets/row_player.dart';
-import 'package:mornye/widgets/row_player_face.dart'
+import 'package:morphie/widgets/link/link_devices_sheet.dart';
+import 'package:morphie/widgets/overflow_marquee.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/player_drag_region.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_widgets.dart';
+import 'package:morphie/widgets/player_track_crossfade.dart';
+import 'package:morphie/widgets/player_track_swipe.dart';
+import 'package:morphie/widgets/player_underlay.dart';
+import 'package:morphie/widgets/row_player.dart';
+import 'package:morphie/widgets/row_player_face.dart'
     show floatingCardRadius, floatingCoverRadius;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/swipe_commit_haptic.dart';
-import 'package:mornye/widgets/mini_player_handoff.dart';
-import 'package:mornye/widgets/mini_player_hold_menu.dart';
-import 'package:mornye/widgets/motion/place_glide.dart';
-import 'package:mornye/widgets/motion/queue_added_nudge.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/motion_header_banner.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart' show mornyeMenuAnchor;
-import 'package:mornye/widgets/mornye_glass_press.dart';
-import 'package:mornye/widgets/mornye_player_background.dart'
-    show mornyePlayerGradient;
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/swipe_commit_haptic.dart';
+import 'package:morphie/widgets/mini_player_handoff.dart';
+import 'package:morphie/widgets/mini_player_hold_menu.dart';
+import 'package:morphie/widgets/motion/place_glide.dart';
+import 'package:morphie/widgets/motion/queue_added_nudge.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/motion_header_banner.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart' show morphieMenuAnchor;
+import 'package:morphie/widgets/morphie_glass_press.dart';
+import 'package:morphie/widgets/morphie_player_background.dart'
+    show morphiePlayerGradient;
 
 class MiniPlayer extends ConsumerStatefulWidget {
   const MiniPlayer({
@@ -166,12 +166,12 @@ class _MiniPlayerState extends ConsumerState<MiniPlayer> {
   }
 
   void _warmFullScreenArtwork(Uri? artUri) {
-    // Both Mornye cover styles open at this width, Material only its
+    // Both morphie cover styles open at this width, Material only its
     // full-screen one.
     if (isDesktopPlatform ||
         artUri == null ||
-        (!context.isMornye &&
-            ref.read(settingsProvider).playerCoverStyleFor(mornye: false) !=
+        (!context.ismorphie &&
+            ref.read(settingsProvider).playerCoverStyleFor(morphie: false) !=
                 'fullscreen') ||
         MediaQuery.orientationOf(context) != Orientation.portrait) {
       _warmedTransition = null;
@@ -187,10 +187,10 @@ class _MiniPlayerState extends ConsumerState<MiniPlayer> {
     unawaited(precacheImage(provider, context, onError: (_, _) {}));
   }
 
-  // The Mornye full player shades itself from the cover's source colour;
+  // The morphie full player shades itself from the cover's source colour;
   // resolving it with the track lets the player open on its final colour.
   void _warmCoverColour(Uri? artUri) {
-    if (!context.isMornye || artUri == _warmedArtUri) return;
+    if (!context.ismorphie || artUri == _warmedArtUri) return;
     _warmedArtUri = artUri;
     final source = artUri?.toString();
     if (source != null && source.isNotEmpty) {
@@ -201,7 +201,7 @@ class _MiniPlayerState extends ConsumerState<MiniPlayer> {
   @override
   Widget build(BuildContext context) {
     if (!ref.watch(playerUiEnabledProvider)) return const SizedBox.shrink();
-    final floating = widget.floating && !context.isMornye;
+    final floating = widget.floating && !context.ismorphie;
     final body = Listener(
       onPointerDown: (_) => _warmAgain(),
       child: _MiniPlayerBody(
@@ -214,7 +214,7 @@ class _MiniPlayerState extends ConsumerState<MiniPlayer> {
       ),
     );
     // The floating card keeps the calm app scheme.
-    if (context.isMornye || floating) return body;
+    if (context.ismorphie || floating) return body;
     // Material takes the track's artwork scheme, like the full player.
     final artUri = ref.watch(
       currentMediaItemProvider.select((item) => item.value?.artUri?.toString()),
@@ -257,7 +257,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
   final _artworkKey = GlobalKey();
   final _titlesKey = GlobalKey();
 
-  /// The Mornye bar's glass, which its hold menu's card lifts out of.
+  /// The morphie bar's glass, which its hold menu's card lifts out of.
   final _barKey = GlobalKey();
 
   /// The floating card's press response, handed over as the card builds.
@@ -386,7 +386,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
   bool _ahead = false;
   Offset _touchedAt = Offset.zero;
 
-  /// The Mornye preview's own page, where no cover rises out of the bar.
+  /// The morphie preview's own page, where no cover rises out of the bar.
   Widget? _dragPage;
   final _draggingUp = ValueNotifier<bool>(false);
   late final _coverAway = Listenable.merge([
@@ -509,12 +509,12 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     }
   }
 
-  /// Whether the Mornye player opens with its cover across the page, by the
+  /// Whether the morphie player opens with its cover across the page, by the
   /// cover style or around the song's animated cover. No square cover rises
   /// out of the bar onto such a page.
   bool _opensFullBleed(MediaItem mediaItem) {
     final settings = ref.read(settingsProvider);
-    if (settings.playerCoverStyleFor(mornye: true) == 'fullscreen') return true;
+    if (settings.playerCoverStyleFor(morphie: true) == 'fullscreen') return true;
     return mediaKindOf(mediaItem).isSong &&
         mediaItem.extras?['trackArtwork'] != true &&
         settings.motionArtworkEnabled &&
@@ -532,7 +532,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     double initialOpenVelocity = 0,
     Widget? dragPage,
   }) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final mediaItem = ref.read(currentMediaItemProvider).value;
     final colorScheme = Theme.of(context).colorScheme;
     return NowPlayingRoute(
@@ -551,7 +551,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
         return (surface: surface, artwork: artwork);
       },
       // The phone player's title comes out of this line and lands on it.
-      miniPlayerTitle: mornye
+      miniPlayerTitle: morphie
           ? null
           : () {
               if (_rowCard case final row?) return row.title;
@@ -570,12 +570,12 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                 baseline: _titleBaseline(bounds) ?? fontSize,
               );
             },
-      miniPlayerHeader: mornye || isDesktopPlatform || mediaItem == null
+      miniPlayerHeader: morphie || isDesktopPlatform || mediaItem == null
           ? null
           : widget.floating
           ? (_) => RowPlayerHandover(child: _handoverHeader(colorScheme))
           : (_) => _handoverHeader(colorScheme),
-      openingCover: mornye && mediaItem != null && !_opensFullBleed(mediaItem)
+      openingCover: morphie && mediaItem != null && !_opensFullBleed(mediaItem)
           ? (_) => _dragPicture(colorScheme)
           : null,
       // The floating card's corner and fill are where the player starts and
@@ -596,7 +596,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
           : AppMotion.spatial(
               context,
               const AppMotionSpec(Duration.zero, Curves.linear),
-              mornye: MornyeMotion.standard,
+              morphie: morphieMotion.standard,
             ),
     );
   }
@@ -924,7 +924,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
   }
 
   static BoxDecoration _dragGround(String? source) => BoxDecoration(
-    gradient: mornyePlayerGradient(
+    gradient: morphiePlayerGradient(
       source == null || source.isEmpty
           ? null
           : CoverPalette.peekSourceColor(source),
@@ -951,7 +951,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
           final remote = ref.watch(activeRemotePlaybackProvider);
           return RepaintBoundary(
             child: DecoratedBox(
-              decoration: context.isMornye
+              decoration: context.ismorphie
                   ? _dragGround(source)
                   : const BoxDecoration(),
               child: _DragPage(
@@ -1015,7 +1015,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     final overlay = Navigator.of(context, rootNavigator: true).overlay;
     final mediaItem = ref.read(currentMediaItemProvider).value;
     if (overlay == null || mediaItem == null) return;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final miniBounds = _bounds(_surfaceKey);
     final miniArtwork = _bounds(_artworkKey);
     final screenSize = MediaQuery.sizeOf(context);
@@ -1033,18 +1033,18 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
       _dragHeldMoving = true;
     }
     final restingCover =
-        mornye && miniArtwork != null && !_opensFullBleed(mediaItem)
+        morphie && miniArtwork != null && !_opensFullBleed(mediaItem)
         ? NowPlayingRoute.restingCoverFor(screenSize)
         : null;
-    // The Material bar hides under its preview; Mornye's lends it its cover.
+    // The Material bar hides under its preview; morphie's lends it its cover.
     if (miniBounds != null &&
         !miniBounds.isEmpty &&
-        (!mornye || restingCover != null)) {
+        (!morphie || restingCover != null)) {
       _draggingUp.value = true;
     }
     final floating = widget.floating;
     // On a phone the preview is the player itself, growing under the finger.
-    if (floating && !mornye) {
+    if (floating && !morphie) {
       if (_ahead) {
         _ahead = false;
         return;
@@ -1069,13 +1069,13 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
       ),
     );
     final Widget content;
-    if (!mornye && grows) {
+    if (!morphie && grows) {
       content = _handoverHeader(colorScheme, preview: true);
     } else if (grows && restingCover != null) {
       content = _dragPicture(colorScheme);
     } else {
       content = _dragPicture(colorScheme, page: true);
-      if (mornye) _dragPage = content;
+      if (morphie) _dragPage = content;
     }
     final entry = OverlayEntry(
       builder: (overlayContext) => _DragPreview(
@@ -1088,7 +1088,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
             builder: (context, child) {
               final progress = controller.value.clamp(0.0, 1.0);
               final size = MediaQuery.sizeOf(context);
-              if (!mornye && grows) {
+              if (!morphie && grows) {
                 final bounds = Rect.lerp(
                   miniBounds,
                   Offset.zero & size,
@@ -1145,7 +1145,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                   ],
                 );
               }
-              // Mornye grows out of its capsule as the player then does.
+              // morphie grows out of its capsule as the player then does.
               if (grows && restingCover != null) {
                 // The cover takes the path the player's own then takes on,
                 // so letting go hands it over in place.
@@ -1239,8 +1239,8 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
       return;
     }
     final gen = ++_dragSettleGen;
-    final spring = context.isMornye
-        ? MornyeMotion.standardSpring
+    final spring = context.ismorphie
+        ? morphieMotion.standardSpring
         : AppMotion.returnSpring;
     controller
         .animateWith(
@@ -1283,7 +1283,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     // A tap can catch a returning preview. Keep the Material surface in
     // place, including the full player already mounted on a phone.
     if (_dragOverlay != null &&
-        (context.isMornye || MaterialMotionScope.reduced(context))) {
+        (context.ismorphie || MaterialMotionScope.reduced(context))) {
       _removeDragPreview(resetMoving: false);
     }
     _pushPlayer(0);
@@ -1381,7 +1381,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
   }) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final floating = widget.floating;
     final subtitleStyle = floating ? textTheme.bodyMedium : textTheme.bodySmall;
     final titles = Column(
@@ -1392,7 +1392,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
           resetKey: (mediaItem.id, mediaItem.title),
           maxCycles: marqueeCycles,
           playing: playing,
-          revealOverflowOnly: mornye,
+          revealOverflowOnly: morphie,
           child: ExplicitTrackTitle(
             title: mediaItem.title,
             explicit: parseExplicitFlag(mediaItem.extras?['explicit']) == true,
@@ -1420,12 +1420,12 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                   resetKey: (mediaItem.id, mediaItem.artist),
                   maxCycles: marqueeCycles,
                   playing: playing,
-                  revealOverflowOnly: mornye,
+                  revealOverflowOnly: morphie,
                   // A station's line is what is on air.
                   child: Text(
                     playerSubtitle(context, ref, mediaItem),
                     style: subtitleStyle?.copyWith(
-                      color: mornye
+                      color: morphie
                           ? Color.lerp(
                               colorScheme.onSurfaceVariant,
                               colorScheme.onSurface,
@@ -1443,7 +1443,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
       ],
     );
     // A scrolling title only repaints the two text lines.
-    return mornye ? RepaintBoundary(child: titles) : titles;
+    return morphie ? RepaintBoundary(child: titles) : titles;
   }
 
   Widget _subtitle(
@@ -1498,7 +1498,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
 
     final controller = ref.read(musicPlayerControllerProvider);
     final colorScheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final expressive = materialExpressiveEnabled(context);
     // Talk skips back where a song has Next, as after a lapse of attention.
     final kind = mediaKindOf(mediaItem);
@@ -1509,12 +1509,12 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     final VoidCallback onNext = skipBack != null
         ? controller.skipBack
         : controller.next;
-    final compact = mornye && widget.compact;
-    // Every marquee frame re-filters the glass chrome around it, so Mornye
+    final compact = morphie && widget.compact;
+    // Every marquee frame re-filters the glass chrome around it, so morphie
     // stops the title after a few passes on every glass level. So does
     // Material where the display would never come to rest otherwise.
     final marqueeCycles =
-        mornye ||
+        morphie ||
             !MaterialMotionScope.of(context).atLeast(MaterialMotionTier.high)
         ? 2
         : null;
@@ -1523,17 +1523,17 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
       tag: kNowPlayingArtworkHeroTag,
       // Back from the Material player the cover keeps step
       // with the shrinking surface, on a back gesture too.
-      createRectTween: mornye || isDesktopPlatform
+      createRectTween: morphie || isDesktopPlatform
           ? null
           : NowPlayingRoute.landingFlight,
-      flightShuttleBuilder: mornye || isDesktopPlatform
+      flightShuttleBuilder: morphie || isDesktopPlatform
           ? null
           : NowPlayingRoute.coverShuttle,
-      transitionOnUserGestures: !mornye && !isDesktopPlatform,
+      transitionOnUserGestures: !morphie && !isDesktopPlatform,
       child: ClipRRect(
         key: _artworkKey,
         borderRadius: BorderRadius.circular(
-          mornye
+          morphie
               ? 6
               : floating
               ? floatingCoverRadius
@@ -1542,7 +1542,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
         child: SizedBox(
           width: context.tokens.coverMini,
           height: context.tokens.coverMini,
-          // A closing Mornye player lands its own cover here, a drag
+          // A closing morphie player lands its own cover here, a drag
           // up lifts one off and a Home card hands one down; two would show.
           child: ListenableBuilder(
             listenable: _coverAway,
@@ -1600,15 +1600,15 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
           onHighlightChanged: floating
               ? (pressed) => _pressCard?.call(pressed)
               : null,
-          // Mornye on touch: a hold shows what is playing over its menu.
-          onLongPress: mornye && !isDesktopPlatform
+          // morphie on touch: a hold shows what is playing over its menu.
+          onLongPress: morphie && !isDesktopPlatform
               ? () {
                   final surface = _barKey.currentContext;
                   showMiniPlayerHoldMenu(
                     context,
                     ref,
                     mediaItem: mediaItem,
-                    bounds: surface == null ? null : mornyeMenuAnchor(surface),
+                    bounds: surface == null ? null : morphieMenuAnchor(surface),
                     onOpenPlayer: _openNowPlaying,
                     onLift: (lifted) {
                       if (!mounted) return;
@@ -1663,7 +1663,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     // A station has no progress; the empty line keeps the height.
-                    if (!mornye && kind.isLive)
+                    if (!morphie && kind.isLive)
                       ExcludeSemantics(
                         child: TickerMode(
                           enabled: false,
@@ -1678,7 +1678,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                           ),
                         ),
                       )
-                    else if (!mornye)
+                    else if (!morphie)
                       _MiniPlayerProgress(
                         duration: mediaItem.duration ?? Duration.zero,
                         backgroundColor: colorScheme.surfaceContainerHighest,
@@ -1687,7 +1687,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                     Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: compact ? 8 : 12,
-                        vertical: mornye ? 0 : 8,
+                        vertical: morphie ? 0 : 8,
                       ),
                       child: Row(
                         children: [
@@ -1697,7 +1697,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                           if (!compact &&
                               ref.watch(linkPhoneClientProvider) != null)
                             LinkDevicesButton(
-                              color: mornye ? colorScheme.onSurface : null,
+                              color: morphie ? colorScheme.onSurface : null,
                             ),
                           if (expressive) ...[
                             const SizedBox(width: 8),
@@ -1731,7 +1731,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 AppIconButton(
-                                  color: mornye ? colorScheme.onSurface : null,
+                                  color: morphie ? colorScheme.onSurface : null,
                                   tooltip: isPlaying
                                       ? context.l10n.actionPause
                                       : context.l10n.tooltipPlay,
@@ -1741,7 +1741,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                                           strokeWidth: 2.5,
                                         )
                                       : AppIcon(
-                                          mornye
+                                          morphie
                                               ? (isPlaying
                                                     ? CupertinoIcons.pause_fill
                                                     : CupertinoIcons.play_fill)
@@ -1757,7 +1757,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                                 ),
                                 if (!compact)
                                   AppIconButton(
-                                    color: mornye
+                                    color: morphie
                                         ? colorScheme.onSurface
                                         : null,
                                     tooltip: nextTooltip,
@@ -1767,7 +1767,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                                             forward: false,
                                           )
                                         : AppIcon(
-                                            mornye
+                                            morphie
                                                 ? CupertinoIcons.forward_fill
                                                 : Icons.skip_next,
                                           ),
@@ -1846,7 +1846,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
               ),
             ),
           );
-    return mornye
+    return morphie
         ? Padding(
             padding: EdgeInsets.only(bottom: widget.bottomPadding),
             child: Stack(
@@ -1887,12 +1887,12 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                         child: child!,
                       );
                     },
-                    child: MornyeGlassPress(
+                    child: morphieGlassPress(
                       key: _barKey,
                       radius: 32,
-                      child: MornyeGlass.navigation(
-                        tintOpacity: MornyeTheme.chromeOpacity(context),
-                        blurEnabled: ref.watch(mornyeBlurEnabledProvider),
+                      child: morphieGlass.navigation(
+                        tintOpacity: morphieTheme.chromeOpacity(context),
+                        blurEnabled: ref.watch(morphieBlurEnabledProvider),
                         child: swipeable,
                       ),
                     ),
@@ -1974,7 +1974,7 @@ PlayerArtworkSong _motionSong(MediaItem mediaItem) => (
   source: mediaItem.extras?['source']?.toString() ?? '',
 );
 
-/// The bar's cover. Mornye plays a song's animated cover in it as the player
+/// The bar's cover. morphie plays a song's animated cover in it as the player
 /// does, on the decoder the player then borrows: a closing player lands the
 /// picture the bar goes on showing. A leaf of its own, so looking the clip
 /// up does not rebuild the bar.
@@ -2003,7 +2003,7 @@ class _MiniPlayerCoverState extends ConsumerState<_MiniPlayerCover> {
     );
     // Motion covers belong to songs' albums.
     if (mediaItem.extras?['trackArtwork'] == true ||
-        !context.isMornye ||
+        !context.ismorphie ||
         !mediaKindOf(mediaItem).isSong ||
         !ref.watch(settingsProvider.select((s) => s.motionArtworkEnabled)) ||
         MediaQuery.disableAnimationsOf(context)) {

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/library_scan_intake.dart';
+import 'package:morphie/services/library_scan_intake.dart';
 
 void main() {
   late Directory directory;

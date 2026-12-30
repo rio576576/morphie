@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// Makes the items of a list or grid one stop for Tab on a Material
 /// computer, as a computer's lists are: Tab enters on [entry]'s controls
@@ -25,7 +25,7 @@ class ListTabStop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!isDesktopPlatform || context.isMornye) return child;
+    if (!isDesktopPlatform || context.ismorphie) return child;
     return FocusTraversalGroup(
       policy: _OneStopPolicy(itemOf: itemOf, entry: entry),
       child: child,

@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:mornye/l10n/app_localizations.dart';
+import 'package:morphie/l10n/app_localizations.dart';
 
 /// Every word a picture shows. The defaults are English; [PictureWords.of]
 /// fills in what the app has in the reader's language.
@@ -46,7 +46,7 @@ class PictureWords {
     home: l10n.navHome,
     radio: l10n.navRadio,
     extensions: l10n.navStore,
-    search: l10n.mornyeSearch,
+    search: l10n.morphieSearch,
     settings: l10n.navSettings,
     exampleTitle: l10n.folderExampleTrack,
     exampleArtist: l10n.folderExampleArtistName,

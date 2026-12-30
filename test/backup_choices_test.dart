@@ -4,24 +4,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show SingleActivator;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/home_pin.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/album_track_sort_provider.dart';
-import 'package:mornye/providers/app_backup_provider.dart';
-import 'package:mornye/providers/collection_track_sort_provider.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/providers/home_pins_provider.dart';
-import 'package:mornye/providers/lyrics_output_offset_provider.dart';
-import 'package:mornye/providers/playlist_order_provider.dart';
-import 'package:mornye/providers/podcast_episode_sort_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/services/backup_service.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/services/song_tempo_store.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/models/equalizer_settings.dart';
+import 'package:morphie/models/home_pin.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/album_track_sort_provider.dart';
+import 'package:morphie/providers/app_backup_provider.dart';
+import 'package:morphie/providers/collection_track_sort_provider.dart';
+import 'package:morphie/providers/equalizer_provider.dart';
+import 'package:morphie/providers/home_pins_provider.dart';
+import 'package:morphie/providers/lyrics_output_offset_provider.dart';
+import 'package:morphie/providers/playlist_order_provider.dart';
+import 'package:morphie/providers/podcast_episode_sort_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/services/backup_service.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/services/song_tempo_store.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _album = (album: 'Example album', artist: 'Example artist');
@@ -138,8 +138,8 @@ void main() {
     const curve = EqualizerSettings(enabled: true, bass: 4);
     final first = _container();
     final theme = first.read(themeProvider.notifier);
-    await theme.setStyle(AppThemeStyle.mornye);
-    await theme.setMornyeAccent(MornyeAccent.pink);
+    await theme.setStyle(AppThemeStyle.morphie);
+    await theme.setmorphieAccent(morphieAccent.pink);
     await theme.setLyricsOffsetMs(150);
     await theme.setCustomFont('font-a', 'Example font');
     first.read(equalizerProvider.notifier)
@@ -165,8 +165,8 @@ void main() {
     await restoreChoicesBackup(container.read, bundle);
 
     final restored = container.read(themeProvider);
-    expect(restored.style, AppThemeStyle.mornye);
-    expect(restored.mornyeAccent, MornyeAccent.pink);
+    expect(restored.style, AppThemeStyle.morphie);
+    expect(restored.morphieAccent, morphieAccent.pink);
     expect(restored.lyricsOffsetMs, 150);
     // What the backup does not hold stays this device's own.
     expect(restored.useAmoled, isTrue);
@@ -189,14 +189,14 @@ void main() {
     final container = _container();
     await container
         .read(themeProvider.notifier)
-        .setMornyeAccent(MornyeAccent.pink);
+        .setmorphieAccent(morphieAccent.pink);
     container
         .read(equalizerProvider.notifier)
         .update(const EqualizerSettings(bass: 4));
     await restoreChoicesBackup(
       container.read,
       await _roundTrip(const {
-        themeBackupKey: '{"mornye_accent":7,"use_amoled":"yes"}',
+        themeBackupKey: '{"morphie_accent":7,"use_amoled":"yes"}',
         EqualizerController.storageKey: '{"settings":{"gains":[1]}}',
         EqualizerController.outputsStorageKey: '{"speaker":7}',
         kSongLyricsOffsetsKey: 'not json',
@@ -204,7 +204,7 @@ void main() {
         SongTempoStore.backupKey: '[]',
       }),
     );
-    expect(container.read(themeProvider).mornyeAccent, MornyeAccent.pink);
+    expect(container.read(themeProvider).morphieAccent, morphieAccent.pink);
     expect(container.read(themeProvider).useAmoled, isFalse);
     expect(container.read(equalizerProvider).settings.bass, 4);
     expect(container.read(equalizerProvider).outputs, isEmpty);

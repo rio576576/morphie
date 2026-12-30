@@ -4,10 +4,10 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/models/equalizer_filter_text.dart';
-import 'package:mornye/models/headphone_correction.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/constants/app_info.dart';
+import 'package:morphie/models/equalizer_filter_text.dart';
+import 'package:morphie/models/headphone_correction.dart';
+import 'package:morphie/utils/logger.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 

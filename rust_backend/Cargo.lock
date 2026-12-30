@@ -1756,14 +1756,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "mornye-bindgen"
+name = "morphie-bindgen"
 version = "0.1.0"
 dependencies = [
  "uniffi",
 ]
 
 [[package]]
-name = "mornye-cast"
+name = "morphie-cast"
 version = "0.1.0"
 dependencies = [
  "bytes",
@@ -1776,7 +1776,7 @@ dependencies = [
  "hyper-util",
  "if-addrs 0.16.0",
  "mdns-sd",
- "mornye-network",
+ "morphie-network",
  "rcgen",
  "rustls",
  "serde",
@@ -1790,7 +1790,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mornye-core"
+name = "morphie-core"
 version = "0.1.0"
 dependencies = [
  "base64",
@@ -1816,7 +1816,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mornye-desktop"
+name = "morphie-desktop"
 version = "0.1.0"
 dependencies = [
  "chrono",
@@ -1824,9 +1824,9 @@ dependencies = [
  "http-body-util",
  "hyper",
  "hyper-util",
- "mornye-cast",
- "mornye-link",
- "mornye-mobile",
+ "morphie-cast",
+ "morphie-link",
+ "morphie-mobile",
  "notify",
  "serde_json",
  "sha2 0.11.3",
@@ -1838,7 +1838,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mornye-extensions"
+name = "morphie-extensions"
 version = "0.1.0"
 dependencies = [
  "aes",
@@ -1854,9 +1854,9 @@ dependencies = [
  "image",
  "libc",
  "md-5",
- "mornye-core",
- "mornye-network",
- "mornye-providers",
+ "morphie-core",
+ "morphie-network",
+ "morphie-providers",
  "rcgen",
  "regex",
  "ring",
@@ -1876,7 +1876,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mornye-link"
+name = "morphie-link"
 version = "0.1.0"
 dependencies = [
  "base64",
@@ -1893,7 +1893,7 @@ dependencies = [
  "image",
  "md-5",
  "mdns-sd",
- "mornye-core",
+ "morphie-core",
  "rcgen",
  "regex",
  "roxmltree",
@@ -1914,7 +1914,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mornye-mobile"
+name = "morphie-mobile"
 version = "0.1.0"
 dependencies = [
  "base64",
@@ -1922,12 +1922,12 @@ dependencies = [
  "containr",
  "libc",
  "libusb1-sys",
- "mornye-cast",
- "mornye-core",
- "mornye-extensions",
- "mornye-link",
- "mornye-network",
- "mornye-providers",
+ "morphie-cast",
+ "morphie-core",
+ "morphie-extensions",
+ "morphie-link",
+ "morphie-network",
+ "morphie-providers",
  "regex",
  "roxmltree",
  "rusqlite",
@@ -1946,7 +1946,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mornye-network"
+name = "morphie-network"
 version = "0.1.0"
 dependencies = [
  "async-compression",
@@ -1971,15 +1971,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "mornye-providers"
+name = "morphie-providers"
 version = "0.1.0"
 dependencies = [
  "base64",
  "getrandom 0.4.4",
  "html5ever",
  "httpdate",
- "mornye-core",
- "mornye-network",
+ "morphie-core",
+ "morphie-network",
  "regex",
  "scraper",
  "serde",

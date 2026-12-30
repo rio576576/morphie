@@ -3,9 +3,9 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/widgets/link/link_digit_shapes.dart';
-import 'package:mornye/widgets/motion/brand_mark.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/widgets/link/link_digit_shapes.dart';
+import 'package:morphie/widgets/motion/brand_mark.dart';
 import 'package:qr/qr.dart';
 
 /// What is written on [linkCodePaper].

@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/settings/selection_buttons_page.dart';
-import 'package:mornye/theme/page_transitions.dart' show SteadyPageRoute;
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/settings/selection_buttons_page.dart';
+import 'package:morphie/theme/page_transitions.dart' show SteadyPageRoute;
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show ContextMenuAction;
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/song_menu/menu_kind.dart';
-import 'package:mornye/widgets/song_menu/song_menu_sheet.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/song_menu/menu_kind.dart';
+import 'package:morphie/widgets/song_menu/song_menu_sheet.dart';
 
 /// More of a Material selection bar of [count] songs: the [groups] without a
 /// button there, then the page that chooses the buttons, which draws the bar

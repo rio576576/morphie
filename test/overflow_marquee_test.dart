@@ -4,16 +4,16 @@ import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/player_artwork_video_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/overflow_marquee.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/player_artwork_video_provider.dart';
+import 'package:morphie/providers/player_motion_artwork_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/services/motion_artwork_store.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/overflow_marquee.dart';
 import 'package:video_player/video_player.dart';
 
 void main() {
@@ -349,7 +349,7 @@ void main() {
   });
 
   testWidgets(
-    'a Mornye reveal follows a folding viewport without extra frames',
+    'a morphie reveal follows a folding viewport without extra frames',
     (tester) async {
       final width = ValueNotifier(180.0);
       addTearDown(width.dispose);
@@ -510,7 +510,7 @@ void main() {
 
   for (final liquid in [false, true]) {
     testWidgets(
-      'Mornye mini player prepares the motion cover only with liquid glass '
+      'morphie mini player prepares the motion cover only with liquid glass '
       '(liquid: $liquid)',
       (tester) async {
         final prepared = <String>[];
@@ -540,7 +540,7 @@ void main() {
               }),
             ],
             child: MaterialApp(
-              theme: MornyeTheme.build(Brightness.dark),
+              theme: morphieTheme.build(Brightness.dark),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: const Scaffold(
@@ -561,7 +561,7 @@ void main() {
   }
 
   for (final liquid in [false, true]) {
-    testWidgets('Mornye mini player rests title and artist after two passes '
+    testWidgets('morphie mini player rests title and artist after two passes '
         '(liquid: $liquid)', (tester) async {
       await tester.pumpWidget(
         ProviderScope(
@@ -582,7 +582,7 @@ void main() {
             backdropBlurEnabledProvider.overrideWithValue(false),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const Scaffold(
@@ -633,10 +633,10 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final compact in [false, true]) {
       testWidgets(
-        'mini player scrolls title and artist (Mornye: $mornye, compact: $compact)',
+        'mini player scrolls title and artist (morphie: $morphie, compact: $compact)',
         (tester) async {
           await tester.pumpWidget(
             ProviderScope(
@@ -659,8 +659,8 @@ void main() {
                 backdropBlurEnabledProvider.overrideWithValue(false),
               ],
               child: MaterialApp(
-                theme: mornye
-                    ? MornyeTheme.build(Brightness.light)
+                theme: morphie
+                    ? morphieTheme.build(Brightness.light)
                     : ThemeData(),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -690,7 +690,7 @@ void main() {
           for (final view in scrollViews) {
             expect(view.controller!.offset, greaterThan(0));
           }
-          expect(find.byType(ExplicitBadge), findsNWidgets(mornye ? 1 : 2));
+          expect(find.byType(ExplicitBadge), findsNWidgets(morphie ? 1 : 2));
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox.shrink());
         },

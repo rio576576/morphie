@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/listening_rewind/rewind_page.dart';
+import 'package:morphie/screens/listening_rewind/rewind_page.dart';
 
 class _Door {
   const _Door(this.artist, this.box);
@@ -30,7 +30,7 @@ class DiscoveriesPage extends RewindPage with RewindHeading {
   @override
   Color get onColor => const Color(0xFF03231F);
   Color get _floor =>
-      stage.mornye ? const Color(0x24FFFFFF) : const Color(0xFF009A85);
+      stage.morphie ? const Color(0x24FFFFFF) : const Color(0xFF009A85);
   static const _inside = Color(0xFF053B33);
   static const _light = Color(0xFF0A5A4E);
   @override

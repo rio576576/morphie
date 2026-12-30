@@ -7,40 +7,40 @@ import 'package:flutter/scheduler.dart' show SchedulerBinding, Ticker;
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/listening_rewind_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/played_songs_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_rewind/artist_pages.dart';
-import 'package:mornye/screens/listening_rewind/calendar_pages.dart';
-import 'package:mornye/screens/listening_rewind/closing_page.dart';
-import 'package:mornye/screens/listening_rewind/opening_pages.dart';
-import 'package:mornye/screens/listening_rewind/rewind_chrome.dart';
-import 'package:mornye/screens/listening_rewind/rewind_page.dart';
-import 'package:mornye/screens/listening_rewind/rewind_route.dart';
-import 'package:mornye/screens/listening_rewind/rewind_share.dart';
-import 'package:mornye/screens/listening_rewind/song_pages.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/rewind_music.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/widget_capture.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/listening_rewind_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/played_songs_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/listening_rewind/artist_pages.dart';
+import 'package:morphie/screens/listening_rewind/calendar_pages.dart';
+import 'package:morphie/screens/listening_rewind/closing_page.dart';
+import 'package:morphie/screens/listening_rewind/opening_pages.dart';
+import 'package:morphie/screens/listening_rewind/rewind_chrome.dart';
+import 'package:morphie/screens/listening_rewind/rewind_page.dart';
+import 'package:morphie/screens/listening_rewind/rewind_route.dart';
+import 'package:morphie/screens/listening_rewind/rewind_share.dart';
+import 'package:morphie/screens/listening_rewind/song_pages.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/rewind_music.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/widget_capture.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show DesktopTitleBarColor;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/motion/material_motion_route.dart';
-import 'package:mornye/widgets/played_songs_actions.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/motion/material_motion_route.dart';
+import 'package:morphie/widgets/played_songs_actions.dart';
 
 String listeningRewindPeriodLabel(
   BuildContext context,
@@ -170,7 +170,7 @@ class _ListeningRewindScreenState extends ConsumerState<ListeningRewindScreen>
   void didChangeDependencies() {
     super.didChangeDependencies();
     final still = MediaQuery.disableAnimationsOf(context);
-    _tier = context.isMornye
+    _tier = context.ismorphie
         ? MaterialMotionTier.flagship
         : MaterialMotionScope.of(context);
     // A screen reader needs its own time for a page.
@@ -178,7 +178,7 @@ class _ListeningRewindScreenState extends ConsumerState<ListeningRewindScreen>
     final theme = Theme.of(context).textTheme;
     _stage
       ..still = still
-      ..mornye = context.isMornye
+      ..morphie = context.ismorphie
       ..rtl = Directionality.of(context) == TextDirection.rtl
       ..textScale = (MediaQuery.textScalerOf(context).scale(16) / 16).clamp(
         .9,
@@ -193,7 +193,7 @@ class _ListeningRewindScreenState extends ConsumerState<ListeningRewindScreen>
     _coming = MaterialMotionRoute.entranceOf(context);
     final made = (
       Localizations.localeOf(context).toString(),
-      context.isMornye,
+      context.ismorphie,
       Directionality.of(context),
     );
     if (made != _made) {
@@ -577,7 +577,7 @@ class _ListeningRewindScreenState extends ConsumerState<ListeningRewindScreen>
     _paintPage(brush, under, 1);
     if (along > .0004 && under < last) {
       final page = _pages[under + 1];
-      if (!_stage.mornye) {
+      if (!_stage.morphie) {
         for (final (i, color) in page.edges.indexed) {
           final ahead = (i == 0 ? .12 : .06) * math.sin(along * math.pi);
           canvas.drawPath(
@@ -602,7 +602,7 @@ class _ListeningRewindScreenState extends ConsumerState<ListeningRewindScreen>
 
   void _paintPage(RewindBrush brush, int index, double entered) {
     final page = _pages[index];
-    _stage.mornye
+    _stage.morphie
         ? brush.backdrop(page.picture, page.page)
         : brush.canvas.drawRect(
             Offset.zero & _stage.size,
@@ -670,7 +670,7 @@ class _ListeningRewindScreenState extends ConsumerState<ListeningRewindScreen>
       final File? file = await captureBoundaryToPngFile(
         _captureKey,
         pixelRatio: pixelRatio,
-        fileName: 'mornye_rewind.png',
+        fileName: 'morphie_rewind.png',
       );
       if (file == null) throw StateError('Page could not be captured');
       await shareRewindImage(file, text: l10n.listeningRewindIntroTitle);
@@ -895,7 +895,7 @@ class _ListeningRewindScreenState extends ConsumerState<ListeningRewindScreen>
         label: l10n.listeningRewindShare,
         onPressed: onShare,
       );
-    } else if (context.isMornye) {
+    } else if (context.ismorphie) {
       share = AppActionButton(
         onPressed: onShare,
         icon: const Icon(Icons.share),

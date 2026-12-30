@@ -6,33 +6,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/settings/home_layout_page.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/home_recommendations_provider.dart';
+import 'package:morphie/providers/home_top_picks_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/screens/settings/home_layout_page.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -140,7 +140,7 @@ Future<void> _open(
   Widget page, {
   List<UnifiedLibraryItem>? songs,
   AppSettings settings = _noFeed,
-  bool mornye = false,
+  bool morphie = false,
   bool player = true,
   bool saved = true,
   bool desktop = false,
@@ -168,7 +168,7 @@ Future<void> _open(
         ...overrides,
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: page,
@@ -324,8 +324,8 @@ void main() {
   });
 
   group('Home', () {
-    for (final mornye in [false, true]) {
-      final style = mornye ? 'Mornye' : 'Material';
+    for (final morphie in [false, true]) {
+      final style = morphie ? 'morphie' : 'Material';
       testWidgets('$style keeps a scrolled-away card only while resuming', (
         tester,
       ) async {
@@ -341,7 +341,7 @@ void main() {
             ],
             child: _home,
           ),
-          mornye: mornye,
+          morphie: morphie,
           height: 440,
         );
         final container = ProviderScope.containerOf(
@@ -424,7 +424,7 @@ void main() {
       });
     }
 
-    for (final (device, width, mornye) in [
+    for (final (device, width, morphie) in [
       ('phone', 393.0, true),
       ('tablet', 960.0, true),
       ('Material phone', 393.0, false),
@@ -474,7 +474,7 @@ void main() {
             ],
             child: _home,
           ),
-          mornye: mornye,
+          morphie: morphie,
           width: width,
           height: 640,
           settings: _noFeed.copyWith(homeLayout: layout),
@@ -491,7 +491,7 @@ void main() {
           [
             'Recently added',
             'Quick play',
-            if (width >= 600 || !mornye) 'Recommended for you',
+            if (width >= 600 || !morphie) 'Recommended for you',
           ],
         );
         expect(find.textContaining('Last shelf album'), findsNothing);
@@ -732,19 +732,19 @@ void main() {
       expect(reads, isEmpty);
     });
 
-    testWidgets('Mornye shows the grid too', (tester) async {
-      await _open(tester, _home, mornye: true);
+    testWidgets('morphie shows the grid too', (tester) async {
+      await _open(tester, _home, morphie: true);
       expect(tester.takeException(), isNull);
       expect(find.text('Quick play'), findsOneWidget);
       expect(find.byKey(_grid), findsOneWidget);
-      // Boxes start under the section title, as Mornye's shelves do.
+      // Boxes start under the section title, as morphie's shelves do.
       expect(
         _box(tester, 1).left,
         tester.getTopLeft(find.text('Quick play')).dx,
       );
       expect(_box(tester, 1).top, _box(tester, 2).top);
       expect(_box(tester, 2).left - _box(tester, 1).right, 4);
-      // Mornye keeps nine square covers, three across.
+      // morphie keeps nine square covers, three across.
       expect(_box(tester, 3).top, _box(tester, 1).top);
       expect(_box(tester, 4).top, greaterThan(_box(tester, 1).bottom));
       expect(_box(tester, 1).width, _box(tester, 1).height);
@@ -922,8 +922,8 @@ void main() {
       expect(radiusOf(tester, 'Newest'), 20);
     });
 
-    testWidgets('Mornye on a tablet keeps its own shelves', (tester) async {
-      await _open(tester, _home, width: 1280, mornye: true, saved: false);
+    testWidgets('morphie on a tablet keeps its own shelves', (tester) async {
+      await _open(tester, _home, width: 1280, morphie: true, saved: false);
       expect(tester.takeException(), isNull);
       expect(find.byKey(const ValueKey('home-shortcut-pills')), findsNothing);
       expect(tester.getSize(tileOf('Newest').first).width, 160);

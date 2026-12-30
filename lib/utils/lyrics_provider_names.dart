@@ -2,7 +2,7 @@
 const builtInLyricsProviderNames = <String, String>{
   'lrclib': 'LRCLIB',
   'apple_music': 'Paxsenix',
-  'mornye_lyrics': 'Zarz-LRC',
+  'morphie_lyrics': 'Zarz-LRC',
   'qqmusic': 'QQ Music',
   'kugou': 'Kugou',
   'genius': 'Genius',

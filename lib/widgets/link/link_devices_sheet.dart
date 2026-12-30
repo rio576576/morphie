@@ -4,34 +4,34 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoButton, CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/features/link_desktop_remote.dart';
-import 'package:mornye/services/link/features/link_downloads.dart';
-import 'package:mornye/services/link/features/link_connect_devices.dart';
-import 'package:mornye/services/link/features/link_remote_playback.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/together/link_together_controller.dart';
-import 'package:mornye/services/remote_playback.dart' show RemotePlayback;
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart' show PhonePressable;
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/link/link_library_actions.dart';
-import 'package:mornye/widgets/link/link_play_together.dart';
-import 'package:mornye/widgets/link/link_transfer_tile.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/features/link_desktop_remote.dart';
+import 'package:morphie/services/link/features/link_downloads.dart';
+import 'package:morphie/services/link/features/link_connect_devices.dart';
+import 'package:morphie/services/link/features/link_remote_playback.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/services/link/together/link_together_controller.dart';
+import 'package:morphie/services/remote_playback.dart' show RemotePlayback;
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart' show PhonePressable;
+import 'package:morphie/widgets/link/link_actions.dart';
+import 'package:morphie/widgets/link/link_library_actions.dart';
+import 'package:morphie/widgets/link/link_play_together.dart';
+import 'package:morphie/widgets/link/link_transfer_tile.dart'
     show linkTransferPercent;
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Opens the Devices sheet: where the music plays, this phone or the paired
 /// desktop, and the desktop's downloads.
@@ -82,11 +82,11 @@ class LinkDevicesButton extends ConsumerWidget {
     final remote = ref.watch(activeRemotePlaybackProvider);
     final color =
         this.color ??
-        (remote != null && !context.isMornye
+        (remote != null && !context.ismorphie
             ? Theme.of(context).colorScheme.primary
             : null);
     final onPhone = remote == null || client?.server.isPhone == true;
-    final icon = AppIcon(switch ((onPhone, context.isMornye)) {
+    final icon = AppIcon(switch ((onPhone, context.ismorphie)) {
       (true, true) => CupertinoIcons.device_phone_portrait,
       (true, false) => Icons.phone_android,
       (false, true) => CupertinoIcons.desktopcomputer,
@@ -436,7 +436,7 @@ IconData _connectDeviceIcon(String kind) => switch (kind) {
   'phone' => Icons.phone_android,
   'cast' => Icons.cast,
   'server' => Icons.speaker,
-  'window' || 'browser' || 'mornye' => Icons.computer,
+  'window' || 'browser' || 'morphie' => Icons.computer,
   _ => Icons.devices_other,
 };
 
@@ -446,7 +446,7 @@ String? _connectDeviceKind(AppLocalizations l10n, String kind) =>
       'cast' => l10n.linkDeviceKindCast,
       'server' => l10n.linkDeviceKindSpeaker,
       'browser' => l10n.linkDeviceKindBrowser,
-      'window' || 'mornye' => l10n.linkDeviceKindComputer,
+      'window' || 'morphie' => l10n.linkDeviceKindComputer,
       _ => null,
     };
 
@@ -470,7 +470,7 @@ String _connectDeviceWhy(
 };
 
 /// One device a `connect.devices` host lists: its kind under the name (the
-/// Mornye style shows no row icons), why it cannot play, or that playback
+/// morphie style shows no row icons), why it cannot play, or that playback
 /// moving to it waits for it to start.
 SettingsItem _connectDeviceItem(
   BuildContext context,
@@ -650,18 +650,18 @@ class LinkPlayingOnLabel extends ConsumerWidget {
   Widget _button(BuildContext context, RemotePlayback remote) {
     final color = this.color ?? Theme.of(context).colorScheme.primary;
     final textTheme = Theme.of(context).textTheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     // Music names the playback route in small footnote type under the
     // player's actions.
     final label = LinkPlayingOnText(
       held: remote,
       color: color,
-      style: mornye
+      style: morphie
           ? textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600)
           : textTheme.labelLarge,
-      glyphSize: mornye ? 13 : 16,
+      glyphSize: morphie ? 13 : 16,
     );
-    if (mornye) {
+    if (morphie) {
       return CupertinoButton(
         key: const ValueKey('link-playing-on'),
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -730,7 +730,7 @@ class LinkPlayingOnText extends ConsumerWidget {
       children: [
         if (transfer == null)
           AppIcon(
-            switch ((onPhone, context.isMornye)) {
+            switch ((onPhone, context.ismorphie)) {
               (true, true) => CupertinoIcons.device_phone_portrait,
               (true, false) => Icons.phone_android,
               (false, true) => CupertinoIcons.desktopcomputer,

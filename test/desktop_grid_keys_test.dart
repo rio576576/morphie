@@ -1,15 +1,15 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/catalog_track_selection.dart';
-import 'package:mornye/controllers/selection_mode_mixin.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_grid_keys.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/selection_bar_room.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
+import 'package:morphie/controllers/catalog_track_selection.dart';
+import 'package:morphie/controllers/selection_mode_mixin.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_grid_keys.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/selection_bar_room.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
 
 import 'support/counting_list.dart';
 
@@ -154,8 +154,8 @@ class _GridHostState extends State<_GridHost>
   );
 }
 
-Widget _app(Widget child, {bool mornye = false}) => MaterialApp(
-  theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+Widget _app(Widget child, {bool morphie = false}) => MaterialApp(
+  theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
   home: Scaffold(
     body: Align(
       alignment: Alignment.topLeft,
@@ -399,14 +399,14 @@ void main() {
     expect(_focusedLabel(tester), 'After');
   });
 
-  for (final look in ['Mornye', 'a tablet']) {
+  for (final look in ['morphie', 'a tablet']) {
     testWidgets('$look keeps a cover grid without arrow keys', (tester) async {
       if (look == 'a tablet') debugDesktopPlatformOverride = false;
       await tester.pumpWidget(
-        _app(const _GridHost(), mornye: look == 'Mornye'),
+        _app(const _GridHost(), morphie: look == 'morphie'),
       );
       final state = tester.state<_GridHostState>(find.byType(_GridHost));
-      if (look == 'Mornye') _parkFocus(tester);
+      if (look == 'morphie') _parkFocus(tester);
       await tester.pump();
       await _key(tester, LogicalKeyboardKey.arrowDown);
       await _key(tester, LogicalKeyboardKey.end);

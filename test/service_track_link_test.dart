@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/utils/service_track_link.dart';
+import 'package:morphie/models/extension.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/utils/service_track_link.dart';
 
 // Service names here are the app's fixed link formats, not extension ids.
 Track _track(String id, {String? source, String? deezerId}) => Track(

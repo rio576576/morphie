@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// The app's mark: an arrow between two short bars, drawn from the strokes
-/// of `assets/brand/logo/svg/mornye-mark-white.svg`.
+/// of `assets/brand/logo/svg/morphie-mark-white.svg`.
 ///
 /// Drawn rather than decoded, so it is sharp at any size and on screen in
 /// the first frame that asks for it.

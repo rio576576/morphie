@@ -5,27 +5,27 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/desktop/desktop_downloads_button.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/mini_player.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/screens/now_playing_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/desktop/desktop_downloads_button.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart';
+import 'package:morphie/widgets/expressive_playback_transport.dart';
+import 'package:morphie/widgets/mini_player.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Hands out cover schemes without decoding images: [cached] answers a peek
@@ -149,15 +149,15 @@ void main() {
         red.surfaceContainerLow,
       );
       expect(material.dialogTheme.backgroundColor, red.surfaceContainerHigh);
-      final mornye = MornyeTheme.build(Brightness.light);
-      final scoped = await under(mornye);
+      final morphie = morphieTheme.build(Brightness.light);
+      final scoped = await under(morphie);
       expect(
         scoped.bottomSheetTheme.backgroundColor,
-        mornye.bottomSheetTheme.backgroundColor,
+        morphie.bottomSheetTheme.backgroundColor,
       );
       expect(
         scoped.dialogTheme.backgroundColor,
-        mornye.dialogTheme.backgroundColor,
+        morphie.dialogTheme.backgroundColor,
       );
     });
 
@@ -662,7 +662,7 @@ void main() {
 
     Widget app(
       Widget home, {
-      required bool mornye,
+      required bool morphie,
       Stream<MediaItem?>? items,
       List<DownloadItem> downloads = const [],
     }) => ProviderScope(
@@ -674,7 +674,7 @@ void main() {
           (ref) => Stream.value(PlaybackState()),
         ),
         musicPlayerControllerProvider.overrideWithValue(_Controller()),
-        mornyeLiquidGlassProvider.overrideWithValue(false),
+        morphieLiquidGlassProvider.overrideWithValue(false),
         downloadQueueLookupProvider.overrideWithValue(
           DownloadQueueLookup.fromItems(downloads),
         ),
@@ -695,7 +695,7 @@ void main() {
         playQueueProvider.overrideWith((ref) => Stream.value(const [])),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -709,7 +709,7 @@ void main() {
       await tester.pumpWidget(
         app(
           const Scaffold(bottomNavigationBar: DesktopPlayerBar()),
-          mornye: false,
+          morphie: false,
           downloads: [
             DownloadItem(
               id: 'download',
@@ -758,7 +758,7 @@ void main() {
       await tester.pumpWidget(
         app(
           const Scaffold(bottomNavigationBar: DesktopPlayerBar()),
-          mornye: false,
+          morphie: false,
           items: items.stream,
         ),
       );
@@ -789,7 +789,7 @@ void main() {
     ) async {
       palette.cached[_coverA] = cover;
       await tester.pumpWidget(
-        app(const Scaffold(bottomNavigationBar: MiniPlayer()), mornye: false),
+        app(const Scaffold(bottomNavigationBar: MiniPlayer()), morphie: false),
       );
       await tester.pumpAndSettle();
       expect(Theme.of(tester.element(find.text('Song'))).colorScheme, cover);
@@ -810,7 +810,7 @@ void main() {
                 child: const MiniPlayer(),
               ),
             ),
-            mornye: false,
+            morphie: false,
           ),
         );
         await tester.pumpAndSettle();
@@ -832,7 +832,7 @@ void main() {
               child: MiniPlayer(),
             ),
           ),
-          mornye: false,
+          morphie: false,
         ),
       );
       await tester.pumpAndSettle();
@@ -869,7 +869,7 @@ void main() {
               ),
             ),
           ),
-          mornye: false,
+          morphie: false,
           items: items.stream,
         ),
       );
@@ -917,18 +917,18 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(
-            const MethodChannel('com.zarz.mornye/backend'),
+            const MethodChannel('com.zarz.morphie/backend'),
             (_) async => null,
           );
       addTearDown(
         () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(
-              const MethodChannel('com.zarz.mornye/backend'),
+              const MethodChannel('com.zarz.morphie/backend'),
               null,
             ),
       );
       palette.cached[_coverA] = cover;
-      await tester.pumpWidget(app(const NowPlayingScreen(), mornye: false));
+      await tester.pumpWidget(app(const NowPlayingScreen(), morphie: false));
       // The card, whose page shows the scheme's surface.
       ProviderScope.containerOf(
         tester.element(find.byType(NowPlayingScreen)),
@@ -952,9 +952,9 @@ void main() {
       ('player bar', const Scaffold(bottomNavigationBar: DesktopPlayerBar())),
       ('mini player', const Scaffold(bottomNavigationBar: MiniPlayer())),
     ]) {
-      testWidgets('the Mornye $name keeps its own theme', (tester) async {
+      testWidgets('the morphie $name keeps its own theme', (tester) async {
         palette.cached[_coverA] = cover;
-        await tester.pumpWidget(app(home, mornye: true));
+        await tester.pumpWidget(app(home, morphie: true));
         await tester.pumpAndSettle();
         expect(find.byType(PlayerArtworkTheme), findsNothing);
         expect(palette.requests, isEmpty);

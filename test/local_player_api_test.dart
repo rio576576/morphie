@@ -4,10 +4,10 @@ import 'dart:io';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/backend/ffi_backend_transport.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/local_player_api.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/services/backend/ffi_backend_transport.dart';
+import 'package:morphie/services/backend/rust_ffi_backend.dart';
+import 'package:morphie/services/local_player_api.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<String> _request(String route, String token) async {
@@ -32,7 +32,7 @@ Future<String> _request(String route, String token) async {
 Future<void> _exercisePlugin(String token, List<String> ops) async {
   final host = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
   final process = await Process.start('node', [
-    'tools/streamdeck/com.zarz.mornye.sdPlugin/plugin.js',
+    'tools/streamdeck/com.zarz.morphie.sdPlugin/plugin.js',
     '-port',
     host.port.toString(),
     '-pluginUUID',
@@ -145,7 +145,7 @@ void main() {
     'Rust listener forwards authenticated requests, rotates and stops',
     () async {
       debugDesktopPlatformOverride = true;
-      final temp = await Directory.systemTemp.createTemp('mornye-player');
+      final temp = await Directory.systemTemp.createTemp('morphie-player');
       RustFfiBackend.debugShared = RustFfiBackend(
         loadConfig: () async => DesktopBackendConfig(
           appSupportDir: temp.path,
@@ -201,7 +201,7 @@ void main() {
         await _request('GET /v1/player', rotated),
         contains('"result":"status"'),
       );
-      if (Platform.environment['MORNYE_TEST_STREAM_DECK'] == '1') {
+      if (Platform.environment['morphie_TEST_STREAM_DECK'] == '1') {
         ops.clear();
         await _exercisePlugin(rotated, ops);
       }

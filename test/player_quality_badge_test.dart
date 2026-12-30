@@ -6,24 +6,24 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/link/link_source_names.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/lossless_mark.dart';
-import 'package:mornye/widgets/mornye_playback_time.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/playback_time_builder.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
-import 'package:mornye/widgets/slider_hold.dart' show ScrubTime;
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/link/link_source_names.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/lossless_mark.dart';
+import 'package:morphie/widgets/morphie_playback_time.dart';
+import 'package:morphie/widgets/morphie_player_slider.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
+import 'package:morphie/widgets/playback_time_builder.dart';
+import 'package:morphie/widgets/player_playback_controls.dart';
+import 'package:morphie/widgets/slider_hold.dart' show ScrubTime;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/empty_lyrics_sidecar.dart';
@@ -34,7 +34,7 @@ void main() {
     WidgetTester tester, {
     required Map<String, dynamic> file,
     required String mode,
-    required bool mornye,
+    required bool morphie,
     bool phoneLayout = false,
     MediaItem? playing,
     Stream<PlaybackState> states = const Stream.empty(),
@@ -56,7 +56,7 @@ void main() {
     );
     final preview = PlaybackSeekPreview();
     addTearDown(preview.dispose);
-    final theme = mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark();
+    final theme = morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -108,7 +108,7 @@ void main() {
       tester,
       file: cd,
       mode: AppSettings.libraryQualityLabelBitDepthOnly,
-      mornye: false,
+      morphie: false,
       phoneLayout: true,
       states: states.stream,
     );
@@ -186,7 +186,7 @@ void main() {
     expect(tester.widget<ScrubTime>(total).scrubbing, isFalse);
   });
 
-  testWidgets('Mornye names a lossless tier in a plate, whatever the label '
+  testWidgets('morphie names a lossless tier in a plate, whatever the label '
       'mode', (tester) async {
     for (final (file, label) in const [
       (cd, 'Lossless'),
@@ -196,7 +196,7 @@ void main() {
         tester,
         file: file,
         mode: AppSettings.libraryQualityLabelBitDepthOnly,
-        mornye: true,
+        morphie: true,
       );
       expect(find.text(label), findsOneWidget, reason: '$file');
       expect(find.textContaining('kHz'), findsNothing);
@@ -222,15 +222,15 @@ void main() {
     }
   });
 
-  testWidgets('only a lossless tier in Mornye carries the mark', (
+  testWidgets('only a lossless tier in morphie carries the mark', (
     tester,
   ) async {
-    for (final (file, mornye) in const [(opus, true), (hiRes, false)]) {
+    for (final (file, morphie) in const [(opus, true), (hiRes, false)]) {
       await pumpControls(
         tester,
         file: file,
         mode: AppSettings.libraryQualityLabelBitDepthOnly,
-        mornye: mornye,
+        morphie: morphie,
       );
       expect(find.byType(LosslessMark), findsNothing, reason: '$file');
       await tester.pumpWidget(const SizedBox());
@@ -249,16 +249,16 @@ void main() {
     picture.dispose();
   });
 
-  testWidgets('Mornye sets the times and the plate close under the track', (
+  testWidgets('morphie sets the times and the plate close under the track', (
     tester,
   ) async {
     await pumpControls(
       tester,
       file: cd,
       mode: AppSettings.libraryQualityLabelBitDepthOnly,
-      mornye: true,
+      morphie: true,
     );
-    final track = tester.getRect(find.byType(MornyePlayerSlider)).center.dy;
+    final track = tester.getRect(find.byType(morphiePlayerSlider)).center.dy;
     final plate = tester.getRect(
       find.ancestor(
         of: find.text('Lossless'),
@@ -268,7 +268,7 @@ void main() {
     // About 21 points from the middle of the track to the middle of the line.
     expect(plate.center.dy - track, closeTo(21.5, 1));
     // The times stand on the plate's line.
-    for (final time in tester.widgetList(find.byType(MornyePlaybackTime))) {
+    for (final time in tester.widgetList(find.byType(morphiePlaybackTime))) {
       expect(
         tester.getRect(find.byWidget(time)).center.dy,
         closeTo(plate.center.dy, 0.5),
@@ -293,7 +293,7 @@ void main() {
       tester,
       file: cd,
       mode: AppSettings.libraryQualityLabelBitDepthOnly,
-      mornye: false,
+      morphie: false,
     );
     final pill = find.ancestor(
       of: find.textContaining('FLAC'),
@@ -316,7 +316,7 @@ void main() {
         tester,
         file: cd,
         mode: AppSettings.libraryQualityLabelBitDepthOnly,
-        mornye: false,
+        morphie: false,
         phoneLayout: phone,
       );
       final plate = tester.widget<DecoratedBox>(
@@ -343,7 +343,7 @@ void main() {
         tester,
         file: cd,
         mode: AppSettings.libraryQualityLabelBitDepthOnly,
-        mornye: false,
+        morphie: false,
         phoneLayout: phone,
         playing: playing,
       );
@@ -395,38 +395,38 @@ void main() {
       tester,
       file: hiRes,
       mode: AppSettings.libraryQualityLabelBitDepthOnly,
-      mornye: false,
+      morphie: false,
     );
     expect(find.text('FLAC  ·  24-bit  ·  96 kHz'), findsOneWidget);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('the format line keeps its figures (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('the format line keeps its figures (morphie: $morphie)', (
       tester,
     ) async {
       await pumpControls(
         tester,
         file: opus,
         mode: AppSettings.libraryQualityLabelBitDepthOnly,
-        mornye: mornye,
+        morphie: morphie,
       );
       expect(find.text('OPUS  ·  48 kHz  ·  375 kbps'), findsOneWidget);
     });
 
-    testWidgets('the Simple label mode shortens it (Mornye: $mornye)', (
+    testWidgets('the Simple label mode shortens it (morphie: $morphie)', (
       tester,
     ) async {
       for (final (file, label) in [
         (opus, 'OPUS'),
         (cd, 'Lossless'),
-        (hiRes, mornye ? 'Hi-Res Lossless' : 'Hi-Res'),
+        (hiRes, morphie ? 'Hi-Res Lossless' : 'Hi-Res'),
         ({'format': 'm4a', 'audio_codec': 'eac3', 'bitrate': 768}, 'Dolby'),
       ]) {
         await pumpControls(
           tester,
           file: file,
           mode: AppSettings.libraryQualityLabelSimple,
-          mornye: mornye,
+          morphie: morphie,
         );
         expect(find.text(label), findsOneWidget, reason: '$file');
         expect(find.textContaining('kHz'), findsNothing);

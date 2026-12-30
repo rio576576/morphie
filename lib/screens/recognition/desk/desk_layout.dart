@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/recognition/recognition_stage.dart';
+import 'package:morphie/screens/recognition/recognition_stage.dart';
 
 /// The type and the buttons of the page, by the room there is.
 enum DeskSize {

@@ -2,22 +2,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/dither_type_choice.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/playback_settings_page.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/dither_type_choice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _title = 'Dither type';
-const _spatial = EventChannel('com.zarz.mornye/spatial_audio');
+const _spatial = EventChannel('com.zarz.morphie/spatial_audio');
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
 Future<ProviderContainer> _pumpPage(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required AppSettings settings,
 }) async {
   SharedPreferences.setMockInitialValues({});
@@ -40,13 +40,13 @@ Future<ProviderContainer> _pumpPage(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         // Material's part with the output rows, at every size.
         home: PlaybackSettingsPage(
-          section: mornye
+          section: morphie
               ? null
               : playbackSectionFor(_l10n, _l10n.sectionAudioOutput),
         ),
@@ -60,14 +60,14 @@ Future<ProviderContainer> _pumpPage(
 void main() {
   tearDown(() => debugAndroidAudioSettingsOverride = null);
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: the direct USB driver offers plain or high-pass '
         'dither', (tester) async {
       final container = await _pumpPage(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         settings: const AppSettings(usbBitPerfect: true, usbDirect: true),
       );
       await tester.scrollUntilVisible(
@@ -78,10 +78,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(_title), findsOneWidget);
       expect(container.read(settingsProvider).usbDitherHighPass, isFalse);
-      // Mornye's long description, Material's short hint.
+      // morphie's long description, Material's short hint.
       expect(
         find.textContaining(
-          mornye ? 'Plain TPDF spreads' : 'Spreads the added noise',
+          morphie ? 'Plain TPDF spreads' : 'Spreads the added noise',
         ),
         findsOneWidget,
       );
@@ -100,7 +100,7 @@ void main() {
       expect(container.read(settingsProvider).usbDitherHighPass, isTrue);
       expect(
         find.textContaining(
-          mornye ? 'High-pass TPDF moves' : 'Moves the added noise up high',
+          morphie ? 'High-pass TPDF moves' : 'Moves the added noise up high',
         ),
         findsOneWidget,
       );
@@ -115,11 +115,11 @@ void main() {
         'is off', (tester) async {
       await _pumpPage(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         settings: const AppSettings(usbBitPerfect: true),
       );
       await tester.scrollUntilVisible(
-        find.text(mornye ? 'Direct USB driver' : _l10n.outputUsbDirect),
+        find.text(morphie ? 'Direct USB driver' : _l10n.outputUsbDirect),
         300,
         scrollable: find.byType(Scrollable).first,
       );

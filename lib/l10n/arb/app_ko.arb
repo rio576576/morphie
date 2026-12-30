@@ -91,7 +91,7 @@
       }
     }
   },
-  "mornyeGetInfo": "정보 가져오기",
+  "morphieGetInfo": "정보 가져오기",
   "autoHideLyricsControls": "자동 전체 화면 가사",
   "@autoHideLyricsControls": {
     "description": "Playback switch that lets lyrics take more screen space after five idle seconds"
@@ -187,7 +187,7 @@
   "@linkFileJobsView": {
     "description": "Snackbar action that opens the file changes list to see which songs failed"
   },
-  "linkFileJobsUnsupported": "이 휴대폰에서 컴퓨터의 음악 파일을 관리하려면 컴퓨터의 Mornye를 업데이트하세요.",
+  "linkFileJobsUnsupported": "이 휴대폰에서 컴퓨터의 음악 파일을 관리하려면 컴퓨터의 morphie를 업데이트하세요.",
   "linkFileSelectionOneDevice": "한 번에 페어링된 컴퓨터 한 대의 노래만 선택할 수 있습니다(최대 100곡).",
   "linkFileJobProgress": "{total}곡 중 {finished}곡",
   "@linkFileJobProgress": {
@@ -302,7 +302,7 @@
   "@networkErrorPermission": {
     "description": "Network access error when the server denies account permissions for a shared folder; distinct from the device's local network permission"
   },
-  "networkErrorLocalPermission": "로컬 네트워크에 접근할 수 없습니다. Android 앱 설정에서 Mornye의 주변 기기 접근 권한을 허용한 다음 다시 시도하세요",
+  "networkErrorLocalPermission": "로컬 네트워크에 접근할 수 없습니다. Android 앱 설정에서 morphie의 주변 기기 접근 권한을 허용한 다음 다시 시도하세요",
   "@networkErrorLocalPermission": {
     "description": "Network access error when Android denies local network permission; Nearby devices is the Android app permission setting"
   },
@@ -411,7 +411,7 @@
   "usbBitPerfectDescription": "지원되는 출력에서는 소스의 정밀도를 그대로 유지합니다. 아래에서 다이렉트 USB 또는 AAudio 전용 출력을 선택하세요. 그 외의 경우 Android USB 출력은 Android 14 이상에서만 사용할 수 있습니다. 이 설정은 다음 트랙부터 적용되며, AutoMix 또는 볼륨 정규화가 적용되지 않은 상태에서 작동합니다. 다이렉트 USB 출력에서는 휴대전화의 시스템 볼륨 조절이 작동하지 않을 수 있습니다",
   "usbHardwareVolume": "DAC 하드웨어 볼륨",
   "usbVolumeWarningTitle": "청취 볼륨을 확인하세요",
-  "usbVolumeWarning": "다이렉트 USB 오디오는 일반 재생보다 훨씬 크게 출력될 수 있으며, 휴대전화의 볼륨 버튼으로 음량이 조절되지 않을 수 있습니다. 시작하기 전에 DAC 또는 앰프의 볼륨을 낮추세요. 지원되는 경우 Mornye는 연결 시 DAC의 볼륨을 최대 −40 dB로 설정합니다. 하지만 이것이 모든 앰프나 헤드폰에서 안전한 청취 음량을 보장하는 것은 아닙니다",
+  "usbVolumeWarning": "다이렉트 USB 오디오는 일반 재생보다 훨씬 크게 출력될 수 있으며, 휴대전화의 볼륨 버튼으로 음량이 조절되지 않을 수 있습니다. 시작하기 전에 DAC 또는 앰프의 볼륨을 낮추세요. 지원되는 경우 morphie는 연결 시 DAC의 볼륨을 최대 −40 dB로 설정합니다. 하지만 이것이 모든 앰프나 헤드폰에서 안전한 청취 음량을 보장하는 것은 아닙니다",
   "usbVolumeAccept": "이해했습니다",
   "usbVolumeUnavailable": "이 DAC에는 검증된 하드웨어 볼륨 조절 기능이 없기 때문에 재생이 일시 중지되었습니다. DAC 또는 앰프의 볼륨을 낮춘 다음, 필요하다면 고정 볼륨 출력을 활성화하고 트랙을 다시 선택하세요",
   "usbFixedVolume": "고정 볼륨 USB 출력 허용",
@@ -1213,7 +1213,7 @@
   "@setupStorageRequired": {
     "description": "Title when storage permission needed"
   },
-  "setupStorageDescription": "Mornye는 다운로드된 음악 파일을 저장하기 위해 저장소 접근 권한이 필요합니다",
+  "setupStorageDescription": "morphie는 다운로드된 음악 파일을 저장하기 위해 저장소 접근 권한이 필요합니다",
   "@setupStorageDescription": {
     "description": "Explanation for storage permission"
   },
@@ -1633,7 +1633,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": ".mornye-ext 파일을 선택하세요",
+  "snackbarSelectExtFile": ".morphie-ext 파일을 선택하세요",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -1960,7 +1960,7 @@
   "@updateStartingInstaller": {
     "description": "Update status on Windows - the downloaded installer is starting and the app will close"
   },
-  "updateMacInstallHint": "디스크 이미지가 Finder에서 열려 있습니다. Mornye를 종료한 다음, 디스크 이미지에서 Mornye를 응용 프로그램으로 드래그하여 이전 복사본을 대체하세요",
+  "updateMacInstallHint": "디스크 이미지가 Finder에서 열려 있습니다. morphie를 종료한 다음, 디스크 이미지에서 morphie를 응용 프로그램으로 드래그하여 이전 복사본을 대체하세요",
   "@updateMacInstallHint": {
     "description": "Update instructions on macOS after the downloaded disk image opens"
   },
@@ -1968,7 +1968,7 @@
   "@updateQuitApp": {
     "description": "Update button on macOS - quit the app so the new version can replace it"
   },
-  "updateReadyToRestart": "업데이트가 설치되었습니다. 사용하려면 Mornye를 다시 시작하세요",
+  "updateReadyToRestart": "업데이트가 설치되었습니다. 사용하려면 morphie를 다시 시작하세요",
   "@updateReadyToRestart": {
     "description": "Update status on Linux after the AppImage was replaced"
   },
@@ -2623,7 +2623,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "새 제공자를 추가하려면 .mornye-ext 파일을 설치하세요",
+  "extensionsNoExtensionsSubtitle": "새 제공자를 추가하려면 .morphie-ext 파일을 설치하세요",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -3263,7 +3263,7 @@
   "@libraryRemoveFolder": {
     "description": "Action to remove one indexed library source"
   },
-  "libraryRemoveFolderMessage": "Mornye에서 이 폴더와 색인된 트랙을 제거하시겠습니까? 저장소의 오디오 파일은 삭제되지 않습니다",
+  "libraryRemoveFolderMessage": "morphie에서 이 폴더와 색인된 트랙을 제거하시겠습니까? 저장소의 오디오 파일은 삭제되지 않습니다",
   "@libraryRemoveFolderMessage": {
     "description": "Confirmation shown before removing a library source"
   },
@@ -3453,7 +3453,7 @@
   "@libraryStorageAccessRequired": {
     "description": "Dialog title for storage permission"
   },
-  "libraryStorageAccessMessage": "Mornye는 음악 라이브러리를 스캔하기 위해 저장소 접근 권한이 필요합니다. 설정에서 권한을 부여해 주세요",
+  "libraryStorageAccessMessage": "morphie는 음악 라이브러리를 스캔하기 위해 저장소 접근 권한이 필요합니다. 설정에서 권한을 부여해 주세요",
   "@libraryStorageAccessMessage": {
     "description": "Dialog message for storage permission"
   },
@@ -3611,11 +3611,11 @@
       }
     }
   },
-  "tutorialWelcomeTitle": "Mornye에 오신 것을 환영합니다!",
+  "tutorialWelcomeTitle": "morphie에 오신 것을 환영합니다!",
   "@tutorialWelcomeTitle": {
     "description": "Tutorial welcome page title"
   },
-  "tutorialWelcomeDesc": "Mornye에서 확장 기능을 사용하여 음악을 찾고, 원하는 음질을 선택하고, 다운로드를 관리하는 방법을 알아보세요",
+  "tutorialWelcomeDesc": "morphie에서 확장 기능을 사용하여 음악을 찾고, 원하는 음질을 선택하고, 다운로드를 관리하는 방법을 알아보세요",
   "@tutorialWelcomeDesc": {
     "description": "Tutorial welcome page description"
   },
@@ -4822,7 +4822,7 @@
   "@safMigrationTitle": {
     "description": "Title of SAF migration dialog"
   },
-  "safMigrationMessage1": "Mornye는 이제 다운로드에 Android 저장소 접근 프레임워크(SAF)를 사용합니다. 이로써 Android 10 이상에서 '권한 거부' 오류가 해결됩니다",
+  "safMigrationMessage1": "morphie는 이제 다운로드에 Android 저장소 접근 프레임워크(SAF)를 사용합니다. 이로써 Android 10 이상에서 '권한 거부' 오류가 해결됩니다",
   "@safMigrationMessage1": {
     "description": "First paragraph of SAF migration dialog"
   },
@@ -5086,9 +5086,9 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "자동 폴더",
-  "storageAutomaticDownloadFolder": "쓰기 가능하면 Download/Mornye을 사용하고, 그렇지 않으면 앱 저장소를 사용합니다",
+  "storageAutomaticDownloadFolder": "쓰기 가능하면 Download/morphie을 사용하고, 그렇지 않으면 앱 저장소를 사용합니다",
   "storageSafRecommended": "폴더 선택 (추천)",
-  "storageDownloadFolderHint": "안드로이드 폴더 선택기에서 Download 폴더를 열고 Mornye을 선택하세요.\n해당 폴더가 없다면 '새 폴더'를 사용해 만든 다음, '이 폴더 사용'을 탭하여 접근 권한을 허용하세요",
+  "storageDownloadFolderHint": "안드로이드 폴더 선택기에서 Download 폴더를 열고 morphie을 선택하세요.\n해당 폴더가 없다면 '새 폴더'를 사용해 만든 다음, '이 폴더 사용'을 탭하여 접근 권한을 허용하세요",
   "downloadFolderAccessLostTitle": "다운로드 폴더 접근 손실",
   "@downloadFolderAccessLostTitle": {
     "description": "Title of the warning banner shown in Files settings when the saved SAF folder grant is no longer valid"
@@ -6849,7 +6849,7 @@
   "@extensionCustomUrlHandlingSubtitle": {
     "description": "Extension detail subtitle for custom URL handling"
   },
-  "extensionCustomUrlHandlingShareHint": "이 사이트의 링크를 Mornye로 공유하면 이 확장 기능이 처리합니다",
+  "extensionCustomUrlHandlingShareHint": "이 사이트의 링크를 morphie로 공유하면 이 확장 기능이 처리합니다",
   "@extensionCustomUrlHandlingShareHint": {
     "description": "Extension detail hint explaining share-to-app URL handling"
   },
@@ -7059,7 +7059,7 @@
   "@libraryBuiltInPreviewPlayer": {
     "description": "Setting option to use the built-in preview player"
   },
-  "libraryBuiltInPreviewPlayerSubtitle": "Mornye에서 바로 음악을 재생합니다",
+  "libraryBuiltInPreviewPlayerSubtitle": "morphie에서 바로 음악을 재생합니다",
   "@libraryBuiltInPreviewPlayerSubtitle": {
     "description": "Subtitle for built-in preview player option"
   },
@@ -8121,11 +8121,11 @@
   "@extensionVerificationHelpTitleWaiting": {
     "description": "Dialog title when verification is taking longer than expected"
   },
-  "extensionVerificationHelpMessageManual": "Mornye에서 브라우저를 자동으로 열지 못하였습니다. 아래 링크를 브라우저에서 열거나 직접 복사하세요",
+  "extensionVerificationHelpMessageManual": "morphie에서 브라우저를 자동으로 열지 못하였습니다. 아래 링크를 브라우저에서 열거나 직접 복사하세요",
   "@extensionVerificationHelpMessageManual": {
     "description": "Dialog message when automatic browser launch for verification fails"
   },
-  "extensionVerificationHelpMessageWaiting": "브라우저가 열리지 않거나 인증을 완료한 후에도 Mornye로 돌아가지 않는다면, 아래 링크를 다시 열거나 직접 복사하세요",
+  "extensionVerificationHelpMessageWaiting": "브라우저가 열리지 않거나 인증을 완료한 후에도 morphie로 돌아가지 않는다면, 아래 링크를 다시 열거나 직접 복사하세요",
   "@extensionVerificationHelpMessageWaiting": {
     "description": "Dialog message when verification may need manual browser help"
   },
@@ -8242,8 +8242,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "검색",
-  "mornyeContinuePlaying": "계속 재생",
+  "morphieSearch": "검색",
+  "morphieContinuePlaying": "계속 재생",
   "metadataCopyAll": "모든 메타데이터 복사",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8256,17 +8256,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "즐겨찾기",
-  "mornyeGoToArtist": "아티스트로 이동",
+  "morphieFavorite": "즐겨찾기",
+  "morphieGoToArtist": "아티스트로 이동",
   "artistInYourLibrary": "내 라이브러리",
   "artistOnline": "온라인",
   "artistOnlineHint": "모든 앨범과 노래 찾아보기",
   "artistOnlineSavedHint": "마지막으로 본 페이지",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "즐겨추가에 추가됨",
-  "@mornyeFavorited": {
+  "morphieFavorited": "즐겨추가에 추가됨",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "곡을 비트에 맞춰 믹싱하고, 음정은 유지한 채 템포를 조절합니다. 비트를 맞출 수 없는 경우에는 크로스페이드를 사용합니다",
@@ -8314,7 +8314,7 @@
   "@playerCoverStyleFullScreen": {
     "description": "Cover art style: artwork fills the top of the player"
   },
-  "playerCoverStyleFullScreenDescription": "아트워크가 플레이어 상단을 채우고 흐릿하게 페이드 인됩니다. 모션 아트워크는 Mornye에서 항상 전체 화면으로 표시됩니다",
+  "playerCoverStyleFullScreenDescription": "아트워크가 플레이어 상단을 채우고 흐릿하게 페이드 인됩니다. 모션 아트워크는 morphie에서 항상 전체 화면으로 표시됩니다",
   "@playerCoverStyleFullScreenDescription": {
     "description": "Subtitle of the full screen cover art style"
   },
@@ -9426,7 +9426,7 @@
       }
     }
   },
-  "linkDesktopFirewallHint": "Mornye로 들어오는 네트워크 연결을 허용할지 컴퓨터에서 물어볼 수 있습니다. 휴대폰이 연결할 수 있도록 허용하세요.",
+  "linkDesktopFirewallHint": "morphie로 들어오는 네트워크 연결을 허용할지 컴퓨터에서 물어볼 수 있습니다. 휴대폰이 연결할 수 있도록 허용하세요.",
   "@linkDesktopFirewallHint": {
     "description": "Hint shown while the phone link server is on, about the operating system firewall prompt"
   },
@@ -9589,7 +9589,7 @@
       }
     }
   },
-  "linkDesktopPairInstructions": "휴대폰에서 Mornye를 열고 이 컴퓨터를 선택한 다음 이 코드를 입력하세요.",
+  "linkDesktopPairInstructions": "휴대폰에서 morphie를 열고 이 컴퓨터를 선택한 다음 이 코드를 입력하세요.",
   "@linkDesktopPairInstructions": {
     "description": "Instructions in the pairing dialog above the code"
   },
@@ -9795,7 +9795,7 @@
   "@linkPageTitle": {
     "description": "Title of the page listing computers running Morphie that the phone can pair with; kept short for the large title"
   },
-  "linkPageDescription": "컴퓨터나 다른 휴대폰의 Mornye와 페어링하면 그 라이브러리를 이 휴대폰에서 재생하고, 그 기기의 재생도 제어할 수 있습니다. 두 기기가 같은 네트워크에 있어야 합니다.",
+  "linkPageDescription": "컴퓨터나 다른 휴대폰의 morphie와 페어링하면 그 라이브러리를 이 휴대폰에서 재생하고, 그 기기의 재생도 제어할 수 있습니다. 두 기기가 같은 네트워크에 있어야 합니다.",
   "@linkPageDescription": {
     "description": "Introduction at the top of the computers page"
   },
@@ -9851,7 +9851,7 @@
   "@linkManualPort": {
     "description": "Field label for the network port of the Morphie desktop server"
   },
-  "linkManualMessage": "주소와 포트는 다른 기기의 Mornye에서 공유를 켜는 화면에 표시됩니다.",
+  "linkManualMessage": "주소와 포트는 다른 기기의 morphie에서 공유를 켜는 화면에 표시됩니다.",
   "@linkManualMessage": {
     "description": "Explains where to find the address and port to type"
   },
@@ -9918,7 +9918,7 @@
       }
     }
   },
-  "linkPinNotOpen": "아직 페어링이 시작되지 않았습니다. 다른 기기의 Mornye에서 페어링을 시작하면 PIN이 표시됩니다.",
+  "linkPinNotOpen": "아직 페어링이 시작되지 않았습니다. 다른 기기의 morphie에서 페어링을 시작하면 PIN이 표시됩니다.",
   "@linkPinNotOpen": {
     "description": "Note in the PIN dialog when the computer reports that no pairing window is open"
   },
@@ -10210,11 +10210,11 @@
   "@linkErrorCertificate": {
     "description": "Warning shown when the certificate seen during the connection differs from the computer's reported fingerprint"
   },
-  "linkErrorIncompatible": "그 기기의 Morphie 버전은 이 휴대폰과 페어링할 수 없습니다. 두 기기 모두 Mornye를 업데이트하세요.",
+  "linkErrorIncompatible": "그 기기의 Morphie 버전은 이 휴대폰과 페어링할 수 없습니다. 두 기기 모두 morphie를 업데이트하세요.",
   "@linkErrorIncompatible": {
     "description": "Pairing error when the computer is not a compatible Morphie desktop"
   },
-  "linkErrorUnreachable": "기기에 연결할 수 없습니다. 그 기기에서 Mornye가 열려 있고 두 기기가 같은 네트워크에 있는지 확인하세요.",
+  "linkErrorUnreachable": "기기에 연결할 수 없습니다. 그 기기에서 morphie가 열려 있고 두 기기가 같은 네트워크에 있는지 확인하세요.",
   "@linkErrorUnreachable": {
     "description": "Pairing error when the computer cannot be reached"
   },
@@ -10234,7 +10234,7 @@
   "@linkLocalNetworkTitle": {
     "description": "Title of the notice shown when the phone is not allowed to use the local network"
   },
-  "linkLocalNetworkMessage": "다른 기기를 찾아 연결하려면 Mornye에 로컬 네트워크 접근 권한이 필요합니다.",
+  "linkLocalNetworkMessage": "다른 기기를 찾아 연결하려면 morphie에 로컬 네트워크 접근 권한이 필요합니다.",
   "@linkLocalNetworkMessage": {
     "description": "Explains why local network access is needed"
   },
@@ -10259,7 +10259,7 @@
       }
     }
   },
-  "linkIssueCertificate": "{name}의 보안 인증서가 이전과 다릅니다. 그 기기에서 Mornye를 다시 설치했거나 초기화한 경우에만 다시 페어링하세요.",
+  "linkIssueCertificate": "{name}의 보안 인증서가 이전과 다릅니다. 그 기기에서 morphie를 다시 설치했거나 초기화한 경우에만 다시 페어링하세요.",
   "@linkIssueCertificate": {
     "description": "Warning when a paired computer's certificate changed",
     "placeholders": {
@@ -10268,7 +10268,7 @@
       }
     }
   },
-  "linkIssueIncompatible": "연결하려면 이 휴대폰과 {name}의 Mornye를 업데이트하세요.",
+  "linkIssueIncompatible": "연결하려면 이 휴대폰과 {name}의 morphie를 업데이트하세요.",
   "@linkIssueIncompatible": {
     "description": "Notice when the paired computer speaks another protocol version",
     "placeholders": {
@@ -10455,7 +10455,7 @@
   "@recognizePermissionTitle": {
     "description": "Title when microphone permission was denied"
   },
-  "recognizePermissionMessage": "Mornye는 노래를 인식하는 동안에만 마이크를 사용합니다.",
+  "recognizePermissionMessage": "morphie는 노래를 인식하는 동안에만 마이크를 사용합니다.",
   "@recognizePermissionMessage": {
     "description": "Explanation when microphone permission was denied"
   },
@@ -10463,11 +10463,11 @@
   "@recognizePermissionAllow": {
     "description": "Button that asks for microphone permission again"
   },
-  "recognizePlay": "Mornye에서 재생",
+  "recognizePlay": "morphie에서 재생",
   "@recognizePlay": {
     "description": "Button that plays the identified song from the downloads or library"
   },
-  "recognizeSearch": "Mornye에서 검색",
+  "recognizeSearch": "morphie에서 검색",
   "@recognizeSearch": {
     "description": "Button that searches for the identified song when it is not in the library"
   },
@@ -10685,7 +10685,7 @@
       }
     }
   },
-  "onboardingWelcomeTitle": "Mornye에\n잘 오셨습니다",
+  "onboardingWelcomeTitle": "morphie에\n잘 오셨습니다",
   "onboardingWelcomeMessage": "음악을 들을 준비를 해 볼까요?",
   "onboardingLanguageTitle": "언어를 선택하세요",
   "onboardingLanguageMessage": "나중에 설정에서 바꿀 수 있습니다.",
@@ -10805,7 +10805,7 @@
   "listeningStatsRewindHint": "한 해를 이야기로 재생해 보세요",
   "listeningStatsRecordShort": "이 기기에만 저장됩니다. 30초가 지나면 한 번으로 계산됩니다.",
   "linkPairFindTitle": "다른 기기를\n찾아보세요",
-  "linkPairFindMessage": "같은 로컬 네트워크에 있는 두 기기에서 Mornye를 여세요.",
+  "linkPairFindMessage": "같은 로컬 네트워크에 있는 두 기기에서 morphie를 여세요.",
   "linkPairTapDevice": "연결할 기기를 탭하세요.",
   "linkPairFailedTitle": "연결하지\n못했습니다",
   "linkPairAskingTitle": "잠시만\n기다리세요",
@@ -10827,7 +10827,7 @@
   "linkDeviceKindComputer": "컴퓨터",
   "linkDeviceKindPhone": "휴대폰",
   "linkErrorCodeExpired": "이 코드는 더 이상 쓸 수 없습니다. 다른 기기에서 새 코드를 표시한 다음 스캔하세요.",
-  "linkErrorHostOutdated": "페어링하려면 다른 기기에 최신 버전의 Mornye가 필요합니다. 그 기기에서 업데이트한 다음 다시 시도하세요.",
+  "linkErrorHostOutdated": "페어링하려면 다른 기기에 최신 버전의 morphie가 필요합니다. 그 기기에서 업데이트한 다음 다시 시도하세요.",
   "linkPairCompareAsking": "{name}에 요청하는 중...",
   "linkPairCompareMatch": "코드가 같습니다",
   "linkPairCompareMessage": "{name}에도 이 코드가 표시되는지 확인한 다음, 그 기기에서 이 휴대폰을 허용하세요.",
@@ -10841,9 +10841,9 @@
   "linkPlayTogether": "함께 재생",
   "linkScanCode": "코드 스캔",
   "linkScanFailed": "스캐너를 열지 못했습니다. 다시 시도하거나 PIN으로 페어링하세요.",
-  "linkScanPermission": "Mornye에서 카메라를 사용할 수 없습니다. 시스템 설정에서 허용하거나 PIN으로 페어링하세요.",
-  "linkScanUnknown": "페어링 코드가 아니거나 다른 버전의 Mornye에서 만든 코드입니다.",
-  "linkScanHint": "다른 기기의 Mornye에 표시된 코드에 카메라를 맞추세요",
+  "linkScanPermission": "morphie에서 카메라를 사용할 수 없습니다. 시스템 설정에서 허용하거나 PIN으로 페어링하세요.",
+  "linkScanUnknown": "페어링 코드가 아니거나 다른 버전의 morphie에서 만든 코드입니다.",
+  "linkScanHint": "다른 기기의 morphie에 표시된 코드에 카메라를 맞추세요",
   "upNextSongCount": "{count}곡",
   "upNextEndsAt": "{songs}, {time}에 종료",
   "upNextStopsAt": "{songs}, {time}에 정지",
@@ -10893,7 +10893,7 @@
   "songFewerNumbers": "수치 줄이기",
   "songSavePicture": "그림 저장",
   "songCompare": "비교",
-  "songLyricsLookHint": "Mornye가 온라인에서 찾을 수 있습니다.",
+  "songLyricsLookHint": "morphie가 온라인에서 찾을 수 있습니다.",
   "songLyricsLook": "온라인에서 찾기",
   "songLooking": "찾는 중…",
   "songNoWords": "이 노래에는 가사가 없습니다.",
@@ -10953,7 +10953,7 @@
   "linkPlayTogetherLater": "늦게",
   "linkPlayTogetherTimingHint": "블루투스를 쓸 때처럼 이 휴대폰의 소리가 늦게 들리면 앞당기세요",
   "linkPlayTogetherFailed": "{name}에서 함께 재생할 수 없습니다",
-  "linkPlayTogetherNeedsUpdate": "함께 재생하려면 {name}의 Mornye를 업데이트하세요",
+  "linkPlayTogetherNeedsUpdate": "함께 재생하려면 {name}의 morphie를 업데이트하세요",
   "linkRefusedPlayer": "{name}에서 이 기기의 플레이어 제어를 허용하지 않습니다. {name}의 Morphie Link에서 허용할 수 있습니다.",
   "linkRefusedCatalog": "{name}에서 이 기기의 라이브러리 탐색을 허용하지 않습니다. {name}의 Morphie Link에서 허용할 수 있습니다.",
   "linkRefusedStream": "{name}에서 이 기기의 노래 재생을 허용하지 않습니다. {name}의 Morphie Link에서 허용할 수 있습니다.",
@@ -11061,13 +11061,13 @@
   "dlnaLinkSubtitle": "컴퓨터나 휴대폰에 연결하거나 다운로드한 음악을 TV와 공유합니다",
   "linkPhoneHostSection": "이 휴대폰 공유",
   "linkPhoneHostTitle": "다른 휴대폰과의 공유",
-  "linkPhoneHostSubtitle": "Mornye가 열려 있거나 재생 중일 때 다른 휴대폰에서 내 노래를 탐색하고 재생할 수 있습니다",
+  "linkPhoneHostSubtitle": "morphie가 열려 있거나 재생 중일 때 다른 휴대폰에서 내 노래를 탐색하고 재생할 수 있습니다",
   "linkPhoneHostAndroidSubtitle": "이 휴대폰의 화면이 꺼져 있어도 페어링된 휴대폰에서 내 노래를 탐색하고 재생할 수 있습니다",
   "linkPhoneHostActive": "다른 휴대폰과 공유 중",
   "linkPhoneHostNameHint": "다른 휴대폰에서 이 휴대폰을 찾으면 이 이름으로 표시됩니다",
   "linkPhoneHostSecurityCodeHint": "페어링할 때 다른 휴대폰에도 같은 코드가 표시됩니다",
   "linkPhoneHostPairSubtitle": "다른 휴대폰에 입력할 코드를 표시합니다",
-  "linkPhoneHostPairInstructions": "다른 휴대폰에서 Mornye를 열고 이 휴대폰을 선택한 다음 이 코드를 입력하세요.",
+  "linkPhoneHostPairInstructions": "다른 휴대폰에서 morphie를 열고 이 휴대폰을 선택한 다음 이 코드를 입력하세요.",
   "linkPhoneHostPairCheckCode": "다른 휴대폰에 표시된 보안 코드가 {code}인지 확인하세요.",
   "linkPhoneHostRevokeMessage": "이 휴대폰에 다시 연결하려면 다시 페어링해야 합니다.",
   "linkMetadataUpdateTitle": "메타데이터 업데이트",
@@ -11099,7 +11099,7 @@
   "linkPublicUrlError": "https://로 시작하고 호스트 이름 뒤에 아무것도 없는 주소를 입력하세요.",
   "linkStateConnectedInternet": "인터넷을 통해 연결됨",
   "linkPublicIdentityTitle": "공개 주소가 다른 기기로 연결됨",
-  "linkPublicIdentityMessage": "이제 {name}의 공개 주소에서 다른 기기가 응답하므로 Mornye가 홈 네트워크를 사용합니다. 주소를 변경하거나 제거하세요.",
+  "linkPublicIdentityMessage": "이제 {name}의 공개 주소에서 다른 기기가 응답하므로 morphie가 홈 네트워크를 사용합니다. 주소를 변경하거나 제거하세요.",
   "linkPublicUrlChange": "주소 변경",
   "linkDesktopTrustNetworkTitle": "이 네트워크 신뢰",
   "linkDesktopTrustNetworkSubtitle": "이 네트워크의 새 휴대폰은 PIN이나 확인 없이 페어링됩니다. 이 설정을 켤 때 컴퓨터가 연결되어 있던 네트워크만 신뢰하며, 다른 네트워크에서는 확인을 요청합니다. 다른 네트워크를 신뢰하려면 이 설정을 껐다가 다시 켜세요.",
@@ -11246,8 +11246,8 @@
   "updateStoppedAnew": "끝까지 받지 못했습니다. 다음에는 처음부터 다시 받습니다.",
   "updateReadyTitle": "설치할 준비가 되었습니다",
   "updateReadyAndroid": "Android가 한 번 더 물어봅니다. 노래, 재생목록, 설정은 그대로 유지됩니다.",
-  "updateReadyComputer": "Mornye가 잠시 닫혔다가 다시 열립니다. 노래, 재생목록, 설정은 그대로 유지됩니다.",
-  "updateReadyMac": "Mornye가 닫히고 새 버전이 별도의 창에 표시됩니다. 그 창에서 응용 프로그램으로 드래그한 다음 Mornye를 다시 여세요.",
+  "updateReadyComputer": "morphie가 잠시 닫혔다가 다시 열립니다. 노래, 재생목록, 설정은 그대로 유지됩니다.",
+  "updateReadyMac": "morphie가 닫히고 새 버전이 별도의 창에 표시됩니다. 그 창에서 응용 프로그램으로 드래그한 다음 morphie를 다시 여세요.",
   "updateCloseAndInstall": "닫고 설치",
   "updateNotInstalled": "설치가 시작되지 않았습니다. 다시 시도해 보세요.",
   "updateCatchUpTitle": "따라잡을 시간입니다",
@@ -11256,23 +11256,23 @@
   "updateMissed": "그동안 놓친 변경 사항",
   "updateMore": "더 보기",
   "folderLostTitle": "폴더에 접근할 수 없습니다",
-  "folderLostText": "Mornye가 더 이상 {folder}에 저장할 수 없습니다. 폴더를 다시 선택하거나 Mornye의 폴더를 사용하세요.",
+  "folderLostText": "morphie가 더 이상 {folder}에 저장할 수 없습니다. 폴더를 다시 선택하거나 morphie의 폴더를 사용하세요.",
   "folderChoose": "폴더 선택",
-  "folderLetChoose": "Mornye에 맡기기",
+  "folderLetChoose": "morphie에 맡기기",
   "folderBackTitle": "다시 제자리로",
   "folderBackText": "다운로드는 {folder}에 저장됩니다.",
   "folderAgainTitle": "폴더를 한 번 더 선택하세요",
-  "folderAgainText": "Mornye가 사용할 폴더를 Android에 직접 알려 주어야 합니다. 음악 폴더를 한 번만 선택하면 다운로드가 계속 작동합니다.",
+  "folderAgainText": "morphie가 사용할 폴더를 Android에 직접 알려 주어야 합니다. 음악 폴더를 한 번만 선택하면 다운로드가 계속 작동합니다.",
   "folderAgainDone": "다 됐습니다",
   "announcementGotIt": "확인",
   "verificationTitle": "브라우저에서 마무리하세요",
-  "verificationText": "{extension}에서 로봇이 아닌지 확인하려고 합니다. 페이지가 브라우저에 열려 있으며, Mornye는 여기서 기다립니다.",
+  "verificationText": "{extension}에서 로봇이 아닌지 확인하려고 합니다. 페이지가 브라우저에 열려 있으며, morphie는 여기서 기다립니다.",
   "verificationTextClosed": "{extension}에서 로봇이 아닌지 확인하려고 합니다. 페이지가 자동으로 열리지 않았으니 여기서 열거나 링크를 복사하세요.",
   "verificationPaste": "브라우저의 응답 붙여넣기",
   "verificationOpen": "페이지 열기",
   "verificationAgain": "페이지 다시 열기",
   "verificationDoneTitle": "확인되었습니다",
-  "verificationDoneText": "Mornye가 알아서 계속합니다.",
+  "verificationDoneText": "morphie가 알아서 계속합니다.",
   "batchAllDone": "모두 완료",
   "batchRunInBackground": "백그라운드에서 계속",
   "updateInstall": "설치",
@@ -11371,10 +11371,10 @@
   "lockPlayerWhilePaused": "일시정지 중에도 표시",
   "lockPlayerSwipe": "밀어서 곡 넘기기",
   "lockPlayerUnlock": "잠금 해제",
-  "lockPlayerAllowTitle": "Mornye를 잠금 화면에 표시할까요?",
-  "lockPlayerAllowMessage": "Android에서 '다른 앱 위에 표시' 권한이 필요합니다. 다음 페이지에서 Mornye를 찾아 켜 주세요. 이 플레이어에만 사용합니다.",
+  "lockPlayerAllowTitle": "morphie를 잠금 화면에 표시할까요?",
+  "lockPlayerAllowMessage": "Android에서 '다른 앱 위에 표시' 권한이 필요합니다. 다음 페이지에서 morphie를 찾아 켜 주세요. 이 플레이어에만 사용합니다.",
   "lockPlayerNotAllowed": "권한 필요",
-  "lockPlayerNotAllowedMessage": "Mornye의 '다른 앱 위에 표시'를 켜 주세요. 그 전에는 잠금 화면에 나타나지 않습니다.",
+  "lockPlayerNotAllowedMessage": "morphie의 '다른 앱 위에 표시'를 켜 주세요. 그 전에는 잠금 화면에 나타나지 않습니다.",
   "lockPlayerMaker": "나타나지 않나요?",
   "lockPlayerMakerAllow": "'잠금 화면에 표시' 허용",
   "lockPlayerMakerAllowSubtitle": "이 휴대전화에는 권한이 하나 더 있습니다. 앱 권한에서 찾을 수 있습니다",

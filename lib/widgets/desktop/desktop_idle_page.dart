@@ -4,13 +4,13 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/providers/lock_player_wiring.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/lock_player_feed.dart';
-import 'package:mornye/services/lock_player_service.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/lock_player/lock_player_stage.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/providers/lock_player_wiring.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/lock_player_feed.dart';
+import 'package:morphie/services/lock_player_service.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/lock_player/lock_player_stage.dart';
 
 /// Shows the playing song over the whole window once nobody has touched the
 /// computer for the minutes that are set. Any movement closes it.

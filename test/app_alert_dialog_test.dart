@@ -2,10 +2,10 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
 
 void main() {
   for (final brightness in Brightness.values) {
@@ -16,7 +16,7 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               child: MaterialApp(
-                theme: MornyeTheme.build(brightness),
+                theme: morphieTheme.build(brightness),
                 builder: (context, child) => MediaQuery(
                   data: MediaQuery.of(
                     context,
@@ -73,7 +73,7 @@ void main() {
           }
           // Let the fast spring settle, so the dialog closes from fully open.
           await tester.pump(const Duration(milliseconds: 150));
-          final panel = find.byType(MornyeGlassPanel);
+          final panel = find.byType(morphieGlassPanel);
           final openWidth = tester.getRect(panel).width;
           await tester.tap(find.text('Cancel'));
           await tester.pump();
@@ -92,15 +92,15 @@ void main() {
     }
   }
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     testWidgets(
-      'confirmation preserves cancel and confirm results (Mornye: $mornye)',
+      'confirmation preserves cancel and confirm results (morphie: $morphie)',
       (tester) async {
         bool? result;
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               home: Builder(
                 builder: (context) => Scaffold(
                   body: TextButton(
@@ -137,14 +137,14 @@ void main() {
         await tester.tap(find.text('Open'));
         await tester.pumpAndSettle();
         expect(
-          find.byType(MornyeGlassPanel),
-          mornye ? findsOneWidget : findsNothing,
+          find.byType(morphieGlassPanel),
+          morphie ? findsOneWidget : findsNothing,
         );
         expect(
           find.byType(AlertDialog),
-          mornye ? findsNothing : findsOneWidget,
+          morphie ? findsNothing : findsOneWidget,
         );
-        if (mornye) {
+        if (morphie) {
           final remove = find.widgetWithText(CupertinoButton, 'Remove');
           final cancel = find.widgetWithText(CupertinoButton, 'Cancel');
           expect(
@@ -213,12 +213,12 @@ void main() {
       )
       .fold(1.0, (scale, transition) => scale * transition.scale.value);
 
-  testWidgets('Mornye sheet dialogs keep their glass frosted while entering', (
+  testWidgets('morphie sheet dialogs keep their glass frosted while entering', (
     tester,
   ) async {
     await pumpOpener(
       tester,
-      theme: MornyeTheme.build(Brightness.light),
+      theme: morphieTheme.build(Brightness.light),
       open: (context) => showAppSheetDialog<void>(
         context: context,
         builder: (context) => const SizedBox(height: 200, child: Text('Sheet')),
@@ -238,15 +238,15 @@ void main() {
     expect(scaleAbove(tester, blur.first), 1);
   });
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     testWidgets(
-      'a late first tick keeps the dialog entrance (Mornye $mornye)',
+      'a late first tick keeps the dialog entrance (morphie $morphie)',
       (tester) async {
         tester.view.display.refreshRate = 120;
         addTearDown(tester.view.display.resetRefreshRate);
         await pumpOpener(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+          theme: morphie ? morphieTheme.build(Brightness.light) : ThemeData(),
           open: (context) => showAppDialog<void>(
             context: context,
             builder: (context) => TextButton(
@@ -457,7 +457,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           home: MediaQuery(
             data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
             child: AppAlertDialog(

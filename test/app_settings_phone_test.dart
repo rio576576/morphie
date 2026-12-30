@@ -1,18 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/app_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/app_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -49,7 +49,7 @@ class _History extends DownloadHistoryNotifier {
 Future<ProviderContainer> _open(
   WidgetTester tester, {
   AppSettings settings = const AppSettings(),
-  bool mornye = false,
+  bool morphie = false,
   bool history = false,
   String? search,
   Size size = const Size(400, 1000),
@@ -65,10 +65,10 @@ Future<ProviderContainer> _open(
         downloadHistoryProvider.overrideWith(() => _History(history)),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: mornye
+        home: morphie
             ? const AppSettingsPage()
             : SettingsPartPage(SettingsPart.general, target: search),
       ),
@@ -98,15 +98,15 @@ AppLocalizations _l10n(WidgetTester tester) =>
 Finder _row(String title) => find.text(title, skipOffstage: false);
 
 void main() {
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'clearing history only turns saving off when asked (Mornye=$mornye)',
+      'clearing history only turns saving off when asked (morphie=$morphie)',
       (tester) async {
         for (final disable in [false, true]) {
           await tester.pumpWidget(const SizedBox.shrink());
           final container = await _open(
             tester,
-            mornye: mornye,
+            morphie: morphie,
             history: true,
             size: const Size(400, 2000),
           );
@@ -190,8 +190,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final (where, mornye, player, desktop) in [
-    ('Mornye', true, 'internal', false),
+  for (final (where, morphie, player, desktop) in [
+    ('morphie', true, 'internal', false),
     // Another app plays, so Radio cannot take the place back.
     ('another player', false, 'external', false),
     ('a computer', false, 'internal', true),
@@ -201,7 +201,7 @@ void main() {
       addTearDown(() => debugDesktopPlatformOverride = null);
       await _open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         settings: AppSettings(playerMode: player),
         size: desktop ? const Size(1280, 900) : const Size(400, 1000),
       );
@@ -306,8 +306,8 @@ void main() {
     });
   }
 
-  testWidgets('Mornye keeps its page without a drawing', (tester) async {
-    await _open(tester, mornye: true);
+  testWidgets('morphie keeps its page without a drawing', (tester) async {
+    await _open(tester, morphie: true);
     expect(find.byType(SettingsPreviewRow, skipOffstage: false), findsNothing);
     expect(_row('Cleanup Orphaned Downloads'), findsOneWidget);
   });

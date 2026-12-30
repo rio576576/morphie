@@ -6,20 +6,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3ESlider;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/player_compact_bar.dart';
-import 'package:mornye/widgets/settings_percent_slider.dart';
-import 'package:mornye/widgets/slider_hold.dart';
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
+import 'package:morphie/widgets/player_compact_bar.dart';
+import 'package:morphie/widgets/settings_percent_slider.dart';
+import 'package:morphie/widgets/slider_hold.dart';
+import 'package:morphie/widgets/slider_value_header.dart';
 
 const _scale = 3.0;
 const _app = Key('app');
@@ -129,7 +129,7 @@ List<String> _haptics(WidgetTester tester) {
 Future<void> _host(
   WidgetTester tester,
   Widget child, {
-  bool mornye = false,
+  bool morphie = false,
   bool reducedMotion = false,
 }) async {
   tester.view.physicalSize = const Size(1080, 2340);
@@ -143,8 +143,8 @@ Future<void> _host(
       child: RepaintBoundary(
         key: _app,
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -292,10 +292,10 @@ void main() {
       expect(_Frame.near(await pill(), colors.secondaryContainer, 2), isTrue);
     });
 
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets(
-        mornye
-            ? 'Mornye keeps its value label still while held'
+        morphie
+            ? 'morphie keeps its value label still while held'
             : 'the value label changes while held',
         (tester) async {
           var level = 0.2;
@@ -318,7 +318,7 @@ void main() {
                 ),
               ),
             ),
-            mornye: mornye,
+            morphie: morphie,
           );
           final label = tester.getRect(find.text('Fixed')).inflate(8);
           Future<List<Color>> painted() async {
@@ -336,7 +336,7 @@ void main() {
           );
           await _moveBy(tester, gesture, const Offset(30, 0));
           await _frames(tester, 20);
-          if (mornye) {
+          if (morphie) {
             expect(await painted(), rest);
           } else {
             expect(await painted(), isNot(rest));

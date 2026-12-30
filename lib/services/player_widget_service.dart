@@ -6,19 +6,19 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/models/outside_look.dart';
-import 'package:mornye/services/cover_files.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/lock_screen_lyrics.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/playback_metadata.dart';
-import 'package:mornye/services/playback_notification.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/audio_quality_badge_policy.dart';
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/playback_artwork.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/models/outside_look.dart';
+import 'package:morphie/services/cover_files.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/lock_screen_lyrics.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/playback_metadata.dart';
+import 'package:morphie/services/playback_notification.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/audio_quality_badge_policy.dart';
+import 'package:morphie/utils/int_utils.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/playback_artwork.dart';
+import 'package:morphie/utils/string_utils.dart';
 
 class PlayerWidgetArtwork {
   const PlayerWidgetArtwork(this.png, this.background);
@@ -49,7 +49,7 @@ String playerWidgetQuality(MediaItem item) {
 class PlayerWidgetService {
   PlayerWidgetService({
     MethodChannel channel = const MethodChannel(
-      'com.zarz.mornye/player_widget',
+      'com.zarz.morphie/player_widget',
     ),
     Future<PlayerWidgetArtwork?> Function(Uri?)? loadArtwork,
     Future<String?> Function(String source)? extractCover,

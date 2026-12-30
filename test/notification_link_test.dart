@@ -2,13 +2,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/screens/outside_page.dart';
-import 'package:mornye/screens/radio_tab.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/notification_link.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/verification_notification.dart';
+import 'package:morphie/screens/outside_page.dart';
+import 'package:morphie/screens/radio_tab.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/notification_link.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/verification_notification.dart';
 
 class _Notifications extends Fake implements FlutterLocalNotificationsPlugin {
   final payloads = <int, String?>{};

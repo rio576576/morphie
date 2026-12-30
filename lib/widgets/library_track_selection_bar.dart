@@ -1,22 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/batch_track_actions.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/local_track_redownload_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/library_track_menu.dart';
-import 'package:mornye/widgets/destructive_selection_button.dart';
-import 'package:mornye/widgets/library_selection_playback_actions.dart';
-import 'package:mornye/widgets/re_enrich_review_sheet.dart'
+import 'package:morphie/controllers/batch_track_actions.dart';
+import 'package:morphie/controllers/local_track_batch_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/services/local_track_redownload_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/library_track_menu.dart';
+import 'package:morphie/widgets/destructive_selection_button.dart';
+import 'package:morphie/widgets/library_selection_playback_actions.dart';
+import 'package:morphie/widgets/re_enrich_review_sheet.dart'
     show reEnrichTaskTitle;
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// Search and Folders share an overlay and the same file actions. Each
@@ -339,7 +339,7 @@ class LibraryTrackSelectionBar extends StatelessWidget {
             child: Text(
               context.l10n.trackEditMetadata,
               // A computer's group caption is a small gray line.
-              style: context.isMornye && isDesktopPlatform
+              style: context.ismorphie && isDesktopPlatform
                   ? Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontSize: 11,
                       color: colorScheme.onSurfaceVariant,

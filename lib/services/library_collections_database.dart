@@ -6,22 +6,22 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/artwork_repair.dart';
-import 'package:mornye/services/collection_restore_codec.dart';
-import 'package:mornye/services/link/sync/link_collection_sync_schema.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/collection_track_batch.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/services/sqlite_native_snapshot.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/library_collections.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/artwork_repair.dart';
+import 'package:morphie/services/collection_restore_codec.dart';
+import 'package:morphie/services/link/sync/link_collection_sync_schema.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/collection_track_batch.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/services/sqlite_native_snapshot.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('LibraryCollectionsDb');
 
 const _dbFileName = 'library_collections.db';
 
-/// v3 adds Mornye Link change tracking (tables and triggers) beside the
+/// v3 adds morphie Link change tracking (tables and triggers) beside the
 /// unchanged collection tables.
 const _dbVersion = 3;
 

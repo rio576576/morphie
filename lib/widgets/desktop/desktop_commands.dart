@@ -5,14 +5,14 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/linux_global_shortcuts.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/linux_global_shortcuts.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
 
-export 'package:mornye/widgets/desktop/desktop_inspector.dart'
+export 'package:morphie/widgets/desktop/desktop_inspector.dart'
     show DesktopInspectorPanel, toggleDesktopInspector;
 
 part 'desktop_bindings.dart';
@@ -310,14 +310,14 @@ const _sidebarWidthKey = 'desktop_sidebar_width';
 /// it expanded; the sidebar shortcut toggles it and the choice is kept.
 final desktopSidebarCollapsed = ValueNotifier<bool>(false);
 
-/// Whether the Mornye sidebar shows its icons alone. The two styles keep
+/// Whether the morphie sidebar shows its icons alone. The two styles keep
 /// their own choice, so changing the style never hides a list that showed.
 final desktopSidebarIcons = ValueNotifier<bool>(false);
 
-/// The width the Mornye sidebar was dragged to, or null for its own.
+/// The width the morphie sidebar was dragged to, or null for its own.
 final desktopSidebarWidthChoice = ValueNotifier<double?>(null);
 
-/// Whether the Mornye sidebar is open over the page of a window too narrow
+/// Whether the morphie sidebar is open over the page of a window too narrow
 /// to show it beside the page.
 final desktopSidebarDrawerOpen = ValueNotifier<bool>(false);
 
@@ -344,7 +344,7 @@ void toggleDesktopSidebar() {
   );
 }
 
-/// Shows the Mornye sidebar's icons alone or the whole list, and remembers
+/// Shows the morphie sidebar's icons alone or the whole list, and remembers
 /// the choice.
 void setDesktopSidebarIcons(bool icons) {
   if (desktopSidebarIcons.value == icons) return;
@@ -356,9 +356,9 @@ void setDesktopSidebarIcons(bool icons) {
   );
 }
 
-/// What the sidebar button and shortcut do in the Mornye style in a window
+/// What the sidebar button and shortcut do in the morphie style in a window
 /// [windowWidth] wide: a narrow one opens the sidebar over the page.
-void toggleMornyeSidebar(double windowWidth) {
+void togglemorphieSidebar(double windowWidth) {
   if (windowWidth < desktopNarrowBreakpoint) {
     desktopSidebarDrawerOpen.value = !desktopSidebarDrawerOpen.value;
   } else {
@@ -366,7 +366,7 @@ void toggleMornyeSidebar(double windowWidth) {
   }
 }
 
-/// Remembers the width the Mornye sidebar was dragged to.
+/// Remembers the width the morphie sidebar was dragged to.
 void saveDesktopSidebarWidth() {
   final width = desktopSidebarWidthChoice.value;
   unawaited(

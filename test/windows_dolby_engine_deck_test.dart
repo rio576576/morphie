@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/dolby_audio_file.dart' show isMedia3AudioFile;
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/windows_media_playback_deck.dart';
+import 'package:morphie/services/dolby_audio_file.dart' show isMedia3AudioFile;
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/windows_media_playback_deck.dart';
 
 class _Deck implements PlaybackDeck, QueuedPlaybackDeck {
   _Deck(this.name);
@@ -531,7 +531,7 @@ void main() {
   });
 
   group('WindowsMediaPlaybackDeck output', () {
-    const channel = MethodChannel('com.zarz.mornye/windows_media_player');
+    const channel = MethodChannel('com.zarz.morphie/windows_media_player');
     final events = EventChannel('${channel.name}/events/test');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

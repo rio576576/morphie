@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/album_completeness.dart';
-import 'package:mornye/services/library_queue_store.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/album_completeness.dart';
+import 'package:morphie/services/library_queue_store.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
 
 import 'support/counting_list.dart';
 import 'support/recording_database.dart';

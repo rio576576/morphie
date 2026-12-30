@@ -10,30 +10,30 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/cover_viewer.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_downloads_button.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_now_playing.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/screens/settings/settings_tab.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/cover_viewer.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_downloads_button.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart';
+import 'package:morphie/widgets/desktop/desktop_now_playing.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/desktop/desktop_shortcuts.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopWindowFullScreen;
 
 import 'support/tooltip_finder.dart';
@@ -80,8 +80,8 @@ DownloadItem _download(
 
 const _track = MediaItem(id: 'track', title: 'A song', artist: 'An artist');
 
-ThemeData _theme(bool mornye) =>
-    mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light();
+ThemeData _theme(bool morphie) =>
+    morphie ? morphieTheme.build(Brightness.light) : AppTheme.light();
 
 /// Clicks the player's button with [key], which the Material player shows
 /// while a mouse rests on it.
@@ -129,7 +129,7 @@ void main() {
   }
 
   Widget app({
-    required bool mornye,
+    required bool morphie,
     required Widget home,
     List<Override> overrides = const [],
     GlobalKey<NavigatorState>? navigatorKey,
@@ -137,7 +137,7 @@ void main() {
     overrides: overrides,
     child: MaterialApp(
       navigatorKey: navigatorKey,
-      theme: _theme(mornye),
+      theme: _theme(morphie),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       builder: navigatorKey == null
@@ -184,12 +184,12 @@ void main() {
     }
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     // Material has places instead, see settings_places_test.dart.
-    if (mornye) {
-      group('Mornye settings', () {
+    if (morphie) {
+      group('morphie settings', () {
         testWidgets('shows categories beside the selected page', (
           tester,
         ) async {
@@ -197,7 +197,7 @@ void main() {
           await setWindow(tester, 1400);
           await tester.pumpWidget(
             app(
-              mornye: true,
+              morphie: true,
               home: Scaffold(
                 body: SettingsTab(
                   remoteConfigService: AppRemoteConfigService(
@@ -249,7 +249,7 @@ void main() {
           addTearDown(tester.view.reset);
           await tester.pumpWidget(
             app(
-              mornye: true,
+              morphie: true,
               home: Scaffold(
                 body: SettingsTab(
                   remoteConfigService: AppRemoteConfigService(
@@ -315,7 +315,7 @@ void main() {
           await setWindow(tester, 1400);
           await tester.pumpWidget(
             app(
-              mornye: true,
+              morphie: true,
               home: Scaffold(
                 body: SettingsTab(
                   remoteConfigService: AppRemoteConfigService(
@@ -352,7 +352,7 @@ void main() {
           addTearDown(tester.view.reset);
           await tester.pumpWidget(
             app(
-              mornye: true,
+              morphie: true,
               home: Scaffold(
                 body: SettingsTab(
                   remoteConfigService: AppRemoteConfigService(
@@ -396,7 +396,7 @@ void main() {
           await setWindow(tester, 600);
           await tester.pumpWidget(
             app(
-              mornye: true,
+              morphie: true,
               home: Scaffold(
                 body: SettingsTab(
                   remoteConfigService: AppRemoteConfigService(
@@ -414,7 +414,7 @@ void main() {
           await setWindow(tester, 600);
           await tester.pumpWidget(
             app(
-              mornye: true,
+              morphie: true,
               home: Scaffold(
                 body: SettingsTab(
                   remoteConfigService: AppRemoteConfigService(
@@ -456,7 +456,7 @@ void main() {
         final navigatorKey = GlobalKey<NavigatorState>();
         await tester.pumpWidget(
           app(
-            mornye: mornye,
+            morphie: morphie,
             navigatorKey: navigatorKey,
             overrides: playerOverrides(items: items),
             home: Scaffold(
@@ -507,7 +507,7 @@ void main() {
         expect(lyrics, findsOneWidget);
         expect(
           tester.getSize(lyrics).width,
-          mornye ? mornyeInspectorWidth : desktopInspectorWidth,
+          morphie ? morphieInspectorWidth : desktopInspectorWidth,
         );
         final content = tester.getRect(
           find.ancestor(
@@ -516,8 +516,8 @@ void main() {
           ),
         );
         expect(content.right, tester.getRect(lyrics).left);
-        // Mornye's side panel runs the window's height.
-        if (mornye) expect(tester.getRect(lyrics).height, 800);
+        // morphie's side panel runs the window's height.
+        if (morphie) expect(tester.getRect(lyrics).height, 800);
 
         await pressShortcut(tester, LogicalKeyboardKey.keyU);
         expect(lyrics, findsNothing);
@@ -533,7 +533,7 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      if (mornye) {
+      if (morphie) {
         testWidgets('a full screen window puts the panel beside the content', (
           tester,
         ) async {
@@ -542,13 +542,13 @@ void main() {
           await pumpShell(tester, 1400);
           await pressShortcut(tester, LogicalKeyboardKey.keyU);
           final upNext = find.byKey(const ValueKey('desktop-inspector-upNext'));
-          expect(tester.getSize(upNext).width, mornyeInspectorWidth);
+          expect(tester.getSize(upNext).width, morphieInspectorWidth);
           expect(tester.getRect(upNext).height, 800);
           expect(tester.takeException(), isNull);
         });
       }
 
-      if (!mornye) {
+      if (!morphie) {
         testWidgets('sits beside a page with room for it and stays on Escape', (
           tester,
         ) async {
@@ -570,7 +570,7 @@ void main() {
       }
 
       // Material floats it once the page beside it would be under 560 dp.
-      final narrow = mornye ? 1000.0 : 900.0;
+      final narrow = morphie ? 1000.0 : 900.0;
       testWidgets('floats over the content at $narrow', (tester) async {
         await pumpShell(tester, narrow);
         await pressShortcut(tester, LogicalKeyboardKey.keyL);
@@ -612,7 +612,7 @@ void main() {
         expect(find.text('content'), findsOneWidget);
       });
 
-      if (mornye) {
+      if (morphie) {
         testWidgets('the Now Playing menu closes when the song changes', (
           tester,
         ) async {
@@ -638,7 +638,7 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          expect(find.text(l10n.mornyeGetInfo), findsOneWidget);
+          expect(find.text(l10n.morphieGetInfo), findsOneWidget);
 
           // Its actions would apply to the song that ended.
           items.add(
@@ -646,7 +646,7 @@ void main() {
           );
           await tester.pumpAndSettle();
           expect(find.text('Next song'), findsWidgets);
-          expect(find.text(l10n.mornyeGetInfo), findsNothing);
+          expect(find.text(l10n.morphieGetInfo), findsNothing);
           expect(tester.takeException(), isNull);
         });
 
@@ -698,7 +698,7 @@ void main() {
           ),
         );
         final timeline = tester.getRect(find.byType(PlaybackSeekSlider));
-        if (mornye) {
+        if (morphie) {
           // A 28% column; paused, the cover steps back to 73% of it.
           expect(timeline.width, closeTo(1400 * 0.28, 0.01));
           expect(cover.center.dx, closeTo(timeline.center.dx, 0.01));
@@ -787,9 +787,9 @@ void main() {
       ShellNavigationService.registerTabSelectionHandler(
         owner: owner,
         handler: requested.add,
-        // Like the shell: only the Mornye sidebar has Library links.
+        // Like the shell: only the morphie sidebar has Library links.
         libraryLinkHandler: (id) {
-          if (!mornye) return false;
+          if (!morphie) return false;
           links.add(id);
           return true;
         },
@@ -799,7 +799,7 @@ void main() {
       );
       await tester.pumpWidget(
         app(
-          mornye: mornye,
+          morphie: morphie,
           overrides: [downloadQueueProvider.overrideWith(() => queue)],
           home: const Scaffold(body: Center(child: DesktopDownloadsButton())),
         ),
@@ -826,10 +826,10 @@ void main() {
         find.byKey(const ValueKey('desktop-downloads-show-all')),
       );
       await tester.pumpAndSettle();
-      // Mornye opens its Downloads page, not whichever Library page was
+      // morphie opens its Downloads page, not whichever Library page was
       // open last.
-      expect(requested, mornye ? isEmpty : [ShellTab.library]);
-      expect(links, mornye ? ['downloads'] : isEmpty);
+      expect(requested, morphie ? isEmpty : [ShellTab.library]);
+      expect(links, morphie ? ['downloads'] : isEmpty);
       expect(popover, findsNothing);
     });
 
@@ -843,7 +843,7 @@ void main() {
       ]);
       await tester.pumpWidget(
         app(
-          mornye: mornye,
+          morphie: morphie,
           overrides: [downloadQueueProvider.overrideWith(() => queue)],
           home: const Scaffold(body: Center(child: DesktopDownloadsButton())),
         ),
@@ -883,7 +883,7 @@ void main() {
       ]);
       await tester.pumpWidget(
         app(
-          mornye: mornye,
+          morphie: morphie,
           overrides: [downloadQueueProvider.overrideWith(() => queue)],
           home: const Scaffold(body: Center(child: DesktopDownloadsButton())),
         ),
@@ -931,7 +931,7 @@ void main() {
       ]);
       await tester.pumpWidget(
         app(
-          mornye: mornye,
+          morphie: morphie,
           overrides: [downloadQueueProvider.overrideWith(() => queue)],
           home: const Scaffold(body: Center(child: DesktopDownloadsButton())),
         ),
@@ -964,7 +964,7 @@ void main() {
           await setWindow(tester, 1200);
           await tester.pumpWidget(
             app(
-              mornye: mornye,
+              morphie: morphie,
               home: Scaffold(
                 body: Builder(
                   builder: (context) => Center(

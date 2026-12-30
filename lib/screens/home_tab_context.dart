@@ -79,7 +79,7 @@ class _HomeHiResSection extends ConsumerWidget {
       shelf: true,
       child: _HomeLibraryAlbumsShelf(
         albums: albums,
-        inset: context.isMornye ? inset + 8 : inset,
+        inset: context.ismorphie ? inset + 8 : inset,
       ),
     );
   }
@@ -118,7 +118,7 @@ class _HomeLinkSection extends ConsumerWidget {
         ],
       );
     }
-    if (_homeMornyeDesktop(context)) {
+    if (_homemorphieDesktop(context)) {
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: inset),
         child: _HomeDesktopRows(
@@ -135,7 +135,7 @@ class _HomeLinkSection extends ConsumerWidget {
     }
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: context.isMornye ? inset + 8 : inset,
+        horizontal: context.ismorphie ? inset + 8 : inset,
       ),
       child: SettingsGroup(
         margin: EdgeInsets.zero,
@@ -143,7 +143,7 @@ class _HomeLinkSection extends ConsumerWidget {
           SettingsItem(
             key: const ValueKey('home-link-device'),
             icon: device.phone ? Icons.phone_android : Icons.computer,
-            showIconInMornye: true,
+            showIconInmorphie: true,
             title: title,
             showDivider: false,
             onTap: () => _open(context, device),

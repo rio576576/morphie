@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/music_recognition_screen.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/motion/material_motion_route.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/screens/music_recognition_screen.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/motion/material_motion_route.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Whether Identify Song is the moving page: the Material style everywhere
 /// but on a television.
@@ -41,7 +41,7 @@ class RecognitionRoute<T> extends MaterialMotionRoute<T> {
 Route<String>? _open;
 
 /// Opens Identify Song and returns the words to search for, if the person
-/// asks for a song that is not in Mornye. [from] is the microphone button.
+/// asks for a song that is not in morphie. [from] is the microphone button.
 Future<String?> openMusicRecognition(
   BuildContext context, {
   bool listenOnOpen = true,

@@ -6,12 +6,12 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/mornye_artwork_contrast.dart';
-import 'package:mornye/widgets/mornye_cover_glow.dart';
-import 'package:mornye/widgets/mornye_motion_glow.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/morphie_artwork_contrast.dart';
+import 'package:morphie/widgets/morphie_cover_glow.dart';
+import 'package:morphie/widgets/morphie_motion_glow.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
 /// A one-colour cover file, its lowest fifth in [bottom] if given, decoded
 /// into the image cache the way the glow asks for it.
@@ -100,7 +100,7 @@ void main() {
     double fadeStart = 0.72,
     Widget Function(Widget glow)? page,
   }) async {
-    final glow = MornyeCoverGlow(
+    final glow = morphieCoverGlow(
       artUri: artUri,
       visible: visible,
       preload: preload,
@@ -130,7 +130,7 @@ void main() {
   double opacity(WidgetTester tester) => tester
       .widget<AnimatedOpacity>(
         find.descendant(
-          of: find.byType(MornyeCoverGlow),
+          of: find.byType(morphieCoverGlow),
           matching: find.byType(AnimatedOpacity),
         ),
       )
@@ -174,7 +174,7 @@ void main() {
     // The soft copy comes in from nothing at the top of the fade.
     expect(pixel(drawn, 50, 0)[3], lessThan(16));
     // The one colour is the cover shaded for the white labels.
-    const shade = 1 - MornyeMotionGlow.colourShade;
+    const shade = 1 - morphieMotionGlow.colourShade;
     final bottom = pixel(drawn, 50, 127);
     expect(bottom[0], closeTo(0xd0 * shade, 3));
     expect(bottom[1], closeTo(0x20 * shade, 3));
@@ -192,15 +192,15 @@ void main() {
 
     final bottom = pixel(await pixels(tester), 50, 127);
     // Under the controls' full dark layer white labels keep their 3.5:1.
-    const kept = 1 - mornyeControlsDimAlpha;
+    const kept = 1 - morphieControlsDimAlpha;
     final dimmed = Color.fromARGB(
       255,
       (bottom[0] * kept).round(),
       (bottom[1] * kept).round(),
       (bottom[2] * kept).round(),
     ).computeLuminance();
-    expect(dimmed, lessThanOrEqualTo(mornyeLabelBackgroundLuminance + 0.01));
-    expect(dimmed, greaterThan(mornyeLabelBackgroundLuminance - 0.03));
+    expect(dimmed, lessThanOrEqualTo(morphieLabelBackgroundLuminance + 0.01));
+    expect(dimmed, greaterThan(morphieLabelBackgroundLuminance - 0.03));
   });
 
   testWidgets('the cover melts down the page without a band', (tester) async {
@@ -212,13 +212,13 @@ void main() {
       page: (glow) => Stack(
         fit: StackFit.expand,
         children: [
-          MornyePlayerBackground(
+          morphiePlayerBackground(
             artUri: null,
-            fadeStart: ui.lerpDouble(0.72, 1, MornyeMotionGlow.colourStart)!,
+            fadeStart: ui.lerpDouble(0.72, 1, morphieMotionGlow.colourStart)!,
             artwork: const ColoredBox(color: Colors.white),
           ),
           glow,
-          const MornyeControlsDim(strength: 1, fadeStart: 0.72),
+          const morphieControlsDim(strength: 1, fadeStart: 0.72),
         ],
       ),
     );
@@ -282,8 +282,8 @@ void main() {
           ..setUint8(index + 3, 255);
       }
     }
-    const shade = 1 - MornyeMotionGlow.colourShade;
-    Color edge(Size artwork) => MornyeCoverGlow.lowerEdgeColour(
+    const shade = 1 - morphieMotionGlow.colourShade;
+    Color edge(Size artwork) => morphieCoverGlow.lowerEdgeColour(
       pixels,
       width: width,
       height: height,
@@ -377,7 +377,7 @@ void main() {
     final sharp = coverImageProvider(
       blue,
       cacheWidth: PlayerArtwork.transitionCacheWidth(
-        tester.element(find.byType(MornyeCoverGlow)),
+        tester.element(find.byType(morphieCoverGlow)),
       ),
     )!;
     final decode = Completer<ImageInfo>();

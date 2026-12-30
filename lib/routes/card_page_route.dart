@@ -4,8 +4,8 @@ import 'dart:ui' show lerpDouble;
 import 'package:flutter/physics.dart'
     show Simulation, SpringDescription, SpringSimulation, Tolerance;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/card_entrance.dart';
-import 'package:mornye/theme/app_motion.dart';
+import 'package:morphie/routes/card_entrance.dart';
+import 'package:morphie/theme/app_motion.dart';
 
 /// A page opening from a card. Both styles follow the source as it scrolls
 /// and can return to it even if Back interrupts a cancelled swipe.
@@ -159,7 +159,7 @@ abstract class CardPageRoute<T> extends PageRoute<T> with SteadyStartRoute<T> {
     );
   }
 
-  /// Material reveals the live page inside the card's outline. Mornye
+  /// Material reveals the live page inside the card's outline. morphie
   /// scales the whole page as a picture, including the text.
   Widget buildCardTransition({
     required TextDirection direction,

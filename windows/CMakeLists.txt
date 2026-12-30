@@ -1,9 +1,9 @@
 cmake_minimum_required(VERSION 3.14)
-project(mornye LANGUAGES CXX)
+project(morphie LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "mornye")
+set(BINARY_NAME "morphie")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.
@@ -89,8 +89,8 @@ endif()
 # component. Build Tools installs without it get a minimal stand-in; the
 # real ATL is used whenever it is installed.
 include(CheckIncludeFileCXX)
-check_include_file_cxx(atlbase.h MORNYE_HAS_ATL)
-if(NOT MORNYE_HAS_ATL)
+check_include_file_cxx(atlbase.h morphie_HAS_ATL)
+if(NOT morphie_HAS_ATL)
   foreach(atl_target flutter_local_notifications_windows
           flutter_secure_storage_windows_plugin)
     if(TARGET ${atl_target})
@@ -134,30 +134,30 @@ endif()
 # It is prebuilt by scripts\build_rust_backend_windows.ps1.
 if(FLUTTER_TARGET_PLATFORM STREQUAL "windows-arm64" OR
    CMAKE_GENERATOR_PLATFORM MATCHES "^(ARM64|arm64)$")
-  set(MORNYE_WINDOWS_ARCH "arm64")
-  set(MORNYE_RUST_TARGET "aarch64-pc-windows-msvc")
+  set(morphie_WINDOWS_ARCH "arm64")
+  set(morphie_RUST_TARGET "aarch64-pc-windows-msvc")
 else()
-  set(MORNYE_WINDOWS_ARCH "x64")
-  set(MORNYE_RUST_TARGET "x86_64-pc-windows-msvc")
+  set(morphie_WINDOWS_ARCH "x64")
+  set(morphie_RUST_TARGET "x86_64-pc-windows-msvc")
 endif()
-set(MORNYE_DESKTOP_LIBRARY
-  "${CMAKE_CURRENT_SOURCE_DIR}/../rust_backend/target/desktop/windows/${MORNYE_WINDOWS_ARCH}/mornye_desktop.dll")
-if(NOT EXISTS "${MORNYE_DESKTOP_LIBRARY}")
+set(morphie_DESKTOP_LIBRARY
+  "${CMAKE_CURRENT_SOURCE_DIR}/../rust_backend/target/desktop/windows/${morphie_WINDOWS_ARCH}/morphie_desktop.dll")
+if(NOT EXISTS "${morphie_DESKTOP_LIBRARY}")
   message(FATAL_ERROR
-    "The Rust desktop backend was not built: ${MORNYE_DESKTOP_LIBRARY} "
+    "The Rust desktop backend was not built: ${morphie_DESKTOP_LIBRARY} "
     "is missing. Run `pwsh scripts\\build_rust_backend_windows.ps1 "
-    "-Target ${MORNYE_RUST_TARGET}` from the "
+    "-Target ${morphie_RUST_TARGET}` from the "
     "repository root, then build again.")
 endif()
-install(FILES "${MORNYE_DESKTOP_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+install(FILES "${morphie_DESKTOP_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
   COMPONENT Runtime)
 
-# mornye.exe and mornye_desktop.dll link the Visual C++ runtime dynamically.
+# morphie.exe and morphie_desktop.dll link the Visual C++ runtime dynamically.
 # Deploy it app-local, next to them, so the installer and the portable zip run
 # on PCs without the Visual C++ Redistributable.
 set(CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS_SKIP TRUE)
 include(InstallRequiredSystemLibraries)
-if(MORNYE_WINDOWS_ARCH STREQUAL "arm64")
+if(morphie_WINDOWS_ARCH STREQUAL "arm64")
   # The ARM64 redist also carries the x64 exception-handling runtime.
   # Native ARM64 uses vcruntime140.dll and cannot load that companion.
   list(FILTER CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS EXCLUDE
@@ -170,24 +170,24 @@ install(PROGRAMS ${CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS}
 # in the ffmpeg\ folder next to the executable. They are staged by
 # `bash scripts/fetch_desktop_ffmpeg.sh windows-<arch>`; without them the app
 # falls back to an ffmpeg on Path, so a missing stage is only a warning.
-set(MORNYE_FFMPEG_TARGET "windows-${MORNYE_WINDOWS_ARCH}")
-set(MORNYE_FFMPEG_DIR
-  "${CMAKE_CURRENT_SOURCE_DIR}/../build/ffmpeg/${MORNYE_FFMPEG_TARGET}")
-if(EXISTS "${MORNYE_FFMPEG_DIR}/ffmpeg.exe" AND EXISTS "${MORNYE_FFMPEG_DIR}/ffprobe.exe")
-  install(PROGRAMS "${MORNYE_FFMPEG_DIR}/ffmpeg.exe" "${MORNYE_FFMPEG_DIR}/ffprobe.exe"
+set(morphie_FFMPEG_TARGET "windows-${morphie_WINDOWS_ARCH}")
+set(morphie_FFMPEG_DIR
+  "${CMAKE_CURRENT_SOURCE_DIR}/../build/ffmpeg/${morphie_FFMPEG_TARGET}")
+if(EXISTS "${morphie_FFMPEG_DIR}/ffmpeg.exe" AND EXISTS "${morphie_FFMPEG_DIR}/ffprobe.exe")
+  install(PROGRAMS "${morphie_FFMPEG_DIR}/ffmpeg.exe" "${morphie_FFMPEG_DIR}/ffprobe.exe"
     DESTINATION "${CMAKE_INSTALL_PREFIX}/ffmpeg" COMPONENT Runtime)
-  file(GLOB MORNYE_FFMPEG_DLLS "${MORNYE_FFMPEG_DIR}/*.dll")
-  if(MORNYE_FFMPEG_DLLS)
-    install(FILES ${MORNYE_FFMPEG_DLLS}
+  file(GLOB morphie_FFMPEG_DLLS "${morphie_FFMPEG_DIR}/*.dll")
+  if(morphie_FFMPEG_DLLS)
+    install(FILES ${morphie_FFMPEG_DLLS}
       DESTINATION "${CMAKE_INSTALL_PREFIX}/ffmpeg" COMPONENT Runtime)
   endif()
-  install(FILES "${MORNYE_FFMPEG_DIR}/LICENSE.txt" "${MORNYE_FFMPEG_DIR}/SOURCE.txt"
+  install(FILES "${morphie_FFMPEG_DIR}/LICENSE.txt" "${morphie_FFMPEG_DIR}/SOURCE.txt"
     DESTINATION "${CMAKE_INSTALL_PREFIX}/ffmpeg" COMPONENT Runtime)
 else()
   message(WARNING
-    "No LGPL FFmpeg is staged in ${MORNYE_FFMPEG_DIR}; the bundle will use "
+    "No LGPL FFmpeg is staged in ${morphie_FFMPEG_DIR}; the bundle will use "
     "ffmpeg from Path. Run `bash scripts/fetch_desktop_ffmpeg.sh "
-    "${MORNYE_FFMPEG_TARGET}` from the repository root to bundle it.")
+    "${morphie_FFMPEG_TARGET}` from the repository root to bundle it.")
 endif()
 
 set(NATIVE_ASSETS_DIR "${PROJECT_BUILD_DIR}native_assets/windows/")
@@ -196,7 +196,7 @@ install(DIRECTORY "${NATIVE_ASSETS_DIR}"
    COMPONENT Runtime)
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/../scripts/install_flutter_assets.cmake")
-mornye_install_flutter_assets()
+morphie_install_flutter_assets()
 
 install(FILES "${AOT_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"
   CONFIGURATIONS Profile;Release

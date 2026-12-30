@@ -1,4 +1,4 @@
-name: mornye_discord
+name: morphie_discord
 description: Mobile Discord Social SDK bridge for playback presence.
 version: 0.1.0
 publish_to: none
@@ -11,7 +11,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.zarz.mornye.discord
+        package: com.zarz.morphie.discord
         pluginClass: DiscordPresencePlugin
       ios:
         pluginClass: DiscordPresencePlugin

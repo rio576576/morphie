@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/widgets/control_surface.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/widgets/control_surface.dart';
 
 /// Text input for Material dialogs, sheets and settings. Expressive builds use
-/// the M3E text field; Mornye and reduced motion keep the plain field with
+/// the M3E text field; morphie and reduced motion keep the plain field with
 /// [decoration], so their existing look is unchanged.
 ///
 /// Inputs that disable autocorrect stay on plain fields because the M3E field

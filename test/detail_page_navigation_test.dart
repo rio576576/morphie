@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
 
 /// A stand-in album page that links to [linkTo].
 class _AlbumPage extends StatefulWidget {

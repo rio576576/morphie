@@ -4,8 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/widgets/mornye_motion_glow.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/widgets/morphie_motion_glow.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
@@ -88,7 +88,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [mornyeLiquidGlassProvider.overrideWithValue(blurBudget)],
+        overrides: [morphieLiquidGlassProvider.overrideWithValue(blurBudget)],
         child: MaterialApp(
           home: Builder(
             builder: (context) => MediaQuery(
@@ -97,7 +97,7 @@ void main() {
               ).copyWith(disableAnimations: reducedMotion),
               child: ListenableBuilder(
                 listenable: Listenable.merge([source, shown]),
-                builder: (_, _) => MornyeMotionGlow(
+                builder: (_, _) => morphieMotionGlow(
                   videoUrl: source.value,
                   visible: shown.value,
                   resolvingVideo: resolving,
@@ -131,7 +131,7 @@ void main() {
   double opacity(WidgetTester tester) => tester
       .widget<AnimatedOpacity>(
         find.descendant(
-          of: find.byType(MornyeMotionGlow),
+          of: find.byType(morphieMotionGlow),
           matching: find.byType(AnimatedOpacity),
         ),
       )
@@ -166,8 +166,8 @@ void main() {
         ),
       ),
       ui.ImageFilter.blur(
-        sigmaX: MornyeMotionGlow.softSigma,
-        sigmaY: MornyeMotionGlow.softSigma,
+        sigmaX: morphieMotionGlow.softSigma,
+        sigmaY: morphieMotionGlow.softSigma,
         tileMode: TileMode.clamp,
       ),
     ]);
@@ -264,23 +264,23 @@ void main() {
 
   test('the soft copy reaches its lower edge only as the cover fills the '
       'screen', () {
-    expect(MornyeMotionGlow.softMaskAt(0), MornyeMotionGlow.softMask);
-    expect(MornyeMotionGlow.softMaskAt(1), MornyeMotionGlow.softImmersiveMask);
+    expect(morphieMotionGlow.softMaskAt(0), morphieMotionGlow.softMask);
+    expect(morphieMotionGlow.softMaskAt(1), morphieMotionGlow.softImmersiveMask);
 
     // Halfway the copy still ends above the screen's edge, where an opaque
     // lower edge would show as a line.
-    final halfway = MornyeMotionGlow.softMaskAt(0.5);
-    expect(halfway.stops, MornyeMotionGlow.softMask.stops);
+    final halfway = morphieMotionGlow.softMaskAt(0.5);
+    expect(halfway.stops, morphieMotionGlow.softMask.stops);
     expect(halfway.colors.first.a, 0);
     expect(halfway.colors.last.a, lessThan(0.2));
-    expect(MornyeMotionGlow.softMaskAt(0.95).colors.last.a, greaterThan(0.8));
+    expect(morphieMotionGlow.softMaskAt(0.95).colors.last.a, greaterThan(0.8));
 
     // Both sides of the colour layer's upper edge must remain fully hidden
     // as the cover grows. A translucent stop here would expose a seam.
     for (final immersion in [0.0, 0.5, 1.0]) {
-      final mask = MornyeMotionGlow.softMaskAt(immersion);
+      final mask = morphieMotionGlow.softMaskAt(immersion);
       final edge = mask.stops!.indexWhere(
-        (position) => position > MornyeMotionGlow.colourStart,
+        (position) => position > morphieMotionGlow.colourStart,
       );
       expect(mask.colors[edge - 1].a, 1);
       expect(mask.colors[edge].a, 1);

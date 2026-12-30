@@ -4,7 +4,7 @@ part of 'artist_screen.dart';
 const _materialShelfGap = 12.0;
 
 bool _isMaterialPhone(BuildContext context) =>
-    !context.isMornye && !isDesktopPlatform;
+    !context.ismorphie && !isDesktopPlatform;
 
 /// Corner of an artist's album cover: the shelf card's 16 dp on a Material
 /// phone, 8 elsewhere.
@@ -107,7 +107,7 @@ class _ArtistAlbumsPage extends StatelessWidget {
 }
 
 /// A shelf title that opens the grid itself, marked by a chevron after the
-/// text (Mornye, and Material phones).
+/// text (morphie, and Material phones).
 class _AlbumShelfChevronHeading extends StatelessWidget {
   const _AlbumShelfChevronHeading({
     required this.label,
@@ -142,7 +142,7 @@ class _AlbumShelfChevronHeading extends StatelessWidget {
               Icon(
                 _isMaterialPhone(context)
                     ? Icons.chevron_right_rounded
-                    : mornyeArrowForward,
+                    : morphieArrowForward,
                 size: _isMaterialPhone(context) ? 24 : 15,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -193,7 +193,7 @@ class _ArtistAlbumCell extends StatelessWidget {
         ),
       ],
     );
-    return MornyeZoomSource(
+    return morphieZoomSource(
       radius: _albumCoverRadius(context),
       child: Semantics(
         button: true,

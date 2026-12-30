@@ -41,7 +41,7 @@ HomePin _homePinShown(BuildContext context, WidgetRef ref, HomePin pin) {
   }
 }
 
-/// The kind of [pin], under its name on the Mornye shelf.
+/// The kind of [pin], under its name on the morphie shelf.
 String _homePinSubtitle(AppLocalizations l10n, HomePin pin) =>
     switch (pin.kind) {
       HomePinKind.album => pin.subtitle,
@@ -359,7 +359,7 @@ class _HomePinShortcutTile extends ConsumerWidget {
   }
 }
 
-/// A pin on the Mornye shelf: its cover, name and kind.
+/// A pin on the morphie shelf: its cover, name and kind.
 class _HomePinShelfTile extends ConsumerWidget {
   const _HomePinShelfTile({required this.pin, required this.size});
 
@@ -410,7 +410,7 @@ class _HomePinShelfTile extends ConsumerWidget {
   }
 }
 
-/// What the person pinned: a shelf on Mornye, and pills that wrap on a wide
+/// What the person pinned: a shelf on morphie, and pills that wrap on a wide
 /// Material tablet, whose Shortcuts may sit beside the player. A Material
 /// computer has [_HomePinCovers].
 class _HomePinsSection extends ConsumerWidget {
@@ -424,7 +424,7 @@ class _HomePinsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final pins = ref.watch(homePinsProvider);
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       final gap = context.tokens.gapSm;
       return _HomeSection(
         title: context.l10n.homePinned,

@@ -2,13 +2,13 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/settings/desk/desk_devices_options.dart';
-import 'package:mornye/screens/settings/link_desktop_settings_page.dart';
-import 'package:mornye/screens/settings/link_device_permissions_page.dart';
-import 'package:mornye/services/link/link_permissions.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/link/desk/desk_devices_picture.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/settings/desk/desk_devices_options.dart';
+import 'package:morphie/screens/settings/link_desktop_settings_page.dart';
+import 'package:morphie/screens/settings/link_device_permissions_page.dart';
+import 'package:morphie/services/link/link_permissions.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/link/desk/desk_devices_picture.dart';
 
 import 'support/desk_devices_shell.dart';
 
@@ -36,10 +36,10 @@ void main() {
     await shell.leave();
   });
 
-  testWidgets('the Mornye style keeps its own page', (tester) async {
+  testWidgets('the morphie style keeps its own page', (tester) async {
     final shell = DeskDevicesShell(tester);
     await shell.open(
-      mornye: true,
+      morphie: true,
       asPlace: false,
       page: const LinkDesktopSettingsPage(),
     );

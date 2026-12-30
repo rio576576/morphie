@@ -4,14 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/ios_library_folder_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/ios_library_folder_sheet.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.zarz.morphie/backend');
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -39,11 +39,11 @@ void main() {
     await root.delete(recursive: true);
   });
 
-  Future<void> openSheet(WidgetTester tester, {bool mornye = false}) async {
+  Future<void> openSheet(WidgetTester tester, {bool morphie = false}) async {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -67,14 +67,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('internal music bypasses Files (Mornye=$mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('internal music bypasses Files (morphie=$morphie)', (
       tester,
     ) async {
-      final music = File('${documents.path}/Mornye/example.flac');
+      final music = File('${documents.path}/morphie/example.flac');
       music.parent.createSync(recursive: true);
       music.writeAsBytesSync([1, 2, 3]);
-      await openSheet(tester, mornye: mornye);
+      await openSheet(tester, morphie: morphie);
       expect(find.text('Choose from Files'), findsOneWidget);
       await tester.tap(find.text('App Documents Folder'));
       await tester.pumpAndSettle();

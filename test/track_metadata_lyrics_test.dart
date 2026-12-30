@@ -7,29 +7,29 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/song_details/song_words.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/song_details/song_words.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
-  for (final (mornye, fallbackExplicit) in [
+  for (final (morphie, fallbackExplicit) in [
     (false, false),
     (false, true),
     (true, true),
   ]) {
-    final look = mornye ? 'Fetch from Online' : 'Look online';
-    final save = mornye ? 'Embed Lyrics' : 'Save to file';
+    final look = morphie ? 'Fetch from Online' : 'Look online';
+    final save = morphie ? 'Embed Lyrics' : 'Save to file';
     for (final fileExplicit in <bool?>[true, false, null]) {
       testWidgets(
         'lyrics embed preserves tags with fallback explicit=$fallbackExplicit '
-        'and file explicit=$fileExplicit (Mornye=$mornye)',
+        'and file explicit=$fileExplicit (morphie=$morphie)',
         (tester) async {
           SharedPreferences.setMockInitialValues({});
           tester.view.physicalSize = const Size(1000, 2400);
@@ -111,7 +111,7 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               child: MaterialApp(
-                theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+                theme: morphie ? morphieTheme.build(Brightness.dark) : null,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 home: TrackMetadataScreen(
@@ -138,7 +138,7 @@ void main() {
           await tester.tap(find.text(look));
           await tester.pumpAndSettle();
           expect(find.text('Fresh online lyrics'), findsOneWidget);
-          if (mornye) {
+          if (morphie) {
             // The box spans the card, not just the longest line, so its
             // scrollbar sits at the card's edge.
             final lyricsBox = find.ancestor(

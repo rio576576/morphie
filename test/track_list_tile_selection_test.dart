@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
-import 'package:mornye/widgets/track_list_tile.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/screens/album_screen.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/track_detail_actions.dart';
+import 'package:morphie/widgets/track_list_tile.dart';
 
 void main() {
   test('explicit batch selection forces one provider and quality picker', () {

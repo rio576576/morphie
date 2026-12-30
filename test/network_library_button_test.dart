@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/network_storage_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/network_storage_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 
 class _Storage extends NetworkStorageService {
   @override
@@ -61,10 +61,10 @@ class _Library extends LocalLibraryNotifier {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final protocol in [NetworkProtocol.smb, NetworkProtocol.webdav]) {
       testWidgets(
-        'adds selected folder and starts Library scan ($mornye, $protocol)',
+        'adds selected folder and starts Library scan ($morphie, $protocol)',
         (tester) async {
           final events = <String>[];
           final connection = NetworkConnection(
@@ -82,8 +82,8 @@ void main() {
                 settingsProvider.overrideWith(_Settings.new),
               ],
               child: MaterialApp(
-                theme: mornye
-                    ? MornyeTheme.build(Brightness.dark)
+                theme: morphie
+                    ? morphieTheme.build(Brightness.dark)
                     : ThemeData(),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -96,7 +96,7 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          // A button on Mornye, a row of the actions' group on Material.
+          // A button on morphie, a row of the actions' group on Material.
           await tester.tap(find.text('Add folder to Library'));
           await tester.pumpAndSettle();
           expect(events, ['network://nas/Albums/', 'scan:nas-folder']);

@@ -6,8 +6,8 @@ use super::{
 };
 use crate::signed_session::coordinator::State;
 use base64::Engine;
-use mornye_core::cancellation::RequestLease;
-use mornye_network::HttpResponse;
+use morphie_core::cancellation::RequestLease;
+use morphie_network::HttpResponse;
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::{
@@ -17,8 +17,8 @@ use std::{
 };
 
 pub(super) const ANSWER: &str = "/pow/download/answer";
-pub(super) const ID: &str = "x-mornye-download-id";
-const HEADER: &str = "X-Mornye-Download-PoW";
+pub(super) const ID: &str = "x-morphie-download-id";
+const HEADER: &str = "X-morphie-Download-PoW";
 
 // Match only the protocol's ticket redemption shapes. The gateway selects
 // eligible providers and operations for each approved package.
@@ -38,8 +38,8 @@ pub(in crate::signed_session) fn song_initiation(method: &str, route: &str) -> b
 }
 
 pub(in crate::signed_session) fn host_header(name: &str) -> bool {
-    name.get(.."x-mornye-download-".len())
-        .is_some_and(|prefix| prefix.eq_ignore_ascii_case("x-mornye-download-"))
+    name.get(.."x-morphie-download-".len())
+        .is_some_and(|prefix| prefix.eq_ignore_ascii_case("x-morphie-download-"))
 }
 
 #[derive(Deserialize)]
@@ -133,7 +133,7 @@ impl SignedSessionClient {
         // The seed stays on this installation. All providers in one approved
         // gateway scope derive the same ID, even after a worker restart.
         let digest = Sha256::new()
-            .chain_update(b"mornye-download-action-v1\n")
+            .chain_update(b"morphie-download-action-v1\n")
             .chain_update(device.catalog.scope.key())
             .chain_update(&device.install_id)
             .chain_update(seed)
@@ -145,7 +145,7 @@ impl SignedSessionClient {
             return None;
         }
         Some(Download {
-            id: mornye_core::lower_hex(&digest[..16]),
+            id: morphie_core::lower_hex(&digest[..16]),
             policy,
             current: Arc::downgrade(marker),
         })
@@ -171,7 +171,7 @@ impl SignedSessionClient {
         }
         let scope = &device.catalog.scope;
         let proof = device.sign(&[
-            "MORNYE-V2-DOWNLOAD-POW-REQUEST-1",
+            "morphie-V2-DOWNLOAD-POW-REQUEST-1",
             &scope.origin,
             &scope.base_path,
             &scope.namespace,
@@ -181,7 +181,7 @@ impl SignedSessionClient {
             signature,
         ]);
         headers.insert(ID.into(), binding.id.clone());
-        headers.insert("x-mornye-download-signature".into(), proof);
+        headers.insert("x-morphie-download-signature".into(), proof);
     }
 }
 

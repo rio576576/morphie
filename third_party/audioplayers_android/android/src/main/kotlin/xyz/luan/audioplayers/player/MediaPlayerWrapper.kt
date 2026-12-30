@@ -40,7 +40,7 @@ class MediaPlayerWrapper(
                     // A failed boost has its volume compensation removed in Dart.
                     // Do not reapply it on resume without a fresh configuration.
                     equalizer = null
-                    wrappedPlayer.handleLog("mornye.equalizerFailed:$revision")
+                    wrappedPlayer.handleLog("morphie.equalizerFailed:$revision")
                 }.also { equalizer = it }
                 routed.configure(settings, configuration["revision"] as? Int, started)
             }

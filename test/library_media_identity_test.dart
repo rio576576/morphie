@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/library_database.dart' show LibraryDatabase;
-import 'package:mornye/services/library_media_identity.dart';
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/library_database.dart' show LibraryDatabase;
+import 'package:morphie/services/library_media_identity.dart';
 
 void main() {
   test(

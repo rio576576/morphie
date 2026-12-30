@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -15,7 +15,7 @@ import 'support/tooltip_finder.dart';
 /// page with nothing to share.
 Future<List<String>> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   bool share = true,
 }) async {
   tester.view.physicalSize = const Size(1079, 2339);
@@ -25,7 +25,7 @@ Future<List<String>> _pump(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -68,13 +68,13 @@ Future<List<String>> _pump(
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('Share sits before More and both work ($style)', (
       tester,
     ) async {
-      final ran = await _pump(tester, mornye: mornye);
+      final ran = await _pump(tester, morphie: morphie);
       // Material puts a 40 dp circle inside each 48 dp touch target.
       Rect button(String label) => tester.getRect(
         find.ancestor(
@@ -85,12 +85,12 @@ void main() {
       final share = button('Share');
       final more = button('Show menu');
       expect(share.right, lessThanOrEqualTo(more.left));
-      // One glass capsule in Mornye, two buttons apart in Material.
+      // One glass capsule in morphie, two buttons apart in Material.
       expect(
-        find.byType(MornyeActionCapsule),
-        mornye ? findsOneWidget : findsNothing,
+        find.byType(morphieActionCapsule),
+        morphie ? findsOneWidget : findsNothing,
       );
-      if (!mornye) {
+      if (!morphie) {
         expect(share.width, 48);
         expect(more.width, 48);
         expect(more.left - share.right, 8);
@@ -108,19 +108,19 @@ void main() {
     testWidgets('a page with nothing to share shows More alone ($style)', (
       tester,
     ) async {
-      await _pump(tester, mornye: mornye, share: false);
+      await _pump(tester, morphie: morphie, share: false);
       expect(findByTooltip('Share'), findsNothing);
       expect(findByTooltip('Show menu'), findsWidgets);
-      expect(find.byType(MornyeActionCapsule), findsNothing);
+      expect(find.byType(morphieActionCapsule), findsNothing);
     });
   }
 
-  group('a closing More menu in Mornye', () {
+  group('a closing More menu in morphie', () {
     bool glassHidden(WidgetTester tester) => !tester
         .widget<Visibility>(
           find
               .descendant(
-                of: find.byType(MornyeContextMenu),
+                of: find.byType(morphieContextMenu),
                 matching: find.byType(Visibility),
               )
               .first,
@@ -130,18 +130,18 @@ void main() {
     Future<void> startClosing(WidgetTester tester) async {
       await tester.tap(findByTooltip('Show menu').first);
       await tester.pumpAndSettle();
-      expect(find.byType(MornyeContextMenu), findsOneWidget);
+      expect(find.byType(morphieContextMenu), findsOneWidget);
       await tester.tapAt(const Offset(8, 800));
       await tester.pump();
     }
 
     testWidgets('leaves no round drop on a shared capsule', (tester) async {
-      await _pump(tester, mornye: true);
+      await _pump(tester, morphie: true);
       double moreScale() => tester
           .widget<ScaleTransition>(
             find
                 .descendant(
-                  of: find.byType(MornyeMenuReturn),
+                  of: find.byType(morphieMenuReturn),
                   matching: find.byType(ScaleTransition),
                 )
                 .last,
@@ -162,8 +162,8 @@ void main() {
     });
 
     testWidgets('returns as a drop to a round button', (tester) async {
-      await _pump(tester, mornye: true, share: false);
-      expect(find.byType(MornyeMenuReturn), findsNothing);
+      await _pump(tester, morphie: true, share: false);
+      expect(find.byType(morphieMenuReturn), findsNothing);
       await startClosing(tester);
       await tester.pump(const Duration(milliseconds: 235));
       expect(glassHidden(tester), isFalse);

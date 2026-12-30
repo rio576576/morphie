@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/windows_dolby_loudness.dart';
-import 'package:mornye/services/windows_media_playback_deck.dart';
+import 'package:morphie/services/windows_dolby_loudness.dart';
+import 'package:morphie/services/windows_media_playback_deck.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// E-AC-3 for .m4a files and AC-4 for .mp4 files; nothing else is Dolby.
@@ -13,7 +13,7 @@ Future<DolbyCodec?> _codec(String path) async => path.endsWith('.m4a')
     ? DolbyCodec.ac4
     : null;
 
-/// A PC with Windows' E-AC-3 decoder, whose level Mornye sets, and without
+/// A PC with Windows' E-AC-3 decoder, whose level morphie sets, and without
 /// an AC-4 one.
 Future<WindowsDolbySupport?> _support() async => const WindowsDolbySupport(
   dolbyDigitalPlus: true,
@@ -88,7 +88,7 @@ void main() {
   });
 
   test(
-    'a format whose level Mornye does not set leaves it to the tags',
+    'a format whose level morphie does not set leaves it to the tags',
     () async {
       for (final support in [
         null,

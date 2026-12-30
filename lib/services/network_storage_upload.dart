@@ -310,7 +310,7 @@ extension NetworkStorageUpload on NetworkStorageService {
     }
     final token = sha256.convert(utf8.encode(transferId)).toString();
     // Nextcloud reserves .part for its own unfinished uploads.
-    final temporary = '${parent}mornye-$token.mornye-tmp';
+    final temporary = '${parent}morphie-$token.morphie-tmp';
     if (c.protocol == NetworkProtocol.webdav) {
       try {
         await _uploadCommand(
@@ -399,7 +399,7 @@ extension NetworkStorageUpload on NetworkStorageService {
       'network-write-probe-',
     );
     final path =
-        '${location.path}.mornye-probe-${NetworkStorageService.newId()}';
+        '${location.path}.morphie-probe-${NetworkStorageService.newId()}';
     try {
       final file = await File('${temporary.path}/probe').writeAsBytes([0]);
       if (location.connection.protocol == NetworkProtocol.webdav) {

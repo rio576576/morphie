@@ -8,20 +8,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/l10n/app_localizations_en.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/about_page.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/l10n/app_localizations_en.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/about_page.dart';
+import 'package:morphie/screens/settings/settings_tab.dart';
+import 'package:morphie/services/app_remote_config_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/profile_avatar.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/page_back.dart';
 
@@ -62,7 +62,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: [
             ?delegate,
             ...AppLocalizations.localizationsDelegates,
@@ -345,19 +345,19 @@ void main() {
     addTearDown(() => debugDesktopPlatformOverride = null);
 
     final material = titles(
-      SettingsSearchCatalog(l10n, mornye: false).appearance,
+      SettingsSearchCatalog(l10n, morphie: false).appearance,
     );
     expect(material, isNot(contains(l10n.appearanceGlassOutlines)));
     expect(material, contains(l10n.appearanceDynamicColor));
-    final mornye = titles(SettingsSearchCatalog(l10n, mornye: true).appearance);
-    expect(mornye, contains(l10n.appearanceGlassOutlines));
-    expect(mornye, isNot(contains(l10n.appearanceDynamicColor)));
-    expect(mornye, isNot(contains(l10n.appearanceAmoledDark)));
+    final morphie = titles(SettingsSearchCatalog(l10n, morphie: true).appearance);
+    expect(morphie, contains(l10n.appearanceGlassOutlines));
+    expect(morphie, isNot(contains(l10n.appearanceDynamicColor)));
+    expect(morphie, isNot(contains(l10n.appearanceAmoledDark)));
 
     final phone = titles(SettingsSearchCatalog(l10n).playback);
     expect(phone, containsAll([l10n.musicHaptics, l10n.playbackPauseOnMute]));
     debugDesktopPlatformOverride = true;
-    final desktop = SettingsSearchCatalog(l10n, mornye: true);
+    final desktop = SettingsSearchCatalog(l10n, morphie: true);
     expect(titles(desktop.playback), isNot(contains(l10n.musicHaptics)));
     expect(titles(desktop.playback), isNot(contains(l10n.playbackPauseOnMute)));
     expect(titles(desktop.appearance), contains(l10n.appearanceAmoledDark));

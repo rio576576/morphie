@@ -4,10 +4,10 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart'
     show RenderMouseRegion, RenderSemanticsGestureHandler;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
 
 /// Minimize, maximize and close in the page's top row, for a window without
 /// a native title bar ([desktopHasOwnTitleBar]).
@@ -40,7 +40,7 @@ class _DesktopWindowButtonsState extends State<DesktopWindowButtons> {
     super.didChangeDependencies();
     final size = Size(
       desktopWindowButtonWidth,
-      desktopWindowButtonHeight(mornye: context.isMornye),
+      desktopWindowButtonHeight(morphie: context.ismorphie),
     );
     if (size == _sent) return;
     _sent = size;
@@ -72,7 +72,7 @@ class _DesktopWindowButtonsState extends State<DesktopWindowButtons> {
               size:
                   Size(
                     desktopWindowButtonWidth,
-                    desktopWindowButtonHeight(mornye: context.isMornye),
+                    desktopWindowButtonHeight(morphie: context.ismorphie),
                   ) /
                   scale,
               scale: scale,
@@ -332,7 +332,7 @@ class _DesktopTopRowGesturesState extends State<DesktopTopRowGestures> {
   Offset? _lastPosition;
 
   /// In the window's own pixels, as pointer positions are.
-  double get _rowHeight => desktopWindowButtonHeight(mornye: context.isMornye);
+  double get _rowHeight => desktopWindowButtonHeight(morphie: context.ismorphie);
 
   /// Whether a press at [position], in global coordinates, belongs to the
   /// row and not to something in it. A control says so with a cursor or a

@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.net.Uri
 import android.os.Bundle
@@ -18,7 +18,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class SafPublicationMimeTest {
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
-    private val authority = "com.mornye.test.documents.lookup"
+    private val authority = "com.morphie.test.documents.lookup"
     private val treeUri = DocumentsContract.buildTreeDocumentUri(authority, "root")
 
     private fun reset(): DocumentFile {
@@ -51,7 +51,7 @@ class SafPublicationMimeTest {
         val parent = reset()
         val source = File.createTempFile("transfer", ".tmp", context.cacheDir)
         val tree = treeUri.toString()
-        val header = "#EXTM3U\n#MORNYE:example\n"
+        val header = "#EXTM3U\n#morphie:example\n"
         try {
             val bytes = ByteArray(300000) { (it % 251).toByte() }
             source.writeBytes(bytes)

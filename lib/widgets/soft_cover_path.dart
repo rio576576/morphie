@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
 
 /// From the middle of a box [halfWidth] and [halfHeight] to its edge, whose
 /// corners are rounded by [corner], [angle] clockwise from the top.

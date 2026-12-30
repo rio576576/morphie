@@ -131,7 +131,7 @@ extension _QueueTabItemWidgets on _QueueTabState {
       onDismissed: (_) {
         ref.read(downloadQueueProvider.notifier).dismissItem(item.id);
       },
-      child: context.isMornye && isDesktopPlatform
+      child: context.ismorphie && isDesktopPlatform
           ? _buildDesktopQueueRow(context, item, colorScheme, onTap)
           : TrackCard(
               onTap: onTap,
@@ -230,7 +230,7 @@ extension _QueueTabItemWidgets on _QueueTabState {
     );
   }
 
-  /// A download as a Mornye desktop list row: the status in its own quiet
+  /// A download as a morphie desktop list row: the status in its own quiet
   /// column and small gray glyphs in place of tonal circles.
   Widget _buildDesktopQueueRow(
     BuildContext context,
@@ -707,7 +707,7 @@ extension _QueueTabItemWidgets on _QueueTabState {
             for (final action in [...move, ...details])
               SettingsItem(
                 icon: action.icon,
-                showIconInMornye: true,
+                showIconInmorphie: true,
                 title: action.label,
                 showDivider: action != details.last,
                 onTap: () {
@@ -2146,7 +2146,7 @@ class _LibraryPlaybackButton extends ConsumerWidget {
 
     // Material draws a filled tonal icon button: a solid role pair rather
     // than a faded primary container.
-    final material = !context.isMornye;
+    final material = !context.ismorphie;
     final glyph = Icon(
       icon,
       color: material ? colorScheme.onSecondaryContainer : colorScheme.primary,

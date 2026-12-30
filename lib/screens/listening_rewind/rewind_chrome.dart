@@ -4,14 +4,14 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoButton, CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/rewind_music.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/rewind_music.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show
         DesktopWindowDragArea,
         desktopTitleBarHeightFor,
@@ -19,9 +19,9 @@ import 'package:mornye/widgets/desktop/desktop_window.dart'
         desktopWindowControlsWidthFor,
         desktopWindowFullScreen;
 
-/// True where Rewind's chrome follows a Mornye computer window.
+/// True where Rewind's chrome follows a morphie computer window.
 bool rewindDesktopChrome(BuildContext context) =>
-    isDesktopPlatform && context.isMornye;
+    isDesktopPlatform && context.ismorphie;
 
 /// Over the pages of a story: how far it is, the song behind it, its sound
 /// and Close.
@@ -88,7 +88,7 @@ class RewindTopRow extends StatelessWidget {
         final label = on
             ? l10n.listeningRewindMusicOff
             : l10n.listeningRewindMusicOn;
-        final icon = context.isMornye
+        final icon = context.ismorphie
             ? (on ? CupertinoIcons.speaker_2 : CupertinoIcons.speaker_slash)
             : (on ? Icons.volume_up_outlined : Icons.volume_off_outlined);
         return desktop
@@ -200,7 +200,7 @@ class _SongLine extends StatelessWidget {
   }
 }
 
-/// Rewind's top row on a Mornye computer: the window's title bar row, which
+/// Rewind's top row on a morphie computer: the window's title bar row, which
 /// drags the window, close after the window controls, the story bars centered
 /// and the sound at the other end.
 class _DesktopRewindBar extends StatelessWidget {
@@ -307,7 +307,7 @@ class RewindSideButton extends StatelessWidget {
               : const Duration(milliseconds: 200),
           child: !shown
               ? const SizedBox.shrink()
-              : context.isMornye
+              : context.ismorphie
               ? RewindGlyphButton(
                   // Without a key the switcher drops the button at once.
                   key: const ValueKey('shown'),
@@ -334,7 +334,7 @@ class RewindSideButton extends StatelessWidget {
   }
 }
 
-/// A Mornye computer glyph button over a Rewind page: no fill, a press dims
+/// A morphie computer glyph button over a Rewind page: no fill, a press dims
 /// it, in the page's own ink so every page keeps it seen.
 class RewindGlyphButton extends StatelessWidget {
   const RewindGlyphButton({

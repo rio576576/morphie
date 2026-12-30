@@ -1,19 +1,19 @@
-#import "MornyeFlutterViewController.h"
-#include "MornyeSemantics.h"
+#import "morphieFlutterViewController.h"
+#include "morphieSemantics.h"
 
 // FlutterMacOS 3.50.2 sends these callbacks to its view controller.
 // Review with the SDK pin until flutter/flutter#175041 is resolved.
-@interface FlutterViewController (MornyeSemanticsCallbacks)
+@interface FlutterViewController (morphieSemanticsCallbacks)
 - (void)notifySemanticsEnabledChanged;
 - (void)updateSemantics:(const FlutterSemanticsUpdate2*)update;
 @end
 
-@interface FlutterEngine (MornyeSemanticsState)
+@interface FlutterEngine (morphieSemanticsState)
 @property(nonatomic) BOOL semanticsEnabled;
 @end
 
-@implementation MornyeFlutterViewController {
-  MornyeSemantics _tree;
+@implementation morphieFlutterViewController {
+  morphieSemantics _tree;
   BOOL _awaitingSnapshot;
 }
 

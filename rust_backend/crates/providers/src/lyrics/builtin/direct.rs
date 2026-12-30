@@ -10,7 +10,7 @@ use base64::{
 };
 use catalog::Search;
 use html5ever::tendril::TendrilSink;
-use mornye_core::lyrics::lrc;
+use morphie_core::lyrics::lrc;
 use scraper::{Html, HtmlTreeSink, Node};
 
 fn base64_text(text: &str, raw: bool) -> Result<String, LyricsError> {

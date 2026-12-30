@@ -5,70 +5,70 @@ import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/l10n/supported_locales.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/alsa_output_devices.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/exclusive_output_deck.dart';
-import 'package:mornye/services/file_access_check.dart';
-import 'package:mornye/services/ffmpeg_support.dart' show FFmpegExecution;
-import 'package:mornye/services/autoplay_personalization.dart';
-import 'package:mornye/services/autoplay_ranker.dart';
-import 'package:mornye/services/autoplay_taste.dart';
-import 'package:mornye/services/background_favorites.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/services/cast_playback_deck.dart';
-import 'package:mornye/services/discord_presence_service.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/download_file_recovery.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/lastfm/lastfm_service.dart';
-import 'package:mornye/services/listenbrainz/listenbrainz_service.dart';
-import 'package:mornye/services/lock_player_service.dart';
-import 'package:mornye/services/lock_screen_lyrics.dart';
-import 'package:mornye/services/lyrics_output.dart';
-import 'package:mornye/services/lyrics_romanization.dart';
-import 'package:mornye/services/media3_playback_deck.dart';
-import 'package:mornye/services/media_chapters.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_kit_playback_deck.dart';
-import 'package:mornye/services/windows_media_playback_deck.dart';
-import 'package:mornye/services/windows_dolby_loudness.dart';
-import 'package:mornye/services/media_library_browser.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/media_session_art_cache.dart';
-import 'package:mornye/services/media_session_desktop.dart';
-import 'package:mornye/services/media_session_filter.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/network_metadata_service.dart';
-import 'package:mornye/services/network_playback_cache.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/pcm_analysis.dart' show startPcmWindow;
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_notification.dart';
-import 'package:mornye/services/playback_output_volume.dart';
-import 'package:mornye/services/player_lyrics_persistence.dart';
-import 'package:mornye/services/player_widget_service.dart';
-import 'package:mornye/services/remote_media_session.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/services/scrobbling/scrobbler.dart';
-import 'package:mornye/services/song_analysis.dart';
-import 'package:mornye/services/song_gain_store.dart';
-import 'package:mornye/services/song_tempo_store.dart';
-import 'package:mornye/services/source_deletion_events.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/services/stream_gateway.dart';
-import 'package:mornye/services/suggestion_outcomes.dart';
-import 'package:mornye/services/system_volume_service.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/file_access.dart' show fileExists;
+import 'package:morphie/l10n/supported_locales.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/alsa_output_devices.dart';
+import 'package:morphie/services/app_state_database.dart';
+import 'package:morphie/services/audio_analysis_jobs.dart';
+import 'package:morphie/services/exclusive_output_deck.dart';
+import 'package:morphie/services/file_access_check.dart';
+import 'package:morphie/services/ffmpeg_support.dart' show FFmpegExecution;
+import 'package:morphie/services/autoplay_personalization.dart';
+import 'package:morphie/services/autoplay_ranker.dart';
+import 'package:morphie/services/autoplay_taste.dart';
+import 'package:morphie/services/background_favorites.dart';
+import 'package:morphie/services/cover_store.dart';
+import 'package:morphie/services/cast_output.dart';
+import 'package:morphie/services/cast_playback_deck.dart';
+import 'package:morphie/services/discord_presence_service.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/download_file_recovery.dart';
+import 'package:morphie/services/library_collections_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/lastfm/lastfm_service.dart';
+import 'package:morphie/services/listenbrainz/listenbrainz_service.dart';
+import 'package:morphie/services/lock_player_service.dart';
+import 'package:morphie/services/lock_screen_lyrics.dart';
+import 'package:morphie/services/lyrics_output.dart';
+import 'package:morphie/services/lyrics_romanization.dart';
+import 'package:morphie/services/media3_playback_deck.dart';
+import 'package:morphie/services/media_chapters.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_kit_playback_deck.dart';
+import 'package:morphie/services/windows_media_playback_deck.dart';
+import 'package:morphie/services/windows_dolby_loudness.dart';
+import 'package:morphie/services/media_library_browser.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/services/media_session_art_cache.dart';
+import 'package:morphie/services/media_session_desktop.dart';
+import 'package:morphie/services/media_session_filter.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/network_metadata_service.dart';
+import 'package:morphie/services/network_playback_cache.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/pcm_analysis.dart' show startPcmWindow;
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_notification.dart';
+import 'package:morphie/services/playback_output_volume.dart';
+import 'package:morphie/services/player_lyrics_persistence.dart';
+import 'package:morphie/services/player_widget_service.dart';
+import 'package:morphie/services/remote_media_session.dart';
+import 'package:morphie/services/remote_playback.dart';
+import 'package:morphie/services/scrobbling/scrobbler.dart';
+import 'package:morphie/services/song_analysis.dart';
+import 'package:morphie/services/song_gain_store.dart';
+import 'package:morphie/services/song_tempo_store.dart';
+import 'package:morphie/services/source_deletion_events.dart';
+import 'package:morphie/services/source_metadata_events.dart';
+import 'package:morphie/services/stream_gateway.dart';
+import 'package:morphie/services/suggestion_outcomes.dart';
+import 'package:morphie/services/system_volume_service.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/file_access.dart' show fileExists;
 
 final _log = AppLogger('MusicPlayerRuntime');
 
@@ -128,7 +128,7 @@ class PlaybackDependencies {
     bool? isAndroid,
     bool? isMacOS,
     this.notificationChannel = const MethodChannel(
-      'com.zarz.mornye/playback_notification',
+      'com.zarz.morphie/playback_notification',
     ),
   }) : _streamGateway = streamGateway,
        _progressStore = progressStore,
@@ -281,7 +281,7 @@ class PlaybackDependencies {
   // (hog mode). Android moves ordinary sources to media3 while its beta
   // engine is on.
   static PlaybackDeck _createDeck(String playerId) {
-    if (!kMornyeMobileBuild &&
+    if (!kmorphieMobileBuild &&
         playbackEngine == PlaybackEngine.mediaKit &&
         MediaKitPlaybackDeck.isAvailable) {
       final mpv = MediaKitPlaybackDeck(playerId: playerId);
@@ -402,10 +402,10 @@ class PlaybackDependencies {
         // change of the settings jumps by the new amount under the old label.
         fastForwardInterval: skips.forward,
         rewindInterval: skips.back,
-        androidNotificationChannelId: 'com.zarz.mornye.playback',
+        androidNotificationChannelId: 'com.zarz.morphie.playback',
         androidNotificationChannelName: 'Playback',
         // The notification mark omits the adaptive launcher's safe-zone padding.
-        androidNotificationIcon: 'drawable/ic_notification_mornye',
+        androidNotificationIcon: 'drawable/ic_notification_morphie',
         artDownscaleWidth: 512,
         artDownscaleHeight: 512,
         // Keep background resume eligible for audio focus. The Android fork
@@ -637,7 +637,7 @@ class MusicPlayerRuntime {
 
   /// Plays with [override] applied to every settings snapshot until it is
   /// cleared with null, without saving anything: a crash or restart forgets
-  /// it. Mornye Link Play together switches off what cannot stay in step.
+  /// it. morphie Link Play together switches off what cannot stay in step.
   void overrideSettings(AppSettings Function(AppSettings settings)? override) {
     _override = override;
     configure(_requested ?? _settings);
@@ -671,7 +671,7 @@ class MusicPlayerRuntime {
       preference: settings.lockScreenLyricsPreference,
       readerScripts: lyricsReaderScriptsFor(settings),
       keepTitle: settings.lockScreenLyricsKeepTitle,
-      // iOS already shows the line wherever Mornye is in the background.
+      // iOS already shows the line wherever morphie is in the background.
       inNotification:
           settings.lockScreenLyricsInNotification && dependencies.isAndroid,
       inWidget: settings.lockScreenLyricsInWidget,
@@ -792,7 +792,7 @@ class MusicPlayerRuntime {
   Future<void> _publishNotificationFavorite() async {
     try {
       await dependencies.notificationChannel.invokeMethod<void>('update', {
-        'enabled': _notification.mornye && _notification.mediaId != null,
+        'enabled': _notification.morphie && _notification.mediaId != null,
         'loved': _notification.loved,
         'label': _notification.favoriteActionLabel,
       });

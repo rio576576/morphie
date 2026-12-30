@@ -1,4 +1,4 @@
-import 'package:mornye/services/dlna/catalog.dart';
+import 'package:morphie/services/dlna/catalog.dart';
 import 'package:xml/xml.dart';
 
 const mediaServerType = 'urn:schemas-upnp-org:device:MediaServer:1';

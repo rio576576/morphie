@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
 
-const _surface = MethodChannel('com.zarz.mornye/surface');
+const _surface = MethodChannel('com.zarz.morphie/surface');
 
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();

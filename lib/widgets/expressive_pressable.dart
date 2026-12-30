@@ -7,9 +7,9 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart' show SchedulerBinding, SchedulerPhase;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// Builds a surface that keeps its own ink: pass [onHighlightChanged] to
@@ -25,7 +25,7 @@ typedef ExpressivePressBuilder =
 /// tablet or computer alike; a mouse click gives too, less deeply.
 ///
 /// Nothing ticks at rest, and the press only repaints the surface. Reduced
-/// motion, Mornye and TV keep the ink alone.
+/// motion, morphie and TV keep the ink alone.
 class ExpressivePressable extends StatefulWidget {
   const ExpressivePressable({
     super.key,
@@ -153,7 +153,7 @@ class ExpressivePressable extends StatefulWidget {
 }
 
 /// [ExpressivePressable.builder] in the refreshed Material look, on a phone,
-/// tablet or computer. In Mornye and on TV [builder]'s surface is built as
+/// tablet or computer. In morphie and on TV [builder]'s surface is built as
 /// it is, with no press, so its tree does not change.
 class PhonePressable extends StatelessWidget {
   const PhonePressable({super.key, required this.builder, this.pressedGive});
@@ -175,7 +175,7 @@ class PhonePressable extends StatelessWidget {
 }
 
 /// [ExpressivePressable.tracking] in the refreshed Material look, for a
-/// control that keeps its own ink. In Mornye and on TV [child] is returned
+/// control that keeps its own ink. In morphie and on TV [child] is returned
 /// as it is.
 class PhonePressGive extends StatelessWidget {
   const PhonePressGive({

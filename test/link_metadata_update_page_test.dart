@@ -3,23 +3,23 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/link/features/link_metadata_update.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/link/features/link_track_refs.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart' show ShimmerLoading;
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/link/link_metadata_update_page.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/link/features/link_metadata_update.dart';
+import 'package:morphie/services/link/features/link_phone_features.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/services/link/features/link_track_refs.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/metadata_persistence_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/animation_utils.dart' show ShimmerLoading;
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/error_card.dart' show EmptyState;
+import 'package:morphie/widgets/link/link_metadata_update_page.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
 
 import 'support/page_back.dart';
 import 'support/painted_rect.dart';
@@ -105,7 +105,7 @@ class _Host {
 Future<void> _pump(
   WidgetTester tester,
   _Host host, {
-  required bool mornye,
+  required bool morphie,
   Size size = const Size(800, 1600),
 }) async {
   tester.view.physicalSize = size;
@@ -115,7 +115,7 @@ Future<void> _pump(
     ProviderScope(
       overrides: [linkMetadataUpdaterProvider.overrideWithValue(host.updater)],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
@@ -150,8 +150,8 @@ Finder get _apply => find.byKey(const ValueKey('link-metadata-apply'));
 Finder get _select => find.byKey(const ValueKey('link-metadata-select'));
 
 void main() {
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: compares lyrics only on request and waits for Apply', (
       tester,
@@ -160,7 +160,7 @@ void main() {
         copies: [_copy('1', 'Song')],
         songs: [_song('1', 'Song')],
       );
-      await _pump(tester, host, mornye: mornye);
+      await _pump(tester, host, morphie: morphie);
       expect(_songRow('1'), findsNothing);
       await tester.tap(find.text(_l10n.linkCompareLyrics));
       await _settle(tester);
@@ -189,7 +189,7 @@ void main() {
           _song('3', 'Same'),
         ],
       );
-      await _pump(tester, host, mornye: mornye);
+      await _pump(tester, host, morphie: morphie);
 
       expect(find.text(_l10n.linkMetadataUpdateTitle), findsWidgets);
       expect(
@@ -275,8 +275,8 @@ void main() {
       expect(result, findsOneWidget);
       // The message wears the style's own chrome.
       expect(
-        find.ancestor(of: result, matching: find.byType(MornyeGlassPanel)),
-        mornye ? findsOneWidget : findsNothing,
+        find.ancestor(of: result, matching: find.byType(morphieGlassPanel)),
+        morphie ? findsOneWidget : findsNothing,
       );
       // The song that failed stays listed to try again.
       expect(_songRow('1'), findsNothing);
@@ -289,7 +289,7 @@ void main() {
         copies: [_copy('1', 'Same')],
         songs: [_song('1', 'Same')],
       );
-      await _pump(tester, host, mornye: mornye);
+      await _pump(tester, host, morphie: morphie);
       expect(find.byType(EmptyState), findsOneWidget);
       expect(find.text(_l10n.linkMetadataUpdateNoneTitle), findsOneWidget);
       expect(_apply, findsNothing);
@@ -304,7 +304,7 @@ void main() {
         songs: [_song('1', 'New')],
         fail: true,
       );
-      await _pump(tester, host, mornye: mornye);
+      await _pump(tester, host, morphie: morphie);
       expect(
         find.text(_l10n.linkMetadataUpdateFailedTitle('Studio')),
         findsOneWidget,
@@ -318,8 +318,8 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: shows progress while comparing', (tester) async {
       final songs = StreamController<LocalLibraryItem>();
@@ -342,8 +342,8 @@ void main() {
         ProviderScope(
           overrides: [linkMetadataUpdaterProvider.overrideWithValue(updater)],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -356,17 +356,17 @@ void main() {
         find.text(_l10n.linkMetadataUpdateComparing('Studio')),
         findsOneWidget,
       );
-      // Material holds the list's shape; Mornye keeps its spinner.
-      expect(find.byType(ShimmerLoading), mornye ? findsNothing : findsWidgets);
+      // Material holds the list's shape; morphie keeps its spinner.
+      expect(find.byType(ShimmerLoading), morphie ? findsNothing : findsWidgets);
       expect(
         find.byType(AppLoadingIndicator),
-        mornye ? findsOneWidget : findsNothing,
+        morphie ? findsOneWidget : findsNothing,
       );
       songs.add(_song('1', 'New'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 16));
       expect(_songRow('1'), findsOneWidget);
-      if (!mornye) {
+      if (!morphie) {
         // The rows fade in over the skeleton, which then leaves.
         expect(find.byType(ShimmerLoading), findsWidgets);
       }
@@ -387,7 +387,7 @@ void main() {
       copies: [for (var i = 0; i < 30; i++) _copy('$i', 'Old $i')],
       songs: [for (var i = 0; i < 30; i++) _song('$i', 'New $i')],
     );
-    await _pump(tester, host, mornye: false);
+    await _pump(tester, host, morphie: false);
     ScrollPosition position() => tester
         .state<ScrollableState>(
           find.descendant(
@@ -412,7 +412,7 @@ void main() {
       copies: [_copy('1', 'Old one'), _copy('2', 'Old two')],
       songs: [_song('1', 'New one'), _song('2', 'New two')],
     );
-    await _pump(tester, host, mornye: false);
+    await _pump(tester, host, morphie: false);
     final rest = paintedRect(tester, _apply);
     expect(rest.height, greaterThan(0));
 
@@ -442,7 +442,7 @@ void main() {
         copies: [_copy('1', 'Old')],
         songs: [_song('1', 'New')],
       );
-      await _pump(tester, host, mornye: false, size: size);
+      await _pump(tester, host, morphie: false, size: size);
       final button = tester.getRect(_apply);
       if (form == 'phone') {
         // A phone spans it under the thumb.

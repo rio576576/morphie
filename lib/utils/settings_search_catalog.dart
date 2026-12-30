@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/services/app_icon_service.dart';
-import 'package:mornye/services/desktop_holiday_icon.dart';
-import 'package:mornye/services/spatial_audio.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/exclusive_output_labels.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/services/app_icon_service.dart';
+import 'package:morphie/services/desktop_holiday_icon.dart';
+import 'package:morphie/services/spatial_audio.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/exclusive_output_labels.dart';
 
 /// A control or submenu that can be discovered from the root Settings search.
 ///
@@ -65,7 +65,7 @@ class SettingsSearchQuery {
 class SettingsSearchCatalog {
   /// Without [builtInPlayer] (another app plays the music) the entries that
   /// only shape the built-in player are left out, as their pages hide them.
-  /// [mornye] false leaves out the rows only the Mornye style shows, true
+  /// [morphie] false leaves out the rows only the morphie style shows, true
   /// those only Material shows; null keeps both. [holidaySeason] lists the
   /// holiday snow's switch, [performanceMode] the one for phones that take
   /// hints about their processor.
@@ -76,7 +76,7 @@ class SettingsSearchCatalog {
     bool showsRadioTab = false,
     bool holidaySeason = false,
     bool performanceMode = false,
-    bool? mornye,
+    bool? morphie,
   }) : extensions = [
          SettingsSearchEntry(
            icon: Icons.low_priority,
@@ -121,23 +121,23 @@ class SettingsSearchCatalog {
            SettingsSearchEntry(
              icon: Icons.palette_outlined,
              title: l10n.appearanceStyle,
-             subtitle: 'Material, Mornye',
+             subtitle: 'Material, morphie',
              keywords: const ['style', 'look', 'design'],
            ),
-           if (mornye != false)
+           if (morphie != false)
              SettingsSearchEntry(
                icon: Icons.rounded_corner,
                title: l10n.appearanceGlassOutlines,
                subtitle: l10n.appearanceGlassOutlinesSubtitle,
                keywords: const [
-                 'mornye',
+                 'morphie',
                  'liquid glass',
                  'border',
                  'rim',
                  'outline',
                ],
              ),
-           if (mornye != true)
+           if (morphie != true)
              SettingsSearchEntry(
                icon: Icons.wallpaper,
                title: l10n.appearanceDynamicColor,
@@ -164,15 +164,15 @@ class SettingsSearchCatalog {
                  '${l10n.appearanceThemeDark}',
              keywords: const ['light mode', 'dark mode'],
            ),
-           if (mornye != true)
+           if (morphie != true)
              SettingsSearchEntry(
                icon: Icons.light_mode_outlined,
                title: l10n.appearanceSoftLightBackground,
                subtitle: l10n.appearanceSoftLightBackgroundSubtitle,
                keywords: const ['light mode', 'off-white', 'dim', 'material'],
              ),
-           // A Mornye phone is black in the dark already.
-           if (mornye != true || isDesktopPlatform)
+           // A morphie phone is black in the dark already.
+           if (morphie != true || isDesktopPlatform)
              SettingsSearchEntry(
                icon: Icons.brightness_2,
                title: l10n.appearanceAmoledDark,
@@ -271,8 +271,8 @@ class SettingsSearchCatalog {
                  'window controls',
                ],
              ),
-             // The Mornye capsule always has its full width.
-             if (mornye != true && builtInPlayer)
+             // The morphie capsule always has its full width.
+             if (morphie != true && builtInPlayer)
                SettingsSearchEntry(
                  icon: Icons.width_full_outlined,
                  title: l10n.desktopPlayerExpanded,
@@ -308,7 +308,7 @@ class SettingsSearchCatalog {
              ),
            // Only Material on a phone or a tablet lets it snow.
            if (holidaySeason &&
-               mornye != true &&
+               morphie != true &&
                !isAndroidTv &&
                !isDesktopPlatform)
              SettingsSearchEntry(
@@ -349,14 +349,14 @@ class SettingsSearchCatalog {
                'customize',
              ],
            ),
-           // Mornye and TV keep the Search they had.
-           if (mornye != true && !isAndroidTv)
+           // morphie and TV keep the Search they had.
+           if (morphie != true && !isAndroidTv)
              SettingsSearchEntry(
                icon: Icons.manage_search,
                title: l10n.appearanceCoverSearch,
                subtitle: l10n.appearanceCoverSearchHint,
                keywords: [
-                 l10n.mornyeSearch,
+                 l10n.morphieSearch,
                  'search',
                  'sleeves',
                  'results',
@@ -377,8 +377,8 @@ class SettingsSearchCatalog {
                  '${l10n.appearanceHistoryViewGrid}',
              keywords: const ['layout', 'list', 'grid'],
            ),
-           // The Material selection bar's buttons; Mornye shows them all.
-           if (mornye != true && !isAndroidTv)
+           // The Material selection bar's buttons; morphie shows them all.
+           if (morphie != true && !isAndroidTv)
              SettingsSearchEntry(
                icon: Icons.tune,
                title: l10n.selectionButtonsTitle,
@@ -729,13 +729,13 @@ class SettingsSearchCatalog {
              subtitle: l10n.trackArtworkFolderHint,
              keywords: const ['custom cover', 'artwork', 'gif', 'webp'],
            ),
-           if (!isDesktopPlatform && mornye != false)
+           if (!isDesktopPlatform && morphie != false)
              SettingsSearchEntry(
                icon: Icons.fullscreen,
                title: l10n.motionArtworkFullScreen,
                subtitle: l10n.motionArtworkFullScreenDescription,
                keywords: const [
-                 'mornye',
+                 'morphie',
                  'immersive',
                  'animated cover',
                  'status bar',
@@ -991,7 +991,7 @@ class SettingsSearchCatalog {
                  'distortion',
                  'media player',
                  'audiotrack',
-                 if (mornye != true && !isAndroidTv) ...[
+                 if (morphie != true && !isAndroidTv) ...[
                    l10n.outputSampleFormat,
                    l10n.outputBuffer,
                  ],
@@ -1006,7 +1006,7 @@ class SettingsSearchCatalog {
                ),
              // Material has one choice of output; what is set by hand for a
              // way stands on the page only while it is the chosen one.
-             if (mornye != true && !isAndroidTv) ...[
+             if (morphie != true && !isAndroidTv) ...[
                SettingsSearchEntry(
                  icon: Icons.usb,
                  title: l10n.outputUsbDac,
@@ -1060,7 +1060,7 @@ class SettingsSearchCatalog {
                  ],
                ),
              ],
-             if (mornye != false || isAndroidTv) ...[
+             if (morphie != false || isAndroidTv) ...[
                SettingsSearchEntry(
                  icon: Icons.usb,
                  title: l10n.usbBitPerfect,
@@ -1116,7 +1116,7 @@ class SettingsSearchCatalog {
                  'surround',
                ],
              ),
-           if (isDesktopPlatform && mornye != true)
+           if (isDesktopPlatform && morphie != true)
              SettingsSearchEntry(
                icon: Icons.lock_outline,
                title: l10n.outputExclusive,
@@ -1139,7 +1139,7 @@ class SettingsSearchCatalog {
                    l10n.audioInfoDevice,
                ],
              ),
-           if (isDesktopPlatform && mornye != false)
+           if (isDesktopPlatform && morphie != false)
              SettingsSearchEntry(
                icon: Icons.speaker_outlined,
                title: exclusiveOutputLabels(l10n).title,
@@ -1818,13 +1818,13 @@ class SettingsSearchCatalog {
            keywords: [
              'default tab',
              l10n.navHome,
-             l10n.mornyeSearch,
+             l10n.morphieSearch,
              l10n.navLibrary,
              if (showsRadioTab) l10n.navRadio,
            ],
          ),
          if (builtInPlayer &&
-             mornye != true &&
+             morphie != true &&
              !isAndroidTv &&
              !isDesktopPlatform)
            SettingsSearchEntry(

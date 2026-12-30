@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/services/link/features/link_upload_transcode.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:morphie/services/ffmpeg_models.dart';
+import 'package:morphie/services/ffmpeg_probe.dart';
+import 'package:morphie/services/link/features/link_upload_transcode.dart';
+import 'package:morphie/services/link/link_protocol.dart';
 
 void main() {
   late Directory dir;

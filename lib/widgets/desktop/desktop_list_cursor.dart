@@ -1,8 +1,8 @@
 import 'package:flutter/rendering.dart' show RenderSliver;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/catalog_track_selection.dart';
-import 'package:mornye/widgets/desktop/clear_of_bars.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/controllers/catalog_track_selection.dart';
+import 'package:morphie/widgets/desktop/clear_of_bars.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
 
 /// Keyboard selection for desktop song tables and cover grids. Only mounted
 /// items need contexts. The immutable display order supplies all positions.

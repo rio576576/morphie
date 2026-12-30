@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/music_playback_deck.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/music_playback_deck.dart'
     show UsbDsdUnavailable;
-import 'package:mornye/services/music_player_runtime.dart' show UnplayableSong;
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialPhoneLayout;
+import 'package:morphie/services/music_player_runtime.dart' show UnplayableSong;
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialPhoneLayout;
 
 /// Why the playing song stopped. A Material phone names a direct USB output
 /// problem as its settings row does, else says the song failed.

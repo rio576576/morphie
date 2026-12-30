@@ -5,19 +5,19 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/batch_track_actions.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/backend/native_backend_transport.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/re_enrich_undo.dart';
-import 'package:mornye/services/re_enrich_undo_store.dart';
-import 'package:mornye/widgets/batch_convert_sheet.dart';
-import 'package:mornye/widgets/batch_progress_dialog.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/hires_batch_check_sheet.dart';
+import 'package:morphie/controllers/batch_track_actions.dart';
+import 'package:morphie/controllers/local_track_batch_actions.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/backend/native_backend_transport.dart';
+import 'package:morphie/services/backend/rust_ffi_backend.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/re_enrich_undo.dart';
+import 'package:morphie/services/re_enrich_undo_store.dart';
+import 'package:morphie/widgets/batch_convert_sheet.dart';
+import 'package:morphie/widgets/batch_progress_dialog.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/hires_batch_check_sheet.dart';
 
 import 'support/menu_flow.dart';
 import 'support/re_enrich_settings.dart';
@@ -77,7 +77,7 @@ class _ComputerBackend implements NativeBackendTransport {
 /// Answers the lookups and writes of a re-enrich, each once it is let go.
 class _Backend {
   _Backend(WidgetTester tester) {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
       channel,

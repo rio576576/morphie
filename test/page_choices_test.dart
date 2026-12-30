@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/audiobook_provider.dart' show AudiobookSort;
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/utils/page_choices.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_view_data.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/radio/radio_services.dart';
+import 'package:morphie/providers/audiobook_provider.dart' show AudiobookSort;
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/utils/page_choices.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_view_data.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/radio/radio_services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/dlna/catalog.dart';
-import 'package:mornye/services/dlna/discovery.dart';
-import 'package:mornye/services/dlna/server.dart';
-import 'package:mornye/services/dlna/upnp.dart';
+import 'package:morphie/services/dlna/catalog.dart';
+import 'package:morphie/services/dlna/discovery.dart';
+import 'package:morphie/services/dlna/server.dart';
+import 'package:morphie/services/dlna/upnp.dart';
 import 'package:xml/xml.dart';
 
 DlnaSong? song(String path, {String? format, int number = 1}) =>

@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/services/link/link_permissions.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/link/link_host_router.dart';
+import 'package:morphie/services/link/link_library_jobs.dart';
+import 'package:morphie/services/link/link_permissions.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/utils/logger.dart';
 
 typedef LinkLibraryExecute =
     Future<Map<String, dynamic>> Function(LinkLibraryWork work, String songId);

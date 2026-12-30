@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/file_access.dart';
 import 'package:path/path.dart' as p;
 
 const dlnaFormats = {

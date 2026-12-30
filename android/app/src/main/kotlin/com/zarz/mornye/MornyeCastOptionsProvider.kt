@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import androidx.annotation.Keep
@@ -9,10 +9,10 @@ import com.google.android.gms.cast.framework.SessionProvider
 import com.google.android.gms.cast.framework.media.CastMediaOptions
 
 @Keep
-class MornyeCastOptionsProvider : OptionsProvider {
+class morphieCastOptionsProvider : OptionsProvider {
     override fun getCastOptions(context: Context): CastOptions = CastOptions.Builder()
         .setReceiverApplicationId(CastMediaControlIntent.DEFAULT_MEDIA_RECEIVER_APPLICATION_ID)
-        // Mornye's audio_service session keeps the queue and notification controls.
+        // morphie's audio_service session keeps the queue and notification controls.
         .setCastMediaOptions(CastMediaOptions.Builder()
             .setMediaSessionEnabled(false)
             .setNotificationOptions(null)

@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/tv_focus_traversal.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/tv_focus_traversal.dart';
 
 /// Keeps the touch behavior while making cover tiles reachable by a remote.
 class TvTapTarget extends StatelessWidget {

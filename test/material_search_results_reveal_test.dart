@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
 
 import 'support/search_results_fixture.dart';
 import 'support/tooltip_finder.dart';
@@ -49,7 +49,7 @@ class _LateResults extends SearchFixtureResults {
 /// Searches with the answer held back, so the skeleton shows.
 Future<_LateResults> _searchHeld(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   Size size = const Size(390, 844),
   bool desktop = false,
 }) {
@@ -57,7 +57,7 @@ Future<_LateResults> _searchHeld(
   return pumpSearchFixture(
     tester,
     size: size,
-    mornye: mornye,
+    morphie: morphie,
     desktop: desktop,
     results: results,
   ).then((_) => results);
@@ -90,7 +90,7 @@ void main() {
   testWidgets('a Material phone fades new results in over the skeleton', (
     tester,
   ) async {
-    final results = await _searchHeld(tester, mornye: false);
+    final results = await _searchHeld(tester, morphie: false);
     await tester.pump(const Duration(milliseconds: 300));
     final skeleton = find.byType(HomeSearchSkeleton);
     expect(skeleton, findsOneWidget);
@@ -122,7 +122,7 @@ void main() {
     ) async {
       final results = await _searchHeld(
         tester,
-        mornye: false,
+        morphie: false,
         size: size,
         desktop: desktop,
       );
@@ -150,7 +150,7 @@ void main() {
   ]) {
     testWidgets('a refined search on a Material $device dissolves back into '
         'the skeleton', (tester) async {
-      final results = await _searchHeld(tester, mornye: false, size: size);
+      final results = await _searchHeld(tester, morphie: false, size: size);
       results._ready.complete();
       await tester.pumpAndSettle();
       final chips = tester.element(find.text('All'));
@@ -186,7 +186,7 @@ void main() {
     await pumpSearchFixture(
       tester,
       size: const Size(390, 844),
-      mornye: false,
+      morphie: false,
       results: SearchFixtureResults(holdLoading: true),
       recent: [
         RecentAccessItem(
@@ -228,7 +228,7 @@ void main() {
     await pumpSearchFixture(
       tester,
       size: const Size(390, 844),
-      mornye: false,
+      morphie: false,
       results: SearchFixtureResults(),
       recent: [
         for (var i = 0; i < 3; i++)
@@ -264,10 +264,10 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye phone swaps the skeleton for the results at once', (
+  testWidgets('a morphie phone swaps the skeleton for the results at once', (
     tester,
   ) async {
-    final results = await _searchHeld(tester, mornye: true);
+    final results = await _searchHeld(tester, morphie: true);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(HomeSearchSkeleton), findsOneWidget);
 

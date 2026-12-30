@@ -2,17 +2,17 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/link_pairing/link_pairing_session.dart';
-import 'package:mornye/screens/link_pairing/link_pairing_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/onboarding_stage.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/screens/onboarding/stage_step.dart';
-import 'package:mornye/screens/settings/link_pairing_dialogs.dart'
+import 'package:morphie/screens/link_pairing/link_pairing_session.dart';
+import 'package:morphie/screens/link_pairing/link_pairing_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/onboarding_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/onboarding/stage_step.dart';
+import 'package:morphie/screens/settings/link_pairing_dialogs.dart'
     show linkPairingErrorMessage;
-import 'package:mornye/services/link/client/link_client_pairing.dart';
-import 'package:mornye/widgets/link/link_digit_shapes.dart';
+import 'package:morphie/services/link/client/link_client_pairing.dart';
+import 'package:morphie/widgets/link/link_digit_shapes.dart';
 
 /// The six shapes of a code: compared with the other screen, typed as a PIN,
 /// or left in a heap when nothing came of it.

@@ -4,13 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassBackdropGroup;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/morphie_artist_header.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -29,13 +29,13 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: CustomScrollView(
               slivers: [
-                MornyeArtistHeader(
+                morphieArtistHeader(
                   name: 'Artist',
                   showTitle: showTitle,
                   artwork: const ColoredBox(color: Colors.grey),
@@ -72,15 +72,15 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeArtistSurface(
+            body: morphieArtistSurface(
               imageSource: null,
               child: CustomScrollView(
                 slivers: [
-                  MornyeArtistHeader(
+                  morphieArtistHeader(
                     name: 'Artist',
                     showTitle: false,
                     artwork: const ColoredBox(color: Colors.grey),
@@ -106,7 +106,7 @@ void main() {
         .element(glass)
         .findAncestorWidgetOfExactType<GlassBackdropGroup>();
     final back = findByTooltip('Back');
-    final share = find.byType(MornyeActionCapsule);
+    final share = find.byType(morphieActionCapsule);
     expect(keyOf(back), isNotNull);
     expect(keyOf(back), same(keyOf(share)));
     expect(groupOf(back), isNotNull);
@@ -132,9 +132,9 @@ void main() {
       final log = <String>[];
       await pumpHeader(tester, log: log, desktop: desktop);
 
-      final capsule = find.byType(MornyeActionCapsule);
+      final capsule = find.byType(morphieActionCapsule);
       final bounds = tester.getRect(
-        find.descendant(of: capsule, matching: find.byType(MornyeGlass)),
+        find.descendant(of: capsule, matching: find.byType(morphieGlass)),
       );
       expect(bounds.right, 900 - (desktop ? 8 : 12));
       // Level with the round back button.
@@ -167,11 +167,11 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           home: const Scaffold(
             body: CustomScrollView(
               slivers: [
-                MornyeArtistHeader(
+                morphieArtistHeader(
                   name: 'Artist',
                   showTitle: false,
                   artwork: ColoredBox(color: Colors.grey),
@@ -183,6 +183,6 @@ void main() {
         ),
       ),
     );
-    expect(find.byType(MornyeActionCapsule), findsNothing);
+    expect(find.byType(morphieActionCapsule), findsNothing);
   });
 }

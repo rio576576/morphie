@@ -1,16 +1,16 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_choice.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_head.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_lists.dart'
+import 'package:morphie/screens/listening_statistics/desk/desk_choice.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_head.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_lists.dart'
     show DeskForm;
-import 'package:mornye/screens/listening_statistics/listening_words.dart';
-import 'package:mornye/screens/listening_statistics/rolling_time.dart';
-import 'package:mornye/services/listening_chart.dart';
-import 'package:mornye/services/listening_spans.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/animation_utils.dart' show SkeletonBox;
+import 'package:morphie/screens/listening_statistics/listening_words.dart';
+import 'package:morphie/screens/listening_statistics/rolling_time.dart';
+import 'package:morphie/services/listening_chart.dart';
+import 'package:morphie/services/listening_spans.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/animation_utils.dart' show SkeletonBox;
 
 /// The figure of what is chosen, the line about it, and the controls that
 /// choose the period. Only the words follow the pointer.

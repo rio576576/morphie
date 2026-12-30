@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -47,6 +47,6 @@ internal class FrameBoostSignal(private val context: Context) : BroadcastReceive
     }
 
     private companion object {
-        const val CHANNEL = "com.zarz.mornye/frame_boost"
+        const val CHANNEL = "com.zarz.morphie/frame_boost"
     }
 }

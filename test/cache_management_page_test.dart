@@ -6,27 +6,27 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/cache_management_page.dart';
-import 'package:mornye/services/cache_maintenance_service.dart';
-import 'package:mornye/services/cache_overview.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/explore_cache_store.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews_library.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/cache_management_page.dart';
+import 'package:morphie/services/cache_maintenance_service.dart';
+import 'package:morphie/services/cache_overview.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/services/explore_cache_store.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews_library.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -114,9 +114,9 @@ void main() {
     await root.delete(recursive: true);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('sizes measured before stand from the first frame '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       for (final known in [true, false]) {
         final overview = _Overview(known ? _measured : null);
         await tester.pumpWidget(
@@ -124,8 +124,8 @@ void main() {
             key: ValueKey(known),
             overrides: [cacheOverviewProvider.overrideWith(() => overview)],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -155,7 +155,7 @@ void main() {
     });
 
     testWidgets('cache rows show sizes and confirm before clearing '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       tester.view.physicalSize = const Size(430, 2400);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -163,8 +163,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -187,8 +187,8 @@ void main() {
           .widgetList<SettingsItem>(find.byType(SettingsItem))
           .toList();
       // A Material phone opens on the total, then Clear all as a red row.
-      final clearAll = mornye ? null : all.first;
-      final rows = mornye ? all : all.skip(1).toList();
+      final clearAll = morphie ? null : all.first;
+      final rows = morphie ? all : all.skip(1).toList();
       if (clearAll != null) {
         expect(
           (
@@ -288,8 +288,8 @@ void main() {
           tester.widget(find.widgetWithText(AppDialogAction, label));
       expect(action(l10n.cacheRepairArtworkLocal).filled, isTrue);
       // Material sets the two choices apart, says what each reads, and
-      // leaves Cancel the only bare label. Mornye keeps the plain alert.
-      expect(action(l10n.cacheRepairArtworkCsv).outlined, !mornye);
+      // leaves Cancel the only bare label. morphie keeps the plain alert.
+      expect(action(l10n.cacheRepairArtworkCsv).outlined, !morphie);
       expect(action(l10n.dialogCancel).outlined, isFalse);
       expect(action(l10n.dialogCancel).filled, isFalse);
       for (final hint in [
@@ -298,7 +298,7 @@ void main() {
       ]) {
         expect(
           find.textContaining(hint, findRichText: true),
-          mornye ? findsNothing : findsOneWidget,
+          morphie ? findsNothing : findsOneWidget,
           reason: hint,
         );
       }
@@ -307,13 +307,13 @@ void main() {
           of: find.byType(Dialog),
           matching: find.text(l10n.cacheRepairArtworkDesc),
         ),
-        mornye ? findsOneWidget : findsNothing,
+        morphie ? findsOneWidget : findsNothing,
       );
       await tester.tap(find.text(l10n.dialogCancel));
       await tester.pumpAndSettle();
       // The total counts every sized row, audio analysis and motion included.
       const total = 1500 + 2048 + 300 + 4096;
-      if (mornye) {
+      if (morphie) {
         expect(
           find.text(l10n.cacheEstimatedTotal(formatBytes(total))),
           findsOneWidget,
@@ -356,11 +356,11 @@ void main() {
           ],
         );
       }
-      // A Material phone refreshes from the header alone; Mornye keeps the
+      // A Material phone refreshes from the header alone; morphie keeps the
       // summary's own Refresh button.
       expect(
         find.text(l10n.cacheRefreshStats),
-        mornye ? findsOneWidget : findsNothing,
+        morphie ? findsOneWidget : findsNothing,
       );
       expect(findByTooltip(l10n.cacheRefresh), findsOneWidget);
 
@@ -453,7 +453,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a failed first read says so and retries (Mornye: $mornye)', (
+    testWidgets('a failed first read says so and retries (morphie: $morphie)', (
       tester,
     ) async {
       var available = false;
@@ -478,8 +478,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -503,7 +503,7 @@ void main() {
     });
 
     testWidgets('clean up says when there was nothing to clean '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       tester.view.physicalSize = const Size(430, 2400);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -516,8 +516,8 @@ void main() {
               localLibraryProvider.overrideWith(_Library.new),
             ],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -557,13 +557,13 @@ void main() {
     });
 
     testWidgets('a Clear all search result highlights the Clear all button '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       await tester.runAsync(() async {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -597,7 +597,7 @@ void main() {
     });
 
     testWidgets('every cache search result names a row on the page '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       tester.view.physicalSize = const Size(430, 2400);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -605,8 +605,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -652,10 +652,10 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: const MornyeSettingsForm(child: CacheManagementPage()),
+            home: const morphieSettingsForm(child: CacheManagementPage()),
           ),
         ),
       );

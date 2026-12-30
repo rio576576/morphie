@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 /**
  * Pure album ReplayGain completion policy used by DownloadService.

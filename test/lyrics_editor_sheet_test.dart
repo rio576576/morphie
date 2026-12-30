@@ -6,18 +6,18 @@ import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/lyrics_editor_sheet.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/source_metadata_events.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/lyrics_editor_sheet.dart';
+import 'package:morphie/widgets/morphie_player_slider.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -72,7 +72,7 @@ void main() {
     WidgetTester tester,
     String lyrics, {
     bool desktop = false,
-    bool mornye = false,
+    bool morphie = false,
     Brightness brightness = Brightness.dark,
     MediaItem item = _item,
     Size phone = const Size(400, 860),
@@ -103,7 +103,7 @@ void main() {
           musicPlayerControllerProvider.overrideWithValue(player),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(brightness) : AppTheme.dark(),
+          theme: morphie ? morphieTheme.build(brightness) : AppTheme.dark(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -196,14 +196,14 @@ void main() {
     expect(find.widgetWithText(TextField, 'Next lyrics'), findsNothing);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('sync controls only affect the edited song (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('sync controls only affect the edited song (morphie: $morphie)', (
       tester,
     ) async {
       final metadata = await open(
         tester,
         '[00:01.00]Original lyrics',
-        mornye: mornye,
+        morphie: morphie,
       );
       const notPlaying = 'This song is no longer playing';
       expect(find.textContaining(notPlaying), findsNothing);
@@ -401,11 +401,11 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('a chosen line takes its fill (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('a chosen line takes its fill (morphie: $morphie)', (
       tester,
     ) async {
-      await open(tester, 'First line\nSecond line', mornye: mornye);
+      await open(tester, 'First line\nSecond line', morphie: morphie);
       final chips = find.text('--:--');
       Color fill(int index) => tester
           .widget<Material>(
@@ -426,8 +426,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 16));
       await tester.pump(const Duration(milliseconds: 40));
-      // Material eases the fill to the chosen line; Mornye swaps it.
-      if (mornye) {
+      // Material eases the fill to the chosen line; morphie swaps it.
+      if (morphie) {
         expect(fill(1), scheme.secondaryContainer);
       } else {
         expect(fill(1), isNot(scheme.secondaryContainer));
@@ -486,28 +486,28 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a light Mornye editor draws its seek bar in the panel\'s ink', (
+  testWidgets('a light morphie editor draws its seek bar in the panel\'s ink', (
     tester,
   ) async {
     await open(
       tester,
       'First line',
       desktop: true,
-      mornye: true,
+      morphie: true,
       brightness: Brightness.light,
     );
-    final slider = find.byType(MornyePlayerSlider);
+    final slider = find.byType(morphiePlayerSlider);
     final ink = Theme.of(tester.element(slider)).colorScheme.onSurface;
     // White, the player's color, would not show on the light panel.
-    expect(tester.widget<MornyePlayerSlider>(slider).activeColor, ink);
+    expect(tester.widget<morphiePlayerSlider>(slider).activeColor, ink);
     expect(ink, isNot(Colors.white));
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye computer edits lines as plain rows with capsules', (
+  testWidgets('a morphie computer edits lines as plain rows with capsules', (
     tester,
   ) async {
-    await open(tester, 'First line\nSecond line', desktop: true, mornye: true);
+    await open(tester, 'First line\nSecond line', desktop: true, morphie: true);
     expect(find.byKey(const ValueKey('app-sheet-dialog')), findsOneWidget);
     // Small text in rows of the panel's height, and no close button beside
     // Cancel.
@@ -543,14 +543,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye computer deletes a line from its small menu button', (
+  testWidgets('a morphie computer deletes a line from its small menu button', (
     tester,
   ) async {
     await open(
       tester,
       '[00:01.00]One\n[00:02.00]Two',
       desktop: true,
-      mornye: true,
+      morphie: true,
     );
     await tester.tap(findByTooltip('Line actions').first);
     await tester.pumpAndSettle();

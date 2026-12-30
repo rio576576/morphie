@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_leftovers_provider.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/song_leftovers_provider.dart';
+import 'package:morphie/utils/file_access.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -364,8 +364,8 @@ void main() {
       expect(shared('/Volumes/Drive/Music'), isTrue);
       expect(shared('/home/me'), isTrue);
       expect(shared('/home/me/Music'), isTrue);
-      expect(shared('/storage/emulated/0/Music/Mornye'), isFalse);
-      expect(shared('/home/me/Music/Mornye/Artist'), isFalse);
+      expect(shared('/storage/emulated/0/Music/morphie'), isFalse);
+      expect(shared('/home/me/Music/morphie/Artist'), isFalse);
     });
 
     test('keeps a Windows drive and its top folders', () {
@@ -375,7 +375,7 @@ void main() {
 
       expect(shared(r'D:\Music'), isTrue);
       expect(shared(r'C:\Users\me\Music'), isTrue);
-      expect(shared(r'C:\Users\me\Music\Mornye\Artist'), isFalse);
+      expect(shared(r'C:\Users\me\Music\morphie\Artist'), isFalse);
     });
   });
 }

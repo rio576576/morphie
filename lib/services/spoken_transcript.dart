@@ -6,9 +6,9 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:html/parser.dart' as html;
 import 'package:http/http.dart' as http;
-import 'package:mornye/services/lyrics_sidecar.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:morphie/services/lyrics_sidecar.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
 import 'package:path_provider/path_provider.dart';
 
 const maxTranscriptBytes = 8 * 1024 * 1024;
@@ -127,7 +127,7 @@ class TranscriptStore {
     : _root = root ?? getApplicationSupportDirectory;
 
   final Future<Directory> Function() _root;
-  static const selectedProvider = 'mornye:spoken:selected';
+  static const selectedProvider = 'morphie:spoken:selected';
 
   Future<File> file(String id, String suffix) async {
     final key = sha256.convert(utf8.encode(id));

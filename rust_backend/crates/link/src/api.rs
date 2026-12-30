@@ -1,16 +1,16 @@
 //! Request routing (contract sections 3, 4 and 6.1):
 //! - `/rest/<method>` and `/rest/<method>.view`, GET or POST with a form body
 //!   merged after the query: Subsonic authentication, then the Subsonic layer;
-//! - `GET /mornye/v1/info`, `POST /mornye/v1/pair/start` and `pair/finish`,
+//! - `GET /morphie/v1/info`, `POST /morphie/v1/pair/start` and `pair/finish`,
 //!   no authentication;
-//! - `POST /mornye/v1/pair`, how versions before 5.6.0 pair: only tells the
+//! - `POST /morphie/v1/pair`, how versions before 5.6.0 pair: only tells the
 //!   phone to update;
-//! - `POST /mornye/v1/pair/request` and `pair/wait`, no authentication, when
+//! - `POST /morphie/v1/pair/request` and `pair/wait`, no authentication, when
 //!   the host announces `pair.request` (else 404);
-//! - `GET /mornye/v1/ws`, the WebSocket;
-//! - `PUT /mornye/v1/files/<name>`: Bearer authentication, then the body is
+//! - `GET /morphie/v1/ws`, the WebSocket;
+//! - `PUT /morphie/v1/files/<name>`: Bearer authentication, then the body is
 //!   stored as a received song file;
-//! - any other `/mornye/v1/<op>`: Bearer authentication, then forwarded to
+//! - any other `/morphie/v1/<op>`: Bearer authentication, then forwarded to
 //!   the app as `linkRequest` with `_method` added to the arguments.
 //!
 //! Each authenticated path then asks [`permissions`] what the device may do;
@@ -50,7 +50,7 @@ pub(crate) async fn route(
     if let Some(method) = path.strip_prefix("/rest/") {
         return rest(state, method, request).await;
     }
-    let Some(op) = path.strip_prefix("/mornye/v1/") else {
+    let Some(op) = path.strip_prefix("/morphie/v1/") else {
         return not_found();
     };
     if let Some(name) = op.strip_prefix("files/") {
@@ -73,7 +73,7 @@ pub(crate) async fn route(
         "pair/wait" if request.method() == Method::POST => pair_wait(state, request).await,
         "ws" if request.method() == Method::GET => {
             match auth::bearer(&state.store, request.headers()) {
-                Some(device) => match permissions::check(&device, Surface::Mornye, Need::Nothing) {
+                Some(device) => match permissions::check(&device, Surface::morphie, Need::Nothing) {
                     Ok(()) => ws::upgrade(state, device, request),
                     Err(refusal) => forbidden(&refusal),
                 },
@@ -149,7 +149,7 @@ async fn rest(state: &Arc<State>, method: &str, request: http::Request<Incoming>
     }
 }
 
-/// `GET /mornye/v1/info`: what a phone checks before pairing.
+/// `GET /morphie/v1/info`: what a phone checks before pairing.
 fn info(state: &State) -> HttpResponse {
     let mut info = object!({
         "serverId": state.shared.server_id,
@@ -163,23 +163,23 @@ fn info(state: &State) -> HttpResponse {
     json(200, &info)
 }
 
-/// `POST /mornye/v1/pair`, how versions before 5.6.0 pair: their proof lets
+/// `POST /morphie/v1/pair`, how versions before 5.6.0 pair: their proof lets
 /// anyone in between find the PIN, so nothing reads it any more. They show
-/// "Update Mornye on both devices" only for a reply that names another
+/// "Update morphie on both devices" only for a reply that names another
 /// server; every error status reads as "Pairing failed". They save nothing.
 fn update_to_pair() -> HttpResponse {
     json(
         200,
         &object!({
             "error": "update_required",
-            "message": "Pairing needs the current version of Mornye",
+            "message": "Pairing needs the current version of morphie",
             "apiKey": "update_required",
             "serverId": "update_required",
         }),
     )
 }
 
-/// `POST /mornye/v1/pair/start` `{"deviceId","method","message"}`: the first
+/// `POST /morphie/v1/pair/start` `{"deviceId","method","message"}`: the first
 /// half of pairing with a PIN. Answers `{"session","message"}`.
 async fn pair_start(
     state: &Arc<State>,
@@ -217,7 +217,7 @@ async fn pair_start(
     }
 }
 
-/// `POST /mornye/v1/pair/finish` `{"session","name","platform","confirm"}`:
+/// `POST /morphie/v1/pair/finish` `{"session","name","platform","confirm"}`:
 /// checks the phone's confirmation, stores the device and answers this
 /// computer's own confirmation with the API key.
 async fn pair_finish(
@@ -294,7 +294,7 @@ fn introduction(body: &Map<String, Value>, device_id: &str) -> (String, String) 
     )
 }
 
-/// `POST /mornye/v1/pair/request` `{"deviceId","commitment"}`: the start of
+/// `POST /morphie/v1/pair/request` `{"deviceId","commitment"}`: the start of
 /// pairing without a PIN. Answers `{"requestId","value"}`, this computer's
 /// random value; nobody is asked before `pair/reveal`.
 async fn pair_request(
@@ -326,7 +326,7 @@ async fn pair_request(
     }
 }
 
-/// `POST /mornye/v1/pair/reveal`
+/// `POST /morphie/v1/pair/reveal`
 /// `{"requestId","deviceId","name","platform","value"}`: the value the phone
 /// committed to. A wrong one is refused (403 `bad_reveal`) and never shown.
 /// Approved at once (200, with the API key and `"compared":false`) for a new
@@ -431,7 +431,7 @@ fn request_refused(error: RequestError) -> HttpResponse {
     }
 }
 
-/// `POST /mornye/v1/pair/wait` `{"requestId","deviceId"}`: holds the
+/// `POST /morphie/v1/pair/wait` `{"requestId","deviceId"}`: holds the
 /// connection until the request is answered, or [`crate::Tuning::pair_wait`]
 /// at most, then answers its status: `approved` (with the API key and
 /// `"compared":true`), `denied`, `expired` or `pending`. 404 for an unknown
@@ -479,7 +479,7 @@ async fn json_object(request: http::Request<Incoming>) -> Result<Map<String, Val
     }
 }
 
-/// Any other `/mornye/v1/<op>`: forwarded to the app.
+/// Any other `/morphie/v1/<op>`: forwarded to the app.
 async fn forward(state: &Arc<State>, op: &str, request: http::Request<Incoming>) -> HttpResponse {
     let Some(record) = auth::bearer(&state.store, request.headers()) else {
         return unauthorized();
@@ -501,7 +501,7 @@ async fn forward(state: &Arc<State>, op: &str, request: http::Request<Incoming>)
     // Refused before the body is read, unless the body decides.
     let early = permissions::for_method(op, post);
     if let Some(need) = early
-        && let Err(refusal) = permissions::check(&record, Surface::Mornye, need)
+        && let Err(refusal) = permissions::check(&record, Surface::morphie, need)
     {
         return forbidden(&refusal);
     }
@@ -524,7 +524,7 @@ async fn forward(state: &Arc<State>, op: &str, request: http::Request<Incoming>)
     // Checked once the body says what it asks: a cancel needs nothing.
     if early.is_none()
         && let Err(refusal) =
-            permissions::check(&record, Surface::Mornye, permissions::for_body(op, &args))
+            permissions::check(&record, Surface::morphie, permissions::for_body(op, &args))
     {
         return forbidden(&refusal);
     }
@@ -544,7 +544,7 @@ async fn forward(state: &Arc<State>, op: &str, request: http::Request<Incoming>)
     }
 }
 
-/// `PUT /mornye/v1/files/<name>[?for=player|transfers]`: a song file from
+/// `PUT /morphie/v1/files/<name>[?for=player|transfers]`: a song file from
 /// the phone, streamed to `<state_dir>/received/<name>`. Replies
 /// `{"name","size"}`; 413 beyond [`files::MAX_UPLOAD`].
 async fn upload(state: &Arc<State>, name: &str, request: http::Request<Incoming>) -> HttpResponse {
@@ -556,7 +556,7 @@ async fn upload(state: &Arc<State>, name: &str, request: http::Request<Incoming>
         .and_then(Value::as_str)
         .map(str::to_owned);
     let need = permissions::for_upload(purpose.as_deref());
-    if let Err(refusal) = permissions::check(&record, Surface::Mornye, need) {
+    if let Err(refusal) = permissions::check(&record, Surface::morphie, need) {
         return forbidden(&refusal);
     }
     // Resumable uploads (contract 13.10, feat/link-resume): refused above

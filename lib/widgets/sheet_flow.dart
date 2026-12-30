@@ -25,7 +25,7 @@ part of 'sheet_pages.dart';
 /// `Navigator.pop`. When the flow ends on one of its pages the sheet closes;
 /// when the person went back to the menu, the menu stays.
 ///
-/// Mornye and the TV have no pages: there each step is the sheet of its own
+/// morphie and the TV have no pages: there each step is the sheet of its own
 /// it always was ([step]'s `otherwise`).
 class SheetFlow {
   SheetFlow._(this._context, this._pages, this._dialogSize, this._paged)
@@ -52,7 +52,7 @@ class SheetFlow {
   /// is false every step answers null at once.
   bool get isOpen => !_left && !(_pages?._closed ?? false);
 
-  /// Whether its steps are pages of one sheet; false in Mornye and on the TV.
+  /// Whether its steps are pages of one sheet; false in morphie and on the TV.
   bool get hasPages => _paged;
 
   /// Closes the sheet; what is being written goes on without it.

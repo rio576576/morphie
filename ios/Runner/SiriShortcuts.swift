@@ -78,7 +78,7 @@ struct SearchMusicIntent: AppIntent {
 /// The phrases Siri knows without any setup. They also fill the app's row in
 /// the Shortcuts app and the choices of the Action button.
 @available(iOS 16.0, *)
-struct MornyeShortcuts: AppShortcutsProvider {
+struct morphieShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: PlayMusicIntent(),

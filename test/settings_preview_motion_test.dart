@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/settings_previews.dart';
-import 'package:mornye/widgets/settings_previews_appearance.dart';
-import 'package:mornye/widgets/settings_previews_files.dart';
-import 'package:mornye/widgets/settings_previews_library.dart';
-import 'package:mornye/widgets/settings_previews_lyrics.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/widgets/settings_previews.dart';
+import 'package:morphie/widgets/settings_previews_appearance.dart';
+import 'package:morphie/widgets/settings_previews_files.dart';
+import 'package:morphie/widgets/settings_previews_library.dart';
+import 'package:morphie/widgets/settings_previews_lyrics.dart';
 
 void main() {
   testWidgets('reducing motion finishes a moving drawing immediately', (

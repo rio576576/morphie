@@ -1,10 +1,10 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.Application
 import android.content.res.Configuration
 import com.ryanheise.audioservice.AudioServicePlugin
 
-class MornyeApplication : Application() {
+class morphieApplication : Application() {
     private var orientation = 0
     private var night = 0
 
@@ -33,7 +33,7 @@ class MornyeApplication : Application() {
             when (resource) {
                 "mipmap/ic_launcher" -> R.mipmap.ic_launcher
                 "drawable/ic_launcher_monochrome" -> R.drawable.ic_launcher_monochrome
-                "drawable/ic_notification_mornye" -> R.drawable.ic_notification_mornye
+                "drawable/ic_notification_morphie" -> R.drawable.ic_notification_morphie
                 "drawable/ic_notification_airplay" -> R.drawable.ic_notification_airplay
                 "drawable/ic_notification_star" -> R.drawable.ic_notification_star
                 "drawable/ic_notification_star_filled" -> R.drawable.ic_notification_star_filled

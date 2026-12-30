@@ -1,45 +1,45 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/constants/language_choices.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/app_icon_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/screens/settings/home_layout_page.dart';
-import 'package:mornye/screens/settings/selection_buttons_page.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon_setting.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/expressive_pressable.dart' show PhonePressGive;
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/services/desktop_holiday_icon.dart';
-import 'package:mornye/services/frame_boost.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
-import 'package:mornye/widgets/transition_snapshot.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_percent_slider.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/custom_font_setting.dart';
-import 'package:mornye/widgets/desktop/desktop_window_controls.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/constants/language_choices.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/app_icon_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/screens/settings/home_layout_page.dart';
+import 'package:morphie/screens/settings/selection_buttons_page.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_icon_setting.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/expressive_pressable.dart' show PhonePressGive;
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/services/desktop_holiday_icon.dart';
+import 'package:morphie/services/frame_boost.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
+import 'package:morphie/widgets/transition_snapshot.dart';
+import 'package:morphie/widgets/settings_choice_item.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_percent_slider.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/beta_badge.dart';
+import 'package:morphie/widgets/custom_font_setting.dart';
+import 'package:morphie/widgets/desktop/desktop_window_controls.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
 
 part 'appearance_settings_page_widgets.dart';
 
@@ -94,7 +94,7 @@ SettingsSwitchItem _softLightBackground(
 class AppearanceSettingsPage extends ConsumerWidget {
   const AppearanceSettingsPage({super.key, this.section});
 
-  /// The part Material shows; null shows the theme. Mornye and a TV keep one
+  /// The part Material shows; null shows the theme. morphie and a TV keep one
   /// page.
   final AppearanceSettingsSection? section;
 
@@ -179,13 +179,13 @@ class AppearanceSettingsPage extends ConsumerWidget {
                   // The standard row, so the pair lines up with every other
                   // Settings row.
                   SettingsItem(
-                    title: style == AppThemeStyle.mornye
+                    title: style == AppThemeStyle.morphie
                         ? 'Morphie'
                         : 'Material',
-                    titleTrailing: style == AppThemeStyle.mornye
+                    titleTrailing: style == AppThemeStyle.morphie
                         ? const BetaBadge()
                         : null,
-                    icon: style == AppThemeStyle.mornye
+                    icon: style == AppThemeStyle.morphie
                         ? Icons.music_note_outlined
                         : Icons.palette_outlined,
                     trailing: SettingsChoiceMark(
@@ -201,8 +201,8 @@ class AppearanceSettingsPage extends ConsumerWidget {
 
             // The preview draws a phone's tab bar, which the desktop window
             // does not have, so a computer's Settings leaves it out.
-            if (!MornyeSettingsForm.of(context) &&
-                !MornyeSettingsTheme.desktopList(context))
+            if (!morphieSettingsForm.of(context) &&
+                !morphieSettingsTheme.desktopList(context))
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.symmetric(
@@ -216,34 +216,34 @@ class AppearanceSettingsPage extends ConsumerWidget {
                 ),
               ),
 
-            if (themeSettings.style == AppThemeStyle.mornye)
+            if (themeSettings.style == AppThemeStyle.morphie)
               ...settingsSectionSlivers(
                 title: context.l10n.sectionColor,
                 children: [
-                  _MornyeAccentPicker(
-                    selected: themeSettings.mornyeAccent,
-                    onChanged: ref.read(themeProvider.notifier).setMornyeAccent,
+                  _morphieAccentPicker(
+                    selected: themeSettings.morphieAccent,
+                    onChanged: ref.read(themeProvider.notifier).setmorphieAccent,
                   ),
-                  const _MornyeGlassClaritySlider(),
-                  if (usesMornyePhoneGlassSettings)
+                  const _morphieGlassClaritySlider(),
+                  if (usesmorphiePhoneGlassSettings)
                     SettingsSwitchItem(
-                      key: const ValueKey('mornye-full-liquid-glass'),
+                      key: const ValueKey('morphie-full-liquid-glass'),
                       title: context.l10n.appearanceFullLiquidGlass,
                       subtitle: context.l10n.appearanceFullLiquidGlassSubtitle,
-                      value: themeSettings.mornyeFullLiquidGlass,
+                      value: themeSettings.morphieFullLiquidGlass,
                       onChanged: ref
                           .read(themeProvider.notifier)
-                          .setMornyeFullLiquidGlass,
+                          .setmorphieFullLiquidGlass,
                     ),
                   SettingsSwitchItem(
-                    key: const ValueKey('mornye-glass-outlines'),
+                    key: const ValueKey('morphie-glass-outlines'),
                     icon: Icons.rounded_corner,
                     title: context.l10n.appearanceGlassOutlines,
                     subtitle: context.l10n.appearanceGlassOutlinesSubtitle,
-                    value: themeSettings.mornyeGlassOutlines,
+                    value: themeSettings.morphieGlassOutlines,
                     onChanged: ref
                         .read(themeProvider.notifier)
-                        .setMornyeGlassOutlines,
+                        .setmorphieGlassOutlines,
                     showDivider: false,
                   ),
                 ],
@@ -307,7 +307,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
                     themeSettings,
                     ref.read(themeProvider.notifier),
                   ),
-                // Mornye phones are black in the dark already; a Mornye
+                // morphie phones are black in the dark already; a morphie
                 // computer is graphite unless this is on.
                 if ((themeSettings.style == AppThemeStyle.material ||
                         isDesktopPlatform) &&
@@ -363,8 +363,8 @@ class AppearanceSettingsPage extends ConsumerWidget {
                       .read(settingsProvider.notifier)
                       .setHistoryViewMode(mode),
                 ),
-                // Only Mornye on a computer has the striped Songs table.
-                if (isDesktopPlatform && context.isMornye)
+                // Only morphie on a computer has the striped Songs table.
+                if (isDesktopPlatform && context.ismorphie)
                   SettingsSwitchItem(
                     key: const ValueKey('desktop-songs-table'),
                     icon: Icons.table_rows_outlined,
@@ -484,11 +484,11 @@ class _AppearancePhonePageState extends ConsumerState<_AppearancePhonePage> {
           children: [
             for (final style in AppThemeStyle.values)
               SettingsItem(
-                title: style == AppThemeStyle.mornye ? 'Morphie' : 'Material',
-                titleTrailing: style == AppThemeStyle.mornye
+                title: style == AppThemeStyle.morphie ? 'Morphie' : 'Material',
+                titleTrailing: style == AppThemeStyle.morphie
                     ? const BetaBadge()
                     : null,
-                icon: style == AppThemeStyle.mornye
+                icon: style == AppThemeStyle.morphie
                     ? Icons.music_note_outlined
                     : Icons.palette_outlined,
                 trailing: SettingsChoiceMark(
@@ -625,7 +625,7 @@ class _AppearancePhonePageState extends ConsumerState<_AppearancePhonePage> {
               ),
             // In its season, where it snows: Material on a phone or tablet.
             if (ref.watch(holidaySeasonProvider) &&
-                !context.isMornye &&
+                !context.ismorphie &&
                 !isDesktopPlatform &&
                 !isAndroidTv)
               SettingsSwitchItem(
@@ -706,8 +706,8 @@ class _AppearancePhonePageState extends ConsumerState<_AppearancePhonePage> {
           ],
         ),
       ),
-      if (!context.isMornye && !isAndroidTv) ...[
-        _header(l10n.mornyeSearch),
+      if (!context.ismorphie && !isAndroidTv) ...[
+        _header(l10n.morphieSearch),
         _box(
           SettingsRevealGroup(
             children: [

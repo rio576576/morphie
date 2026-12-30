@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/widgets/connected_tabs.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/widgets/connected_tabs.dart';
 
 /// The parts of an open place as one connected run.
 class PlaceTabs extends StatelessWidget {

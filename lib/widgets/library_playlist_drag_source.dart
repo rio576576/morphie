@@ -2,11 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/playlist_pocket/playlist_pocket.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/playlist_pocket/playlist_pocket.dart';
 
 /// The chip under the finger while songs are dragged onto a playlist: the
 /// song's name, or how many songs when several are dragged.
@@ -38,7 +38,7 @@ class LibraryPlaylistDragChip extends StatelessWidget {
         count > 1 ? context.l10n.tracksCount(count) : trackName,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        // Mornye's small body text is the secondary colour.
+        // morphie's small body text is the secondary colour.
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
           fontWeight: FontWeight.w600,
           color: colorScheme.onSurface,

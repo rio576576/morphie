@@ -1,4 +1,4 @@
-package com.zarz.mornye.discord
+package com.zarz.morphie.discord
 
 import android.app.Activity
 import android.os.Handler
@@ -55,7 +55,7 @@ class DiscordPresencePlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Ac
     }
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
-        channel = MethodChannel(binding.binaryMessenger, "com.zarz.mornye/discord")
+        channel = MethodChannel(binding.binaryMessenger, "com.zarz.morphie/discord")
         channel.setMethodCallHandler(this)
     }
 
@@ -111,7 +111,7 @@ class DiscordPresencePlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Ac
     private fun startClient(host: Activity): Boolean {
         val init = Class.forName("com.discord.socialsdk.DiscordSocialSdkInit")
         init.getMethod("setEngineActivity", Activity::class.java).invoke(null, host)
-        if (!loaded) { System.loadLibrary("mornye_discord"); loaded = true }
+        if (!loaded) { System.loadLibrary("morphie_discord"); loaded = true }
         clientActivity = WeakReference(host)
         clientStartedAt = SystemClock.elapsedRealtime()
         return nativeStart()

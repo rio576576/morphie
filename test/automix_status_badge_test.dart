@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/automix_status.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/automix_status_badge.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/services/automix_status.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/automix_status_badge.dart';
 
 void main() {
   testWidgets(
@@ -43,14 +43,14 @@ void main() {
     },
   );
 
-  for (final mornye in [false, true]) {
-    testWidgets('a status fades in on its spot (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('a status fades in on its spot (morphie: $morphie)', (
       tester,
     ) async {
       addTearDown(() => autoMixStatus.value = AutoMixStatus.idle);
       await tester.pumpWidget(
         MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+          theme: morphie ? morphieTheme.build(Brightness.light) : null,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: Center(child: AutoMixStatusBadge())),
@@ -63,13 +63,13 @@ void main() {
       autoMixStatus.value = AutoMixStatus.mixing;
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 16));
-      if (mornye) {
+      if (morphie) {
         expect(faded(), findsNothing);
       } else {
         expect(tester.widget<Opacity>(faded()).opacity, inExclusiveRange(0, 1));
       }
       await tester.pumpAndSettle();
-      if (!mornye) expect(tester.widget<Opacity>(faded()).opacity, 1);
+      if (!morphie) expect(tester.widget<Opacity>(faded()).opacity, 1);
       expect(tester.takeException(), isNull);
     });
   }

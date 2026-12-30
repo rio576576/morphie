@@ -6,12 +6,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/services/custom_font_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_glass_preparation.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/services/custom_font_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_glass_preparation.dart';
 
 import 'performance_probe.dart';
 
@@ -42,18 +42,18 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            mornyeGlassLevelProvider.overrideWithValue(MornyeGlassLevel.liquid),
-            mornyeBlurEnabledProvider.overrideWithValue(true),
+            morphieGlassLevelProvider.overrideWithValue(morphieGlassLevel.liquid),
+            morphieBlurEnabledProvider.overrideWithValue(true),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(
+            theme: morphieTheme.build(
               brightness,
               glassClarity: 1,
               fontFamily: family,
             ),
             builder: (_, child) => RepaintBoundary(
               key: capture,
-              child: MornyeGlassPreparation(child: child!),
+              child: morphieGlassPreparation(child: child!),
             ),
             home: Scaffold(
               body: Stack(
@@ -89,17 +89,17 @@ void main() {
                       builder: (context) => IconButton(
                         key: button,
                         icon: const Icon(Icons.more_horiz),
-                        onPressed: () => showMornyeContextMenu<void>(
+                        onPressed: () => showmorphieContextMenu<void>(
                           context: context,
-                          anchor: mornyeMenuAnchor(button.currentContext!),
-                          builder: (menuContext) => MornyeContextMenu(
+                          anchor: morphieMenuAnchor(button.currentContext!),
+                          builder: (menuContext) => morphieContextMenu(
                             quickActions: [
-                              MornyeMenuAction(
+                              morphieMenuAction(
                                 icon: Icons.favorite_border,
                                 label: 'Favorite',
                                 onPressed: () {},
                               ),
-                              MornyeMenuAction(
+                              morphieMenuAction(
                                 icon: Icons.share_outlined,
                                 label: 'Share',
                                 onPressed: () {},
@@ -107,25 +107,25 @@ void main() {
                             ],
                             groups: [
                               [
-                                MornyeMenuAction(
+                                morphieMenuAction(
                                   icon: Icons.queue_music,
                                   label: 'Add to playlist',
                                   onPressed: () {},
                                 ),
-                                MornyeMenuAction(
+                                morphieMenuAction(
                                   icon: Icons.album_outlined,
                                   label: 'Go to album',
                                   subtitle: 'Example album',
                                   onPressed: () {},
                                 ),
-                                MornyeMenuAction(
+                                morphieMenuAction(
                                   icon: Icons.person_outline,
                                   label: 'Go to artist',
                                   onPressed: () {},
                                 ),
                               ],
                               [
-                                MornyeMenuAction(
+                                morphieMenuAction(
                                   icon: Icons.close,
                                   label: 'Close',
                                   onPressed: () => Navigator.pop(menuContext),
@@ -177,28 +177,28 @@ void main() {
         await tester.tap(find.byKey(button));
         if (captureOpening) {
           await probe.wait(const Duration(milliseconds: 64));
-          final menu = find.byType(MornyeContextMenu);
+          final menu = find.byType(morphieContextMenu);
           final motion = ModalRoute.of(tester.element(menu))!.animation!;
           // A timer can fire before the first frame on a busy emulator.
           // Capture after the glass actually starts moving.
           for (var frame = 0; motion.value < 0.28 && frame < 20; frame++) {
             await probe.wait(const Duration(milliseconds: 16));
           }
-          final panel = find.byType(MornyeGlassPanel);
+          final panel = find.byType(morphieGlassPanel);
           expect(tester.getSize(panel).width, greaterThan(0));
           expect(
             tester.getSize(panel).width,
             lessThan(tester.getSize(menu).width),
           );
-          expect(tester.widget<MornyeGlassPanel>(panel).glassProgress, 1);
+          expect(tester.widget<morphieGlassPanel>(panel).glassProgress, 1);
           await captureMenu('opening');
         }
         await probe.wait(const Duration(milliseconds: 450));
-        expect(find.byType(MornyeContextMenu), findsOneWidget);
+        expect(find.byType(morphieContextMenu), findsOneWidget);
       }
 
       Future<void> close({bool captureClosing = false}) async {
-        final menu = find.byType(MornyeContextMenu);
+        final menu = find.byType(morphieContextMenu);
         final motion = ModalRoute.of(tester.element(menu))!.animation!;
         await tester.tap(find.text('Close'));
         if (captureClosing) {
@@ -210,7 +210,7 @@ void main() {
           await captureMenu('closing');
         }
         await probe.wait(const Duration(milliseconds: 450));
-        expect(find.byType(MornyeContextMenu), findsNothing);
+        expect(find.byType(morphieContextMenu), findsNothing);
       }
 
       await probe.measure('open_close', () async {
@@ -218,7 +218,7 @@ void main() {
         await close();
       });
       await open(captureOpening: true);
-      final menuContext = tester.element(find.byType(MornyeContextMenu));
+      final menuContext = tester.element(find.byType(morphieContextMenu));
       expect(Theme.of(menuContext).textTheme.bodyLarge?.fontFamily, family);
       await captureMenu('settled');
       await close(captureClosing: true);

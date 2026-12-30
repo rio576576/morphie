@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 
 /// As [showAppBottomSheet], for a sheet that asks something itself. In the
 /// Material style a question or a choice asked with a context inside it, and

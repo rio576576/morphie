@@ -1,6 +1,6 @@
 @file:OptIn(UnstableApi::class)
 
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.net.Uri

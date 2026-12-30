@@ -4,12 +4,12 @@ import 'package:flutter/rendering.dart'
         SliverGridRegularTileLayout,
         SliverMultiBoxAdaptorParentData;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/catalog_track_selection.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_list_cursor.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/list_tab_stop.dart';
+import 'package:morphie/controllers/catalog_track_selection.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_list_cursor.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/list_tab_stop.dart';
 
 /// Moves a cover grid's selection with the keys on a computer: Left and
 /// Right by a cell, running on across rows, Up and Down by a row of cells,
@@ -40,7 +40,7 @@ class DesktopGridKeys extends StatefulWidget {
 
   /// Whether a Material computer gives the grid its keys.
   static bool activeFor(BuildContext context) =>
-      isDesktopPlatform && !context.isMornye;
+      isDesktopPlatform && !context.ismorphie;
 
   @override
   State<DesktopGridKeys> createState() => _DesktopGridKeysState();

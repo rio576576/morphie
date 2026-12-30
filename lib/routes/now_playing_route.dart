@@ -5,14 +5,14 @@ import 'package:flutter/foundation.dart' show precisionErrorTolerance;
 import 'package:flutter/physics.dart'
     show Simulation, SpringSimulation, Tolerance;
 import 'package:flutter/services.dart' show PredictiveBackEvent;
-import 'package:mornye/routes/player_morph.dart';
-import 'package:mornye/services/app_orientation.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart'
+import 'package:morphie/routes/player_morph.dart';
+import 'package:morphie/services/app_orientation.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart'
     show PageScalePolicy, canFinishBackSwipe;
-import 'package:mornye/widgets/player_drag_region.dart';
+import 'package:morphie/widgets/player_drag_region.dart';
 
 /// Hero tag shared by the mini player artwork and the full player artwork so
 /// the cover visually expands when the player opens.
@@ -111,7 +111,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   final MiniPlayerTitle? Function()? miniPlayerTitle;
 
   /// The Material opening motion. A zero duration (reduced motion) opens
-  /// and closes at once. Null keeps the slide up and, for Mornye, the
+  /// and closes at once. Null keeps the slide up and, for morphie, the
   /// shrink on close.
   final AppMotionSpec? morph;
 
@@ -132,14 +132,14 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   // buttons does not rebuild the artwork, title and controls.
   late final _header = Builder(builder: miniPlayerHeader!);
 
-  /// The Mornye cover that rises out of the mini player's onto the page's
+  /// The morphie cover that rises out of the mini player's onto the page's
   /// own as the player grows, once the page's resting cover is known.
   final WidgetBuilder? openingCover;
   // The flight changes the clip and bounds, not the image. Let the cover
   // follow its own dependencies just like the handover header.
   late final _risingCover = Builder(builder: openingCover!);
 
-  /// The page a Mornye drag up drew, where no cover rises: it fades over
+  /// The page a morphie drag up drew, where no cover rises: it fades over
   /// the player's own once let go, so the cover never leaves the screen.
   final Widget? dragPage;
   bool get _fadesDragPage =>
@@ -154,7 +154,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// Where [openingCover] lands, while it rises.
   Rect? _openCoverTo;
 
-  /// The shadow under the Mornye player's square cover, which the rising
+  /// The shadow under the morphie player's square cover, which the rising
   /// cover takes on as it goes.
   static const coverShadow = BoxShadow(
     color: Color(0x40000000),
@@ -203,7 +203,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
 
   static const _cardFillSpan = 0.2;
 
-  /// Where the Mornye player last drew its square cover at rest, and on what
+  /// Where the morphie player last drew its square cover at rest, and on what
   /// size of page: a drag up the mini player carries its cover there.
   static ({Size size, Rect bounds})? _restingCover;
 
@@ -757,16 +757,16 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   static const _landingTolerance = Tolerance(distance: 0.0005, velocity: 0.005);
 
   /// Full-screen slides run directly on a spring simulation in both styles
-  /// (Mornye's slow spring or Material's critically damped full-screen spring),
-  /// so the controller's value is the page's position. A Mornye player that
+  /// (morphie's slow spring or Material's critically damped full-screen spring),
+  /// so the controller's value is the page's position. A morphie player that
   /// is not growing out of the bar slides that way too.
   bool get _usesSpringSlide =>
       morph == null ||
-      (_openFrom == null && (navigator?.context.isMornye ?? false));
+      (_openFrom == null && (navigator?.context.ismorphie ?? false));
 
   SpringDescription _slideSpring(BuildContext? context) =>
-      context != null && context.isMornye
-      ? MornyeMotion.slowSpring
+      context != null && context.ismorphie
+      ? morphieMotion.slowSpring
       : MotionPace.spring(_exitSpring);
 
   /// Where the page sits for a controller [value].
@@ -791,7 +791,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     snapToEnd: true,
   );
 
-  /// Full-screen slides (Mornye, or Material opened without a mini player)
+  /// Full-screen slides (morphie, or Material opened without a mini player)
   /// open and close on the style's critically damped full-screen spring, and
   /// the Material shrink on [AppMotion.shrinkSpring]. Each starts from
   /// wherever the page is and from the finger's velocity, so a released drag
@@ -805,25 +805,25 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     if (forward) {
       if (_openLinear && morph != null) {
         final opening = _spring(
-          context != null && context.isMornye
-              ? MornyeMotion.standardSpring
+          context != null && context.ismorphie
+              ? morphieMotion.standardSpring
               : AppMotion.growSpring,
           1,
           velocity,
         );
-        if (context != null && !context.isMornye && _openFrom != null) {
+        if (context != null && !context.ismorphie && _openFrom != null) {
           return _opening = _SurfaceSimulation(opening);
         }
         return opening;
       }
       return _usesSpringSlide ? _spring(spring, 1, velocity) : null;
     }
-    if (context != null && context.isMornye) {
+    if (context != null && context.ismorphie) {
       // A player dragged shut lands on the mini player with its weight.
       if (_draggedShut && _dismissTarget != null) {
         return _landing = _SurfaceSimulation(
           SpringSimulation(
-            MornyeMotion.landingSpring,
+            morphieMotion.landingSpring,
             controller!.value,
             0,
             velocity,
@@ -921,7 +921,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     _interactiveTransition = true;
     _morphDrag = true;
     _draggingParts = parts;
-    _draggingHero = !parts && !context.isMornye;
+    _draggingHero = !parts && !context.ismorphie;
     _morphTravel = from.surface.top < 1 ? 1 : from.surface.top;
     // Setting 1 completes the Hero even though its spring was caught.
     if (open > 1) {
@@ -991,7 +991,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
 
   /// Returns the page to open on the style's page spring, from the finger's
   /// velocity: Material's standard spatial spring, which stops at the top,
-  /// or Mornye's standard spring. Reduced motion puts it back at once.
+  /// or morphie's standard spring. Reduced motion puts it back at once.
   void _settleOpen() {
     final generation = _dragGeneration;
     final velocity = _takeReleaseVelocity();
@@ -1012,8 +1012,8 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     }
     // Keep the same linear position mapping until settling finishes. Switching
     // to the entrance curve on release jumps away from the finger's position.
-    final spring = (navigator?.context.isMornye ?? false)
-        ? MornyeMotion.standardSpring
+    final spring = (navigator?.context.ismorphie ?? false)
+        ? morphieMotion.standardSpring
         : AppMotion.returnSpring;
     final returning = _spring(spring, 1, velocity, from: from);
     final simulation = from > 1
@@ -1075,7 +1075,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     morph == null ? _HeldAfterPop(this, fade) : _SurfaceContent(this),
   );
 
-  /// The Mornye player's content, which shows throughout except after a
+  /// The morphie player's content, which shows throughout except after a
   /// drag up: its preview carried only the cover, and the rest fades in.
   late final Animation<double> handoffContentOpacity = animation!.drive(
     _HandoffContent(this),
@@ -1095,7 +1095,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   bool _captureDismiss() {
     final context = subtreeContext;
     if (context == null ||
-        !(context.isMornye || morph != null) ||
+        !(context.ismorphie || morph != null) ||
         MaterialMotionScope.reduced(context) ||
         (controller?.value ?? 0) <= 0) {
       return false;
@@ -1427,7 +1427,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     final size = MediaQuery.sizeOf(context);
     // The Material mini player is a square bar, which its surface keeps.
     // Material dims the page behind while the player covers it.
-    final scrim = context.isMornye ? 0.0 : 0.32;
+    final scrim = context.ismorphie ? 0.0 : 0.32;
     // Every state builds the same layers, idle ones at rest values: a new
     // parent would move the page by its GlobalKey and rebuild all of it.
     double? scrimOpacity;
@@ -1437,7 +1437,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     Animation<Offset> position = const AlwaysStoppedAnimation(Offset.zero);
     Animation<double> fade = kAlwaysCompleteAnimation;
     var cornerRadius = 0.0;
-    final card = context.isMornye ? null : miniPlayerCard?.call();
+    final card = context.ismorphie ? null : miniPlayerCard?.call();
     // The floating card's fill over the page, while the surface is near it.
     var cardFillOpacity = 0.0;
     // A phone's page stays in place, unscaled, behind a surface that shows
@@ -1463,14 +1463,14 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       // A growing surface keeps its corner when the finger lets it go.
       if (card != null) {
         radius = _dismissRadius + (card.radius - _dismissRadius) * progress;
-      } else if (context.isMornye && _dismissOpen < 1) {
+      } else if (context.ismorphie && _dismissOpen < 1) {
         radius = _capsuleRadius * (1 - _dismissOpen * (1 - progress));
       } else {
         radius = _pageRadius(context, bounds.top);
       }
       // Solid for most of the way, so the page below is never read through
       // it; it fades as it closes onto the mini player.
-      if (context.isMornye) {
+      if (context.ismorphie) {
         final from = _dismissHandoff == null ? _solid(_dismissOpen) : 1.0;
         surfaceOpacity = from * (1 - _pageFade.transform(progress));
       } else {
@@ -1527,9 +1527,9 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
               .clamp(0.0, 1.0);
       if (scrim > 0) scrimOpacity = scrim * open;
       bounds = _openRect(size, _openingGeometry(animation.value));
-      // Mornye's capsule rounds off into the full page, and so does the
+      // morphie's capsule rounds off into the full page, and so does the
       // floating card, whose fill gives way to the page.
-      if (context.isMornye) {
+      if (context.ismorphie) {
         radius = _capsuleRadius * (1 - open);
       } else if (card != null) {
         radius = _openRadius(open);
@@ -1587,11 +1587,11 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       }
     } else {
       final reversing = animation.status == AnimationStatus.reverse;
-      // Mornye's full-bleed artwork travels with its panel. Material keeps
+      // morphie's full-bleed artwork travels with its panel. Material keeps
       // the independent cover flight back to the mini-player on button/back
       // pop.
       final inPlacePop =
-          reversing && !_interactiveTransition && !context.isMornye;
+          reversing && !_interactiveTransition && !context.ismorphie;
       _ensureSlideAnimations(animation);
       final directSlide = _interactiveTransition || _usesSpringSlide;
       final handoffSlide = _openLinear && _openFromProgress > 0 && !reversing;
@@ -1665,7 +1665,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
             child: FadeTransition(
               opacity: fade,
               // A page dragged down rounds its top corners as it leaves.
-              child: context.isMornye || card != null
+              child: context.ismorphie || card != null
                   ? ClipRRect(
                       key: const ValueKey('player-slide-corners'),
                       clipBehavior: cornerRadius > 0
@@ -1768,14 +1768,14 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     ),
   );
 
-  /// How far a closing Mornye page has faded out by a given progress.
+  /// How far a closing morphie page has faded out by a given progress.
   static const _pageFade = Interval(0.3, 1);
 
   /// Where a full bleed cover gives way to the copy that lands: as the page
   /// starts to fade, and quickly, so the two are not read as two covers.
   static const _coverSwap = Interval(0.3, 0.5);
 
-  /// The Mornye mini player's corner, which the page keeps while it moves.
+  /// The morphie mini player's corner, which the page keeps while it moves.
   static const _capsuleRadius = 32.0;
 
   /// Scale from the top left so the drag preview grows just as the player
@@ -1803,7 +1803,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
 
   /// The corner of a page whose top edge is [top] below the screen's: square
   /// at rest, round within the corner's own length of leaving.
-  double _pageRadius(BuildContext context, double top) => context.isMornye
+  double _pageRadius(BuildContext context, double top) => context.ismorphie
       ? top.clamp(0.0, _capsuleRadius)
       : top.clamp(0.0, miniPlayerCard?.call().radius ?? 0);
 
@@ -2145,4 +2145,3 @@ class _RouteDragRegion extends StatelessWidget {
       child: child,
     );
   }
-}

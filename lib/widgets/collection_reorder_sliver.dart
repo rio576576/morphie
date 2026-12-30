@@ -2,17 +2,17 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/scaled_drag_proxy.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_collections.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/scaled_drag_proxy.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 /// Editing has its own drag gestures, leaving normal track selection intact.
 class CollectionReorderSliver extends StatefulWidget {
@@ -45,7 +45,7 @@ class _CollectionReorderSliverState extends State<CollectionReorderSliver> {
   /// On a Material computer the rows stand in for the song table, so their
   /// boxes start where its box does, past the table's margin.
   double _tableEdge(BuildContext context) =>
-      isDesktopPlatform && !context.isMornye
+      isDesktopPlatform && !context.ismorphie
       ? (TrackTableLayout.materialMargin - context.tokens.gapLg).clamp(
           0.0,
           double.infinity,
@@ -58,7 +58,7 @@ class _CollectionReorderSliverState extends State<CollectionReorderSliver> {
       horizontal: wideListInset(context) + _tableEdge(context),
     ),
     sliver: SliverReorderableList(
-      proxyDecorator: context.isMornye && isDesktopPlatform
+      proxyDecorator: context.ismorphie && isDesktopPlatform
           ? _desktopDragImage
           : ScaledDragProxy.plain,
       itemCount: widget.entries.length,
@@ -100,8 +100,8 @@ class _CollectionReorderSliverState extends State<CollectionReorderSliver> {
                       widget.onReorder(index, index + 1),
               },
               // Material joins the filled rows, as in the list being edited;
-              // Mornye on a computer keeps the song table's compact rows.
-              child: context.isMornye && isDesktopPlatform
+              // morphie on a computer keeps the song table's compact rows.
+              child: context.ismorphie && isDesktopPlatform
                   ? _desktopRow(context, entry, index)
                   : TrackCardSegment.at(
                       index: index,
@@ -115,7 +115,7 @@ class _CollectionReorderSliverState extends State<CollectionReorderSliver> {
     ),
   );
 
-  /// The row being dragged on a Mornye computer, lifted on the window color
+  /// The row being dragged on a morphie computer, lifted on the window color
   /// so it does not mix with the rows it passes over.
   static Widget _desktopDragImage(
     Widget child,
@@ -142,7 +142,7 @@ class _CollectionReorderSliverState extends State<CollectionReorderSliver> {
     animation,
   );
 
-  /// A Mornye desktop row on the song table's columns: the position in gray
+  /// A morphie desktop row on the song table's columns: the position in gray
   /// where the table shows its numbers, a 32 pt cover, the title over the
   /// artist, a hairline and a gray grab handle at the end.
   Widget _desktopRow(

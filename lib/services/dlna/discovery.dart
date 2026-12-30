@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:mornye/services/dlna/upnp.dart';
+import 'package:morphie/services/dlna/upnp.dart';
 
 class WifiSubnet {
   WifiSubnet(this.address, this.prefix) {

@@ -4,25 +4,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart' show AppDialogAction;
-import 'package:mornye/widgets/selection_bottom_bar.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_search_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/queue_tab.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart' show AppDialogAction;
+import 'package:morphie/widgets/selection_bottom_bar.dart'
     show SelectionBottomBar;
 
 import 'support/pump_frames.dart';
@@ -176,14 +176,14 @@ class _SelectionCollections extends LibraryCollectionsNotifier {
 
 /// The playlist bar's download and delete actions. The refreshed Material
 /// bar names its pills plainly, as its title carries the count.
-Finder _downloadPlaylists(AppLocalizations l10n, bool mornye, int count) =>
+Finder _downloadPlaylists(AppLocalizations l10n, bool morphie, int count) =>
     _barAction(
-      mornye ? l10n.bulkDownloadPlaylistsButton(count) : l10n.dialogDownload,
+      morphie ? l10n.bulkDownloadPlaylistsButton(count) : l10n.dialogDownload,
     );
 
-Finder _deletePlaylists(AppLocalizations l10n, bool mornye, int count) =>
+Finder _deletePlaylists(AppLocalizations l10n, bool morphie, int count) =>
     _barAction(
-      mornye ? l10n.selectionDeletePlaylistsCount(count) : l10n.dialogDelete,
+      morphie ? l10n.selectionDeletePlaylistsCount(count) : l10n.dialogDelete,
     );
 
 Finder _barAction(String label) => find.descendant(
@@ -244,9 +244,9 @@ void main() {
     addTearDown(() => messenger.setMockMethodCallHandler(sqlite, null));
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'playlist download confirms one grouped enqueue (Mornye: $mornye)',
+      'playlist download confirms one grouped enqueue (morphie: $morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(800, 1200);
         tester.view.devicePixelRatio = 1;
@@ -272,8 +272,8 @@ void main() {
               ),
             ],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -289,7 +289,7 @@ void main() {
         await tester.ensureVisible(find.text('Second'));
         await tester.tap(find.text('Second'));
         await tester.pumpAndSettle();
-        await tester.tap(_downloadPlaylists(l10n, mornye, 2));
+        await tester.tap(_downloadPlaylists(l10n, morphie, 2));
         await tester.pumpAndSettle();
         expect(
           find.text(l10n.dialogDownloadPlaylistsMessage(3, 2)),
@@ -298,7 +298,7 @@ void main() {
         await tester.tap(find.text(l10n.dialogCancel));
         await tester.pumpAndSettle();
         expect(calls, isEmpty);
-        await tester.tap(_downloadPlaylists(l10n, mornye, 2));
+        await tester.tap(_downloadPlaylists(l10n, morphie, 2));
         await tester.pumpAndSettle();
         await tester.tap(_dialogAction(l10n.dialogDownload));
         await tester.pumpAndSettle();
@@ -318,13 +318,13 @@ void main() {
           ],
         );
         expect(find.text(l10n.snackbarAddedTracksToQueue(3)), findsOneWidget);
-        expect(_downloadPlaylists(l10n, mornye, 2), findsNothing);
+        expect(_downloadPlaylists(l10n, morphie, 2), findsNothing);
         expect(tester.takeException(), isNull);
       },
     );
 
     testWidgets('playlist download without a download extension adds nothing '
-        '(Mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       tester.view.physicalSize = const Size(800, 1200);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -346,8 +346,8 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -360,7 +360,7 @@ void main() {
       await tester.ensureVisible(find.text('First'));
       await tester.longPress(find.text('First'));
       await tester.pumpAndSettle();
-      await tester.tap(_downloadPlaylists(l10n, mornye, 1));
+      await tester.tap(_downloadPlaylists(l10n, morphie, 1));
       await tester.pumpAndSettle();
       await tester.tap(_dialogAction(l10n.dialogDownload));
       await tester.pumpAndSettle();
@@ -368,11 +368,11 @@ void main() {
       expect(find.text(l10n.extensionsNoDownloadProvider), findsOneWidget);
       expect(find.text(l10n.snackbarAddedTracksToQueue(1)), findsNothing);
       // The selection stays, so the person can try again later.
-      expect(_downloadPlaylists(l10n, mornye, 1), findsOneWidget);
+      expect(_downloadPlaylists(l10n, morphie, 1), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('playlist selection confirms one deletion (Mornye: $mornye)', (
+    testWidgets('playlist selection confirms one deletion (morphie: $morphie)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(800, 1200);
@@ -391,8 +391,8 @@ void main() {
             downloadQueueProvider.overrideWith(_Queue.new),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -408,7 +408,7 @@ void main() {
       await tester.ensureVisible(find.text('Second'));
       await tester.tap(find.text('Second'));
       await tester.pumpAndSettle();
-      await tester.tap(_deletePlaylists(l10n, mornye, 2));
+      await tester.tap(_deletePlaylists(l10n, morphie, 2));
       await tester.pumpAndSettle();
       expect(
         find.text(l10n.collectionDeletePlaylistsMessage(2)),
@@ -418,7 +418,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(calls, isEmpty);
       expect(find.text('First'), findsOneWidget);
-      await tester.tap(_deletePlaylists(l10n, mornye, 2));
+      await tester.tap(_deletePlaylists(l10n, morphie, 2));
       await tester.pumpAndSettle();
       await tester.tap(_dialogAction(l10n.dialogDelete));
       await tester.pumpAndSettle();
@@ -428,13 +428,13 @@ void main() {
       expect(find.text('First'), findsNothing);
       expect(find.text('Second'), findsNothing);
       expect(find.text('Keep'), findsOneWidget);
-      expect(_deletePlaylists(l10n, mornye, 2), findsNothing);
+      expect(_deletePlaylists(l10n, morphie, 2), findsNothing);
       expect(find.text(l10n.collectionPlaylistsDeleted(2)), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
     testWidgets('Select all in a playlist search deletes only the playlists '
-        'it shows (Mornye: $mornye)', (tester) async {
+        'it shows (morphie: $morphie)', (tester) async {
       tester.view.physicalSize = const Size(800, 1200);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -451,8 +451,8 @@ void main() {
             downloadQueueProvider.overrideWith(_Queue.new),
           ],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -480,7 +480,7 @@ void main() {
       );
       await tester.tap(_barAction(l10n.actionSelectAll));
       await pumpFrames(tester);
-      await tester.tap(_deletePlaylists(l10n, mornye, 2));
+      await tester.tap(_deletePlaylists(l10n, morphie, 2));
       await pumpFrames(tester);
       expect(
         find.text(l10n.collectionDeletePlaylistsMessage(2)),

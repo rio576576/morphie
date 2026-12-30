@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
 
 void main() {
   for (final brightness in Brightness.values) {
@@ -13,14 +13,14 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: MornyeTheme.build(brightness),
+              theme: morphieTheme.build(brightness),
               home: Scaffold(
                 body: StatefulBuilder(
                   builder: (context, setState) => Column(
                     children: [
-                      MornyeGlassPanel.overlay(
+                      morphieGlassPanel.overlay(
                         radius: 24,
-                        child: MornyeFilterChip(
+                        child: morphieFilterChip(
                           label: 'Albums',
                           selected: selected,
                           tonal: selected,
@@ -31,7 +31,7 @@ void main() {
                         child: ListView.builder(
                           itemCount: 12,
                           itemBuilder: (context, index) =>
-                              MornyeGlassPanel.overlay(
+                              morphieGlassPanel.overlay(
                                 radius: 24,
                                 firstInGroup: index == 0,
                                 lastInGroup: index == 11,

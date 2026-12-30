@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/utils/page_choices.dart';
-import 'package:mornye/widgets/player_length_clock.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/utils/page_choices.dart';
+import 'package:morphie/widgets/player_length_clock.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 String _clock(num seconds) =>

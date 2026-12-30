@@ -5,12 +5,12 @@ import 'package:flutter_driver/flutter_driver.dart';
 import 'package:integration_test/common.dart';
 
 /// Requires a dedicated, unlocked emulator with local network access.
-/// Set ANDROID_SERIAL and MORNYE_TEST_AVD to its serial and AVD name.
+/// Set ANDROID_SERIAL and morphie_TEST_AVD to its serial and AVD name.
 Future<void> main() async {
   final env = Platform.environment;
   final serial = env['ANDROID_SERIAL'] ?? '';
-  final avd = env['MORNYE_TEST_AVD'] ?? '';
-  final package = env['MORNYE_TEST_PACKAGE'] ?? 'com.zarz.mornye';
+  final avd = env['morphie_TEST_AVD'] ?? '';
+  final package = env['morphie_TEST_PACKAGE'] ?? 'com.zarz.morphie';
   Future<String> adb(List<String> arguments) async {
     final result = await Process.run(env['ADB_PATH'] ?? 'adb', [
       '-s',
@@ -32,18 +32,18 @@ Future<void> main() async {
   Future<void> showApp() async {
     await key('KEYCODE_WAKEUP');
     await shell(['wm', 'dismiss-keyguard']);
-    await shell(['am', 'start', '-n', '$package/com.zarz.mornye.MainActivity']);
+    await shell(['am', 'start', '-n', '$package/com.zarz.morphie.MainActivity']);
   }
 
   Future<bool> sharing() async => (await shell([
     'dumpsys',
     'activity',
     'services',
-    '$package/com.zarz.mornye.LinkConnectionService',
+    '$package/com.zarz.morphie.LinkConnectionService',
   ])).contains('isForeground=true');
   // dumpsys also includes a history of already released locks.
   bool locked(String power) =>
-      RegExp(r'PARTIAL_WAKE_LOCK.*Mornye:LinkHost').hasMatch(power);
+      RegExp(r'PARTIAL_WAKE_LOCK.*morphie:LinkHost').hasMatch(power);
   final pid = await shell(['pidof', '-s', package]);
   Future<void> marker(String name) async {
     final timer = Stopwatch()..start();

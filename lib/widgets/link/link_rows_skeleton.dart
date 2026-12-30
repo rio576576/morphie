@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/animation_utils.dart'
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/widgets/animation_utils.dart'
     show ShimmerLoading, SkeletonBox;
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// [rows] rows of a settings group while a Link list loads, each as tall as
 /// a loaded row with a note: the icon, the title and the note line.

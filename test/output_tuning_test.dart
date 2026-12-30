@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/output_tuning.dart';
-import 'package:mornye/models/playback_output.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/media_kit_playback_deck.dart';
-import 'package:mornye/services/usb_output.dart';
+import 'package:morphie/models/output_tuning.dart';
+import 'package:morphie/models/playback_output.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/services/media_kit_playback_deck.dart';
+import 'package:morphie/services/usb_output.dart';
 
 void main() {
   test('nothing is set by hand by default, also in older settings', () {

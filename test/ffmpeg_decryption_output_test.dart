@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/ffmpeg_decryption.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
+import 'package:morphie/services/ffmpeg_decryption.dart';
+import 'package:morphie/services/ffmpeg_models.dart';
 
 void main() {
   late Directory directory;

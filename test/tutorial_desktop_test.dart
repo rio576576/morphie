@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/tutorial_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/tutorial_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -24,7 +24,7 @@ void main() {
 
   Future<ProviderContainer> pumpTutorial(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
   }) async {
     tester.view.physicalSize = const Size(1400, 900);
     tester.view.devicePixelRatio = 1;
@@ -48,7 +48,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp.router(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -62,10 +62,10 @@ void main() {
 
   Finder step(String title) => find.bySemanticsLabel(RegExp('^$title'));
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     testWidgets('someone whose setup ended before the tour gets the tour alone '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
-      final container = await pumpTutorial(tester, mornye: mornye);
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
+      final container = await pumpTutorial(tester, morphie: morphie);
       expect(step('Add what you need'), findsOneWidget);
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await pumpFrames(tester, 30);

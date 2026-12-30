@@ -7,27 +7,27 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show AdaptiveGlass;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_liquid_backdrop.dart';
-import 'package:mornye/widgets/mornye_slider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_liquid_backdrop.dart';
+import 'package:morphie/widgets/morphie_slider.dart';
 
 Widget _harness(
   Widget slider, {
-  MornyeGlassLevel level = MornyeGlassLevel.liquid,
+  morphieGlassLevel level = morphieGlassLevel.liquid,
   TextDirection direction = TextDirection.ltr,
   double clarity = 0.75,
   double? scale,
   Brightness brightness = Brightness.light,
 }) => ProviderScope(
-  overrides: [mornyeGlassLevelProvider.overrideWithValue(level)],
+  overrides: [morphieGlassLevelProvider.overrideWithValue(level)],
   child: MaterialApp(
-    theme: MornyeTheme.build(brightness, glassClarity: clarity),
+    theme: morphieTheme.build(brightness, glassClarity: clarity),
     builder: scale == null
         ? null
         : (context, child) => AdaptiveUiScaler(userScale: scale, child: child!),
@@ -57,12 +57,12 @@ SemanticsNode _sliderNode(WidgetTester tester) {
     return found == null;
   }
 
-  visit(tester.getSemantics(find.byType(MornyeSlider)));
+  visit(tester.getSemantics(find.byType(morphieSlider)));
   return found!;
 }
 
 Finder get _lens => find.byWidgetPredicate(
-  (widget) => widget is MornyeLiquidBackdrop && widget.interaction,
+  (widget) => widget is morphieLiquidBackdrop && widget.interaction,
 );
 
 Finder get _restingThumb => find.byWidgetPredicate(
@@ -76,7 +76,7 @@ Finder get _restingThumb => find.byWidgetPredicate(
 /// Holds the thumb in the middle of a 300 wide slider.
 Future<TestGesture> _hold(WidgetTester tester) async {
   final gesture = await tester.startGesture(
-    tester.getCenter(find.byType(MornyeSlider)),
+    tester.getCenter(find.byType(morphieSlider)),
   );
   await gesture.moveBy(const Offset(24, 0));
   await tester.pump();
@@ -101,20 +101,20 @@ class _TrackCanvas extends Fake implements Canvas {
 }
 
 void main() {
-  setUp(() => MornyeGlass.debugShaderFilterSupport = true);
-  tearDown(() => MornyeGlass.debugShaderFilterSupport = null);
+  setUp(() => morphieGlass.debugShaderFilterSupport = true);
+  tearDown(() => morphieGlass.debugShaderFilterSupport = null);
 
-  testWidgets('Mornye AppSlider is the iOS slider; Material keeps its own', (
+  testWidgets('morphie AppSlider is the iOS slider; Material keeps its own', (
     tester,
   ) async {
     await tester.pumpWidget(_harness(AppSlider(value: 0.5, onChanged: (_) {})));
-    expect(find.byType(MornyeSlider), findsOneWidget);
-    final mornyeHeight = tester.getSize(find.byType(AppSlider)).height;
+    expect(find.byType(morphieSlider), findsOneWidget);
+    final morphieHeight = tester.getSize(find.byType(AppSlider)).height;
 
-    // The standard slider Mornye showed before is the touch band to keep.
+    // The standard slider morphie showed before is the touch band to keep.
     await tester.pumpWidget(_harness(Slider(value: 0.5, onChanged: (_) {})));
-    expect(mornyeHeight, tester.getSize(find.byType(Slider)).height);
-    expect(mornyeHeight, 48);
+    expect(morphieHeight, tester.getSize(find.byType(Slider)).height);
+    expect(morphieHeight, 48);
 
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
@@ -136,7 +136,7 @@ void main() {
       ),
     );
     // Material under reduced motion keeps the standard slider.
-    expect(find.byType(MornyeSlider), findsNothing);
+    expect(find.byType(morphieSlider), findsNothing);
     expect(find.byType(Slider), findsOneWidget);
   });
 
@@ -156,7 +156,7 @@ void main() {
         ),
       ),
     );
-    final slider = find.byType(MornyeSlider);
+    final slider = find.byType(morphieSlider);
     Finder inSlider(Type type) =>
         find.descendant(of: slider, matching: find.byType(type));
     expect(_lens, findsNothing);
@@ -168,24 +168,24 @@ void main() {
     final gesture = await _hold(tester);
     expect(_lens, findsOneWidget);
     expect(inSlider(AdaptiveGlass), findsOneWidget);
-    final lens = tester.widget<MornyeLiquidBackdrop>(_lens);
+    final lens = tester.widget<morphieLiquidBackdrop>(_lens);
     expect(lens.progress, closeTo(1, 0.1));
-    expect(lens.refractiveIndex, MornyeSlider.lensRefractiveIndex);
+    expect(lens.refractiveIndex, morphieSlider.lensRefractiveIndex);
     expect(value, greaterThan(0.5));
     // The lens swells around the thumb's place on the track.
     final lensSize = tester.getSize(_lens);
     expect(
       lensSize.width,
-      closeTo(MornyeSlider.thumbLength * (1 + MornyeSlider.heldGrowth), 2),
+      closeTo(morphieSlider.thumbLength * (1 + morphieSlider.heldGrowth), 2),
     );
 
     await tester.pumpAndSettle();
-    final held = tester.widget<MornyeLiquidBackdrop>(_lens);
+    final held = tester.widget<morphieLiquidBackdrop>(_lens);
     final before = tester.getCenter(_lens);
     await gesture.moveBy(const Offset(45, 0));
     await tester.pump();
     expect(tester.getCenter(_lens).dx, closeTo(before.dx + 45, 0.1));
-    expect(tester.widget<MornyeLiquidBackdrop>(_lens), same(held));
+    expect(tester.widget<morphieLiquidBackdrop>(_lens), same(held));
 
     await gesture.up();
     await tester.pumpAndSettle();
@@ -196,15 +196,15 @@ void main() {
   });
 
   for (final (name, level, clarity, shaders, highContrast, reduceMotion) in [
-    ('frosted glass', MornyeGlassLevel.frosted, 0.75, true, false, false),
-    ('flat glass', MornyeGlassLevel.flat, 0.75, true, false, false),
-    ('low clarity', MornyeGlassLevel.liquid, 0.2, true, false, false),
-    ('no shader filters', MornyeGlassLevel.liquid, 0.75, false, false, false),
-    ('increased contrast', MornyeGlassLevel.liquid, 0.75, true, true, false),
-    ('reduced motion', MornyeGlassLevel.liquid, 0.75, true, false, true),
+    ('frosted glass', morphieGlassLevel.frosted, 0.75, true, false, false),
+    ('flat glass', morphieGlassLevel.flat, 0.75, true, false, false),
+    ('low clarity', morphieGlassLevel.liquid, 0.2, true, false, false),
+    ('no shader filters', morphieGlassLevel.liquid, 0.75, false, false, false),
+    ('increased contrast', morphieGlassLevel.liquid, 0.75, true, true, false),
+    ('reduced motion', morphieGlassLevel.liquid, 0.75, true, false, true),
   ]) {
     testWidgets('no lens while held with $name', (tester) async {
-      MornyeGlass.debugShaderFilterSupport = shaders;
+      morphieGlass.debugShaderFilterSupport = shaders;
       tester.platformDispatcher.accessibilityFeaturesTestValue =
           FakeAccessibilityFeatures(
             highContrast: highContrast,
@@ -234,7 +234,7 @@ void main() {
       expect(_restingThumb, findsOneWidget);
       expect(
         tester.getSize(_restingThumb),
-        const Size(MornyeSlider.thumbLength, MornyeSlider.thumbThickness),
+        const Size(morphieSlider.thumbLength, morphieSlider.thumbThickness),
       );
       await gesture.up();
       await tester.pumpAndSettle();
@@ -255,12 +255,12 @@ void main() {
         ),
       );
       final gesture = await tester.startGesture(
-        tester.getCenter(find.byType(MornyeSlider)),
+        tester.getCenter(find.byType(morphieSlider)),
       );
       await gesture.moveBy(const Offset(24, 0));
       await tester.pump();
       await tester.pump(time);
-      final progress = tester.widget<MornyeLiquidBackdrop>(_lens).progress;
+      final progress = tester.widget<morphieLiquidBackdrop>(_lens).progress;
       await gesture.up();
       await tester.pumpAndSettle();
       await tester.pumpWidget(const SizedBox());
@@ -293,11 +293,11 @@ void main() {
         ),
       ),
     );
-    final box = tester.getRect(find.byType(MornyeSlider));
+    final box = tester.getRect(find.byType(morphieSlider));
     final track = tester.renderObject<RenderCustomPaint>(
       find
           .descendant(
-            of: find.byType(MornyeSlider),
+            of: find.byType(morphieSlider),
             matching: find.byType(CustomPaint),
           )
           .last,
@@ -334,7 +334,7 @@ void main() {
       expect(node.transform, isNull);
       expect(node.parent!.rect.size, const Size(300, 48));
       expect(value, stop / 4);
-      final slider = tester.getTopLeft(find.byType(MornyeSlider));
+      final slider = tester.getTopLeft(find.byType(morphieSlider));
       expect(
         tester.getCenter(_restingThumb).dx - slider.dx,
         closeTo(node.rect.center.dx, 0.5),
@@ -358,13 +358,13 @@ void main() {
             update = setState;
             return Directionality(
               textDirection: direction,
-              child: MornyeSlider(value: value, onChanged: (_) {}),
+              child: morphieSlider(value: value, onChanged: (_) {}),
             );
           },
         ),
       ),
     );
-    final slider = find.byType(MornyeSlider);
+    final slider = find.byType(morphieSlider);
     final track = find
         .descendant(of: slider, matching: find.byType(CustomPaint))
         .last;
@@ -421,7 +421,7 @@ void main() {
         ),
       ),
     );
-    final box = tester.getRect(find.byType(MornyeSlider));
+    final box = tester.getRect(find.byType(morphieSlider));
     await tester.tapAt(box.centerLeft + const Offset(19, 0));
     await tester.pumpAndSettle();
     expect(value, closeTo(1, 0.02));
@@ -459,7 +459,7 @@ void main() {
         ),
       ),
     );
-    final box = tester.getRect(find.byType(MornyeSlider));
+    final box = tester.getRect(find.byType(morphieSlider));
     expect(box.width, 48);
     expect(box.height, 240);
     await tester.tapAt(box.topCenter + const Offset(0, 19));
@@ -467,7 +467,7 @@ void main() {
     expect(value, closeTo(10, 0.3));
     expect(
       tester.getSize(_restingThumb),
-      const Size(MornyeSlider.thumbThickness, MornyeSlider.thumbLength),
+      const Size(morphieSlider.thumbThickness, morphieSlider.thumbLength),
     );
     expect(tester.getCenter(_restingThumb).dy, closeTo(box.top + 18.5, 1));
     await tester.tapAt(box.bottomCenter - const Offset(0, 19));
@@ -495,13 +495,13 @@ void main() {
       ),
     );
     final scheme = Theme.of(
-      tester.element(find.byType(MornyeSlider)),
+      tester.element(find.byType(morphieSlider)),
     ).colorScheme;
     final track = find.descendant(
-      of: find.byType(MornyeSlider),
+      of: find.byType(morphieSlider),
       matching: find.byType(CustomPaint),
     );
-    const thickness = MornyeSlider.trackThickness;
+    const thickness = morphieSlider.trackThickness;
     const top = (48 - thickness) / 2;
     expect(
       tester.renderObject(track.last),
@@ -650,7 +650,7 @@ void main() {
         ),
       );
       final applied = AdaptiveUiScale.of(
-        tester.element(find.byType(MornyeSlider)),
+        tester.element(find.byType(morphieSlider)),
       );
       expect(applied, closeTo(scale, 0.001));
       final gesture = await _hold(tester);
@@ -673,7 +673,7 @@ void main() {
       expect(
         lens.width,
         closeTo(
-          MornyeSlider.thumbLength * (1 + MornyeSlider.heldGrowth) * scale,
+          morphieSlider.thumbLength * (1 + morphieSlider.heldGrowth) * scale,
           2 * scale,
         ),
         reason: '$scale',

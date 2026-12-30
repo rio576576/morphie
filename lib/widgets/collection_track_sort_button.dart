@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/collection_track_sort_provider.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/collection_track_sort_provider.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
 
 /// Picks how a playlist, Liked Songs or the Wishlist lists its songs, for
 /// the header. The choice is kept for the collection named [sortKey].

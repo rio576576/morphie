@@ -5,21 +5,21 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/audio_output_button.dart';
-import 'package:mornye/widgets/lyrics_accessibility.dart';
-import 'package:mornye/widgets/player_fitted_pane.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/audio_output_button.dart';
+import 'package:morphie/widgets/lyrics_accessibility.dart';
+import 'package:morphie/widgets/player_fitted_pane.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/android_tv.dart';
 
 const _landscapeMargin = EdgeInsets.symmetric(horizontal: 16, vertical: 24);
 
 /// Landscape opens on the player. Lyrics can hide their bottom actions until
 /// the user touches the player, while the cover and header stay in place.
-class MornyeLandscapePlayer extends StatefulWidget {
-  const MornyeLandscapePlayer({
+class morphieLandscapePlayer extends StatefulWidget {
+  const morphieLandscapePlayer({
     super.key,
     required this.artwork,
     required this.header,
@@ -62,10 +62,10 @@ class MornyeLandscapePlayer extends StatefulWidget {
   final Widget? lyricsOptions;
 
   @override
-  State<MornyeLandscapePlayer> createState() => _MornyeLandscapePlayerState();
+  State<morphieLandscapePlayer> createState() => _morphieLandscapePlayerState();
 }
 
-class _MornyeLandscapePlayerState extends State<MornyeLandscapePlayer> {
+class _morphieLandscapePlayerState extends State<morphieLandscapePlayer> {
   /// The height a short window needs over its actions to keep the volume row
   /// under the transport: with less, the hardware buttons set the volume.
   static const double _volumeRoom = 160;
@@ -92,7 +92,7 @@ class _MornyeLandscapePlayerState extends State<MornyeLandscapePlayer> {
   }
 
   @override
-  void didUpdateWidget(MornyeLandscapePlayer oldWidget) {
+  void didUpdateWidget(morphieLandscapePlayer oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.page != widget.page ||
         oldWidget.isPlaying != widget.isPlaying ||
@@ -141,14 +141,14 @@ class _MornyeLandscapePlayerState extends State<MornyeLandscapePlayer> {
     super.dispose();
   }
 
-  // Pages dissolve on Mornye's effects spring and the actions on its fast
+  // Pages dissolve on morphie's effects spring and the actions on its fast
   // one; reduced motion cuts.
   static const _still = AppMotionSpec(Duration.zero, Curves.linear);
   AppMotionSpec get _pageFade =>
-      MediaQuery.disableAnimationsOf(context) ? _still : MornyeMotion.effects;
+      MediaQuery.disableAnimationsOf(context) ? _still : morphieMotion.effects;
   AppMotionSpec get _actionsFade => MediaQuery.disableAnimationsOf(context)
       ? _still
-      : MornyeMotion.effectsFast;
+      : morphieMotion.effectsFast;
 
   @override
   Widget build(BuildContext context) => Listener(
@@ -430,10 +430,10 @@ class _LandscapeLyricsViewport extends ConsumerWidget {
             // Follows the actions it makes room for.
             duration: MediaQuery.disableAnimationsOf(context)
                 ? Duration.zero
-                : MornyeMotion.effectsFast.duration,
-            curve: MornyeMotion.effectsFast.curve,
+                : morphieMotion.effectsFast.duration,
+            curve: morphieMotion.effectsFast.curve,
             child: child,
-            builder: (context, progress, child) => MornyeLyricsFadeMask(
+            builder: (context, progress, child) => morphieLyricsFadeMask(
               opaque: progress == 0,
               maskKey: (progress, below),
               // Nothing shows under the actions' row while it is up.
@@ -478,8 +478,8 @@ class _LyricsRoomBelowClipper extends CustomClipper<Rect> {
 /// A lyrics fade that paints its child directly while [opaque] says the
 /// whole gradient is opaque, which [BlendMode.dstIn] leaves unchanged. It
 /// stays in the tree in both states, so the lyric list never remounts.
-class MornyeLyricsFadeMask extends ShaderMask {
-  const MornyeLyricsFadeMask({
+class morphieLyricsFadeMask extends ShaderMask {
+  const morphieLyricsFadeMask({
     super.key,
     required this.opaque,
     this.maskKey,

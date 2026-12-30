@@ -4,27 +4,27 @@ import 'dart:math' as math;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/audiobooks/audiobook_screen.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_view_data.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_widgets.dart';
-import 'package:mornye/widgets/audiobooks/audiobooks_view.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/screens/audiobooks/audiobook_screen.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_view_data.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_widgets.dart';
+import 'package:morphie/widgets/audiobooks/audiobooks_view.dart'
     show showAudiobookMenu;
-import 'package:mornye/widgets/browse_widgets.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/radio/media_wall.dart';
-import 'package:mornye/widgets/radio/radio_common.dart' show radioHeadingInset;
-import 'package:mornye/widgets/radio/radio_station_cards.dart'
+import 'package:morphie/widgets/browse_widgets.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/radio/media_wall.dart';
+import 'package:morphie/widgets/radio/radio_common.dart' show radioHeadingInset;
+import 'package:morphie/widgets/radio/radio_station_cards.dart'
     show RadioOnAirMark;
-import 'package:mornye/widgets/spoken/spoken_press.dart';
+import 'package:morphie/widgets/spoken/spoken_press.dart';
 
 /// The Audiobooks page on a computer: the started books, all of them and
 /// their authors in a column at the start, and what is chosen as a wall of
@@ -366,7 +366,7 @@ class _HeardLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     // Clear of the tile's round corners.
-    margin: EdgeInsets.symmetric(horizontal: context.isMornye ? 0 : 4),
+    margin: EdgeInsets.symmetric(horizontal: context.ismorphie ? 0 : 4),
     padding: const EdgeInsets.all(3),
     decoration: BoxDecoration(
       color: mediaMarkShade,
@@ -400,7 +400,7 @@ class _FinishedMark extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       color: mediaMarkShade,
-      borderRadius: BorderRadius.circular(context.isMornye ? 6 : 10),
+      borderRadius: BorderRadius.circular(context.ismorphie ? 6 : 10),
     ),
     child: const Padding(
       padding: EdgeInsets.all(5),

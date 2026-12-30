@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -15,7 +15,7 @@ import android.os.Looper
 import io.flutter.plugin.common.EventChannel
 
 /**
- * `com.zarz.mornye/usb_output`: whether a USB audio output is attached, what
+ * `com.zarz.morphie/usb_output`: whether a USB audio output is attached, what
  * it is called and whether this Android can pass songs on to it unchanged. On
  * listen, then again whenever one comes or goes. Main thread only.
  */

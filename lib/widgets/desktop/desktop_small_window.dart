@@ -71,7 +71,7 @@ const double desktopLowWindowHeight = 360;
 /// of it instead of breaking the page.
 const Size _smallestShell = Size(320, 300);
 
-/// The Mornye sidebar beside the page: its width follows the window, the
+/// The morphie sidebar beside the page: its width follows the window, the
 /// edge it is dragged by and the icons-alone choice, so a resize frame lays
 /// the sidebar out again without building it.
 class _SidebarRoom extends StatefulWidget {
@@ -104,7 +104,7 @@ class _SidebarRoomState extends State<_SidebarRoom>
     final icons = desktopSidebarIcons.value;
     final motion = MediaQuery.disableAnimationsOf(context)
         ? const AppMotionSpec(Duration.zero, Curves.linear)
-        : MornyeMotion.effects;
+        : morphieMotion.effects;
     setState(() {});
     if (motion.duration == Duration.zero) {
       _fold.value = icons ? 1 : 0;
@@ -192,7 +192,7 @@ class _SidebarRoomState extends State<_SidebarRoom>
   }
 }
 
-/// The Mornye sidebar over the page of a narrow window, opened from the bar
+/// The morphie sidebar over the page of a narrow window, opened from the bar
 /// at the bottom and closed by a click beside it, Escape or a choice in it.
 class _SidebarDrawer extends StatefulWidget {
   const _SidebarDrawer({required this.child});
@@ -224,7 +224,7 @@ class _SidebarDrawerState extends State<_SidebarDrawer>
     if (MediaQuery.disableAnimationsOf(context)) {
       _slide.value = open;
     } else {
-      final motion = MornyeMotion.effects;
+      final motion = morphieMotion.effects;
       _slide.animateTo(open, duration: motion.duration, curve: motion.curve);
     }
     setState(() {});
@@ -289,7 +289,7 @@ class _SidebarDrawerState extends State<_SidebarDrawer>
 }
 
 /// The navigation at the bottom of a window too narrow for one at the side.
-/// Material has the phone's floating bar with every destination. Mornye has
+/// Material has the phone's floating bar with every destination. morphie has
 /// the main ones on glass and a button that opens the whole sidebar.
 class _NarrowNavigation extends StatelessWidget {
   const _NarrowNavigation({
@@ -303,16 +303,16 @@ class _NarrowNavigation extends StatelessWidget {
   final ValueChanged<ShellTab> onSelected;
 
   static const double _margin = 12;
-  static const double _mornyeHeight = 52;
+  static const double _morphieHeight = 52;
 
   /// The room the bar takes at the bottom of the page, under the player.
   static double insetOf(BuildContext context) =>
       _margin +
-      (context.isMornye ? _mornyeHeight : FloatingNavigationBar.height);
+      (context.ismorphie ? _morphieHeight : FloatingNavigationBar.height);
 
   @override
   Widget build(BuildContext context) =>
-      context.isMornye ? _mornye(context) : _material(context);
+      context.ismorphie ? _morphie(context) : _material(context);
 
   Widget _material(BuildContext context) {
     final bar = [
@@ -345,7 +345,7 @@ class _NarrowNavigation extends StatelessWidget {
     );
   }
 
-  Widget _mornye(BuildContext context) {
+  Widget _morphie(BuildContext context) {
     // The sidebar's order; Settings and the Store wait in the sidebar.
     final shown = [
       for (final tab in [
@@ -359,8 +359,8 @@ class _NarrowNavigation extends StatelessWidget {
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 440),
-        child: MornyeGlassPanel(
-          radius: _mornyeHeight / 2,
+        child: morphieGlassPanel(
+          radius: _morphieHeight / 2,
           highlightBorder: true,
           highlightIntensity: 0.5,
           child: Material(
@@ -382,7 +382,7 @@ class _NarrowNavigation extends StatelessWidget {
                     onPressed: () => desktopSidebarDrawerOpen.value = true,
                   ),
                   for (final destination in shown)
-                    Expanded(child: _mornyeItem(context, destination)),
+                    Expanded(child: _morphieItem(context, destination)),
                 ],
               ),
             ),
@@ -392,7 +392,7 @@ class _NarrowNavigation extends StatelessWidget {
     );
   }
 
-  Widget _mornyeItem(BuildContext context, DesktopDestination destination) {
+  Widget _morphieItem(BuildContext context, DesktopDestination destination) {
     final theme = Theme.of(context);
     final current = destination.tab == selected;
     final color = current
@@ -413,7 +413,7 @@ class _NarrowNavigation extends StatelessWidget {
             ? ShellNavigationService.requestSearch
             : () => onSelected(destination.tab),
         child: SizedBox(
-          height: _mornyeHeight - 8,
+          height: _morphieHeight - 8,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

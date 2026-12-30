@@ -4,12 +4,12 @@ import 'dart:math' as math;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/models/lock_player_state.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/lock_player/lock_player_cover.dart';
-import 'package:mornye/widgets/lock_player/lock_player_layout.dart';
-import 'package:mornye/widgets/lock_player/lock_player_scene.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/models/lock_player_state.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/lock_player/lock_player_cover.dart';
+import 'package:morphie/widgets/lock_player/lock_player_layout.dart';
+import 'package:morphie/widgets/lock_player/lock_player_scene.dart';
 
 /// What the page asks of the player. [value] is milliseconds for a seek, and
 /// -1 or 1 for a skip to the song beside this one.

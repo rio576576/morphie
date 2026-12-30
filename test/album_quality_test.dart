@@ -1,22 +1,22 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/album_quality.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/album_related_shelves.dart';
-import 'package:mornye/widgets/collection_suggestions_section.dart';
-import 'package:mornye/widgets/late_part.dart';
-import 'package:mornye/widgets/library_album_rows.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/album_quality.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/album_related_shelves.dart';
+import 'package:morphie/widgets/collection_suggestions_section.dart';
+import 'package:morphie/widgets/late_part.dart';
+import 'package:morphie/widgets/library_album_rows.dart';
+import 'package:morphie/widgets/track_detail_actions.dart';
 
 UnifiedLibraryItem _local(
   int? depth,
@@ -260,8 +260,8 @@ void main() {
     );
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('album footer keeps 51 tracks and 121 minutes ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('album footer keeps 51 tracks and 121 minutes ($morphie)', (
       tester,
     ) async {
       final tracks = [
@@ -277,7 +277,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('ru'),
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -300,15 +300,15 @@ void main() {
       expect(find.textContaining('121 мин'), findsOneWidget);
     });
 
-    testWidgets('mixed quality opens a track breakdown ($mornye)', (
+    testWidgets('mixed quality opens a track breakdown ($morphie)', (
       tester,
     ) async {
       final quality = qualityFor(_tracks, detailed)!;
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,

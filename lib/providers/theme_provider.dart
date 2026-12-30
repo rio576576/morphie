@@ -6,8 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/services/lyrics_output.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/services/lyrics_output.dart';
 
 final initialThemeSettingsProvider = Provider<ThemeSettings>(
   (ref) => ThemeSettings(style: defaultAppThemeStyle()),
@@ -78,17 +78,17 @@ class DynamicColors {
 /// The accent to load, moving an install off the old default once. Every
 /// theme save wrote the accent, so a stored red usually only means red was
 /// the default. Red picked after this stays.
-MornyeAccent _loadMornyeAccent(SharedPreferences prefs) {
-  final stored = prefs.getString(kMornyeAccentKey);
-  if (prefs.getBool(kMornyeAccentMovedToBlueKey) ?? false) {
-    return mornyeAccentFromString(stored);
+morphieAccent _loadmorphieAccent(SharedPreferences prefs) {
+  final stored = prefs.getString(kmorphieAccentKey);
+  if (prefs.getBool(kmorphieAccentMovedToBlueKey) ?? false) {
+    return morphieAccentFromString(stored);
   }
-  unawaited(prefs.setBool(kMornyeAccentMovedToBlueKey, true));
-  if (stored == MornyeAccent.red.name) {
-    unawaited(prefs.setString(kMornyeAccentKey, MornyeAccent.blue.name));
-    return MornyeAccent.blue;
+  unawaited(prefs.setBool(kmorphieAccentMovedToBlueKey, true));
+  if (stored == morphieAccent.red.name) {
+    unawaited(prefs.setString(kmorphieAccentKey, morphieAccent.blue.name));
+    return morphieAccent.blue;
   }
-  return mornyeAccentFromString(stored);
+  return morphieAccentFromString(stored);
 }
 
 ThemeSettings loadBootstrapThemeSettings(SharedPreferences prefs) {
@@ -99,7 +99,7 @@ ThemeSettings loadBootstrapThemeSettings(SharedPreferences prefs) {
     useAmoled: prefs.getBool(kUseAmoledKey) ?? false,
     softLightBackground: prefs.getBool(kSoftLightBackgroundKey) ?? false,
     style: themeStyleFromString(prefs.getString(kThemeStyleKey)),
-    mornyeAccent: _loadMornyeAccent(prefs),
+    morphieAccent: _loadmorphieAccent(prefs),
     useSystemFont: prefs.getBool(kUseSystemFontKey) ?? false,
     customFontId: prefs.getString(kCustomFontIdKey) ?? '',
     customFontName: prefs.getString(kCustomFontNameKey) ?? '',
@@ -108,11 +108,11 @@ ThemeSettings loadBootstrapThemeSettings(SharedPreferences prefs) {
     ),
     lyricsBlur: normalizeLyricsBlur(prefs.getDouble(kLyricsBlurKey)),
     lyricsOffsetMs: normalizeLyricsOffsetMs(prefs.getInt(kLyricsOffsetKey)),
-    mornyeGlassClarity: normalizeMornyeGlassClarity(
-      prefs.getDouble(kMornyeGlassClarityKey),
+    morphieGlassClarity: normalizemorphieGlassClarity(
+      prefs.getDouble(kmorphieGlassClarityKey),
     ),
-    mornyeGlassOutlines: prefs.getBool(kMornyeGlassOutlinesKey) ?? true,
-    mornyeFullLiquidGlass: prefs.getBool(kMornyeFullLiquidGlassKey) ?? false,
+    morphieGlassOutlines: prefs.getBool(kmorphieGlassOutlinesKey) ?? true,
+    morphieFullLiquidGlass: prefs.getBool(kmorphieFullLiquidGlassKey) ?? false,
   );
 }
 
@@ -193,9 +193,9 @@ class ThemeNotifier extends Notifier<ThemeSettings> {
       if (previous == null || previous.style != snapshot.style) {
         writes.add(prefs.setString(kThemeStyleKey, snapshot.style.name));
       }
-      if (previous == null || previous.mornyeAccent != snapshot.mornyeAccent) {
+      if (previous == null || previous.morphieAccent != snapshot.morphieAccent) {
         writes.add(
-          prefs.setString(kMornyeAccentKey, snapshot.mornyeAccent.name),
+          prefs.setString(kmorphieAccentKey, snapshot.morphieAccent.name),
         );
       }
       if (previous == null ||
@@ -225,23 +225,23 @@ class ThemeNotifier extends Notifier<ThemeSettings> {
         writes.add(prefs.setInt(kLyricsOffsetKey, snapshot.lyricsOffsetMs));
       }
       if (previous == null ||
-          previous.mornyeGlassClarity != snapshot.mornyeGlassClarity) {
+          previous.morphieGlassClarity != snapshot.morphieGlassClarity) {
         writes.add(
-          prefs.setDouble(kMornyeGlassClarityKey, snapshot.mornyeGlassClarity),
+          prefs.setDouble(kmorphieGlassClarityKey, snapshot.morphieGlassClarity),
         );
       }
       if (previous == null ||
-          previous.mornyeGlassOutlines != snapshot.mornyeGlassOutlines) {
+          previous.morphieGlassOutlines != snapshot.morphieGlassOutlines) {
         writes.add(
-          prefs.setBool(kMornyeGlassOutlinesKey, snapshot.mornyeGlassOutlines),
+          prefs.setBool(kmorphieGlassOutlinesKey, snapshot.morphieGlassOutlines),
         );
       }
       if (previous == null ||
-          previous.mornyeFullLiquidGlass != snapshot.mornyeFullLiquidGlass) {
+          previous.morphieFullLiquidGlass != snapshot.morphieFullLiquidGlass) {
         writes.add(
           prefs.setBool(
-            kMornyeFullLiquidGlassKey,
-            snapshot.mornyeFullLiquidGlass,
+            kmorphieFullLiquidGlassKey,
+            snapshot.morphieFullLiquidGlass,
           ),
         );
       }
@@ -328,8 +328,8 @@ class ThemeNotifier extends Notifier<ThemeSettings> {
     await _saveToStorage();
   }
 
-  Future<void> setMornyeAccent(MornyeAccent accent) async {
-    _editState((current) => current.copyWith(mornyeAccent: accent));
+  Future<void> setmorphieAccent(morphieAccent accent) async {
+    _editState((current) => current.copyWith(morphieAccent: accent));
     await _saveToStorage();
   }
 
@@ -360,21 +360,21 @@ class ThemeNotifier extends Notifier<ThemeSettings> {
     if (persist) await _saveToStorage();
   }
 
-  Future<void> setMornyeGlassClarity(
+  Future<void> setmorphieGlassClarity(
     double value, {
     bool persist = true,
   }) async {
-    _editState((current) => current.copyWith(mornyeGlassClarity: value));
+    _editState((current) => current.copyWith(morphieGlassClarity: value));
     if (persist) await _saveToStorage();
   }
 
-  Future<void> setMornyeGlassOutlines(bool value) async {
-    _editState((current) => current.copyWith(mornyeGlassOutlines: value));
+  Future<void> setmorphieGlassOutlines(bool value) async {
+    _editState((current) => current.copyWith(morphieGlassOutlines: value));
     await _saveToStorage();
   }
 
-  Future<void> setMornyeFullLiquidGlass(bool value) async {
-    _editState((current) => current.copyWith(mornyeFullLiquidGlass: value));
+  Future<void> setmorphieFullLiquidGlass(bool value) async {
+    _editState((current) => current.copyWith(morphieFullLiquidGlass: value));
     await _saveToStorage();
   }
 }

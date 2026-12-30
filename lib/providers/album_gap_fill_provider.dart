@@ -1,20 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/album_completeness.dart';
-import 'package:mornye/services/album_gap_fill.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/album_track_metadata.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/provider_resource_ids.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/album_completeness.dart';
+import 'package:morphie/services/album_gap_fill.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/album_track_metadata.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/provider_resource_ids.dart';
+import 'package:morphie/utils/string_utils.dart';
 
 /// Finds the songs every incomplete Library album misses. Null when no
 /// extension can look albums up. [onProgress] hears each album done.

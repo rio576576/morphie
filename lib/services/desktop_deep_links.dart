@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:app_links/app_links.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('DeepLinks');
 
@@ -26,7 +26,7 @@ class DesktopDeepLinks {
   final Future<bool> Function(String url) _queueCallback;
   StreamSubscription<Uri>? _subscription;
 
-  static bool isAppLink(Uri uri) => uri.scheme.toLowerCase() == 'mornye';
+  static bool isAppLink(Uri uri) => uri.scheme.toLowerCase() == 'morphie';
 
   /// The URL without its query, which carries one time codes and grants.
   static String describe(Uri uri) =>

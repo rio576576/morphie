@@ -1,7 +1,7 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 /**
- * The launcher icon choice. Each icon is an activity alias of MornyeActivity
+ * The launcher icon choice. Each icon is an activity alias of morphieActivity
  * with a launcher entry; exactly one is enabled. Ids match lib/models/app_icon.dart.
  */
 internal object AppIcons {
@@ -9,16 +9,16 @@ internal object AppIcons {
 
     /** Icon id to alias class name. The brand alias keeps the old activity name. */
     val aliases: Map<String, String> = linkedMapOf(
-        BRAND to "com.zarz.mornye.MainActivity",
-        "green" to "com.zarz.mornye.AppIconGreen",
-        "purple" to "com.zarz.mornye.AppIconPurple",
-        "blue" to "com.zarz.mornye.AppIconBlue",
-        "red" to "com.zarz.mornye.AppIconRed",
-        "orange" to "com.zarz.mornye.AppIconOrange",
-        "pink" to "com.zarz.mornye.AppIconPink",
-        "ink" to "com.zarz.mornye.AppIconInk",
-        "white" to "com.zarz.mornye.AppIconWhite",
-        "holiday" to "com.zarz.mornye.AppIconHoliday",
+        BRAND to "com.zarz.morphie.MainActivity",
+        "green" to "com.zarz.morphie.AppIconGreen",
+        "purple" to "com.zarz.morphie.AppIconPurple",
+        "blue" to "com.zarz.morphie.AppIconBlue",
+        "red" to "com.zarz.morphie.AppIconRed",
+        "orange" to "com.zarz.morphie.AppIconOrange",
+        "pink" to "com.zarz.morphie.AppIconPink",
+        "ink" to "com.zarz.morphie.AppIconInk",
+        "white" to "com.zarz.morphie.AppIconWhite",
+        "holiday" to "com.zarz.morphie.AppIconHoliday",
     )
 
     /** Only the brand alias is enabled in the manifest. */

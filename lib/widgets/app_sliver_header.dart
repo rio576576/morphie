@@ -8,29 +8,29 @@ import 'package:flutter/rendering.dart'
         RenderProxyBox,
         SemanticsConfiguration;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/status_icons.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/status_icons.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart'
     show desktopOwnTitleBarFor, desktopTitleBarHeightFor, desktopWindowActive;
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/mornye_page_sheet.dart';
-import 'package:mornye/widgets/motion/mark_title_latch.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/morphie_page_sheet.dart';
+import 'package:morphie/widgets/motion/mark_title_latch.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialPhoneLayout, materialRefreshedLayout;
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/top_bar_frost.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/app_bar_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/app_bar_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
-/// The fade a Mornye phone tab root lays over the status bar's band.
+/// The fade a morphie phone tab root lays over the status bar's band.
 const statusBarFadeKey = ValueKey('app-sliver-header-status-bar-fade');
 
 /// The collapsing header used by every top-level tab and every settings-style
@@ -105,7 +105,7 @@ class AppSliverHeader extends StatelessWidget {
   /// What the default back button does, in place of popping the page.
   final VoidCallback? onBack;
 
-  /// Mornye desktop: sets the toolbar on a lighter band with a hairline
+  /// morphie desktop: sets the toolbar on a lighter band with a hairline
   /// under it, as the reference app's album grid does. Other pages keep the
   /// page color.
   final bool desktopBand;
@@ -117,7 +117,7 @@ class AppSliverHeader extends StatelessWidget {
   /// The content's own side inset, when it is not [wideListInset].
   final double? contentInset;
 
-  /// A Mornye computer's tab root: a pinned toolbar row over the large
+  /// A morphie computer's tab root: a pinned toolbar row over the large
   /// title, which scrolls away under it.
   final Widget? desktopToolbar;
 
@@ -170,15 +170,15 @@ class AppSliverHeader extends StatelessWidget {
   /// [titleTrailing]'s size beside [markTitle]'s word.
   static const double _trailingLatchedScale = 0.9;
 
-  /// Air between the status bar and a Mornye tab root's large title.
+  /// Air between the status bar and a morphie tab root's large title.
   static const double _tabRootTopGap = 6;
 
   /// Air between the Settings tab band and its form, as measured.
   static const double _formTopGap = 20;
 
-  /// How much higher a Mornye desktop tab root sets its large title, to sit
+  /// How much higher a morphie desktop tab root sets its large title, to sit
   /// where the reference app's does.
-  static const double _mornyeDesktopRootLift = 11.5;
+  static const double _morphieDesktopRootLift = 11.5;
 
   /// Under this height a window gives the large title less headroom.
   static const double _lowWindowHeight = 720;
@@ -271,7 +271,7 @@ class AppSliverHeader extends StatelessWidget {
         child: child,
       );
 
-  /// A glass toolbar button's size on a Mornye phone.
+  /// A glass toolbar button's size on a morphie phone.
   static const double _barButton = 44;
 
   /// [child] on a round glass disc when [glass].
@@ -307,8 +307,8 @@ class AppSliverHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     // Pages inside a page sheet take its fixed header. A custom [leading]
     // gives way to the sheet's Back, which still runs the page's PopScope.
-    if (_showLeading && MornyePageSheetScope.maybeOf(context) != null) {
-      return MornyePageSheetHeader(
+    if (_showLeading && morphiePageSheetScope.maybeOf(context) != null) {
+      return morphiePageSheetHeader(
         title: title,
         actions: actions,
         alignToContent: alignToContent,
@@ -327,7 +327,7 @@ class AppSliverHeader extends StatelessWidget {
     // it; only its actions stay, at the column's trailing end.
     if (_showLeading &&
         leading == null &&
-        MornyeSettingsForm.of(context) &&
+        morphieSettingsForm.of(context) &&
         _isNestedNavigatorRoot(context)) {
       final actions = this.actions;
       return SliverToBoxAdapter(
@@ -353,7 +353,7 @@ class AppSliverHeader extends StatelessWidget {
     }
     // A page pushed inside the Settings form keeps the band as its toolbar:
     // a small back button and its title start the column instead.
-    if (showLeading && leading == null && MornyeSettingsForm.of(context)) {
+    if (showLeading && leading == null && morphieSettingsForm.of(context)) {
       final actions = this.actions;
       return SliverToBoxAdapter(
         child: LayoutBuilder(
@@ -395,15 +395,15 @@ class AppSliverHeader extends StatelessWidget {
         ),
       );
     }
-    // Mornye desktop pages take a 52pt toolbar with a small title.
-    if (_showLeading && context.isMornye && isDesktopPlatform) {
-      return _MornyeDesktopToolbar(
+    // morphie desktop pages take a 52pt toolbar with a small title.
+    if (_showLeading && context.ismorphie && isDesktopPlatform) {
+      return _morphieDesktopToolbar(
         title: title,
         actions: actions,
         band: desktopBand,
         leading: showLeading
             ? leading ??
-                  MornyeToolbarDisc(
+                  morphieToolbarDisc(
                     tooltip: MaterialLocalizations.of(
                       context,
                     ).backButtonTooltip,
@@ -424,7 +424,7 @@ class AppSliverHeader extends StatelessWidget {
     // A back button needs the full phone header: the shorter desktop and
     // landscape headers left the large title touching it. A short window,
     // as a flip phone's cover screen, keeps the title in the toolbar.
-    final materialPhone = !context.isMornye && !isDesktopPlatform;
+    final materialPhone = !context.ismorphie && !isDesktopPlatform;
     final wideTitleSize = materialPhone
         ? _materialTitleSize
         : tokens.headerExpandedTitleSize;
@@ -432,20 +432,20 @@ class AppSliverHeader extends StatelessWidget {
       fontSize: wideTitleSize,
       height: materialPhone ? _materialTitleLineHeight / wideTitleSize : null,
       fontWeight: FontWeight.bold,
-      // A Mornye computer spaces the title as the reference app's (+0.4pt).
+      // A morphie computer spaces the title as the reference app's (+0.4pt).
       letterSpacing: materialPhone
           ? _materialTitleTracking
-          : !context.isMornye
+          : !context.ismorphie
           ? null
           : isDesktopPlatform
           ? 0.4
           : -0.7,
       color: colorScheme.onSurface,
     );
-    // A Mornye tab root on a phone has nothing in its toolbar row, so the
+    // A morphie tab root on a phone has nothing in its toolbar row, so the
     // large title starts right under the status bar, as on iOS.
     final titleLed =
-        context.isMornye &&
+        context.ismorphie &&
         !isDesktopPlatform &&
         !_showLeading &&
         (actions?.isEmpty ?? true);
@@ -453,26 +453,26 @@ class AppSliverHeader extends StatelessWidget {
     // A Material computer's pane is shorter than its window: its roots keep
     // the large title as its pushed pages do, at any Interface size.
     final shortWindow =
-        isShortWindow(screenSize) && (context.isMornye || !isDesktopPlatform);
+        isShortWindow(screenSize) && (context.ismorphie || !isDesktopPlatform);
     final expandedHeight = shortWindow
         ? kToolbarHeight
         : titleLed
         ? math.max(kToolbarHeight, _tabRootTopGap + lineHeight + tokens.gapLg)
         : showLeading
         ? math.max(shortened, AppTokens.standard.headerExpandedHeight)
-        : context.isMornye && isDesktopPlatform
-        ? shortened - _mornyeDesktopRootLift
+        : context.ismorphie && isDesktopPlatform
+        ? shortened - _morphieDesktopRootLift
         : shortened;
-    // A Mornye computer's tab root keeps no bar either: its title leaves
+    // A morphie computer's tab root keeps no bar either: its title leaves
     // with the page, as on the reference app's Home and Radio.
     final desktopRoot =
-        context.isMornye &&
+        context.ismorphie &&
         isDesktopPlatform &&
         !_showLeading &&
         (actions?.isEmpty ?? true);
     // Only its own toolbar row stays, when it has one.
     final toolbar = desktopRoot ? desktopToolbar : null;
-    final toolbarExtent = toolbar == null ? 0.0 : _MornyeDesktopToolbar.height;
+    final toolbarExtent = toolbar == null ? 0.0 : _morphieDesktopToolbar.height;
     final maxHeight = toolbar == null
         ? expandedHeight + (titleLed ? 0 : topPadding)
         : math.max(
@@ -489,14 +489,14 @@ class AppSliverHeader extends StatelessWidget {
         ? desktopTitleBarHeightFor(context)
         : 0.0;
     final edgeInset = detailHeaderEdgeInset(context);
-    // A Mornye phone's page controls float on glass with plain glyphs, as
+    // A morphie phone's page controls float on glass with plain glyphs, as
     // the system's toolbar buttons do.
-    final barGlass = _showLeading && context.isMornye && !isDesktopPlatform;
+    final barGlass = _showLeading && context.ismorphie && !isDesktopPlatform;
     final contentOffset = alignToContent
         ? contentInset ?? wideListInset(context)
         : 0.0;
     final contentMargin =
-        (context.isMornye ? mornyePageMargin() : _contentMargin) +
+        (context.ismorphie ? morphiePageMargin() : _contentMargin) +
         contentOffset;
     final trailingInset = edgeInset + contentOffset;
     final titleEnd = titleTrailing == null
@@ -671,7 +671,7 @@ class AppSliverHeader extends StatelessWidget {
     final leadingButton = !showLeading
         ? null
         // Expressive app bars hold navigation in a tonal circle.
-        : ownLeading == null && !context.isMornye
+        : ownLeading == null && !context.ismorphie
         ? BarBackButton(
             onPressed: onBack ?? () => Navigator.pop(context),
             leavesPage: onBack == null,
@@ -767,7 +767,7 @@ class AppSliverHeader extends StatelessWidget {
           // A long phone title, as a greeting or a computer's name, shrinks
           // toward the collapsed size before it ellipsizes.
           final titleRoom = constraints.maxWidth - contentMargin - titleEnd;
-          final mornyeFit = context.isMornye && !isDesktopPlatform
+          final morphieFit = context.ismorphie && !isDesktopPlatform
               ? _fitTitle(
                   context,
                   title,
@@ -781,7 +781,7 @@ class AppSliverHeader extends StatelessWidget {
               ? _titleExtent(context, title, wideTitleStyle).width
               : 0.0;
           final expandedTitleSize =
-              mornyeFit?.fontSize ??
+              morphieFit?.fontSize ??
               (titleWidth > titleRoom
                   ? math.max(
                       tokens.headerCollapsedTitleSize,
@@ -790,7 +790,7 @@ class AppSliverHeader extends StatelessWidget {
                     )
                   : wideTitleSize);
           final expandedTitleStyle =
-              mornyeFit ??
+              morphieFit ??
               (expandedTitleSize == wideTitleSize
                   ? wideTitleStyle
                   : wideTitleStyle.copyWith(
@@ -826,7 +826,7 @@ class AppSliverHeader extends StatelessWidget {
             // scale, so the collapsed style takes over without a jump.
             final tracking = materialPhone ? _materialTitleTracking : -0.7;
             final scaledTitleStyle =
-                (context.isMornye || materialPhone) && scale > 0
+                (context.ismorphie || materialPhone) && scale > 0
                 ? expandedTitleStyle.copyWith(
                     letterSpacing: tracking * expandRatio / scale,
                   )
@@ -886,7 +886,7 @@ class AppSliverHeader extends StatelessWidget {
             );
           }
           // A tablet's bar stays on the page colour when collapsed.
-          if (context.isMornye || materialPhone) return bar;
+          if (context.ismorphie || materialPhone) return bar;
           // Collapsed desktop bars sit on a container tone, like a
           // scrolled-under app bar, and fade back to the surface on expand.
           return ColoredBox(
@@ -1303,11 +1303,11 @@ class SidebarRootPage extends InheritedWidget {
   bool updateShouldNotify(SidebarRootPage oldWidget) => false;
 }
 
-/// The Mornye desktop page toolbar, as in the reference app: a pinned 52pt
+/// The morphie desktop page toolbar, as in the reference app: a pinned 52pt
 /// row, optionally on a band a step lighter than the page with a hairline
 /// under it, a 13pt secondary title and round glass buttons.
-class _MornyeDesktopToolbar extends StatelessWidget {
-  const _MornyeDesktopToolbar({
+class _morphieDesktopToolbar extends StatelessWidget {
+  const _morphieDesktopToolbar({
     required this.title,
     required this.actions,
     required this.leading,
@@ -1368,7 +1368,7 @@ class _MornyeDesktopToolbar extends StatelessWidget {
               ),
             )
           : null,
-      leadingWidth: leading == null ? 0 : 8 + MornyeToolbarDisc.size + 4,
+      leadingWidth: leading == null ? 0 : 8 + morphieToolbarDisc.size + 4,
       leading: leading == null
           ? null
           : Padding(
@@ -1399,7 +1399,7 @@ class _MornyeDesktopToolbar extends StatelessWidget {
           : [
               IconButtonTheme(
                 data: IconButtonThemeData(
-                  style: MornyeToolbarDisc.style(colorScheme, active: active),
+                  style: morphieToolbarDisc.style(colorScheme, active: active),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -1416,7 +1416,7 @@ class _MornyeDesktopToolbar extends StatelessWidget {
   }
 }
 
-/// Toolbar controls of a Mornye phone page on one glass shape, round for a
+/// Toolbar controls of a morphie phone page on one glass shape, round for a
 /// single control, with their glyphs in the page's text color.
 class _BarGlass extends StatelessWidget {
   const _BarGlass({required this.children});
@@ -1433,14 +1433,14 @@ class _BarGlass extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ).merge(IconButtonTheme.of(context).style),
     ),
-    child: MornyeActionCapsule(
+    child: morphieActionCapsule(
       inset: children.length > 1 ? 2 : 0,
       children: children,
     ),
   );
 }
 
-/// The leading slot of a bar with Mornye's 44 pt glass back: its tap target
+/// The leading slot of a bar with morphie's 44 pt glass back: its tap target
 /// and semantic box grow to 48 dp around the disc, which stays as drawn.
 class _BackTarget extends SingleChildRenderObjectWidget {
   const _BackTarget({
@@ -1535,9 +1535,9 @@ class _RenderBackTarget extends RenderProxyBox {
   }
 }
 
-/// A round glass toolbar button of the Mornye desktop toolbar.
-class MornyeToolbarDisc extends StatelessWidget {
-  const MornyeToolbarDisc({
+/// A round glass toolbar button of the morphie desktop toolbar.
+class morphieToolbarDisc extends StatelessWidget {
+  const morphieToolbarDisc({
     super.key,
     required this.tooltip,
     required this.icon,

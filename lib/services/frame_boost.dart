@@ -10,7 +10,7 @@ import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/utils/view_display.dart';
+import 'package:morphie/utils/view_display.dart';
 
 /// Android's performance hint session for the threads that draw.
 abstract interface class HintSession {
@@ -236,7 +236,7 @@ void startFrameBoost() {
     },
   );
   _running = boost;
-  const MethodChannel('com.zarz.mornye/frame_boost').setMethodCallHandler((
+  const MethodChannel('com.zarz.morphie/frame_boost').setMethodCallHandler((
     call,
   ) async {
     if (call.method != 'allow') return;

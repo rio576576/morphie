@@ -1,4 +1,4 @@
-import 'package:mornye/services/outside/outside_bridge.dart';
+import 'package:morphie/services/outside/outside_bridge.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Which new versions the person has heard of or does not want. Android keeps

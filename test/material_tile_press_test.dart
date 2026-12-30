@@ -2,14 +2,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/screens/artist_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _albums = [
@@ -26,14 +26,14 @@ final _albums = [
 
 Future<void> _pumpArtist(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   Size size = const Size(390, 844),
 }) async {
   SharedPreferences.setMockInitialValues({});
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(channel, (_) async => null);
@@ -41,7 +41,7 @@ Future<void> _pumpArtist(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: ArtistScreen(
@@ -92,7 +92,7 @@ void main() {
     testWidgets('a Material $label artist album gives under a press', (
       tester,
     ) async {
-      await _pumpArtist(tester, mornye: false, size: size);
+      await _pumpArtist(tester, morphie: false, size: size);
       await tester.scrollUntilVisible(
         _card(1),
         200,
@@ -118,7 +118,7 @@ void main() {
   testWidgets('the menu of a held Material phone album starts a selection', (
     tester,
   ) async {
-    await _pumpArtist(tester, mornye: false);
+    await _pumpArtist(tester, morphie: false);
     await tester.scrollUntilVisible(
       _card(1),
       200,
@@ -139,10 +139,10 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('a Mornye phone artist album keeps its plain tap', (
+  testWidgets('a morphie phone artist album keeps its plain tap', (
     tester,
   ) async {
-    await _pumpArtist(tester, mornye: true);
+    await _pumpArtist(tester, morphie: true);
     await tester.scrollUntilVisible(
       _card(1),
       200,

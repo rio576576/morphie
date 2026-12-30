@@ -3,9 +3,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/streaming/icy.dart';
-import 'package:mornye/services/streaming/open_http.dart';
-import 'package:mornye/services/streaming/stream_playlist.dart';
+import 'package:morphie/services/streaming/icy.dart';
+import 'package:morphie/services/streaming/open_http.dart';
+import 'package:morphie/services/streaming/stream_playlist.dart';
 
 enum StreamOpenFailure {
   /// Not an http or https link.

@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialPhoneLayout;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialPhoneLayout;
 
 /// The most trailing controls a phone page toolbar shows.
 const headerToolbarLimit = 2;
@@ -125,7 +125,7 @@ Future<bool> showHeaderMenu(
 }
 
 /// Trailing toolbar controls that never touch: 8 dp apart in Material, in
-/// one glass capsule in Mornye. Desktop lays them out as before.
+/// one glass capsule in morphie. Desktop lays them out as before.
 class HeaderToolbarGroup extends StatelessWidget {
   const HeaderToolbarGroup({super.key, required this.children});
 
@@ -138,7 +138,7 @@ class HeaderToolbarGroup extends StatelessWidget {
     if (isDesktopPlatform) {
       return Row(mainAxisSize: MainAxisSize.min, children: children);
     }
-    if (context.isMornye) return MornyeActionCapsule(children: children);
+    if (context.ismorphie) return morphieActionCapsule(children: children);
     return Row(
       mainAxisSize: MainAxisSize.min,
       spacing: 8,

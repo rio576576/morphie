@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/settings.dart' show StartupTab;
-import 'package:mornye/screens/settings/places/pictures/app_pictures.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_canvas.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_facts.dart';
-import 'package:mornye/screens/settings/places/pictures/picture_look.dart';
+import 'package:morphie/models/settings.dart' show StartupTab;
+import 'package:morphie/screens/settings/places/pictures/app_pictures.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_canvas.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_facts.dart';
+import 'package:morphie/screens/settings/places/pictures/picture_look.dart';
 
 typedef _Frame = ({
   Rect bar,

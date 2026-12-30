@@ -5,11 +5,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/app_actions.dart';
-import 'package:mornye/services/download_request_payload.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
+import 'package:morphie/services/app_actions.dart';
+import 'package:morphie/services/download_request_payload.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
 
 void main() {
   group('app state database migrations', () {
@@ -150,22 +150,22 @@ void main() {
 
   group('native worker contracts', () {
     final finalizerSource = File(
-      'android/app/src/main/kotlin/com/zarz/mornye/'
+      'android/app/src/main/kotlin/com/zarz/morphie/'
       'NativeDownloadFinalizer.kt',
     ).readAsStringSync();
     final finalizerHistorySource = File(
-      'android/app/src/main/kotlin/com/zarz/mornye/'
+      'android/app/src/main/kotlin/com/zarz/morphie/'
       'NativeFinalizerHistory.kt',
     ).readAsStringSync();
     final historyStoreSource = File(
-      'android/app/src/main/kotlin/com/zarz/mornye/'
+      'android/app/src/main/kotlin/com/zarz/morphie/'
       'NativeHistoryStore.kt',
     ).readAsStringSync();
     final historyDatabaseSource = File(
       'lib/services/history_schema.dart',
     ).readAsStringSync();
     final workerSnapshotSource = File(
-      'android/app/src/main/kotlin/com/zarz/mornye/'
+      'android/app/src/main/kotlin/com/zarz/morphie/'
       'DownloadServiceSnapshot.kt',
     ).readAsStringSync();
     final nativeWorkerProviderSource = File(

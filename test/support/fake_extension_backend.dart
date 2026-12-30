@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:mornye/providers/extension_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
 
 /// The native part, up as soon as [ready] completes.
 class FakeExtensionBackend extends ExtensionNotifier {

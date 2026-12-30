@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_source_provider.dart';
-import 'package:mornye/utils/library_source_options.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/motion/room_switcher.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/library_source_provider.dart';
+import 'package:morphie/utils/library_source_options.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/motion/room_switcher.dart';
 
 /// Says which source a Library list or search is narrowed to, and offers
 /// every source again. Takes no space while the Library is shown whole.

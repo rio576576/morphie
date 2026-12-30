@@ -43,7 +43,7 @@ post_install do |installer|
         config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '12.0'
         # The plugin ships ggml's ARM kernels only, so builds with an Intel
         # slice use the portable kernels (sources cannot be excluded per arch).
-        if %w[x64 x86_64 universal].include?(ENV['MORNYE_MACOS_ARCH'])
+        if %w[x64 x86_64 universal].include?(ENV['morphie_MACOS_ARCH'])
           config.build_settings['EXCLUDED_SOURCE_FILE_NAMES'] = '*/ggml-cpu/arch/arm/*'
           config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = '$(inherited) GGML_CPU_GENERIC'
         end

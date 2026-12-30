@@ -3,10 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/theme/dynamic_color_wrapper.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/theme/dynamic_color_wrapper.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 
 class _ThemeReader extends StatelessWidget {
   const _ThemeReader(this.builds);
@@ -21,10 +21,10 @@ class _ThemeReader extends StatelessWidget {
 }
 
 void main() {
-  test('Mornye preferences compare by value', () {
-    const a = MornyeTheme(
+  test('morphie preferences compare by value', () {
+    const a = morphieTheme(
       chromeSurface: Color(0xff336699),
-      accent: MornyeAccent.blue,
+      accent: morphieAccent.blue,
       useSystemFont: true,
       fontFamily: 'Custom',
       glassClarity: 0.4,
@@ -34,7 +34,7 @@ void main() {
     expect(b, a);
     expect(b.hashCode, a.hashCode);
     expect(a.copyWith(glassClarity: 0.5), isNot(a));
-    expect(a.copyWith(accent: MornyeAccent.red), isNot(a));
+    expect(a.copyWith(accent: morphieAccent.red), isNot(a));
     expect(a.lerp(b, 0.5), a);
   });
 
@@ -54,35 +54,35 @@ void main() {
       return text.text.style?.fontFamily;
     }
 
-    expect(await family(MornyeTheme.build(Brightness.light)), 'Inter');
+    expect(await family(morphieTheme.build(Brightness.light)), 'Inter');
     expect(
-      await family(MornyeTheme.build(Brightness.light, fontFamily: 'Custom')),
+      await family(morphieTheme.build(Brightness.light, fontFamily: 'Custom')),
       'Custom',
     );
     // The system's font keeps Cupertino's own styles.
-    final system = MornyeTheme.build(Brightness.light, useSystemFont: true);
+    final system = morphieTheme.build(Brightness.light, useSystemFont: true);
     expect(system.cupertinoOverrideTheme, isNull);
   });
 
   test('custom glass preferences reuse the same theme', () {
     for (final brightness in Brightness.values) {
-      ThemeData build() => MornyeTheme.build(
+      ThemeData build() => morphieTheme.build(
         brightness,
-        accent: MornyeAccent.teal,
+        accent: morphieAccent.teal,
         glassClarity: 0.4,
         glassOutlines: false,
       );
       final first = build();
       expect(identical(build(), first), isTrue);
-      final preferences = first.extension<MornyeTheme>()!;
+      final preferences = first.extension<morphieTheme>()!;
       expect(preferences.glassClarity, 0.4);
       expect(preferences.glassOutlines, isFalse);
       expect(
-        MornyeTheme.build(
+        morphieTheme.build(
           brightness,
-          accent: MornyeAccent.teal,
+          accent: morphieAccent.teal,
           glassClarity: 1,
-        ).extension<MornyeTheme>()!.glassClarity,
+        ).extension<morphieTheme>()!.glassClarity,
         1,
       );
     }
@@ -96,17 +96,17 @@ void main() {
         Color(0xff7a1f3d),
         Color(0x80204060),
       ]) {
-        final base = MornyeTheme.build(brightness, accent: MornyeAccent.green);
-        final chrome = MornyeTheme.build(
+        final base = morphieTheme.build(brightness, accent: morphieAccent.green);
+        final chrome = morphieTheme.build(
           brightness,
-          accent: MornyeAccent.green,
+          accent: morphieAccent.green,
           chromeSurface: color,
         );
         final high = Color.lerp(color, Colors.black, 0.16);
         expect(chrome.colorScheme.surfaceContainerHigh, high);
         expect(chrome.snackBarTheme.backgroundColor, high);
         expect(chrome.buttonTheme.colorScheme, chrome.colorScheme);
-        expect(chrome.extension<MornyeTheme>()!.chromeSurface, color);
+        expect(chrome.extension<morphieTheme>()!.chromeSurface, color);
         expect(
           chrome.copyWith(
             colorScheme: base.colorScheme,
@@ -118,9 +118,9 @@ void main() {
         );
         expect(
           identical(
-            MornyeTheme.build(
+            morphieTheme.build(
               brightness,
-              accent: MornyeAccent.green,
+              accent: morphieAccent.green,
               chromeSurface: color,
             ),
             chrome,
@@ -139,11 +139,11 @@ void main() {
     final reader = _ThemeReader(builds);
     await tester.pumpWidget(
       MaterialApp(
-        theme: MornyeTheme.build(Brightness.light),
+        theme: morphieTheme.build(Brightness.light),
         home: StatefulBuilder(
           builder: (context, setState) {
             rebuild = setState;
-            return MornyeSettingsTheme(child: reader);
+            return morphieSettingsTheme(child: reader);
           },
         ),
       ),
@@ -157,10 +157,10 @@ void main() {
 
   testWidgets('only theme settings rebuild the app theme', (tester) async {
     SharedPreferences.setMockInitialValues({
-      kThemeStyleKey: AppThemeStyle.mornye.name,
+      kThemeStyleKey: AppThemeStyle.morphie.name,
       kThemeModeKey: ThemeMode.light.name,
-      kMornyeGlassClarityKey: 0.4,
-      kMornyeGlassOutlinesKey: false,
+      kmorphieGlassClarityKey: 0.4,
+      kmorphieGlassOutlinesKey: false,
     });
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer(
@@ -189,7 +189,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(themes.last.extension<MornyeTheme>()!.glassClarity, 0.4);
+    expect(themes.last.extension<morphieTheme>()!.glassClarity, 0.4);
     final initialBuilds = themes.length;
     final notifier = container.read(themeProvider.notifier);
 
@@ -198,9 +198,9 @@ void main() {
     expect(container.read(themeProvider).lyricsTextScale, 1.2);
     expect(themes, hasLength(initialBuilds));
 
-    await notifier.setMornyeGlassClarity(0.6, persist: false);
+    await notifier.setmorphieGlassClarity(0.6, persist: false);
     await tester.pumpAndSettle();
     expect(themes, hasLength(initialBuilds + 1));
-    expect(themes.last.extension<MornyeTheme>()!.glassClarity, 0.6);
+    expect(themes.last.extension<morphieTheme>()!.glassClarity, 0.6);
   });
 }

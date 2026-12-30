@@ -111,7 +111,7 @@ impl DeviceRecord {
             "permissions": self.permissions().names(),
             "chosen": self.chosen().names(),
         });
-        if self.is_subsonic_app() && !permissions::SUBSONIC_APPS_REACH_MORNYE_API {
+        if self.is_subsonic_app() && !permissions::SUBSONIC_APPS_REACH_morphie_API {
             entry["subsonicOnly"] = Value::Bool(true);
         }
         entry

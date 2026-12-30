@@ -28,7 +28,7 @@ class LinkPairingCode {
     return code._isValid ? code : null;
   }
 
-  static const _version = 'mornye1';
+  static const _version = 'morphie1';
 
   /// More addresses would only make the drawing finer.
   static const maxHosts = 6;

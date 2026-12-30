@@ -1,16 +1,16 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_downloads_button.dart';
-import 'package:mornye/widgets/desktop/desktop_link_devices_sheet.dart';
-import 'package:mornye/widgets/link/link_transfer_tile.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/link_transfers.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/desktop/desktop_downloads_button.dart';
+import 'package:morphie/widgets/desktop/desktop_link_devices_sheet.dart';
+import 'package:morphie/widgets/link/link_transfer_tile.dart';
+import 'package:morphie/widgets/link/link_transfers_view.dart';
 
 /// Opens the same device choices as the phone player. Active transfers ring
 /// the glyph without changing the player bar's layout, and playing together
@@ -29,23 +29,23 @@ class DesktopLinkDevicesButton extends ConsumerWidget {
     final together = ref.watch(
       linkDesktopHostProvider.select((state) => state.togetherPhone != null),
     );
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final colorScheme = Theme.of(context).colorScheme;
-    final size = mornye ? 18.0 : 24.0;
+    final size = morphie ? 18.0 : 24.0;
     final glyph = AppIcon(
-      mornye ? CupertinoIcons.device_phone_portrait : Icons.phonelink,
+      morphie ? CupertinoIcons.device_phone_portrait : Icons.phonelink,
       size: progress == null ? size : size * 0.75,
     );
     final outset = size / 6;
     return AppIconButton(
       key: const ValueKey('desktop-link-devices-button'),
       // Playing together names itself, and Material draws `primary` as the
-      // phone's button does while the computer plays. Mornye keeps its
+      // phone's button does while the computer plays. morphie keeps its
       // neutral ink: its accent would read as a warning here.
       tooltip: together
           ? context.l10n.linkPlayTogether
           : context.l10n.linkDevicesTitle,
-      color: mornye
+      color: morphie
           ? colorScheme.onSurface
           : together
           ? colorScheme.primary

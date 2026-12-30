@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/sqlite_helpers.dart' show normalizeLookupText;
-import 'package:mornye/services/track_file_resolver.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_hero/cover_collage.dart';
-import 'package:mornye/widgets/library_mix_cover.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/sqlite_helpers.dart' show normalizeLookupText;
+import 'package:morphie/services/track_file_resolver.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/collection_hero/cover_collage.dart';
+import 'package:morphie/widgets/library_mix_cover.dart';
 
 /// What tells a song's album apart in a collage.
 String collageTrackKey(Track track) => _albumKey(

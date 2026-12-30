@@ -3,34 +3,34 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/screens/weekly_releases_screen.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/artist_album_sections.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/screens/artist_screen.dart';
+import 'package:morphie/screens/weekly_releases_screen.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/cover_art_utils.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_shape.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/artist_album_sections.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/detail_header.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/shelf_tile_ink.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 class FavoriteArtistsScreen extends ConsumerWidget {
   const FavoriteArtistsScreen({super.key});
@@ -48,7 +48,7 @@ class FavoriteArtistsScreen extends ConsumerWidget {
         extension.id: extension.displayName,
     };
     final colorScheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     String? providerName(CollectionArtistEntry artist) =>
         artist.providerId == null || artist.providerId!.isEmpty
         ? null
@@ -58,7 +58,7 @@ class FavoriteArtistsScreen extends ConsumerWidget {
       context,
     ).push(slidePageRoute<void>(page: const WeeklyReleasesScreen()));
 
-    if (mornye && isDesktopPlatform) {
+    if (morphie && isDesktopPlatform) {
       return Scaffold(
         body: CustomScrollView(
           slivers: [
@@ -135,7 +135,7 @@ class FavoriteArtistsScreen extends ConsumerWidget {
         trailing: remove,
         onTap: open,
       );
-      if (mornye) return tile;
+      if (morphie) return tile;
       return Material(
         color: settingsGroupColor(context),
         clipBehavior: Clip.antiAlias,
@@ -157,7 +157,7 @@ class FavoriteArtistsScreen extends ConsumerWidget {
               children: [
                 SettingsItem(
                   icon: Icons.new_releases_outlined,
-                  showIconInMornye: true,
+                  showIconInmorphie: true,
                   title: context.l10n.weeklyReleases,
                   subtitle: phone
                       ? null
@@ -190,7 +190,7 @@ class FavoriteArtistsScreen extends ConsumerWidget {
                       ? EdgeInsets.only(top: context.tokens.gapLg)
                       : EdgeInsets.symmetric(
                           horizontal:
-                              wideListInset(context) + (mornye ? 0 : 16),
+                              wideListInset(context) + (morphie ? 0 : 16),
                         ),
                   sliver: phone
                       ? SliverList.builder(
@@ -200,7 +200,7 @@ class FavoriteArtistsScreen extends ConsumerWidget {
                       : SliverList.separated(
                           itemCount: artists.length,
                           itemBuilder: artistRow,
-                          separatorBuilder: (_, _) => mornye
+                          separatorBuilder: (_, _) => morphie
                               ? const Divider(height: 1)
                               : const SizedBox(height: 2),
                         ),

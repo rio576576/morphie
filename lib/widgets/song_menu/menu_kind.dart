@@ -1,4 +1,4 @@
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show ContextMenuAction;
 
 /// Where an action stands on a song menu.

@@ -5,20 +5,20 @@ import 'dart:math' as math;
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/services/direct_usb_handover.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_equalizer.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/services/direct_usb_handover.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_equalizer.dart';
 
 final _log = AppLogger('AudioOutput');
 
 /// [url] marked for the Darwin audioplayers fork as a file still arriving.
 /// The fork then prepares it without indexing its timing first, which would
 /// read to the end of a file still being written and time out (see
-/// third_party/audioplayers_darwin/MORNYE_PATCHES.md).
+/// third_party/audioplayers_darwin/morphie_PATCHES.md).
 @visibleForTesting
-String darwinArrivingUrl(String url) => '$url#mornye-arriving';
+String darwinArrivingUrl(String url) => '$url#morphie-arriving';
 
 /// Only verified native playback reports active. File metadata alone never does.
 final usbAudioStatus = ValueNotifier<UsbAudioStatus>(const UsbAudioStatus());
@@ -314,7 +314,7 @@ class AudioplayersPlaybackDeck implements PlaybackDeck {
               // The Android fork can only attach its effect once playback
               // has a route. A delayed rejection must not fail the song.
               final message = event.logMessage;
-              if (message == 'mornye.equalizerFailed:$_equalizerRevision') {
+              if (message == 'morphie.equalizerFailed:$_equalizerRevision') {
                 final revision = _equalizerRevision;
                 _equalizerWrite = _equalizerWrite.then((_) async {
                   if (_direct || revision != _equalizerRevision) return;
@@ -338,8 +338,8 @@ class AudioplayersPlaybackDeck implements PlaybackDeck {
   @visibleForTesting
   static bool? debugChainsPlayers;
 
-  static const _channel = MethodChannel('com.zarz.mornye/usb_pcm');
-  static const _events = EventChannel('com.zarz.mornye/usb_pcm/events');
+  static const _channel = MethodChannel('com.zarz.morphie/usb_pcm');
+  static const _events = EventChannel('com.zarz.morphie/usb_pcm/events');
 
   /// Lets the next Direct USB song ask for USB access again after the user
   /// declined it this session.

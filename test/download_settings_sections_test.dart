@@ -2,18 +2,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/download_fallback_extensions_page.dart';
-import 'package:mornye/screens/settings/download_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/settings_previews.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/download_fallback_extensions_page.dart';
+import 'package:morphie/screens/settings/download_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/settings_previews.dart';
 
 import 'support/settings_part_page.dart';
 
@@ -53,7 +53,7 @@ class _Extensions extends ExtensionNotifier {
 Future<ProviderContainer> _pump(
   WidgetTester tester,
   Widget page, {
-  bool mornye = false,
+  bool morphie = false,
   AppSettings settings = const AppSettings(defaultService: 'example.one'),
   Size size = _phone,
 }) async {
@@ -68,7 +68,7 @@ Future<ProviderContainer> _pump(
         extensionProvider.overrideWith(_Extensions.new),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -294,14 +294,14 @@ void main() {
   });
 
   for (final tv in [false, true]) {
-    testWidgets('${tv ? 'a TV' : 'a Mornye phone'} keeps the single '
+    testWidgets('${tv ? 'a TV' : 'a morphie phone'} keeps the single '
         'Download page', (tester) async {
       debugAndroidTvOverride = tv ? true : null;
       addTearDown(() => debugAndroidTvOverride = null);
       await _pump(
         tester,
         const DownloadSettingsPage(),
-        mornye: !tv,
+        morphie: !tv,
         size: tv ? const Size(960, 540) : _phone,
       );
       expect(find.byType(SettingsPreviewRow), findsNothing);
@@ -317,18 +317,18 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('the fallback list keeps its text only in Mornye '
-        '(Mornye: $mornye)', (tester) async {
+  for (final morphie in [false, true]) {
+    testWidgets('the fallback list keeps its text only in morphie '
+        '(morphie: $morphie)', (tester) async {
       await _pump(
         tester,
         const DownloadFallbackExtensionsPage(),
-        mornye: mornye,
-        size: mornye ? _phone : const Size(1200, 1600),
+        morphie: morphie,
+        size: morphie ? _phone : const Size(1200, 1600),
       );
       expect(
         find.text(l10n.providerPriorityFallbackExtensionsDescription),
-        mornye ? findsOneWidget : findsNothing,
+        morphie ? findsOneWidget : findsNothing,
       );
     });
   }

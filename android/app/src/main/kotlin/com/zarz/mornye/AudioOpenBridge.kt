@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.content.Context
 import android.content.Intent
@@ -21,13 +21,13 @@ internal object AudioOpenBridge {
     private var channel: MethodChannel? = null
     private var ready = false
     private val pending = ArrayDeque<List<Map<String, String>>>()
-    private const val CONSUMED = "com.zarz.mornye.audio_open_consumed"
+    private const val CONSUMED = "com.zarz.morphie.audio_open_consumed"
 
     fun attach(value: BinaryMessenger) {
         if (messenger === value) return
         messenger = value
         ready = false
-        channel = MethodChannel(value, "com.zarz.mornye/open_audio").also { bridge ->
+        channel = MethodChannel(value, "com.zarz.morphie/open_audio").also { bridge ->
             bridge.setMethodCallHandler { call, result ->
                 if (call.method == "takePending") {
                     ready = true
@@ -99,7 +99,7 @@ internal object AudioOpenBridge {
             input.use { source -> target.outputStream().use { source.copyTo(it) } }
         } catch (error: Exception) {
             target.delete()
-            android.util.Log.w("Mornye", "Could not import audio document", error)
+            android.util.Log.w("morphie", "Could not import audio document", error)
         }
         // Missing targets reach Flutter's normal cannot-open feedback as well.
         return mapOf("source" to target.path, "name" to name)

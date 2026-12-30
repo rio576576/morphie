@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use zeroize::{Zeroize, Zeroizing};
 
-const SCHEME: &str = "MORNYE-V2-DEVICE-V1";
+const SCHEME: &str = "morphie-V2-DEVICE-V1";
 
 #[derive(Default, Serialize, Deserialize)]
 struct Saved {
@@ -123,7 +123,7 @@ impl Device {
         };
         let install_id = format!(
             "device-{}",
-            mornye_core::lower_hex(&Sha256::digest(signing.public_key().as_ref()))
+            morphie_core::lower_hex(&Sha256::digest(signing.public_key().as_ref()))
         );
         Ok(Some(Arc::new(Self {
             catalog: Catalog::new(scope),
@@ -232,12 +232,12 @@ impl Device {
             &state.receipt,
         ]);
         Ok(BTreeMap::from([
-            ("x-mornye-device-key".into(), self.public_key()),
-            ("x-mornye-device-platform".into(), "extension".into()),
-            ("x-mornye-device-time".into(), time),
-            ("x-mornye-device-nonce".into(), nonce),
-            ("x-mornye-device-receipt".into(), state.receipt.clone()),
-            ("x-mornye-device-proof".into(), proof),
+            ("x-morphie-device-key".into(), self.public_key()),
+            ("x-morphie-device-platform".into(), "extension".into()),
+            ("x-morphie-device-time".into(), time),
+            ("x-morphie-device-nonce".into(), nonce),
+            ("x-morphie-device-receipt".into(), state.receipt.clone()),
+            ("x-morphie-device-proof".into(), proof),
         ]))
     }
 

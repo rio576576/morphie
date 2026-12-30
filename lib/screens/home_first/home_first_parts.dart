@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
 
 /// Reduced motion.
 const homeFirstStill = AppMotionSpec(Duration.zero, Curves.linear);

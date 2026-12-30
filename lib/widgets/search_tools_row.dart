@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
+import 'package:morphie/theme/app_motion.dart';
 
 /// A page's order and its tools in one row, search first among them. The
 /// search field opens out of that tool across the whole row and closes back

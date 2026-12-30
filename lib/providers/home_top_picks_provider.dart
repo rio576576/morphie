@@ -3,10 +3,10 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/home_status_provider.dart';
-import 'package:mornye/services/listening_statistics.dart' show listeningDay;
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/home_status_provider.dart';
+import 'package:morphie/services/listening_statistics.dart' show listeningDay;
+import 'package:morphie/utils/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _log = AppLogger('HomeTopPicks');

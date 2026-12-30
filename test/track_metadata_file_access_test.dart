@@ -5,17 +5,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/source_deletion_events.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/collection_hero/hero_flight.dart';
-import 'package:mornye/widgets/metadata_barcode.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/source_deletion_events.dart';
+import 'package:morphie/services/source_metadata_events.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/collection_hero/hero_flight.dart';
+import 'package:morphie/widgets/metadata_barcode.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/painted_objects.dart';
@@ -35,7 +35,7 @@ Future<void> _settleFileIo(WidgetTester tester) async {
 }
 
 void main() {
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   late Directory cache;
   setUpAll(() async {
@@ -43,13 +43,13 @@ void main() {
   });
   tearDownAll(() async => cache.delete(recursive: true));
 
-  for (final mornye in [false, true]) {
-    final gone = mornye ? 'File not found' : 'The file is no longer here';
+  for (final morphie in [false, true]) {
+    final gone = morphie ? 'File not found' : 'The file is no longer here';
     testWidgets(
-      'open details refresh after an edit and deletion (Mornye=$mornye)',
+      'open details refresh after an edit and deletion (morphie=$morphie)',
       (tester) async {
         SharedPreferences.setMockInitialValues({});
-        if (!mornye) {
+        if (!morphie) {
           tester.view.physicalSize = const Size(412, 3200);
           tester.view.devicePixelRatio = 1;
           addTearDown(tester.view.reset);
@@ -95,8 +95,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : ThemeData.dark(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -127,13 +127,13 @@ void main() {
           'File label',
           'File note',
           'Stored genre',
-          mornye ? '37' : 'Song 37',
+          morphie ? '37' : 'Song 37',
           '8',
         ]) {
           expect(find.text(value), findsWidgets, reason: value);
         }
         expect(find.text('29'), findsNothing);
-        if (mornye) {
+        if (morphie) {
           expect(
             tester.widget<MetadataBarcode>(find.byType(MetadataBarcode)).value,
             '0012345678905',
@@ -151,7 +151,7 @@ void main() {
 
     for (final unavailable in [false, true]) {
       testWidgets('file status distinguishes provider errors from absence '
-          '(Mornye=$mornye, unavailable=$unavailable)', (tester) async {
+          '(morphie=$morphie, unavailable=$unavailable)', (tester) async {
         tester.view.physicalSize = const Size(320, 780);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
@@ -178,8 +178,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : ThemeData.dark(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -191,7 +191,7 @@ void main() {
         expect(find.text(gone), unavailable ? findsNothing : findsOneWidget);
         // Material says the first sentence as the title, the rest under it.
         for (final words
-            in mornye
+            in morphie
                 ? [
                     'File is currently unavailable. Check storage access and try again.',
                   ]
@@ -206,7 +206,7 @@ void main() {
     }
 
     testWidgets('the header has its buttons before the file check answers, '
-        'and drops the round ones for a missing file (Mornye=$mornye)', (
+        'and drops the round ones for a missing file (morphie=$morphie)', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({});
@@ -229,8 +229,8 @@ void main() {
         ProviderScope(
           overrides: [playerUiEnabledProvider.overrideWithValue(true)],
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : ThemeData.dark(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -238,7 +238,7 @@ void main() {
           ),
         ),
       );
-      Finder round(String tooltip) => mornye
+      Finder round(String tooltip) => morphie
           ? find.byWidgetPredicate(
               (widget) =>
                   widget is HeaderCircleButton && widget.tooltip == tooltip,
@@ -250,7 +250,7 @@ void main() {
       // The first frame, before the check of the file has answered.
       expect(round('Edit Metadata'), findsOneWidget);
       expect(round('Add to queue'), findsOneWidget);
-      if (mornye) {
+      if (morphie) {
         expect(play(), isNotNull);
       } else {
         expect(findByTooltip('Play'), findsOneWidget);
@@ -259,7 +259,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(round('Edit Metadata'), findsNothing);
       expect(round('Add to queue'), findsNothing);
-      if (mornye) {
+      if (morphie) {
         expect(play(), isNull);
       } else {
         expect(findByTooltip('Play'), findsNothing);
@@ -269,7 +269,7 @@ void main() {
     });
 
     testWidgets('the row picture flies under the cover while the page opens '
-        '(Mornye=$mornye)', (tester) async {
+        '(morphie=$morphie)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
@@ -291,8 +291,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : ThemeData.dark(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -342,7 +342,7 @@ void main() {
       final corners = find
           .ancestor(
             of: find.byKey(rowCover),
-            matching: find.byType(mornye ? ClipRRect : HeroCoverFlight),
+            matching: find.byType(morphie ? ClipRRect : HeroCoverFlight),
           )
           .first;
       final clip = tester.widget(corners);
@@ -372,7 +372,7 @@ void main() {
     });
 
     testWidgets('the row picture stays on a cover that is not decoded when '
-        'the flight lands (Mornye=$mornye)', (tester) async {
+        'the flight lands (morphie=$morphie)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
@@ -395,8 +395,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : ThemeData.dark(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,

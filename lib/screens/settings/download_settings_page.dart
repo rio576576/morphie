@@ -2,28 +2,28 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart' show AppSettings;
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/local_network_access.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart' show MornyeSettingsTheme;
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/dither_type_choice.dart';
-import 'package:mornye/widgets/download_service_picker.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_search_field.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart' show AppSettings;
+import 'package:morphie/utils/audio_conversion_utils.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/services/local_network_access.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart' show morphieSettingsTheme;
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/dither_type_choice.dart';
+import 'package:morphie/widgets/download_service_picker.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_choice_item.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_search_field.dart';
 
 part 'download_settings_page_widgets.dart';
 
@@ -92,7 +92,7 @@ class _DownloadSettingsPageState extends ConsumerState<DownloadSettingsPage> {
     );
   }
 
-  /// Every part in one list, as in Mornye and on a TV.
+  /// Every part in one list, as in morphie and on a TV.
   List<Widget> _allSlivers() => [
     ...settingsSectionSlivers(
       title: context.l10n.sectionService,

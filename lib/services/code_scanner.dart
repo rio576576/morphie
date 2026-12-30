@@ -21,7 +21,7 @@ class CodeScannerException implements Exception {
 /// app.
 class CodeScanner {
   const CodeScanner([
-    this._channel = const MethodChannel('com.zarz.mornye/scanner'),
+    this._channel = const MethodChannel('com.zarz.morphie/scanner'),
   ]);
 
   final MethodChannel _channel;

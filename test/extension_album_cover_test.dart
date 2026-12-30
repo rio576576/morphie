@@ -8,20 +8,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/extension_collection_screens.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart' show SkeletonCrossfade;
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/album_screen.dart';
+import 'package:morphie/screens/extension_collection_screens.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/cover_palette.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/animation_utils.dart' show SkeletonCrossfade;
+import 'package:morphie/widgets/cached_cover_image.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -106,7 +106,7 @@ void main() {
     full.dispose();
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final (target, fails, outcome) in [
       (_detail, false, 'a different URL loads'),
       (_missing, true, 'a different URL fails'),
@@ -115,7 +115,7 @@ void main() {
       ('/example/cover.jpg', false, 'a file loads'),
     ]) {
       testWidgets('the album keeps its card picture when $outcome '
-          '(Mornye: $mornye)', (tester) async {
+          '(morphie: $morphie)', (tester) async {
         SharedPreferences.setMockInitialValues({});
         final dense = target == _card;
         final missingTitle = dense && !fails;
@@ -125,7 +125,7 @@ void main() {
             ? const Size(780, 1840)
             : const Size(390, 920);
         addTearDown(tester.view.reset);
-        const backend = MethodChannel('com.zarz.mornye/backend');
+        const backend = MethodChannel('com.zarz.morphie/backend');
         final messenger = tester.binding.defaultBinaryMessenger;
         final metadata = Completer<String>();
         messenger.setMockMethodCallHandler(
@@ -175,8 +175,8 @@ void main() {
               ),
             ],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -184,7 +184,7 @@ void main() {
                 key: _page,
                 child: ExtensionAlbumScreen(
                   extensionId: 'example-metadata',
-                  albumId: 'record-$mornye',
+                  albumId: 'record-$morphie',
                   albumName: missingTitle ? '' : 'Example Album',
                   coverUrl: _card,
                   previewCacheWidth: thumbWidth,

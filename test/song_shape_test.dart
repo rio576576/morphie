@@ -2,9 +2,9 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/models/song_shape.dart';
-import 'package:mornye/services/song_beats.dart';
+import 'package:morphie/models/recognized_song.dart';
+import 'package:morphie/models/song_shape.dart';
+import 'package:morphie/services/song_beats.dart';
 
 /// 16-bit mono sound at 16 kHz whose loudness at a time is [loudness], 0 to 1.
 Uint8List sound(double seconds, double Function(double time) loudness) {

@@ -7,12 +7,12 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/l10n/supported_locales.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/models/lock_player_state.dart';
-import 'package:mornye/widgets/lock_player/lock_player_stage.dart';
-import 'package:mornye/widgets/lock_player/lock_player_view.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/l10n/supported_locales.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/models/lock_player_state.dart';
+import 'package:morphie/widgets/lock_player/lock_player_stage.dart';
+import 'package:morphie/widgets/lock_player/lock_player_view.dart';
 
 /// Called by `lockScreenMain` in `main.dart`.
 void runLockScreen() {
@@ -26,7 +26,7 @@ void runLockScreen() {
 class LockScreenApp extends StatefulWidget {
   const LockScreenApp({
     super.key,
-    this.channel = const MethodChannel('com.zarz.mornye/lock_page'),
+    this.channel = const MethodChannel('com.zarz.morphie/lock_page'),
   });
 
   final MethodChannel channel;

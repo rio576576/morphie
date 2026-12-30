@@ -2,14 +2,14 @@ import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart' show debugAndroidTvOverride;
-import 'package:mornye/widgets/player_queue_dismissible.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/swipe_delete_dismissible.dart';
-import 'package:mornye/widgets/swipe_glyph.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart' show debugAndroidTvOverride;
+import 'package:morphie/widgets/player_queue_dismissible.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/swipe_delete_dismissible.dart';
+import 'package:morphie/widgets/swipe_glyph.dart';
 
 const _scale = 2.0;
 const _app = Key('app');
@@ -66,7 +66,7 @@ enum _Kind { delete, queue, playNext }
 Future<void> _host(
   WidgetTester tester,
   _Kind kind, {
-  bool mornye = false,
+  bool morphie = false,
   bool reducedMotion = false,
 }) async {
   tester.view.physicalSize = const Size(1080, 2340);
@@ -95,7 +95,7 @@ Future<void> _host(
     RepaintBoundary(
       key: _app,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('en'),
@@ -272,9 +272,9 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('Mornye keeps its own strips', (tester) async {
+  testWidgets('morphie keeps its own strips', (tester) async {
     for (final kind in [_Kind.queue, _Kind.playNext]) {
-      await _host(tester, kind, mornye: true);
+      await _host(tester, kind, morphie: true);
       // Short of committing: the strip shows, nothing is queued.
       final gesture = await _swipe(
         tester,

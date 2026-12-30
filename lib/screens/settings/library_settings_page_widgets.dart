@@ -3,7 +3,7 @@ part of 'library_settings_page.dart';
 class _LibrarySourceSettingsItem extends StatelessWidget {
   final LocalLibrarySource source;
 
-  /// Whether [source] is a paired computer or phone over Mornye Link.
+  /// Whether [source] is a paired computer or phone over morphie Link.
   final bool link;
 
   /// Whether that device is a phone.
@@ -477,20 +477,20 @@ class _LibraryHeroCard extends StatelessWidget {
         ? scannedFiles
         : itemCount + excludedDownloadedCount;
 
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return _buildForm(
         context,
         displayCount: displayCount,
         indeterminate: showIndeterminateProgress,
       );
     }
-    if (MornyeSettingsTheme.desktopList(context)) {
+    if (morphieSettingsTheme.desktopList(context)) {
       // A computer states the count as text at the top of the column.
       return Padding(
         padding: EdgeInsets.fromLTRB(
-          MornyeSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH,
+          morphieSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH,
           14,
-          MornyeSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH,
+          morphieSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH,
           6,
         ),
         child: _summary(

@@ -6,28 +6,28 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_description.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/disc_separator_chip.dart';
-import 'package:mornye/widgets/track_list_tile.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/screens/album_screen.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/album_description.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
+import 'package:morphie/widgets/disc_separator_chip.dart';
+import 'package:morphie/widgets/track_list_tile.dart';
 
 import 'support/page_back.dart';
 import 'support/tooltip_finder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backendChannel = MethodChannel('com.zarz.mornye/backend');
+  const backendChannel = MethodChannel('com.zarz.morphie/backend');
   final backendMessenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   setUp(() async {
@@ -148,7 +148,7 @@ void main() {
           SharedPreferences.setMockInitialValues({});
           await tester.binding.setSurfaceSize(const Size(430, 1200));
           addTearDown(() => tester.binding.setSurfaceSize(null));
-          const channel = MethodChannel('com.zarz.mornye/backend');
+          const channel = MethodChannel('com.zarz.morphie/backend');
           final messenger = tester.binding.defaultBinaryMessenger;
           var requests = 0;
           messenger.setMockMethodCallHandler(channel, (call) async {
@@ -185,7 +185,7 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               child: MaterialApp(
-                theme: MornyeTheme.build(Brightness.light),
+                theme: morphieTheme.build(Brightness.light),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 home: const ExtensionAlbumScreen(
@@ -225,7 +225,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.binding.setSurfaceSize(const Size(430, 1200));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger = tester.binding.defaultBinaryMessenger;
     var requests = 0;
     messenger.setMockMethodCallHandler(channel, (call) async {
@@ -240,7 +240,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: morphieTheme.build(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const ExtensionAlbumScreen(
@@ -269,7 +269,7 @@ void main() {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (call) async {
       if (call.method != 'getProviderMetadata') return null;
@@ -309,7 +309,7 @@ void main() {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     final messenger = tester.binding.defaultBinaryMessenger;
     // No answer at all: the extension's own message must not come first.
     messenger.setMockMethodCallHandler(channel, (call) async => null);
@@ -339,9 +339,9 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final discs in [1, 2]) {
-      testWidgets('online album disc groups (Mornye: $mornye, discs: $discs)', (
+      testWidgets('online album disc groups (morphie: $morphie, discs: $discs)', (
         tester,
       ) async {
         tester.view.physicalSize = const Size(430, 1200);
@@ -367,12 +367,12 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: ExtensionAlbumScreen(
                 extensionId: 'example-metadata',
-                albumId: 'disc-album-$mornye-$discs',
+                albumId: 'disc-album-$morphie-$discs',
                 albumName: 'Example Album',
               ),
             ),
@@ -570,7 +570,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.binding.setSurfaceSize(const Size(430, 1200));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.zarz.morphie/backend');
     const payload = <String, dynamic>{
       'id': 'song-1',
       'spotify_id': 'song-1',
@@ -624,7 +624,7 @@ void main() {
 
     final page = ProviderScope(
       child: MaterialApp(
-        theme: MornyeTheme.build(Brightness.light),
+        theme: morphieTheme.build(Brightness.light),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const AlbumScreen(

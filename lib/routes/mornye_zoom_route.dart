@@ -1,24 +1,24 @@
-import 'dart:async' show scheduleMicrotask;
+mport 'dart:async' show scheduleMicrotask;
 import 'dart:math' as math;
 
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoPageTransition, CupertinoRouteTransitionMixin;
 import 'package:flutter/gestures.dart' show HorizontalDragGestureRecognizer;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/card_page_route.dart';
-import 'package:mornye/routes/material_card_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/settings_group.dart' show materialPhoneLayout;
+import 'package:morphie/routes/card_page_route.dart';
+import 'package:morphie/routes/material_card_route.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/settings_group.dart' show materialPhoneLayout;
 
-/// A card whose tap opens a page with [pushCardPage]. In the Mornye style on
+/// A card whose tap opens a page with [pushCardPage]. In the morphie style on
 /// phones and tablets that page zooms out of this card, and on a Material
 /// Android phone it grows out of it.
-class MornyeZoomSource extends StatefulWidget {
-  const MornyeZoomSource({super.key, this.radius = 0, required this.child});
+class morphieZoomSource extends StatefulWidget {
+  const morphieZoomSource({super.key, this.radius = 0, required this.child});
 
   /// The card's corner radius, which the opening page starts from.
   final double radius;
@@ -26,12 +26,12 @@ class MornyeZoomSource extends StatefulWidget {
   final Widget child;
 
   @override
-  State<MornyeZoomSource> createState() => _MornyeZoomSourceState();
+  State<morphieZoomSource> createState() => _morphieZoomSourceState();
 }
 
-class _MornyeZoomSourceState extends State<MornyeZoomSource> {
+class _morphieZoomSourceState extends State<morphieZoomSource> {
   /// The card a pointer was just lifted from, until the tap it ends has run.
-  static _MornyeZoomSourceState? _lifted;
+  static _morphieZoomSourceState? _lifted;
 
   void _handlePointerUp(PointerUpEvent event) {
     _lifted = this;
@@ -61,19 +61,19 @@ class _MornyeZoomSourceState extends State<MornyeZoomSource> {
 final class TappedCard {
   const TappedCard._(this._source);
 
-  final _MornyeZoomSourceState? _source;
+  final _morphieZoomSourceState? _source;
 }
 
-/// Takes the [MornyeZoomSource] just tapped, if any, so a page opened later
+/// Takes the [morphieZoomSource] just tapped, if any, so a page opened later
 /// still zooms out of it.
 TappedCard takeTappedCard() {
-  final source = _MornyeZoomSourceState._lifted;
-  _MornyeZoomSourceState._lifted = null;
+  final source = _morphieZoomSourceState._lifted;
+  _morphieZoomSourceState._lifted = null;
   return TappedCard._(source);
 }
 
-/// The route a card opens its page on: a zoom out of the [MornyeZoomSource]
-/// just tapped (or [card]) in the Mornye style on phones and tablets, a page
+/// The route a card opens its page on: a zoom out of the [morphieZoomSource]
+/// just tapped (or [card]) in the morphie style on phones and tablets, a page
 /// growing out of it on a Material Android phone, and the usual push
 /// elsewhere or when no card on screen was tapped.
 PageRoute<T> cardPageRoute<T>(
@@ -88,7 +88,7 @@ PageRoute<T> cardPageRoute<T>(
       !identical(Navigator.maybeOf(source.context), navigator)) {
     return SteadyPageRoute<T>(builder: builder);
   }
-  if (!source.context.isMornye) {
+  if (!source.context.ismorphie) {
     return _materialGrows(source.context, navigator, bounds)
         ? MaterialCardPageRoute<T>(
             builder: builder,
@@ -97,7 +97,7 @@ PageRoute<T> cardPageRoute<T>(
           )
         : SteadyPageRoute<T>(builder: builder);
   }
-  return MornyeZoomPageRoute<T>(
+  return morphieZoomPageRoute<T>(
     builder: builder,
     cardBounds: () => source.bounds,
     cardRadius: source.widget.radius,
@@ -137,11 +137,11 @@ Future<T?> pushCardPage<T>(
 
 /// A page that zooms out of the card it was opened from, as the platform's
 /// music app opens an album: the whole page, scaled to the card's width with
-/// its top on the card's, grows to fill the screen on [MornyeMotion]'s
+/// its top on the card's, grows to fill the screen on [morphieMotion]'s
 /// standard spring while the page below dims. Closing shrinks it back onto
 /// the card, and a back swipe shrinks it under the finger.
-class MornyeZoomPageRoute<T> extends CardPageRoute<T> {
-  MornyeZoomPageRoute({
+class morphieZoomPageRoute<T> extends CardPageRoute<T> {
+  morphieZoomPageRoute({
     required super.builder,
     required super.cardBounds,
     super.cardRadius,
@@ -169,10 +169,10 @@ class MornyeZoomPageRoute<T> extends CardPageRoute<T> {
   static double backSwipeValue(double progress) => 1 - progress.clamp(0.0, 1.0);
 
   @override
-  SpringDescription get spring => MornyeMotion.standardSpring;
+  SpringDescription get spring => morphieMotion.standardSpring;
 
   @override
-  Duration get transitionDuration => MornyeMotion.standard.duration;
+  Duration get transitionDuration => morphieMotion.standard.duration;
 
   @override
   Widget buildTransitions(
@@ -333,7 +333,7 @@ class MornyeZoomPageRoute<T> extends CardPageRoute<T> {
 class _ZoomTransition extends StatefulWidget {
   const _ZoomTransition({required this.route, required this.child});
 
-  final MornyeZoomPageRoute<dynamic> route;
+  final morphieZoomPageRoute<dynamic> route;
   final Widget child;
 
   @override
@@ -388,8 +388,8 @@ class _ZoomTransitionState extends State<_ZoomTransition> {
       children: [
         route.buildCardTransition(
           direction: direction,
-          roundest: MornyeZoomPageRoute._roundest,
-          scrim: MornyeZoomPageRoute._scrim,
+          roundest: morphieZoomPageRoute._roundest,
+          scrim: morphieZoomPageRoute._scrim,
           cropToCard: false,
           child: widget.child,
         ),

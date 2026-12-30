@@ -10,8 +10,8 @@ use super::{
     protocol::{self, Record},
 };
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD as B64};
-use mornye_core::cancellation::{CancellationDomain, CancellationSignal, RequestLease};
-use mornye_network::HttpRequest;
+use morphie_core::cancellation::{CancellationDomain, CancellationSignal, RequestLease};
+use morphie_network::HttpRequest;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
@@ -64,7 +64,7 @@ impl Policy {
     pub(super) fn discovery(headers: &BTreeMap<String, Vec<String>>) -> Option<Vec<u8>> {
         let mut values = headers
             .iter()
-            .filter(|(key, _)| key.eq_ignore_ascii_case("x-mornye-pow-discovery"))
+            .filter(|(key, _)| key.eq_ignore_ascii_case("x-morphie-pow-discovery"))
             .flat_map(|(_, values)| values);
         let value = values.next()?;
         if values.next().is_some() || value.len() > 2048 {
@@ -484,7 +484,7 @@ impl SignedSessionClient {
         let scope = &device.catalog.scope;
         let digest = &package.sha256;
         let signature = device.sign(&[
-            "MORNYE-V2-POW-OPT-1",
+            "morphie-V2-POW-OPT-1",
             &scope.origin,
             &scope.base_path,
             &scope.namespace,
@@ -492,12 +492,12 @@ impl SignedSessionClient {
             digest,
             proof,
         ]);
-        headers.insert("x-mornye-auth-intent".into(), "free".into());
-        headers.insert("x-mornye-pow-opt-in".into(), "1".into());
-        headers.insert("x-mornye-package-sha256".into(), digest.clone());
+        headers.insert("x-morphie-auth-intent".into(), "free".into());
+        headers.insert("x-morphie-pow-opt-in".into(), "1".into());
+        headers.insert("x-morphie-package-sha256".into(), digest.clone());
         if policy.download.is_some() {
             let opt = device.sign(&[
-                "MORNYE-V2-DOWNLOAD-POW-OPT-1",
+                "morphie-V2-DOWNLOAD-POW-OPT-1",
                 &scope.origin,
                 &scope.base_path,
                 &scope.namespace,
@@ -505,10 +505,10 @@ impl SignedSessionClient {
                 digest,
                 &signature,
             ]);
-            headers.insert("x-mornye-download-pow-opt-in".into(), "1".into());
-            headers.insert("x-mornye-download-pow-opt-signature".into(), opt);
+            headers.insert("x-morphie-download-pow-opt-in".into(), "1".into());
+            headers.insert("x-morphie-download-pow-opt-signature".into(), opt);
         }
-        headers.insert("x-mornye-pow-opt-signature".into(), signature);
+        headers.insert("x-morphie-pow-opt-signature".into(), signature);
         Some(policy)
     }
 
@@ -548,9 +548,9 @@ impl SignedSessionClient {
         };
         let mut fields = vec![
             if download_id.is_some() {
-                "MORNYE-V2-DOWNLOAD-POW-ANSWER-1"
+                "morphie-V2-DOWNLOAD-POW-ANSWER-1"
             } else {
-                "MORNYE-V2-POW-ANSWER-1"
+                "morphie-V2-POW-ANSWER-1"
             },
             &scope.origin,
             &scope.base_path,
@@ -563,9 +563,9 @@ impl SignedSessionClient {
         let proof = device.sign(&fields);
         if let Some(cid) = download_id {
             headers.insert(download::ID.into(), cid.into());
-            headers.insert("X-Mornye-Download-PoW-Answer-Signature".into(), proof);
+            headers.insert("X-morphie-Download-PoW-Answer-Signature".into(), proof);
         } else {
-            headers.insert("X-Mornye-PoW-Answer-Signature".into(), proof);
+            headers.insert("X-morphie-PoW-Answer-Signature".into(), proof);
         }
         headers.insert("Content-Type".into(), "application/json".into());
         Ok(HttpRequest {
@@ -574,7 +574,7 @@ impl SignedSessionClient {
             body: body.into(),
             headers,
             default_json: false,
-            user_agent: format!("Mornye/{}", self.config.app_version),
+            user_agent: format!("morphie/{}", self.config.app_version),
         })
     }
 }

@@ -1,6 +1,6 @@
 import AVFoundation
 import Flutter
-import MornyeBackend
+import morphieBackend
 
 /// Casting on iOS, every kind, through the Rust sender (`CastBridge`), on the channels
 /// Android's plugin uses, so the Dart player drives both the same way.
@@ -13,7 +13,7 @@ import MornyeBackend
 final class CastOutputPlugin: NSObject, FlutterStreamHandler {
     private let methods: FlutterMethodChannel
     private let events: FlutterEventChannel
-    private let queue = DispatchQueue(label: "com.zarz.mornye.cast", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "com.zarz.morphie.cast", qos: .userInitiated)
     private let lock = NSLock()
     private var bridge: CastBridge?
     private var polling = false
@@ -22,8 +22,8 @@ final class CastOutputPlugin: NSObject, FlutterStreamHandler {
     private var keepAlive: AVAudioPlayer?
 
     init(messenger: FlutterBinaryMessenger) {
-        methods = FlutterMethodChannel(name: "com.zarz.mornye/cast", binaryMessenger: messenger)
-        events = FlutterEventChannel(name: "com.zarz.mornye/cast/events", binaryMessenger: messenger)
+        methods = FlutterMethodChannel(name: "com.zarz.morphie/cast", binaryMessenger: messenger)
+        events = FlutterEventChannel(name: "com.zarz.morphie/cast/events", binaryMessenger: messenger)
         super.init()
         methods.setMethodCallHandler { [weak self] call, result in
             self?.handle(call, result: result)

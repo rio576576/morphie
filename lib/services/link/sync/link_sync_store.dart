@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show protected;
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/services/link/sync/link_sync_protocol.dart';
-import 'package:mornye/services/sqlite_helpers.dart'
+import 'package:morphie/services/link/sync/link_sync_protocol.dart';
+import 'package:morphie/services/sqlite_helpers.dart'
     show SingleFlightInitializer;
 
 /// Peer changes applied and the receiver's newest sequence afterwards.

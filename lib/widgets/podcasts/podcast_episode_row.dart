@@ -3,32 +3,32 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/editorial_notes.dart' show editorialNotesLine;
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/expressive_pressable.dart' show PhonePressGive;
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_row_grid.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/editorial_notes.dart' show editorialNotesLine;
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/expressive_pressable.dart' show PhonePressGive;
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_media_row.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_row_grid.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/hover_play_button.dart'
     show DesktopCoverHover;
-import 'package:mornye/widgets/desktop/reveal_action.dart';
-import 'package:mornye/widgets/download_state_switcher.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/podcasts/podcast_episode_details.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:morphie/widgets/desktop/reveal_action.dart';
+import 'package:morphie/widgets/download_state_switcher.dart';
+import 'package:morphie/widgets/podcasts/podcast_common.dart';
+import 'package:morphie/widgets/podcasts/podcast_episode_details.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/radio/radio_common.dart'
     show mediaRowCoverRadius, mediaRowCoverSize, mediaRowStyle;
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/track_card.dart';
 import 'package:share_plus/share_plus.dart' show ShareParams, SharePlus;
 
 /// How a row takes part in a list's selection of episodes.
@@ -125,7 +125,7 @@ class PodcastEpisodeRow extends ConsumerWidget {
     final hold = selecting
         ? selection!.onHold
         : () => menu(contextMenuOriginOf(context) ?? Offset.zero);
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _desktopRow(
         context,
         ref,
@@ -179,7 +179,7 @@ class PodcastEpisodeRow extends ConsumerWidget {
     );
   }
 
-  /// The row of a Mornye computer: a song table's cousin with a mark for
+  /// The row of a morphie computer: a song table's cousin with a mark for
   /// the current or a new episode, the length or time left at the end and
   /// the download glyph before More.
   Widget _desktopRow(
@@ -383,7 +383,7 @@ class _ProgressLine extends StatelessWidget {
   }
 }
 
-/// An episode as a cell of a [DesktopRowGrid], for Mornye on a computer, as
+/// An episode as a cell of a [DesktopRowGrid], for morphie on a computer, as
 /// the reference app's episode grid: the show over the episode's title and
 /// two lines of its notes, and the progress and time left while started. A
 /// tap plays it with [queue]; More and a right press open its menu.
@@ -489,7 +489,7 @@ class PodcastDownloadControl extends ConsumerWidget {
   final PodcastEpisodeView view;
   final bool canDownload;
 
-  /// Mornye desktop reserves a slot even when its download glyph is hidden.
+  /// morphie desktop reserves a slot even when its download glyph is hidden.
   final bool? revealed;
   final Color? color;
 

@@ -1,6 +1,6 @@
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/utils/file_access.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/utils/file_access.dart';
 
 bool isLibrarySizeSort(String mode) =>
     mode == 'size-desc' || mode == 'size-asc';

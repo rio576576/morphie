@@ -5,34 +5,34 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_draft.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyrics_draft.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton, DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:morphie/widgets/desktop/desktop_push_button.dart'
     show DesktopPushButton;
-import 'package:mornye/widgets/discard_changes_dialog.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/lyrics_editor_frame.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/discard_changes_dialog.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_button_group.dart';
+import 'package:morphie/widgets/lyrics_editor_frame.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 final _log = AppLogger('LyricsEditor');
@@ -204,7 +204,7 @@ class _LyricsEditorSheetState extends ConsumerState<LyricsEditorSheet> {
       final motion = AppMotion.spatialSlow(
         context,
         const AppMotionSpec(Duration.zero, Curves.linear),
-        mornye: MornyeMotion.standard,
+        morphie: morphieMotion.standard,
       );
       Scrollable.ensureVisible(
         context,
@@ -435,7 +435,7 @@ class _LyricsEditorSheetState extends ConsumerState<LyricsEditorSheet> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final controller = ref.read(musicPlayerControllerProvider);
     final active = _editingCurrentTrack;
     final playing = active && ref.watch(playbackPlayingProvider);
@@ -559,10 +559,10 @@ class _LyricsEditorSheetState extends ConsumerState<LyricsEditorSheet> {
       isSelected: playing,
       onPressed: active ? () => controller.togglePlayPause(playing) : null,
       icon: AppIcon.adaptive(
-        mornye ? CupertinoIcons.play_fill : Icons.play_arrow,
+        morphie ? CupertinoIcons.play_fill : Icons.play_arrow,
       ),
       selectedIcon: AppIcon.adaptive(
-        mornye ? CupertinoIcons.pause_fill : Icons.pause,
+        morphie ? CupertinoIcons.pause_fill : Icons.pause,
       ),
     );
     final setTime = Tooltip(
@@ -570,7 +570,7 @@ class _LyricsEditorSheetState extends ConsumerState<LyricsEditorSheet> {
       child: AppActionButton(
         key: const ValueKey('lyrics-editor-set-time'),
         tonal: true,
-        outlined: mornye,
+        outlined: morphie,
         onPressed: _saving || !active ? null : _setTime,
         icon: const AppIcon(Icons.timer_outlined),
         label: Text(l10n.lyricsEditSetTime),
@@ -603,7 +603,7 @@ class _LyricsEditorSheetState extends ConsumerState<LyricsEditorSheet> {
                 ),
               ),
             const SizedBox(height: 4),
-            if (mornye)
+            if (morphie)
               Row(
                 children: [
                   for (final (index, tool) in tools.indexed) ...[
@@ -659,11 +659,11 @@ class _LyricsEditorSheetState extends ConsumerState<LyricsEditorSheet> {
   }
 
   static bool _desktop(BuildContext context) =>
-      context.isMornye && isDesktopPlatform;
+      context.ismorphie && isDesktopPlatform;
 
-  /// Mornye's seek bar is white for the player: here it takes the sheet's ink.
+  /// morphie's seek bar is white for the player: here it takes the sheet's ink.
   Widget _seekInk(BuildContext context, Widget slider) {
-    if (!context.isMornye) return slider;
+    if (!context.ismorphie) return slider;
     final ink = Theme.of(context).colorScheme.onSurface;
     return SliderTheme(
       data: SliderTheme.of(context).copyWith(
@@ -679,7 +679,7 @@ class _LyricsEditorSheetState extends ConsumerState<LyricsEditorSheet> {
     required IconData icon,
     required String label,
     required VoidCallback onPressed,
-  }) => context.isMornye
+  }) => context.ismorphie
       ? AppActionButton(
           outlined: true,
           glass: false,
@@ -739,7 +739,7 @@ class _LyricsEditorRow extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final tokens = context.tokens;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final time = line.time;
     final timeLabel = time == null ? '--:--' : formatLyricsTime(time);
     final tooltip = time == null
@@ -753,7 +753,7 @@ class _LyricsEditorRow extends StatelessWidget {
       child: line.field(context, onFill, hint: l10n.lyricsEditLineHint),
     );
 
-    if (mornye && isDesktopPlatform) {
+    if (morphie && isDesktopPlatform) {
       // A computer's row: gray time, 13 pt text, a hairline; the chosen
       // row takes the table's selection fill.
       final red = theme.brightness == Brightness.dark
@@ -909,7 +909,7 @@ class _LyricsEditorRow extends StatelessWidget {
                 contextMenuPositionBelow(buttonContext) ?? Offset.zero,
               ),
               icon: AppIcon.adaptive(
-                mornye ? CupertinoIcons.ellipsis : Icons.more_vert,
+                morphie ? CupertinoIcons.ellipsis : Icons.more_vert,
               ),
             ),
           ),

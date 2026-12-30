@@ -3,24 +3,24 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/audiobooks/audiobook_screen.dart';
-import 'package:mornye/services/media_chapters.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_view_data.dart';
-import 'package:mornye/widgets/audiobooks/book_line.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/audiobooks/audiobook_screen.dart';
+import 'package:morphie/services/media_chapters.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_view_data.dart';
+import 'package:morphie/widgets/audiobooks/book_line.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart' show Database;
 
@@ -255,7 +255,7 @@ class _Harness {
 
 Future<_Harness> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required Audiobook book,
   List<MediaChapter> chapters = const [],
   Set<String> missing = const {},
@@ -323,7 +323,7 @@ Future<_Harness> _pump(
         playbackPositionProvider.overrideWithValue(position),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: AudiobookScreen(bookId: book.id),
@@ -346,18 +346,18 @@ const _chapters = [
 ];
 
 void main() {
-  group('Mornye', _mornyeTests);
+  group('morphie', _morphieTests);
   group('Material', _materialTests);
 }
 
-void _mornyeTests() {
+void _morphieTests() {
   testWidgets('a book of many files lists each file as a chapter', (
     tester,
   ) async {
     final book = _book();
     final harness = await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       book: book,
       missing: {book.parts[2].source},
       progress: (store) {
@@ -413,7 +413,7 @@ void _mornyeTests() {
     final book = _book(parts: 1);
     final harness = await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       book: book,
       chapters: _chapters,
     );
@@ -445,7 +445,7 @@ void _mornyeTests() {
     final book = _book();
     final harness = await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       book: book,
       playingPart: 1,
       position: const Duration(minutes: 5),
@@ -468,7 +468,7 @@ void _mornyeTests() {
     final book = _book();
     final harness = await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       book: book,
       bookmarks: [
         AudiobookBookmark(
@@ -529,7 +529,7 @@ void _mornyeTests() {
     tester,
   ) async {
     final book = _book();
-    final harness = await _pump(tester, mornye: true, book: book);
+    final harness = await _pump(tester, morphie: true, book: book);
 
     await tester.tap(find.byType(HeaderMoreButton));
     await tester.pumpAndSettle();
@@ -565,7 +565,7 @@ void _materialTests() {
     final book = _book();
     final harness = await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       book: book,
       missing: {book.parts[2].source},
       progress: (store) {
@@ -614,7 +614,7 @@ void _materialTests() {
     final book = _book(parts: 1);
     final harness = await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       book: book,
       chapters: _chapters,
     );
@@ -642,7 +642,7 @@ void _materialTests() {
     final book = _book(parts: 1);
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       book: book,
       chapters: _chapters,
       progress: (store) =>
@@ -670,7 +670,7 @@ void _materialTests() {
     final book = _book();
     final harness = await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       book: book,
       progress: (store) =>
           store.put(book, 0, position: const Duration(minutes: 10)),
@@ -699,7 +699,7 @@ void _materialTests() {
   testWidgets('turning a tablet shows the line as it was', (tester) async {
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       book: _book(),
       size: const Size(800, 1280),
     );
@@ -717,7 +717,7 @@ void _materialTests() {
     final book = _book();
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       book: book,
       progress: (store) =>
           store.put(book, 0, position: const Duration(minutes: 10)),
@@ -736,7 +736,7 @@ void _materialTests() {
     final book = _book(parts: 1);
     final harness = await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       book: book,
       chapters: _chapters,
       playingPart: 0,
@@ -755,7 +755,7 @@ void _materialTests() {
     final book = _book();
     final harness = await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       book: book,
       playingPart: 1,
       position: const Duration(minutes: 5),
@@ -787,7 +787,7 @@ void _materialTests() {
     final book = _book();
     final harness = await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       book: book,
       bookmarks: [
         AudiobookBookmark(
@@ -854,7 +854,7 @@ void _materialTests() {
     tester,
   ) async {
     final book = _book();
-    final harness = await _pump(tester, mornye: false, book: book);
+    final harness = await _pump(tester, morphie: false, book: book);
     expect(_label('Start'), findsWidgets);
 
     await tester.tap(find.byType(HeaderMoreButton));
@@ -890,7 +890,7 @@ void _materialTests() {
     final book = _book();
     final harness = await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       book: book,
       progress: (store) => store.speeds[book.id] = 1.5,
     );

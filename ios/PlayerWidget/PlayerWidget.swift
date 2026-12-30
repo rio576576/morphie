@@ -148,7 +148,7 @@ struct PlayerWidgetView: View {
         .containerBackground(for: .widget) {
             LinearGradient(colors: [background.opacity(0.88), background], startPoint: .topLeading, endPoint: .bottomTrailing)
         }
-        .widgetURL(URL(string: "mornye://player"))
+        .widgetURL(URL(string: "morphie://player"))
     }
 
     private var artwork: some View {
@@ -227,9 +227,9 @@ struct PlayerWidgetContent: View {
 }
 
 @main
-struct MornyeWidgets: WidgetBundle {
+struct morphieWidgets: WidgetBundle {
     var body: some Widget {
-        MornyePlayerWidget()
+        morphiePlayerWidget()
         WorkLiveActivity()
         if #available(iOS 18.0, *) {
             PlaybackControl()
@@ -239,7 +239,7 @@ struct MornyeWidgets: WidgetBundle {
     }
 }
 
-struct MornyePlayerWidget: Widget {
+struct morphiePlayerWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: PlayerWidgetState.kind, intent: PlayerWidgetConfiguration.self, provider: PlayerTimelineProvider()) { entry in
             PlayerWidgetContent(entry: entry)

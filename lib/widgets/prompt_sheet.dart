@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/error_card.dart' show StateBadge;
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/error_card.dart' show StateBadge;
+import 'package:morphie/widgets/sheet_pages.dart';
 
 // The rare prompts of a Material phone (updates, notices, startup questions,
 // confirmations and progress) share these pieces so they read as one family,
@@ -231,7 +231,7 @@ Future<T?> showPromptSheet<T>({
   ),
 );
 
-/// The task bar (the wave in Material, flat in Mornye), then what is done at
+/// The task bar (the wave in Material, flat in morphie), then what is done at
 /// the start and the percent at the end in plain numbers. A null [value]
 /// runs the bar without a percent.
 class PromptProgress extends StatelessWidget {

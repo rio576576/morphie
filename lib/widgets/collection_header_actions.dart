@@ -1,22 +1,22 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/collection_track_files_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart';
-import 'package:mornye/widgets/collection_queue_actions.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/collection_track_files_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart';
+import 'package:morphie/widgets/collection_queue_actions.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/expressive_button_group.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
 
 /// A selection, a scroll or the More menu can rebuild the same header.
 /// Recheck its immutable track list only when the loved songs change.
@@ -27,7 +27,7 @@ final _allLoved = Provider.autoDispose.family<bool, List<Track>>((ref, tracks) {
 });
 
 /// Love all, download all and add to playlist buttons of a track collection
-/// header, laid out for desktop, Mornye or Material. All three are disabled
+/// header, laid out for desktop, morphie or Material. All three are disabled
 /// while [tracks] is empty.
 class CollectionHeaderActions extends StatelessWidget {
   const CollectionHeaderActions({
@@ -44,7 +44,7 @@ class CollectionHeaderActions extends StatelessWidget {
   final List<Track> tracks;
   final VoidCallback onLoveAll;
 
-  /// The Material download glyph; Mornye uses its filled arrow.
+  /// The Material download glyph; morphie uses its filled arrow.
   final IconData downloadIcon;
 
   /// Hands back the future of its question or picker, which the menu holds.
@@ -89,7 +89,7 @@ class CollectionHeaderActions extends StatelessWidget {
         ),
         ContextMenuAction(
           icon: allLoved ? Icons.favorite : Icons.favorite_border,
-          label: allLoved ? l10n.mornyeFavorited : l10n.mornyeFavorite,
+          label: allLoved ? l10n.morphieFavorited : l10n.morphieFavorite,
           kind: MenuKind.love,
           checked: allLoved,
           onSelected: enabled ? onLoveAll : null,
@@ -128,7 +128,7 @@ class CollectionHeaderActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = tracks.isNotEmpty;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final place = HeroScope.placeOf(context);
     if (place == HeroPlace.corner) {
       return HeroMainButton(
@@ -176,9 +176,9 @@ class CollectionHeaderActions extends StatelessWidget {
       );
     }
     final download = HeaderFilledButton(
-      icon: mornye ? CupertinoIcons.arrow_down_circle_fill : downloadIcon,
+      icon: morphie ? CupertinoIcons.arrow_down_circle_fill : downloadIcon,
       tonal: tonalDownload,
-      label: mornye
+      label: morphie
           ? context.l10n.dialogDownload
           : context.l10n.downloadAllCount(tracks.length),
       onPressed: enabled ? onDownloadAll : null,
@@ -192,17 +192,17 @@ class CollectionHeaderActions extends StatelessWidget {
     if (isDesktopPlatform) {
       return Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: mornye ? 12 : 10,
+        spacing: morphie ? 12 : 10,
         // A narrow Material header shortens the download label rather than
         // pushing the last button out.
         children: [
           love,
-          mornye ? download : Flexible(child: download),
+          morphie ? download : Flexible(child: download),
           addToPlaylist,
         ],
       );
     }
-    if (mornye) {
+    if (morphie) {
       return Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

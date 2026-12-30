@@ -3,22 +3,22 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/collection_reorder_sliver.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/library_tracks_folder_screen.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/collection_reorder_sliver.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -121,7 +121,7 @@ void main() {
   Future<_Collections> open(
     WidgetTester tester, {
     bool desktop = false,
-    bool mornye = false,
+    bool morphie = false,
     LibraryTracksFolderMode mode = LibraryTracksFolderMode.loved,
     bool editOrder = true,
   }) async {
@@ -149,7 +149,7 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: LibraryTracksFolderScreen(
@@ -224,13 +224,13 @@ void main() {
     }
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('dragging a handle reorders and saves (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('dragging a handle reorders and saves (morphie: $morphie)', (
       tester,
     ) async {
       final collections = await open(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         mode: LibraryTracksFolderMode.playlist,
       );
       final save = find.byKey(const ValueKey('collection-order-save'));
@@ -264,19 +264,19 @@ void main() {
   }
 
   for (final desktop in [false, true]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       for (final mode in LibraryTracksFolderMode.values) {
         testWidgets(
-          'reorder ${mode.name} in place (desktop=$desktop, mornye=$mornye)',
+          'reorder ${mode.name} in place (desktop=$desktop, morphie=$morphie)',
           (tester) async {
-            final semantics = desktop && !mornye
+            final semantics = desktop && !morphie
                 ? tester.ensureSemantics()
                 : null;
             try {
               final collections = await open(
                 tester,
                 desktop: desktop,
-                mornye: mornye,
+                morphie: morphie,
                 mode: mode,
               );
               await moveFirstToLast(
@@ -288,15 +288,15 @@ void main() {
               // A computer has no touch to hold.
               expect(
                 find.text('Drag a song by its handle to move it.'),
-                desktop && mornye ? findsOneWidget : findsNothing,
+                desktop && morphie ? findsOneWidget : findsNothing,
               );
-              // A Mornye computer saves from a capsule push button.
+              // A morphie computer saves from a capsule push button.
               expect(
                 find.descendant(
                   of: find.byKey(const ValueKey('collection-order-save')),
                   matching: find.byType(DesktopPushButton),
                 ),
-                desktop && mornye ? findsOneWidget : findsNothing,
+                desktop && morphie ? findsOneWidget : findsNothing,
               );
               await tester.tap(
                 find.byKey(const ValueKey('collection-order-save')),
@@ -315,18 +315,18 @@ void main() {
     }
   }
 
-  for (final (desktop, mornye) in [
+  for (final (desktop, morphie) in [
     (false, false),
     (false, true),
     (true, false),
     (true, true),
   ]) {
     testWidgets('playlist actions open from one More button '
-        '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+        '(desktop: $desktop, morphie: $morphie)', (tester) async {
       await open(
         tester,
         desktop: desktop,
-        mornye: mornye,
+        morphie: morphie,
         mode: LibraryTracksFolderMode.playlist,
         editOrder: false,
       );
@@ -341,7 +341,7 @@ void main() {
       await tester.pumpAndSettle();
       for (final label in [
         // Material keeps it on the page of ways to send.
-        if (mornye) 'Export as M3U8' else 'Send and share',
+        if (morphie) 'Export as M3U8' else 'Send and share',
         'Edit order',
         'Rename playlist',
         'Change cover image',
@@ -358,7 +358,7 @@ void main() {
       }
       // Nothing to remove without a cover of the listener's own.
       expect(find.text('Remove cover image'), findsNothing);
-      if (!mornye) {
+      if (!morphie) {
         await tester.tap(find.text('Send and share'));
         await tester.pumpAndSettle();
         expect(find.text('Export as M3U8').hitTestable(), findsOneWidget);
@@ -366,18 +366,18 @@ void main() {
     });
   }
 
-  for (final (desktop, mornye) in [
+  for (final (desktop, morphie) in [
     (true, true),
     (true, false),
     (false, true),
   ]) {
-    testWidgets('order rows (desktop: $desktop, Mornye: $mornye)', (
+    testWidgets('order rows (desktop: $desktop, morphie: $morphie)', (
       tester,
     ) async {
       await open(
         tester,
         desktop: desktop,
-        mornye: mornye,
+        morphie: morphie,
         mode: LibraryTracksFolderMode.playlist,
       );
       final sliver = find.byType(CollectionReorderSliver);
@@ -386,12 +386,12 @@ void main() {
         matching: find.byType(TrackCard),
       );
       final handle = find.byKey(const ValueKey('collection-order-handle-a'));
-      if (!(desktop && mornye)) {
+      if (!(desktop && morphie)) {
         // Phones and the Material style keep the track cards.
         expect(cards, findsNWidgets(3));
         return;
       }
-      // Mornye on a computer: 44 pt rows numbered in the table's column, a
+      // morphie on a computer: 44 pt rows numbered in the table's column, a
       // 13 pt title, a 28 pt handle and a 12 pt note above.
       expect(cards, findsNothing);
       expect(tester.getSize(find.byKey(const ValueKey('a')).first).height, 44);

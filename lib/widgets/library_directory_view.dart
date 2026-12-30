@@ -3,73 +3,73 @@ import 'dart:math';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/catalog_track_selection.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/selection_mode_mixin.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/home_pin.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/library_directory_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_directory_screen.dart';
-import 'package:mornye/screens/settings/library_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/places/settings_place_route.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_directory_index.dart';
-import 'package:mornye/services/library_search.dart' show LibrarySearchQuery;
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/reveal_in_file_manager.dart';
-import 'package:mornye/utils/saf_display_path.dart' show readableFolderPath;
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/album_track_tile.dart' show AlbumTrackPlayButton;
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart' show searchedListKeyboard;
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_find.dart';
-import 'package:mornye/widgets/track_artwork_thumbnail.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
-import 'package:mornye/widgets/desktop/library_track_menu.dart';
-import 'package:mornye/widgets/desktop/reveal_action.dart';
-import 'package:mornye/widgets/desktop/song_drag.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart' show PhonePressable;
-import 'package:mornye/widgets/header_toolbar_actions.dart'
+import 'package:morphie/controllers/catalog_track_selection.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/controllers/selection_mode_mixin.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/home_pin.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/library_directory_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/library_directory_screen.dart';
+import 'package:morphie/screens/settings/library_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/places/settings_place_route.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/library_directory_index.dart';
+import 'package:morphie/services/library_search.dart' show LibrarySearchQuery;
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/utils/reveal_in_file_manager.dart';
+import 'package:morphie/utils/saf_display_path.dart' show readableFolderPath;
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/album_track_tile.dart' show AlbumTrackPlayButton;
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/app_search_field.dart' show searchedListKeyboard;
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/collection_find.dart';
+import 'package:morphie/widgets/track_artwork_thumbnail.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/detail_header.dart';
+import 'package:morphie/widgets/desktop/hover_play_button.dart';
+import 'package:morphie/widgets/desktop/library_track_menu.dart';
+import 'package:morphie/widgets/desktop/reveal_action.dart';
+import 'package:morphie/widgets/desktop/song_drag.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart' show PhonePressable;
+import 'package:morphie/widgets/header_toolbar_actions.dart'
     show HeaderToolbarActions;
-import 'package:mornye/widgets/home_pin_action.dart';
-import 'package:mornye/widgets/network_offline_actions.dart';
-import 'package:mornye/widgets/library_pull_refresh.dart'
+import 'package:morphie/widgets/home_pin_action.dart';
+import 'package:morphie/widgets/network_offline_actions.dart';
+import 'package:morphie/widgets/library_pull_refresh.dart'
     show checkLibraryFolders;
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/local_library_artwork_builder.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:morphie/widgets/library_track_selection_bar.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/local_library_artwork_builder.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/shelf_tile_ink.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/song_row_tap.dart';
+import 'package:morphie/widgets/track_card.dart';
+import 'package:morphie/widgets/tv_navigation.dart';
 
 /// One Library folder: its path and counts, Play and Shuffle over every
 /// song under it, the folders inside it, then its own songs. Without
@@ -79,7 +79,7 @@ import 'package:mornye/widgets/tv_navigation.dart';
 /// selection bar on phones, the song table with click selection and the
 /// right-click menu on desktop. Desktop also opens a folder under the album
 /// pages' header and shows the folders inside it as a grid of covers;
-/// Mornye on a computer lists them as compact rows under a header without
+/// morphie on a computer lists them as compact rows under a header without
 /// artwork.
 class LibraryDirectoryView extends ConsumerStatefulWidget {
   const LibraryDirectoryView({
@@ -214,7 +214,7 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
   /// What Find reads of each folder: the title it shows, which a Material
   /// computer's grid gives as the name alone.
   List<String> _folderTitlesOf(LibraryDirectory parent) {
-    final names = isDesktopPlatform && !context.isMornye;
+    final names = isDesktopPlatform && !context.ismorphie;
     final cached = _folderTitles;
     if (cached != null &&
         identical(cached.$1, parent.folders) &&
@@ -468,8 +468,8 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
       slideSelectIds = const [];
       pruneSelection(const {});
     }
-    final fileList = context.isMornye && isDesktopPlatform;
-    // A folder opened on desktop takes the album pages' header; Mornye on a
+    final fileList = context.ismorphie && isDesktopPlatform;
+    // A folder opened on desktop takes the album pages' header; morphie on a
     // computer gives every folder, the top one too, its compact form.
     final detailHeader =
         isDesktopPlatform &&
@@ -646,7 +646,7 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
           enabled: false,
           child: AppRefreshIndicator(
             onRefresh: () async {
-              if (!context.isMornye) await checkLibraryFolders(context, ref);
+              if (!context.ismorphie) await checkLibraryFolders(context, ref);
               if (!mounted) return;
               ref.invalidate(libraryDirectoryIndexProvider);
               await ref.read(libraryDirectoryIndexProvider.future);
@@ -682,14 +682,14 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
 
   /// The album pages' desktop header: the folder's cover, name and path,
   /// its counts and the folder-wide actions.
-  /// Mornye on a computer drops the artwork for a file list's header: the
+  /// morphie on a computer drops the artwork for a file list's header: the
   /// name, a quiet path line, the counts and the album pages' capsules.
   List<Widget> _desktopHeader(
     BuildContext context,
     LibraryDirectory folder,
     Widget? findField,
   ) {
-    final fileList = context.isMornye;
+    final fileList = context.ismorphie;
     final top = widget.folderKey == null;
     // A volume's top folder is already named by its path; the top view
     // names the path under its own title.
@@ -747,16 +747,16 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
     LibrarySearchQuery? query,
   }) {
     final tokens = context.tokens;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final desktop = isDesktopPlatform;
-    final fileList = mornye && desktop;
+    final fileList = morphie && desktop;
     final inset = wideListInset(context);
-    // Desktop lines up with the detail header's artwork, Mornye on a
+    // Desktop lines up with the detail header's artwork, morphie on a
     // computer with the song table's covers, as a playlist's headings do.
     final gutter =
         (fileList
             ? TrackTableLayout.titleStartFor(context)
-            : mornye || desktop
+            : morphie || desktop
             ? 20.0
             : tokens.gapLg) +
         inset;
@@ -815,7 +815,7 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
     Widget sectionTitle(String text, {bool first = false}) =>
         SliverToBoxAdapter(
           child: Padding(
-            // Mornye on a computer sets Home's 15 pt section titles.
+            // morphie on a computer sets Home's 15 pt section titles.
             padding: fileList
                 ? EdgeInsetsDirectional.fromSTEB(
                     gutter,
@@ -1001,7 +1001,7 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
     ];
   }
 
-  /// Mornye on a computer lists folders as a file list: compact rows with a
+  /// morphie on a computer lists folders as a file list: compact rows with a
   /// gray folder glyph or a small cover, the counts at the end and More.
   Widget _folderList(
     LibraryDirectory parent,
@@ -1031,7 +1031,7 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
   /// Desktop shows folders as a grid of covers like the album grids: Play
   /// on hover, the folder menu on right click.
   Widget _folderGrid(List<LibraryDirectory> folders, double gutter) {
-    final spacing = context.isMornye ? 20.0 : 12.0;
+    final spacing = context.ismorphie ? 20.0 : 12.0;
     return SliverPadding(
       padding: EdgeInsets.symmetric(horizontal: gutter),
       sliver: SliverLayoutInfoBuilder(
@@ -1061,7 +1061,7 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
   }
 
   Widget _folderTile(LibraryDirectory folder, double size) {
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
     final tile = Column(
@@ -1076,7 +1076,7 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
               _FolderArtwork(
                 folder: folder,
                 size: size,
-                radius: mornye ? 8 : 12,
+                radius: morphie ? 8 : 12,
               ),
               DesktopHoverPlayButton(
                 tooltip: context.l10n.tooltipPlay,
@@ -1090,7 +1090,7 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
           folder.name,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: mornye
+          style: morphie
               ? const TextStyle(fontSize: 16)
               : textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
@@ -1098,7 +1098,7 @@ class _LibraryDirectoryViewState extends ConsumerState<LibraryDirectoryView>
           _summary(folder),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: mornye
+          style: morphie
               ? TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant)
               : textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
@@ -1343,7 +1343,7 @@ class _FolderPath extends StatelessWidget {
             children: [
               Flexible(child: text),
               const SizedBox(width: 6),
-              context.isMornye
+              context.ismorphie
                   ? AppIcon.adaptive(
                       revealInFileManagerIcon,
                       size: (style?.fontSize ?? 12) + 1,
@@ -1423,7 +1423,7 @@ class _FolderArtwork extends StatelessWidget {
   }
 }
 
-/// A folder of the Mornye desktop file list: a 44 pt row with a 32 pt glyph
+/// A folder of the morphie desktop file list: a 44 pt row with a 32 pt glyph
 /// or cover, a 13 pt name, gray counts at the end, a hairline from the
 /// name, and More dots that take the accent while the pointer is on the
 /// row, as Up Next's. A click opens the folder; More or a right click
@@ -1563,7 +1563,7 @@ class _DesktopFolderRowState extends State<_DesktopFolderRow> {
   }
 }
 
-/// A Mornye desktop empty or error state: a short centered gray line, a
+/// A morphie desktop empty or error state: a short centered gray line, a
 /// quieter note under it and, when given, a small accent text button.
 class _QuietNote extends StatelessWidget {
   const _QuietNote({

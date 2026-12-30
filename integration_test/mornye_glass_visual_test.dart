@@ -17,19 +17,19 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
         LiquidGlassWidgets;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mornye_bottom_bar.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_liquid_backdrop.dart';
-import 'package:mornye/widgets/mornye_motion_glass.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/theme_settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/music_player_runtime.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/morphie_bottom_bar.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_liquid_backdrop.dart';
+import 'package:morphie/widgets/morphie_motion_glass.dart';
 
 class _Settings extends SettingsNotifier {
   @override
@@ -38,14 +38,14 @@ class _Settings extends SettingsNotifier {
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('native Mornye glass visual poses and attached layers', (
+  testWidgets('native morphie glass visual poses and attached layers', (
     tester,
   ) async {
     expect(Platform.isAndroid || Platform.isIOS, isTrue);
     expect(ui.ImageFilter.isShaderFilterSupported, isTrue);
     binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
     final directory = (await tester.runAsync(() async {
-      return (await getTemporaryDirectory()).createTemp('mornye-glass-visual-');
+      return (await getTemporaryDirectory()).createTemp('morphie-glass-visual-');
     }))!;
     final cover = File('${directory.path}/cover.png');
     await tester.runAsync(() async {
@@ -61,7 +61,7 @@ void main() {
         picture.dispose();
       }
     });
-    final chrome = MornyeChromeController();
+    final chrome = morphieChromeController();
     final selected = ValueNotifier(0);
     final runtime = MusicPlayerRuntime();
     addTearDown(() async {
@@ -82,10 +82,10 @@ void main() {
     final poses = <String, Object?>{};
     final screenshots = <Map<String, Object>>[];
     final scene = GlobalKey();
-    const flatBackdrop = bool.fromEnvironment('MORNYE_GLASS_FLAT_BACKDROP');
-    const foldOnly = bool.fromEnvironment('MORNYE_GLASS_FOLD_VISUAL_ONLY');
+    const flatBackdrop = bool.fromEnvironment('morphie_GLASS_FLAT_BACKDROP');
+    const foldOnly = bool.fromEnvironment('morphie_GLASS_FOLD_VISUAL_ONLY');
     const tier = String.fromEnvironment(
-      'MORNYE_GLASS_ANDROID_TIER',
+      'morphie_GLASS_ANDROID_TIER',
       defaultValue: 'high',
     );
     final lowEnd = Platform.isAndroid && tier == 'low';
@@ -98,8 +98,8 @@ void main() {
 
     AnimationController fold() =>
         tester
-                .widget<MornyeTabBar>(
-                  find.byType(MornyeTabBar, skipOffstage: false),
+                .widget<morphieTabBar>(
+                  find.byType(morphieTabBar, skipOffstage: false),
                 )
                 .fold
             as AnimationController;
@@ -224,7 +224,7 @@ void main() {
     for (final (brightness, clarity, outlines, full) in appearances) {
       await tester.pumpWidget(const SizedBox.shrink());
       SharedPreferences.setMockInitialValues({
-        if (full) kMornyeFullLiquidGlassKey: true,
+        if (full) kmorphieFullLiquidGlassKey: true,
       });
       adaptiveChrome = !full;
       chrome.expand();
@@ -248,7 +248,7 @@ void main() {
             backdropBlurEnabledProvider.overrideWithValue(tier == 'high'),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(
+            theme: morphieTheme.build(
               brightness,
               glassClarity: clarity,
               glassOutlines: outlines,
@@ -276,7 +276,7 @@ void main() {
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                   child: ListenableBuilder(
                     listenable: Listenable.merge([chrome, selected]),
-                    builder: (_, _) => MornyeBottomBar(
+                    builder: (_, _) => morphieBottomBar(
                       collapsed: chrome.value,
                       destinations: const [
                         NavigationDestination(
@@ -311,9 +311,9 @@ void main() {
       );
       await tester.runAsync(() async {
         await LiquidGlassWidgets.initialize(enablePerformanceMonitor: false);
-        await MornyeMotionGlass.prepare();
+        await morphieMotionGlass.prepare();
         await ui.FragmentProgram.fromAsset(
-          'assets/shaders/mornye_selection_mask.frag',
+          'assets/shaders/morphie_selection_mask.frag',
         );
       });
       await wait(600);
@@ -329,11 +329,11 @@ void main() {
       for (final lens in lenses) {
         final glass = lens.widget as AdaptiveGlass;
         final backdrop = lens
-            .findAncestorWidgetOfExactType<MornyeLiquidBackdrop>()!;
+            .findAncestorWidgetOfExactType<morphieLiquidBackdrop>()!;
         expect(glass.quality, GlassQuality.premium);
         final base = backdrop.interaction
             ? LiquidGlassSettings.ios27Indicator
-            : MornyeLiquidBackdrop.material(brightness);
+            : morphieLiquidBackdrop.material(brightness);
         final rim = outlines ? backdrop.highlightIntensity : 0.0;
         expect(glass.settings.rimLight, closeTo(base.rimLight * rim, 1e-9));
         expect(glass.settings.rimShade, closeTo(base.rimShade * rim, 1e-9));
@@ -361,7 +361,7 @@ void main() {
       Offset tab(String label) => tester.getCenter(
         find
             .descendant(
-              of: find.byType(MornyeTabBar),
+              of: find.byType(morphieTabBar),
               matching: find.text(label),
             )
             .hitTestable(),
@@ -370,8 +370,8 @@ void main() {
       final search = tab('Search');
       Rect capsule() => tester.getRect(
         find.descendant(
-          of: find.byType(MornyeTabBar),
-          matching: find.byType(MornyeGlass),
+          of: find.byType(morphieTabBar),
+          matching: find.byType(morphieGlass),
         ),
       );
       Map<String, Rect> foreground() => {
@@ -383,13 +383,13 @@ void main() {
         }.entries) ...{
           '${entry.key}_icon': tester.getRect(
             find.descendant(
-              of: find.byType(MornyeTabBar),
+              of: find.byType(morphieTabBar),
               matching: find.byIcon(entry.value),
             ),
           ),
           '${entry.key}_label': tester.getRect(
             find.descendant(
-              of: find.byType(MornyeTabBar),
+              of: find.byType(morphieTabBar),
               matching: find.text(entry.key),
             ),
           ),
@@ -409,29 +409,29 @@ void main() {
         await touch.moveTo(Offset.lerp(home, search, 0.5)!);
         await wait(100);
         final lens = find.byWidgetPredicate(
-          (widget) => widget is MornyeLiquidBackdrop && widget.interaction,
+          (widget) => widget is morphieLiquidBackdrop && widget.interaction,
         );
         for (
           var attempt = 0;
-          tester.widget<MornyeLiquidBackdrop>(lens).progress < 1 &&
+          tester.widget<morphieLiquidBackdrop>(lens).progress < 1 &&
               attempt < 20;
           attempt++
         ) {
           await wait(100);
         }
-        expect(tester.widget<MornyeLiquidBackdrop>(lens).progress, 1);
+        expect(tester.widget<morphieLiquidBackdrop>(lens).progress, 1);
         final heldCapsule = capsule();
         expect(heldCapsule.width, closeTo(restingCapsule.width * 1.025, 0.01));
         expect(heldCapsule.height, closeTo(restingCapsule.height * 1.06, 0.01));
         expect(foreground(), restingForeground);
         double? barRefractionDepth;
         if (!adaptiveChrome) {
-          final glass = tester.widget<MornyeLiquidBackdrop>(
+          final glass = tester.widget<morphieLiquidBackdrop>(
             find.descendant(
-              of: find.byType(MornyeTabBar),
+              of: find.byType(morphieTabBar),
               matching: find.byWidgetPredicate(
                 (widget) =>
-                    widget is MornyeLiquidBackdrop && !widget.interaction,
+                    widget is morphieLiquidBackdrop && !widget.interaction,
               ),
             ),
           );
@@ -476,9 +476,9 @@ void main() {
       if (report['screenshots'] case final List<Object?> existing) ...existing,
       ...screenshots,
     ];
-    report['mornye_glass_visual'] = {
+    report['morphie_glass_visual'] = {
       'scope':
-          'Production MornyeBottomBar/MiniPlayer over '
+          'Production morphieBottomBar/MiniPlayer over '
           '${flatBackdrop ? 'flat light/dark surfaces' : 'generated stripes/grid'}; '
           'paused in-memory playback and settings, no persistent data or network.',
       'captureSurface': 'Flutter scene repaint boundary, visual-only.',

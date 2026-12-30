@@ -3,20 +3,20 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/link_desktop_settings_page.dart';
-import 'package:mornye/screens/settings/link_device_permissions_page.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/link_permissions.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/user_facing_error.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/link_desktop_settings_page.dart';
+import 'package:morphie/screens/settings/link_device_permissions_page.dart';
+import 'package:morphie/services/link/desktop/link_desktop_backend.dart';
+import 'package:morphie/services/link/desktop/link_desktop_host.dart';
+import 'package:morphie/services/link/link_permissions.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/user_facing_error.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/link_desktop_fakes.dart';
@@ -77,7 +77,7 @@ void main() {
 
   Future<void> pumpApp(
     WidgetTester tester, {
-    bool mornye = false,
+    bool morphie = false,
     Widget home = const LinkDesktopSettingsPage(),
   }) async {
     SharedPreferences.setMockInitialValues({
@@ -94,8 +94,8 @@ void main() {
           ...linkHostOverrides(backend: backend, player: FakeLinkPlayer()),
         ],
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -134,13 +134,13 @@ void main() {
     await settle(tester);
   }
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: a phone row opens its permissions by group', (
       tester,
     ) async {
-      await pumpApp(tester, mornye: mornye);
+      await pumpApp(tester, morphie: morphie);
       await openDevice(tester, 'p1');
       expect(find.text(_l10n.linkPermissionsIntro('Pixel')), findsOneWidget);
       for (final heading in [
@@ -176,7 +176,7 @@ void main() {
     testWidgets('$style: what needs a switch that is off shows off', (
       tester,
     ) async {
-      await pumpApp(tester, mornye: mornye);
+      await pumpApp(tester, morphie: morphie);
       await openDevice(tester, 'p1');
       await tester.tap(switchOf(LinkPermission.catalog));
       await settle(tester);
@@ -414,7 +414,7 @@ void main() {
   ) async {
     await pumpApp(
       tester,
-      mornye: true,
+      morphie: true,
       home: const LinkDevicePermissionsPage(deviceId: 'p1', phone: true),
     );
     expect(switchOf(LinkPermission.player), findsOneWidget);

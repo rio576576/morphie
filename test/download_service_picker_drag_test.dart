@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/download_from/download_from_sheet.dart';
-import 'package:mornye/widgets/download_service_picker.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/download_from/download_from_sheet.dart';
+import 'package:morphie/widgets/download_service_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -85,19 +85,19 @@ class _Extensions extends ExtensionNotifier {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  for (final (qualityCount, mornye) in [
+  for (final (qualityCount, morphie) in [
     (3, false),
     (16, false),
     (3, true),
     (16, true),
   ]) {
     testWidgets(
-      'picker fits $qualityCount options and dismisses (Mornye=$mornye)',
+      'picker fits $qualityCount options and dismisses (morphie=$morphie)',
       (tester) async {
         tester.view.physicalSize = const Size(320, 780);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
-        final sheet = mornye ? DownloadServicePicker : DownloadFromSheet;
+        final sheet = morphie ? DownloadServicePicker : DownloadFromSheet;
         (String, String)? selection;
         await tester.pumpWidget(
           ProviderScope(
@@ -106,8 +106,8 @@ void main() {
               settingsProvider.overrideWith(FixedSettingsNotifier.new),
             ],
             child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+              theme: morphie
+                  ? morphieTheme.build(Brightness.dark)
                   : ThemeData(platform: TargetPlatform.iOS),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -170,9 +170,9 @@ void main() {
     );
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'a provider without quality choices still downloads (Mornye=$mornye)',
+      'a provider without quality choices still downloads (morphie=$morphie)',
       (tester) async {
         (String, String)? selection;
         await tester.pumpWidget(
@@ -182,7 +182,7 @@ void main() {
               settingsProvider.overrideWith(FixedSettingsNotifier.new),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+              theme: morphie ? morphieTheme.build(Brightness.dark) : null,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
@@ -231,7 +231,7 @@ void main() {
               settingsProvider.overrideWith(FixedSettingsNotifier.new),
             ],
             child: MaterialApp(
-              theme: MornyeTheme.build(brightness),
+              theme: morphieTheme.build(brightness),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(

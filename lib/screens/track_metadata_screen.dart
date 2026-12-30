@@ -4,169 +4,169 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart'
     show ValueListenable, defaultTargetPlatform, listEquals;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/widgets/re_enrich_candidate_sheet.dart';
-import 'package:mornye/widgets/re_enrich_review_sheet.dart';
-import 'package:mornye/widgets/sheet_pages.dart'
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/services/batch_metadata_re_enrich.dart';
+import 'package:morphie/widgets/re_enrich_candidate_sheet.dart';
+import 'package:morphie/widgets/re_enrich_review_sheet.dart';
+import 'package:morphie/widgets/sheet_pages.dart'
     show SheetFlow, SheetPageHeader, SheetPageScope;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
-import 'package:mornye/services/file_access_check.dart';
-import 'package:mornye/services/song_file_ahead.dart';
-import 'package:mornye/services/network_file_editor.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/network_library_scanner.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/lyrics_sidecar.dart';
-import 'package:mornye/services/cue_split_library_service.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/widgets/network_offline_actions.dart';
-import 'package:mornye/widgets/network_upload_actions.dart';
-import 'package:mornye/widgets/device_transfer_sheet.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/re_enrich_result.dart';
-import 'package:mornye/utils/service_track_link.dart';
+import 'package:morphie/services/file_access_check.dart';
+import 'package:morphie/services/song_file_ahead.dart';
+import 'package:morphie/services/network_file_editor.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/network_library_scanner.dart';
+import 'package:morphie/services/metadata_cover_resources.dart';
+import 'package:morphie/services/metadata_persistence_service.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/lyrics_sidecar.dart';
+import 'package:morphie/services/cue_split_library_service.dart';
+import 'package:morphie/services/link/features/link_save_offline.dart';
+import 'package:morphie/widgets/network_offline_actions.dart';
+import 'package:morphie/widgets/network_upload_actions.dart';
+import 'package:morphie/widgets/device_transfer_sheet.dart';
+import 'package:morphie/providers/network_upload_provider.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/re_enrich_result.dart';
+import 'package:morphie/utils/service_track_link.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:mornye/providers/deleted_library_files.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_leftovers_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playback_metadata.dart'
+import 'package:morphie/providers/deleted_library_files.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/player_motion_artwork_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/song_leftovers_provider.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/playback_metadata.dart'
     show readPlaybackFileMetadataWithRetry;
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/ffmpeg_conversion.dart';
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/services/replaygain_service.dart';
-import 'package:mornye/services/source_deletion_events.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_metadata_helper.dart';
-import 'package:mornye/utils/mime_utils.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/ffmpeg_conversion.dart';
+import 'package:morphie/services/ffmpeg_metadata.dart';
+import 'package:morphie/services/ffmpeg_models.dart';
+import 'package:morphie/services/ffmpeg_probe.dart';
+import 'package:morphie/services/replaygain_service.dart';
+import 'package:morphie/services/source_deletion_events.dart';
+import 'package:morphie/services/source_metadata_events.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/audio_conversion_utils.dart';
+import 'package:morphie/utils/audio_format_utils.dart';
+import 'package:morphie/utils/artist_utils.dart';
+import 'package:morphie/utils/desktop_folders.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/lyrics_metadata_helper.dart';
+import 'package:morphie/utils/mime_utils.dart';
+import 'package:morphie/utils/image_cache_utils.dart';
 
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/utils/user_facing_error.dart';
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/isrc_utils.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/re_enrich_release_policy.dart';
-import 'package:mornye/utils/saf_display_path.dart';
-import 'package:mornye/theme/cover_palette.dart' show HeaderPalette;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/widgets/album_detail_header.dart'
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/utils/user_facing_error.dart';
+import 'package:morphie/utils/int_utils.dart';
+import 'package:morphie/utils/isrc_utils.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/utils/re_enrich_release_policy.dart';
+import 'package:morphie/utils/saf_display_path.dart';
+import 'package:morphie/theme/cover_palette.dart' show HeaderPalette;
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/widgets/album_detail_header.dart'
     show
         AlbumDetailHeader,
         HeaderMetaRow,
         HeaderMetaItem,
         HeaderCircleButton,
         HeaderFilledButton,
-        mornyeCenteredTitleOffset;
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/utils/conversion_size.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_link_transfer_actions.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+        morphieCenteredTitleOffset;
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/utils/conversion_size.dart';
+import 'package:morphie/widgets/desktop/desktop_info_section.dart';
+import 'package:morphie/widgets/desktop/desktop_link_transfer_actions.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopHairline;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSheetButtons;
-import 'package:mornye/widgets/desktop/track_table.dart' show TrackTableLayout;
-import 'package:mornye/widgets/settings_form.dart' show SettingsFormPushButton;
-import 'package:mornye/utils/reveal_in_file_manager.dart';
-import 'package:mornye/widgets/desktop/reveal_action.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart'
+import 'package:morphie/widgets/desktop/track_table.dart' show TrackTableLayout;
+import 'package:morphie/widgets/settings_form.dart' show SettingsFormPushButton;
+import 'package:morphie/utils/reveal_in_file_manager.dart';
+import 'package:morphie/widgets/desktop/reveal_action.dart';
+import 'package:morphie/widgets/desktop/detail_header.dart'
     show desktopDetailBottomInset, desktopDetailSubtitleStyle;
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/link/link_library_actions.dart';
-import 'package:mornye/services/link/features/link_track_refs.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_metadata_row.dart';
-import 'package:mornye/widgets/audio_analysis_widget.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart' show ExplicitBadge;
-import 'package:mornye/widgets/hires_check_card.dart';
-import 'package:mornye/widgets/batch_convert_sheet.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/cover_viewer.dart';
-import 'package:mornye/widgets/open_on_platform_sheet.dart';
-import 'package:mornye/widgets/metadata_barcode.dart';
-import 'package:mornye/widgets/scroll_edge_fade.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart' show connectedRunTitleInset;
-import 'package:mornye/constants/music_services.dart';
-import 'package:mornye/controllers/batch_track_actions.dart'
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_button_group.dart';
+import 'package:morphie/widgets/link/link_actions.dart';
+import 'package:morphie/widgets/link/link_library_actions.dart';
+import 'package:morphie/services/link/features/link_track_refs.dart';
+import 'package:morphie/services/link/link_library_jobs.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_metadata_row.dart';
+import 'package:morphie/widgets/audio_analysis_widget.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart' show ExplicitBadge;
+import 'package:morphie/widgets/hires_check_card.dart';
+import 'package:morphie/widgets/batch_convert_sheet.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/cover_viewer.dart';
+import 'package:morphie/widgets/open_on_platform_sheet.dart';
+import 'package:morphie/widgets/metadata_barcode.dart';
+import 'package:morphie/widgets/scroll_edge_fade.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/track_card.dart' show connectedRunTitleInset;
+import 'package:morphie/constants/music_services.dart';
+import 'package:morphie/controllers/batch_track_actions.dart'
     show convertLibraryTrack;
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/controllers/local_track_batch_actions.dart'
     show BatchReEnrichRunner;
-import 'package:mornye/controllers/track_redownload.dart';
-import 'package:mornye/services/local_track_redownload_service.dart';
-import 'package:mornye/services/re_enrich_undo.dart'
+import 'package:morphie/controllers/track_redownload.dart';
+import 'package:morphie/services/local_track_redownload_service.dart';
+import 'package:morphie/services/re_enrich_undo.dart'
     show ReEnrichUndo, ReEnrichUndoOutcome, ReEnrichUndoResult;
-import 'package:mornye/controllers/collapsing_header_scroll_mixin.dart';
-import 'package:mornye/screens/track_metadata_edit_sheet.dart';
-import 'package:mornye/controllers/song_sound_check.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/utils/lyrics_parser.dart' show LyricLine;
-import 'package:mornye/utils/retail_barcode.dart' show encodeRetailBarcode;
-import 'package:mornye/widgets/collection_hero/collection_hero.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/collection_hero/hero_flight.dart';
-import 'package:mornye/widgets/collection_hero/hero_scope.dart'
+import 'package:morphie/controllers/collapsing_header_scroll_mixin.dart';
+import 'package:morphie/screens/track_metadata_edit_sheet.dart';
+import 'package:morphie/controllers/song_sound_check.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/utils/lyrics_parser.dart' show LyricLine;
+import 'package:morphie/utils/retail_barcode.dart' show encodeRetailBarcode;
+import 'package:morphie/widgets/collection_hero/collection_hero.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/collection_hero/hero_flight.dart';
+import 'package:morphie/widgets/collection_hero/hero_scope.dart'
     show CollectionColumns;
-import 'package:mornye/widgets/collection_hero/hero_sliver.dart'
+import 'package:morphie/widgets/collection_hero/hero_sliver.dart'
     show HeroMetrics, RenderHeroSliver;
-import 'package:mornye/widgets/collection_scaffold.dart' show CollectionTint;
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/song_details/fact_run.dart';
-import 'package:mornye/widgets/song_details/fact_tile.dart';
-import 'package:mornye/widgets/song_details/song_pager.dart';
-import 'package:mornye/widgets/song_details/song_sound.dart';
-import 'package:mornye/widgets/song_details/song_verdict.dart';
-import 'package:mornye/widgets/song_details/song_words.dart';
-import 'package:mornye/widgets/track_detail_actions.dart'
+import 'package:morphie/widgets/collection_scaffold.dart' show CollectionTint;
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/song_details/fact_run.dart';
+import 'package:morphie/widgets/song_details/fact_tile.dart';
+import 'package:morphie/widgets/song_details/song_pager.dart';
+import 'package:morphie/widgets/song_details/song_sound.dart';
+import 'package:morphie/widgets/song_details/song_verdict.dart';
+import 'package:morphie/widgets/song_details/song_words.dart';
+import 'package:morphie/widgets/track_detail_actions.dart'
     show formatLongReleaseDate;
 
 part 'track_metadata_screen_cover.dart';
@@ -520,12 +520,12 @@ class _TrackMetadataScreenState extends ConsumerState<TrackMetadataScreen>
     if (mounted) setState(fn);
   }
 
-  /// Whether the header shows the centered cover of a Mornye phone.
+  /// Whether the header shows the centered cover of a morphie phone.
   bool _centeredCover = false;
 
   @override
   double get titleRevealOffset => _centeredCover
-      ? mornyeCenteredTitleOffset(context)
+      ? morphieCenteredTitleOffset(context)
       : super.titleRevealOffset;
 
   @override
@@ -1044,7 +1044,7 @@ class _TrackMetadataScreenState extends ConsumerState<TrackMetadataScreen>
     );
   }
 
-  /// The page with a small cover: the Mornye style, a television and a phone
+  /// The page with a small cover: the morphie style, a television and a phone
   /// on its side.
   Widget _buildCompactPage(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

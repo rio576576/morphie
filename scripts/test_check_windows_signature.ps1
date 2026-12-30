@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 $checker = Join-Path $PSScriptRoot 'check_windows_signature.ps1'
 $fixtureDir = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName())
 New-Item -ItemType Directory -Path $fixtureDir | Out-Null
-$fixture = Join-Path $fixtureDir 'Mornye [signature test].exe'
+$fixture = Join-Path $fixtureDir 'morphie [signature test].exe'
 [IO.File]::WriteAllText($fixture, 'Signature API fixture, not an executable.')
 $thumbprint = '0123456789ABCDEF0123456789ABCDEF01234567'
 $signatureState = @{ Result = $null }

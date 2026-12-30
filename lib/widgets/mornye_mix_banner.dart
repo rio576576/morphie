@@ -3,10 +3,10 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
-const mornyeLockupAsset =
-    'assets/brand/logo/png/mornye-lockup-horizontal-white@1x.png';
+const morphieLockupAsset =
+    'assets/brand/logo/png/morphie-lockup-horizontal-white@1x.png';
 
 /// The colors of one banner: the two tones of its folds, the light they
 /// catch and their shade.
@@ -66,7 +66,7 @@ const _palettes = [
 
 /// A stable number for [key]: `String.hashCode` is free to change between
 /// runs, and a mix should keep its banner from one day to the next.
-int mornyeBannerSeed(String key) {
+int morphieBannerSeed(String key) {
   var hash = 0x811c9dc5;
   for (final unit in key.codeUnits) {
     hash = ((hash ^ unit) * 0x01000193) & 0xffffffff;
@@ -76,10 +76,10 @@ int mornyeBannerSeed(String key) {
 
 /// The seeds for a shelf of [keys]: each keeps its own unless the banner beside
 /// it landed on the same palette, so neighbors never match.
-List<int> mornyeBannerSeeds(Iterable<String> keys) {
+List<int> morphieBannerSeeds(Iterable<String> keys) {
   final seeds = <int>[];
   for (final key in keys) {
-    var seed = mornyeBannerSeed(key);
+    var seed = morphieBannerSeed(key);
     if (seeds.isNotEmpty &&
         seed % _palettes.length == seeds.last % _palettes.length) {
       seed++;
@@ -89,14 +89,14 @@ List<int> mornyeBannerSeeds(Iterable<String> keys) {
   return seeds;
 }
 
-final _mornyeBannerWhitespace = RegExp(r'\s+');
+final _morphieBannerWhitespace = RegExp(r'\s+');
 
 /// The title's size for a banner [width]: as large as the longest word allows
 /// on one line, so a line never breaks inside a word, and the whole title in
 /// its three lines, words wrapping short of each line's end.
-double mornyeBannerTitleSize(String title, double width) {
+double morphieBannerTitleSize(String title, double width) {
   final longest = title
-      .split(_mornyeBannerWhitespace)
+      .split(_morphieBannerWhitespace)
       .fold<int>(1, (length, word) => math.max(length, word.length));
   final line = (width - 40) / 0.58;
   return math.max(
@@ -106,9 +106,9 @@ double mornyeBannerTitleSize(String title, double width) {
 }
 
 /// The art of a Top Pick: a soft color field, the mix's name set large, and
-/// the Mornye lockup in the top trailing corner.
-class MornyeMixBanner extends StatelessWidget {
-  const MornyeMixBanner({
+/// the morphie lockup in the top trailing corner.
+class morphieMixBanner extends StatelessWidget {
+  const morphieMixBanner({
     super.key,
     required this.seed,
     required this.title,
@@ -118,7 +118,7 @@ class MornyeMixBanner extends StatelessWidget {
     this.drift,
   });
 
-  /// Picks the palette and where its blooms sit; see [mornyeBannerSeed].
+  /// Picks the palette and where its blooms sit; see [morphieBannerSeed].
   final int seed;
   final String title;
   final String eyebrow;
@@ -149,14 +149,14 @@ class MornyeMixBanner extends StatelessWidget {
               // A layer of its own: the drift repaints the field, not the
               // text over it.
               Positioned.fill(
-                child: MornyeBannerField(seed: seed, drift: drift),
+                child: morphieBannerField(seed: seed, drift: drift),
               ),
               PositionedDirectional(
                 top: 16,
                 end: 16,
                 child: ExcludeSemantics(
                   child: Image.asset(
-                    mornyeLockupAsset,
+                    morphieLockupAsset,
                     width: logoWidth,
                     cacheWidth: (logoWidth * pixelRatio).round(),
                     filterQuality: FilterQuality.medium,
@@ -174,7 +174,7 @@ class MornyeMixBanner extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: textTheme.displaySmall?.copyWith(
                         color: Colors.white,
-                        fontSize: mornyeBannerTitleSize(title, width),
+                        fontSize: morphieBannerTitleSize(title, width),
                         fontWeight: FontWeight.w700,
                         height: 1.04,
                         letterSpacing: -0.6,
@@ -225,12 +225,12 @@ class MornyeMixBanner extends StatelessWidget {
 
 /// A color of [seed]'s field, between the two ends of its wash, for edges
 /// drawn over it.
-Color mornyeBannerFieldColor(int seed) {
+Color morphieBannerFieldColor(int seed) {
   final palette = _palettes[seed % _palettes.length];
   return Color.lerp(palette.start, palette.end, 0.5)!;
 }
 
-const _silkAsset = 'assets/shaders/mornye_banner_silk.frag';
+const _silkAsset = 'assets/shaders/morphie_banner_silk.frag';
 Future<ui.FragmentProgram?>? _silkLoad;
 ui.FragmentProgram? _silkProgram;
 
@@ -238,29 +238,29 @@ Future<ui.FragmentProgram?> _loadSilk() => _silkLoad ??= () async {
   try {
     return _silkProgram = await ui.FragmentProgram.fromAsset(_silkAsset);
   } catch (error) {
-    debugPrint('Mornye banner field unavailable: $error');
+    debugPrint('morphie banner field unavailable: $error');
     return null;
   }
 }();
 
 /// Loads what draws the banners' fields. Called ahead of the first banner,
 /// none shows its plain wash for a frame.
-Future<void> warmMornyeBannerField() => _loadSilk();
+Future<void> warmmorphieBannerField() => _loadSilk();
 
 /// A banner's color field alone, for a card that draws its own art over it:
 /// soft folds of the palette, like silk. It flows through [drift] as
-/// [MornyeMixBanner]'s does.
-class MornyeBannerField extends StatefulWidget {
-  const MornyeBannerField({super.key, required this.seed, this.drift});
+/// [morphieMixBanner]'s does.
+class morphieBannerField extends StatefulWidget {
+  const morphieBannerField({super.key, required this.seed, this.drift});
 
   final int seed;
   final ValueListenable<double>? drift;
 
   @override
-  State<MornyeBannerField> createState() => _MornyeBannerFieldState();
+  State<morphieBannerField> createState() => _morphieBannerFieldState();
 }
 
-class _MornyeBannerFieldState extends State<MornyeBannerField> {
+class _morphieBannerFieldState extends State<morphieBannerField> {
   ui.FragmentShader? _silk;
 
   @override

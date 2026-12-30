@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
-/// Mornye Link's phone features run in the Android and iOS builds, the
+/// morphie Link's phone features run in the Android and iOS builds, the
 /// builds that are not desktop. Host tests count as a phone unless they set
 /// [debugDesktopPlatformOverride].
 bool get isLinkPhonePlatform => !isDesktopPlatform;

@@ -8,33 +8,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/library_lyrics_search_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/library_lyrics_search.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/library_search_results.dart';
-import 'package:mornye/widgets/library_view_toggle.dart' show LibraryPill;
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart'
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/library_search_provider.dart';
+import 'package:morphie/providers/library_lyrics_search_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/services/library_lyrics_search.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/desktop/desktop_media_row.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/library_search_results.dart';
+import 'package:morphie/widgets/library_view_toggle.dart' show LibraryPill;
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart'
     show loadingMarkDelay;
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/song_row_tap.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/empty_library_lyrics.dart';
 import 'support/app_icon_finder.dart';
@@ -83,7 +83,7 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -323,9 +323,9 @@ void main() {
   );
 
   for (final desktop in [false, true]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets(
-        'All includes saved lyrics, reuses indexing while typing, and cancels on exit ($desktop/$mornye)',
+        'All includes saved lyrics, reuses indexing while typing, and cancels on exit ($desktop/$morphie)',
         (tester) async {
           debugDesktopPlatformOverride = desktop;
           addTearDown(() => debugDesktopPlatformOverride = null);
@@ -375,8 +375,8 @@ void main() {
                 }),
               ],
               child: MaterialApp(
-                theme: mornye
-                    ? MornyeTheme.build(Brightness.light)
+                theme: morphie
+                    ? morphieTheme.build(Brightness.light)
                     : ThemeData(),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -387,7 +387,7 @@ void main() {
                       slivers: [
                         LibrarySearchResults(
                           query: value,
-                          shelves: mornye,
+                          shelves: morphie,
                           onOpenArtist: (_) {},
                         ),
                       ],
@@ -411,8 +411,8 @@ void main() {
           expect(find.text('Title songs 0'), findsOneWidget);
           expect(find.text('Duplicate songs 0'), findsNothing);
           expect(find.text('Matching songs 1'), findsOneWidget);
-          // A Mornye computer draws its own list row.
-          final rowType = desktop && mornye ? DesktopMediaRow : TrackCard;
+          // A morphie computer draws its own list row.
+          final rowType = desktop && morphie ? DesktopMediaRow : TrackCard;
           expect(find.byType(rowType), findsWidgets);
           // The count waits out a pass that is over at once.
           await tester.pump(loadingMarkDelay);
@@ -447,7 +447,7 @@ void main() {
     }
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final (local, tapPlays) in [
       (false, false),
       (true, false),
@@ -456,7 +456,7 @@ void main() {
     ]) {
       testWidgets(
         'search opens metadata on a tap or its info button and plays on the '
-        'other ($mornye/$local/tapPlays: $tapPlays)',
+        'other ($morphie/$local/tapPlays: $tapPlays)',
         (tester) async {
           // A tablet, whose Material results are boxed as a phone's.
           tester.view.physicalSize = const Size(800, 600);
@@ -464,7 +464,7 @@ void main() {
           addTearDown(tester.view.reset);
           SharedPreferences.setMockInitialValues({});
           FlutterSecureStorage.setMockInitialValues({});
-          const channel = MethodChannel('com.zarz.mornye/backend');
+          const channel = MethodChannel('com.zarz.morphie/backend');
           tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
             channel,
             (call) async => switch (call.method) {
@@ -542,8 +542,8 @@ void main() {
                 }),
               ],
               child: MaterialApp(
-                theme: mornye
-                    ? MornyeTheme.build(Brightness.dark)
+                theme: morphie
+                    ? morphieTheme.build(Brightness.dark)
                     : ThemeData(),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -560,7 +560,7 @@ void main() {
           await tester.pumpAndSettle();
           expect(
             tester.widget<TrackCard>(find.byType(TrackCard)).style,
-            mornye ? TrackCardStyle.flat : TrackCardStyle.filled,
+            morphie ? TrackCardStyle.flat : TrackCardStyle.filled,
           );
           final song = find.text('Song');
           final info = findByTooltip('Show details');
@@ -596,9 +596,9 @@ void main() {
     }
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'a played song continues into its Library list from the song ($mornye)',
+      'a played song continues into its Library list from the song ($morphie)',
       (tester) async {
         SharedPreferences.setMockInitialValues({});
         FlutterSecureStorage.setMockInitialValues({});
@@ -670,7 +670,7 @@ void main() {
               }),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
@@ -726,8 +726,8 @@ void main() {
     );
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('Library shows every result type and paginates ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Library shows every result type and paginates ($morphie)', (
       tester,
     ) async {
       final requests = <LibrarySearchRequest>[];
@@ -745,7 +745,7 @@ void main() {
             }),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -1012,9 +1012,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'long-press selects songs for Library batch actions ($mornye)',
+      'long-press selects songs for Library batch actions ($morphie)',
       (tester) async {
         SharedPreferences.setMockInitialValues({});
         FlutterSecureStorage.setMockInitialValues({});
@@ -1066,7 +1066,7 @@ void main() {
               }),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
@@ -1088,7 +1088,7 @@ void main() {
         await tester.longPress(find.text('Song a'));
         await tester.pumpAndSettle();
         expect(find.text('1 selected'), findsOneWidget);
-        if (mornye) {
+        if (morphie) {
           expect(find.text('Re-enrich (1)'), findsOneWidget);
           expect(find.text('Convert 1 song'), findsOneWidget);
           expect(find.text('Delete 1 song'), findsOneWidget);
@@ -1108,7 +1108,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('2 selected'), findsOneWidget);
         // The refreshed bar is two rows, with no line under its title.
-        if (mornye) expect(find.text('All songs selected'), findsOneWidget);
+        if (morphie) expect(find.text('All songs selected'), findsOneWidget);
         await tester.tap(find.text('Song albums 0'));
         await tester.pumpAndSettle();
         expect(find.byType(LibrarySearchResults), findsOneWidget);
@@ -1141,8 +1141,8 @@ void main() {
     );
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('wide Library search offers covers, songs included ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('wide Library search offers covers, songs included ($morphie)', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({});
@@ -1183,7 +1183,7 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -1247,7 +1247,7 @@ void main() {
     });
   }
 
-  testWidgets('a right press on a Mornye computer opens a cover menu at once', (
+  testWidgets('a right press on a morphie computer opens a cover menu at once', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
@@ -1269,7 +1269,7 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -1357,8 +1357,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('a search with no matches says so ($mornye)', (tester) async {
+  for (final morphie in [false, true]) {
+    testWidgets('a search with no matches says so ($morphie)', (tester) async {
       tester.view.physicalSize = const Size(390, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -1374,7 +1374,7 @@ void main() {
             }),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -1398,9 +1398,9 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('a computer lists results as small rows only in Mornye '
-        '($mornye)', (tester) async {
+  for (final morphie in [false, true]) {
+    testWidgets('a computer lists results as small rows only in morphie '
+        '($morphie)', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       SharedPreferences.setMockInitialValues({});
@@ -1419,7 +1419,7 @@ void main() {
             }),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -1433,7 +1433,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      if (!mornye) {
+      if (!morphie) {
         expect(find.byType(DesktopMediaRow), findsNothing);
         expect(find.byType(TrackCard), findsWidgets);
         return;
@@ -1461,7 +1461,7 @@ void main() {
     });
 
     testWidgets('a failed kind offers retry as a push button only on a '
-        'Mornye computer ($mornye)', (tester) async {
+        'morphie computer ($morphie)', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       SharedPreferences.setMockInitialValues({});
@@ -1482,7 +1482,7 @@ void main() {
             }),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -1500,7 +1500,7 @@ void main() {
       expect(retry, findsOneWidget);
       expect(
         find.ancestor(of: retry, matching: find.byType(DesktopPushButton)),
-        mornye ? findsOneWidget : findsNothing,
+        morphie ? findsOneWidget : findsNothing,
       );
       final before = calls;
       await tester.tap(retry);

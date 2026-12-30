@@ -5,24 +5,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/desktop_table_columns.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/track_artwork_thumbnail.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/desktop_table_columns.dart';
+import 'package:morphie/widgets/desktop/track_list_table.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/track_artwork_thumbnail.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/scroll_rebuilds.dart';
 
-Widget _app(Widget child, {bool mornye = false}) => ProviderScope(
+Widget _app(Widget child, {bool morphie = false}) => ProviderScope(
   overrides: [
     settingsProvider.overrideWith(
       () =>
@@ -30,7 +30,7 @@ Widget _app(Widget child, {bool mornye = false}) => ProviderScope(
     ),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+    theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -320,7 +320,7 @@ void main() {
   for (final (name, adjustable, library) in const [
     ('Material', false, false),
     ('adjustable Material', true, false),
-    ('Mornye Songs', true, true),
+    ('morphie Songs', true, true),
   ]) {
     testWidgets('scrolling the $name table keeps mounted titles', (
       tester,
@@ -352,7 +352,7 @@ void main() {
               ),
             ],
           ),
-          mornye: library,
+          morphie: library,
         ),
       );
       await tester.pumpAndSettle();
@@ -441,7 +441,7 @@ void main() {
             ),
           ],
         ),
-        mornye: album,
+        morphie: album,
       );
       await tester.pumpWidget(table(songs));
       await tester.pumpAndSettle();
@@ -538,7 +538,7 @@ void main() {
           ),
         ],
       ),
-      mornye: true,
+      morphie: true,
     );
     TrackTableRows rows() =>
         tester.widget<SliverTrackTable>(find.byType(SliverTrackTable)).rows

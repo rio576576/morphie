@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/view_display.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/view_display.dart';
 
 const fullPlayerRouteName = '/full-player';
 final _log = AppLogger('Orientation');

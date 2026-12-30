@@ -3,18 +3,18 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/listenbrainz/listenbrainz_api.dart';
-import 'package:mornye/services/listenbrainz/listenbrainz_service.dart';
-import 'package:mornye/services/scrobbling/scrobbler.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/account_logo.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/listenbrainz/listenbrainz_api.dart';
+import 'package:morphie/services/listenbrainz/listenbrainz_service.dart';
+import 'package:morphie/services/scrobbling/scrobbler.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/account_logo.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_text_field.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// The words a scrobbling service's settings use. Last.fm keeps its own
@@ -114,7 +114,7 @@ Widget _accountRun(List<Widget> rows, AccountRun run) {
 
 /// The check at the end of the row of an account that is connected.
 Widget? accountCheck(BuildContext context, Scrobbler service) =>
-    service.connected && !context.isMornye
+    service.connected && !context.ismorphie
     ? AppIcon(
         Icons.check_circle_outline,
         color: Theme.of(context).colorScheme.primary,
@@ -369,18 +369,18 @@ class _ListenBrainzConnectSheetState extends State<_ListenBrainzConnectSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final paste = IconButton(
       tooltip: l10n.actionPaste,
       icon: const AppIcon(Icons.content_paste_outlined),
       onPressed: _paste,
     );
     final fieldDecoration = BoxDecoration(
-      color: mornye ? MornyeTheme.controlFill(context) : null,
+      color: morphie ? morphieTheme.controlFill(context) : null,
       borderRadius: BorderRadius.circular(12),
     );
     // The token keeps a dedicated secret field, as other credentials do.
-    final token = mornye
+    final token = morphie
         ? CupertinoTextField(
             controller: _token,
             autofocus: true,
@@ -408,7 +408,7 @@ class _ListenBrainzConnectSheetState extends State<_ListenBrainzConnectSheet> {
             ),
             textInputAction: TextInputAction.next,
           );
-    final server = mornye
+    final server = morphie
         ? CupertinoTextField(
             controller: _server,
             autocorrect: false,
@@ -447,10 +447,10 @@ class _ListenBrainzConnectSheetState extends State<_ListenBrainzConnectSheet> {
             padding: const EdgeInsetsDirectional.only(start: 4, top: 6),
             child: Text(
               // Material fields show the error themselves.
-              _serverError != null && mornye
+              _serverError != null && morphie
                   ? _serverError!
                   : l10n.listenBrainzServerHelp,
-              style: _serverError != null && mornye
+              style: _serverError != null && morphie
                   ? note?.copyWith(color: theme.colorScheme.error)
                   : note,
             ),

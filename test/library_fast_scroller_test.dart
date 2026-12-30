@@ -3,20 +3,20 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/library_fast_scroller.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/library_fast_scroller.dart';
 
 void main() {
   Widget host({
     required ScrollController controller,
     int itemCount = 400,
-    bool mornye = false,
+    bool morphie = false,
     double interfaceSize = 1,
   }) => MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+    theme: morphie ? morphieTheme.build(Brightness.light) : null,
     // The default 800x600 test window would take a tablet's own scale.
     builder: interfaceSize == 1
         ? null
@@ -46,8 +46,8 @@ void main() {
     TargetPlatform.macOS,
     TargetPlatform.linux,
   ]) {
-    for (final mornye in [false, true]) {
-      testWidgets('one computer scrollbar on $platform (mornye: $mornye)', (
+    for (final morphie in [false, true]) {
+      testWidgets('one computer scrollbar on $platform (morphie: $morphie)', (
         tester,
       ) async {
         debugDesktopPlatformOverride = true;
@@ -57,7 +57,7 @@ void main() {
         final nativeScrollbar = find.byWidgetPredicate(
           (widget) => widget is RawScrollbar,
         );
-        await tester.pumpWidget(host(controller: controller, mornye: mornye));
+        await tester.pumpWidget(host(controller: controller, morphie: morphie));
         await tester.pumpAndSettle();
         controller.jumpTo(10);
         await tester.pump();
@@ -68,7 +68,7 @@ void main() {
 
         await tester.pumpWidget(const SizedBox());
         await tester.pumpWidget(
-          host(controller: controller, itemCount: 20, mornye: mornye),
+          host(controller: controller, itemCount: 20, morphie: morphie),
         );
         await tester.pumpAndSettle();
         expect(controller.position.maxScrollExtent, lessThan(1000));
@@ -292,7 +292,7 @@ void main() {
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
         home: Directionality(
           textDirection: TextDirection.rtl,
           child: LibraryFastScroller(
@@ -365,17 +365,17 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a computer\'s pointer at the edge shows the thumb, which '
-        'grows under it (mornye: $mornye)', (tester) async {
+        'grows under it (morphie: $morphie)', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       final controller = ScrollController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(
         MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           home: Scaffold(
             body: LibraryFastScroller(
@@ -390,7 +390,7 @@ void main() {
           ),
         ),
       );
-      final (rest, grown) = mornye ? (6.0, 10.0) : (8.0, 12.0);
+      final (rest, grown) = morphie ? (6.0, 10.0) : (8.0, 12.0);
       await tester.pumpAndSettle();
       double shown() => tester
           .widget<AnimatedOpacity>(

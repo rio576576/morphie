@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/services/folder_playlists.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/services/folder_playlists.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart'
     show databaseFactoryFfi, sqfliteFfiInit;
@@ -16,7 +16,7 @@ void main() {
     () async {
       final messenger =
           TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
-      const bridge = MethodChannel('com.zarz.mornye/backend');
+      const bridge = MethodChannel('com.zarz.morphie/backend');
       const paths = MethodChannel('plugins.flutter.io/path_provider');
       final dir = await Directory.systemTemp.createTemp('folder-playlist-db-');
       sqfliteFfiInit();

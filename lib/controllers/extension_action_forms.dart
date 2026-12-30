@@ -1,13 +1,13 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/control_cursor.dart';
-import 'package:mornye/widgets/sheet_choice_settle.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/desktop/control_cursor.dart';
+import 'package:morphie/widgets/sheet_choice_settle.dart';
 
 /// Account input goes straight to the action, never into extension settings.
 Future<Map<String, dynamic>?> runExtensionActionWithForms(
@@ -275,7 +275,7 @@ class _AccountFormDialogState extends State<_AccountFormDialog> {
     final label = field['label'] as String? ?? key;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final last = index == widget.form.fields.length - 1;
     final secret = field['type'] == 'password' || field['secret'] == true;
     final keyboard = field['type'] == 'number'
@@ -296,15 +296,15 @@ class _AccountFormDialogState extends State<_AccountFormDialog> {
       border: border,
       counterText: '',
     );
-    if (mornye && isDesktopPlatform) {
+    if (morphie && isDesktopPlatform) {
       return _desktopField(field, label, last, secret, keyboard);
     }
     Widget input;
     if (field['type'] == 'select') {
-      input = mornye
+      input = morphie
           ? CupertinoButton(
               onPressed: () => _chooseOption(field),
-              color: MornyeTheme.controlFill(context),
+              color: morphieTheme.controlFill(context),
               borderRadius: BorderRadius.circular(12),
               padding: const EdgeInsets.all(12),
               child: Row(
@@ -349,7 +349,7 @@ class _AccountFormDialogState extends State<_AccountFormDialog> {
                 ),
               ),
             );
-    } else if (mornye) {
+    } else if (morphie) {
       input = FormField<String>(
         validator: (value) => _validate(field, value),
         builder: (state) => Column(
@@ -359,7 +359,7 @@ class _AccountFormDialogState extends State<_AccountFormDialog> {
               controller: _controllers[key],
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: MornyeTheme.controlFill(context),
+                color: morphieTheme.controlFill(context),
                 borderRadius: BorderRadius.circular(12),
               ),
               style: theme.textTheme.bodyLarge,
@@ -410,7 +410,7 @@ class _AccountFormDialogState extends State<_AccountFormDialog> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (mornye) ...[
+          if (morphie) ...[
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
               child: Text(
@@ -431,7 +431,7 @@ class _AccountFormDialogState extends State<_AccountFormDialog> {
     );
   }
 
-  /// Mornye on a computer: the alert panel's compact rimmed field with its
+  /// morphie on a computer: the alert panel's compact rimmed field with its
   /// label on the rim; a choice is a field with a pop-up glyph.
   Widget _desktopField(
     Map<String, dynamic> field,
@@ -501,7 +501,7 @@ class _AccountFormDialogState extends State<_AccountFormDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           // The panel's text column starts every line at its edge.
-          crossAxisAlignment: context.isMornye && isDesktopPlatform
+          crossAxisAlignment: context.ismorphie && isDesktopPlatform
               ? CrossAxisAlignment.stretch
               : CrossAxisAlignment.center,
           children: [

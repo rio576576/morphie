@@ -5,16 +5,16 @@ import 'package:flutter/gestures.dart' show kPressTimeout, kTouchSlop;
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_slider.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_slider.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/slider_hold.dart';
+import 'package:morphie/widgets/slider_hold.dart';
 
 /// Settings slider with the Material 3 Expressive track and handle.
-/// Mornye draws its iOS slider ([MornyeSlider]), or the small form slider in
+/// morphie draws its iOS slider ([morphieSlider]), or the small form slider in
 /// the desktop Settings pane; Material under reduced motion keeps [Slider].
 ///
 /// In the refreshed Material look the track thickens while a finger holds
@@ -198,8 +198,8 @@ class _AppSliderState extends State<AppSlider>
     final vertical = widget.vertical;
     // A computer's Settings takes the thin slider with the small knob.
     if (!vertical &&
-        (MornyeSettingsForm.of(context) ||
-            MornyeSettingsTheme.desktopList(context))) {
+        (morphieSettingsForm.of(context) ||
+            morphieSettingsTheme.desktopList(context))) {
       return SettingsFormSlider(
         value: value,
         min: min,
@@ -211,8 +211,8 @@ class _AppSliderState extends State<AppSlider>
         onChangeEnd: onChangeEnd,
       );
     }
-    if (context.isMornye) {
-      return MornyeSlider(
+    if (context.ismorphie) {
+      return morphieSlider(
         value: value,
         min: min,
         max: max,

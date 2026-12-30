@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/platform_bridge.dart';
 
-/// The download folder as a person knows it, such as `Music/Mornye`: without
+/// The download folder as a person knows it, such as `Music/morphie`: without
 /// the path of the storage it is on, and read from its address where no name
 /// was saved.
 String downloadFolderName(String directory) {

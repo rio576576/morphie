@@ -6,15 +6,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart'
     show databaseFactoryFfi, sqfliteFfiInit;
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/library_source.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/models/download_history.dart';
+import 'package:morphie/models/library_source.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/library_search_provider.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/library_row_mapper.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
 
 const _formats = ['flac', 'mp3', 'm4a'];
 

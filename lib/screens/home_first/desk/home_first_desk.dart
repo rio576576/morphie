@@ -3,18 +3,18 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/home_first/desk/desk_layout.dart';
-import 'package:mornye/screens/home_first/desk/desk_words.dart';
-import 'package:mornye/screens/home_first/home_first_flow.dart';
-import 'package:mornye/screens/home_first/home_first_parts.dart';
-import 'package:mornye/screens/home_first/home_first_scope.dart';
-import 'package:mornye/screens/home_first/home_places.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/desktop/control_cursor.dart';
-import 'package:mornye/widgets/desktop/folder_catcher.dart';
-import 'package:mornye/widgets/expressive_actions.dart';
-import 'package:mornye/widgets/mini_player_handoff.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/home_first/desk/desk_layout.dart';
+import 'package:morphie/screens/home_first/desk/desk_words.dart';
+import 'package:morphie/screens/home_first/home_first_flow.dart';
+import 'package:morphie/screens/home_first/home_first_parts.dart';
+import 'package:morphie/screens/home_first/home_first_scope.dart';
+import 'package:morphie/screens/home_first/home_places.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/desktop/control_cursor.dart';
+import 'package:morphie/widgets/desktop/folder_catcher.dart';
+import 'package:morphie/widgets/expressive_actions.dart';
+import 'package:morphie/widgets/mini_player_handoff.dart';
 
 /// The first Home of a computer: the words beside nine places that the
 /// pointer, the arrow keys and a folder held over the window all reach. It

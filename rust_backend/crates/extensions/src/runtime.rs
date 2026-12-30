@@ -1,7 +1,7 @@
 //! Disabled extension runtime stub. Dynamic JavaScript extension execution
 //! (QuickJS) has been removed from Morphie.
 
-use mornye_core::cancellation::{CancellationError, RequestLease};
+use morphie_core::cancellation::{CancellationError, RequestLease};
 use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Weak};
 
@@ -41,24 +41,24 @@ pub(crate) struct CompiledSource {
 #[allow(dead_code)]
 pub struct ExtensionServices {
     pub legacy_backend: bool,
-    pub(crate) lyrics: Weak<mornye_providers::lyrics::LyricsService>,
-    pub(crate) lyrics_node: mornye_providers::lyrics::CallNode,
-    pub(crate) lyrics_parent: Option<mornye_providers::lyrics::CallNode>,
+    pub(crate) lyrics: Weak<morphie_providers::lyrics::LyricsService>,
+    pub(crate) lyrics_node: morphie_providers::lyrics::CallNode,
+    pub(crate) lyrics_parent: Option<morphie_providers::lyrics::CallNode>,
     pub legacy_files: Option<Arc<crate::files::ExtensionFiles>>,
-    pub isrc: Arc<mornye_core::isrc::IndexCache>,
+    pub isrc: Arc<morphie_core::isrc::IndexCache>,
     pub logs: Arc<crate::logging::LogBuffer>,
     pub extension_id: String,
     pub ffmpeg: Arc<crate::ffmpeg::CommandRegistry>,
     pub raw_ffmpeg_stub: bool,
-    pub downloads: Arc<mornye_core::downloads::DownloadState>,
+    pub downloads: Arc<morphie_core::downloads::DownloadState>,
     pub storage: Option<Arc<crate::storage::ExtensionStore>>,
     pub files: Option<Arc<crate::files::ExtensionFiles>>,
     pub transfer_policy: crate::transfer_policy::DownloadTransferPolicy,
-    pub network: Option<Arc<mornye_network::NetworkSession>>,
+    pub network: Option<Arc<morphie_network::NetworkSession>>,
     pub auth: Option<Arc<crate::auth::ExtensionAuth>>,
     pub(crate) auth_registry: Option<Arc<crate::auth::AuthRegistry>>,
     pub session: Option<Arc<crate::signed_session::SignedSessionClient>>,
-    pub app_version: mornye_core::app_version::AppVersion,
+    pub app_version: morphie_core::app_version::AppVersion,
     pub(crate) parent_closed: Option<Arc<AtomicBool>>,
     pub(crate) startup_lease: Option<Arc<RequestLease>>,
     pub(crate) initialize_empty_settings: bool,
@@ -71,15 +71,15 @@ impl Default for ExtensionServices {
         Self {
             legacy_backend: false,
             lyrics: Weak::new(),
-            lyrics_node: mornye_providers::lyrics::CallGraph::default().node(),
+            lyrics_node: morphie_providers::lyrics::CallGraph::default().node(),
             lyrics_parent: None,
             legacy_files: None,
-            isrc: Arc::new(mornye_core::isrc::IndexCache::default()),
+            isrc: Arc::new(morphie_core::isrc::IndexCache::default()),
             logs: Arc::new(crate::logging::LogBuffer::default()),
             extension_id: String::new(),
             ffmpeg: Arc::new(crate::ffmpeg::CommandRegistry::default()),
             raw_ffmpeg_stub: false,
-            downloads: Arc::new(mornye_core::downloads::DownloadState::default()),
+            downloads: Arc::new(morphie_core::downloads::DownloadState::default()),
             storage: None,
             files: None,
             transfer_policy: crate::transfer_policy::DownloadTransferPolicy::default(),
@@ -141,8 +141,8 @@ impl Default for RuntimeLimits {
 #[allow(dead_code)]
 pub struct ExtensionRuntime {
     pub(crate) compiled_source: Arc<CompiledSource>,
-    downloads: Arc<mornye_core::downloads::DownloadState>,
-    network: Option<Arc<mornye_network::NetworkSession>>,
+    downloads: Arc<morphie_core::downloads::DownloadState>,
+    network: Option<Arc<morphie_network::NetworkSession>>,
 }
 
 #[allow(dead_code)]
@@ -228,7 +228,7 @@ impl ExtensionRuntime {
         Err(ExtensionError::Closed)
     }
 
-    pub(crate) fn network_session(&self) -> Option<Arc<mornye_network::NetworkSession>> {
+    pub(crate) fn network_session(&self) -> Option<Arc<morphie_network::NetworkSession>> {
         self.network.clone()
     }
 
@@ -253,7 +253,7 @@ impl ExtensionRuntime {
         Err(ExtensionError::Closed)
     }
 
-    pub fn download_state(&self) -> Arc<mornye_core::downloads::DownloadState> {
+    pub fn download_state(&self) -> Arc<morphie_core::downloads::DownloadState> {
         Arc::clone(&self.downloads)
     }
 

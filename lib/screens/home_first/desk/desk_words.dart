@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/home_first/home_first_parts.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/expressive_actions.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/motion/rolling_count_text.dart';
+import 'package:morphie/screens/home_first/home_first_parts.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/expressive_actions.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/motion/rolling_count_text.dart';
 
 /// Every text the heading and the line may show, so that both keep their
 /// size and their room as they change.

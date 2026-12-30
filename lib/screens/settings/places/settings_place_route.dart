@@ -1,18 +1,18 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart' show pushPage;
-import 'package:mornye/screens/settings/places/place_parts.dart'
+import 'package:morphie/controllers/clickable_metadata.dart' show pushPage;
+import 'package:morphie/screens/settings/places/place_parts.dart'
     show settingsPartPage;
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/places/settings_place_page.dart';
-import 'package:mornye/screens/settings/settings_tab.dart' show SettingsTab;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/motion/grown_page_route.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/places/settings_place_page.dart';
+import 'package:morphie/screens/settings/settings_tab.dart' show SettingsTab;
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/motion/grown_page_route.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 /// Whether an open place stands beside the navigation, with its picture at
 /// the side of its options: a computer with room for both, and a tablet on
@@ -109,7 +109,7 @@ void leaveSettingsPlaces(Route<Object?> route, {SettingsPart? part}) {
       navigator.replace(
         oldRoute: route,
         newRoute: slidePageRoute<void>(
-          page: MornyeSettingsTheme(child: settingsPartPage(part)),
+          page: morphieSettingsTheme(child: settingsPartPage(part)),
         ),
       );
     }

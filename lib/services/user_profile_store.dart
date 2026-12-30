@@ -7,7 +7,7 @@ import 'dart:ui' as ui;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 class UserProfile {
   const UserProfile({
@@ -27,7 +27,7 @@ class UserProfile {
   final String? shape;
 
   /// When the name, the photo and its shape were last set or removed, in
-  /// Unix milliseconds, where known. Mornye Link dates an edit by them.
+  /// Unix milliseconds, where known. morphie Link dates an edit by them.
   final int? nameEditedMs;
   final int? photoEditedMs;
   final int? shapeEditedMs;
@@ -108,7 +108,7 @@ class UserProfileStore {
   }
 
   /// [nameEditedMs], [photoEditedMs] and [shapeEditedMs] date a value that
-  /// was set elsewhere (Mornye Link); without them a changed value is dated
+  /// was set elsewhere (morphie Link); without them a changed value is dated
   /// now. Without a [shape] the photo keeps the one it has.
   Future<UserProfile> save({
     required String name,

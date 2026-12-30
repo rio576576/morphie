@@ -3,13 +3,13 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/discord_presence_service.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/account_logo.dart';
-import 'package:mornye/widgets/scrobble_settings.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/discord_presence_service.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/account_logo.dart';
+import 'package:morphie/widgets/scrobble_settings.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 class DiscordPresenceSettings extends ConsumerWidget {
   const DiscordPresenceSettings({super.key, this.run, this.brief = false});

@@ -1,23 +1,23 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/bar_back_button.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_top_row.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/bar_back_button.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_top_row.dart'
     show DesktopWindowButtonRoom;
-import 'package:mornye/widgets/mornye_bar_anchor.dart';
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/morphie_bar_anchor.dart';
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/top_bar_frost.dart';
+import 'package:morphie/widgets/top_bar_frost.dart';
 
 /// Find in an opened playlist or folder: the words typed and, on a phone,
 /// whether its bar stands in for the page's header. The page that owns it
@@ -204,21 +204,21 @@ class CollectionFindBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final refreshed = materialRefreshedLayout(context);
     final edge = detailHeaderEdgeInset(context);
     final labels = MaterialLocalizations.of(context);
     // Material's field clears with a cross of its own, so the bar goes back.
     final close = HeaderCircleButton(
-      icon: mornye ? Icons.close : Icons.arrow_back,
-      tooltip: mornye ? labels.closeButtonTooltip : labels.backButtonTooltip,
+      icon: morphie ? Icons.close : Icons.arrow_back,
+      tooltip: morphie ? labels.closeButtonTooltip : labels.backButtonTooltip,
       onPressed: onClose,
     );
     return SliverAppBar(
       key: const ValueKey('collection-find-bar'),
       pinned: true,
       automaticallyImplyLeading: false,
-      toolbarHeight: mornye ? kToolbarHeight : _materialHeight,
+      toolbarHeight: morphie ? kToolbarHeight : _materialHeight,
       // A refreshed Material page passes under the bar, which frosts it.
       backgroundColor: refreshed ? Colors.transparent : scheme.surface,
       surfaceTintColor: Colors.transparent,
@@ -228,7 +228,7 @@ class CollectionFindBar extends StatelessWidget {
       leading: Padding(
         padding: EdgeInsetsDirectional.only(start: edge),
         child: Center(
-          child: MornyeBarAnchor(
+          child: morphieBarAnchor(
             // The close button takes the bar's circle, as Back does.
             child: refreshed
                 ? AppIconButtonTone(
@@ -304,7 +304,7 @@ class CollectionFindNoMatch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final style = context.isMornye && isDesktopPlatform
+    final style = context.ismorphie && isDesktopPlatform
         ? theme.textTheme.bodyMedium?.copyWith(fontSize: 13, height: 18 / 13)
         : isDesktopPlatform
         ? theme.textTheme.bodyMedium

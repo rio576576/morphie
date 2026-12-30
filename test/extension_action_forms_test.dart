@@ -4,17 +4,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/controllers/extension_action_forms.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart' show SettingsChoiceMark;
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/controllers/extension_action_forms.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart' show SettingsChoiceMark;
 
 import 'support/fixed_settings.dart';
 
 void main() {
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   tearDown(
     () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null),
@@ -23,13 +23,13 @@ void main() {
   Future<void> showHost(
     WidgetTester tester,
     Future<void> Function(BuildContext) action, {
-    bool mornye = false,
+    bool morphie = false,
   }) {
     return tester.pumpWidget(
       ProviderScope(
         overrides: [settingsProvider.overrideWith(FixedSettingsNotifier.new)],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -45,8 +45,8 @@ void main() {
     );
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('empty cancel action allows account setup ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('empty cancel action allows account setup ($morphie)', (
       tester,
     ) async {
       final actions = <String>[];
@@ -104,13 +104,13 @@ void main() {
           'example.account',
           'connectAccount',
         );
-      }, mornye: mornye);
+      }, morphie: morphie);
       await tester.tap(find.text('Connect'));
       await tester.pumpAndSettle();
       expect(find.text('Connect your account'), findsOneWidget);
       expect(result, isNull);
 
-      final fields = find.byType(mornye ? CupertinoTextField : TextFormField);
+      final fields = find.byType(morphie ? CupertinoTextField : TextFormField);
       await tester.enterText(fields.first, 'invalid');
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
@@ -120,7 +120,7 @@ void main() {
 
       await tester.enterText(fields.first, '443');
       await tester.enterText(fields.last, 'fixture-password');
-      if (mornye) {
+      if (morphie) {
         final text = tester.widget<CupertinoTextField>(fields.last);
         expect(text.obscureText, isTrue);
         expect(text.enableIMEPersonalizedLearning, isFalse);
@@ -138,7 +138,7 @@ void main() {
       await tester.tap(find.text('Europe'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Asia'));
-      if (!mornye) {
+      if (!morphie) {
         await tester.pump();
         // The check moves to the pick before the sheet closes; a second
         // tap meanwhile picks nothing.

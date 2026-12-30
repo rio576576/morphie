@@ -3,44 +3,44 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_album_artwork_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/audio_analysis_cache.dart';
-import 'package:mornye/services/cache_maintenance_service.dart';
-import 'package:mornye/services/cache_overview.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/csv_import_service.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/explore_cache_store.dart';
-import 'package:mornye/services/library_cleanup.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_previews_library.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_album_artwork_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/audio_analysis_cache.dart';
+import 'package:morphie/services/cache_maintenance_service.dart';
+import 'package:morphie/services/cache_overview.dart';
+import 'package:morphie/services/cover_cache_manager.dart';
+import 'package:morphie/services/csv_import_service.dart';
+import 'package:morphie/providers/player_motion_artwork_provider.dart';
+import 'package:morphie/services/downloaded_embedded_cover_resolver.dart';
+import 'package:morphie/services/explore_cache_store.dart';
+import 'package:morphie/services/library_cleanup.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_previews_library.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
 
 class CacheManagementPage extends ConsumerStatefulWidget {
   const CacheManagementPage({super.key});
@@ -253,7 +253,7 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
       context: context,
       builder: (context) {
         // Material says what each choice reads and keeps Cancel the only
-        // bare label; Mornye and TV keep the plain alert.
+        // bare label; morphie and TV keep the plain alert.
         final material = materialRefreshedLayout(context);
         return AppAlertDialog(
           icon: material ? const AppIcon(Icons.image_search_outlined) : null,
@@ -542,7 +542,7 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
   }
 
   Widget _buildClearTrailing(String actionKey, VoidCallback onPressed) {
-    final form = MornyeSettingsForm.of(context);
+    final form = morphieSettingsForm.of(context);
     if (_busyAction == actionKey) {
       return AppLoadingIndicator(size: form ? 14 : 18, strokeWidth: 2);
     }
@@ -610,11 +610,11 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
 
   Widget _overviewSurface({required Widget child}) {
     final scheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
-    if (MornyeSettingsTheme.desktopList(context)) {
+    final morphie = context.ismorphie;
+    if (morphieSettingsTheme.desktopList(context)) {
       // A computer states the estimate as text at the top of the column.
       final edge =
-          MornyeSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH;
+          morphieSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH;
       return Padding(
         padding: EdgeInsets.fromLTRB(edge, 14, edge, 4),
         child: child,
@@ -625,10 +625,10 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: mornye
+          color: morphie
               ? scheme.surfaceContainer
               : scheme.primaryContainer.withValues(alpha: 0.28),
-          borderRadius: BorderRadius.circular(mornye ? 28 : 18),
+          borderRadius: BorderRadius.circular(morphie ? 28 : 18),
         ),
         child: content,
       ),
@@ -637,7 +637,7 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
 
   /// Measures anew. A later refresh keeps the rows in place and spins here.
   Widget _refreshButton() {
-    final form = MornyeSettingsForm.of(context);
+    final form = morphieSettingsForm.of(context);
     if (_isLoading && _overview != null) {
       return SizedBox.square(
         dimension: form ? 22 : 48,
@@ -656,15 +656,15 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final mornye = context.isMornye;
-    final form = MornyeSettingsForm.of(context);
+    final morphie = context.ismorphie;
+    final form = morphieSettingsForm.of(context);
     final overview = _overview;
     // Material has the refresh in its own summary.
     final part = materialRefreshedLayout(context);
     final kinds = overview == null ? const <_CacheKind>[] : _kinds(overview);
     final shares = overview == null ? const <double>[] : _shares(overview);
 
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: SettingsPageFrame(
         title: context.l10n.cacheTitle,
         actions: [if (!part) _refreshButton()],
@@ -739,7 +739,7 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(
                                     fontWeight: FontWeight.w700,
-                                    color: mornye
+                                    color: morphie
                                         ? colorScheme.onSurface
                                         : colorScheme.onPrimaryContainer,
                                   ),
@@ -751,7 +751,7 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
                               ),
                               style: Theme.of(context).textTheme.bodyLarge
                                   ?.copyWith(
-                                    color: mornye
+                                    color: morphie
                                         ? colorScheme.onSurface
                                         : colorScheme.onPrimaryContainer,
                                   ),
@@ -761,7 +761,7 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
                               context.l10n.cacheSummarySubtitle,
                               style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(
-                                    color: mornye
+                                    color: morphie
                                         ? colorScheme.onSurfaceVariant
                                         : colorScheme.onPrimaryContainer
                                               .withValues(alpha: 0.85),

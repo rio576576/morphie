@@ -6,7 +6,7 @@
 use crate::call::{Args, CallError, OrFail};
 use crate::paths::{self, RemoveOnDrop};
 use crate::runtime::Config;
-use mornye_mobile::{
+use morphie_mobile::{
     CancellationDomain, CancellationRegistry, DownloadDirectoryScope, DownloadProgressSubscription,
     ExtensionManager, ExtensionRepository, RequestLease,
 };
@@ -83,7 +83,7 @@ fn overlaps(path: &Path, storage: &Path) -> bool {
 impl Backend {
     pub(crate) fn new(config: &Config) -> Self {
         Self {
-            root: config.temp_dir.join("mornye-rust-core"),
+            root: config.temp_dir.join("morphie-rust-core"),
             app_version: config.app_version.clone(),
             owner: Mutex::new(Owner::default()),
             data_jobs: CancellationRegistry::new(CancellationDomain::ExtensionRequest),
@@ -599,7 +599,7 @@ impl Backend {
         if let Some(operation) = args.opt_string("operation")
             && operation != "library_scan_incremental"
         {
-            return mornye_mobile::run_native_data_job(raw.to_owned(), bytes, Some(lease))
+            return morphie_mobile::run_native_data_job(raw.to_owned(), bytes, Some(lease))
                 .or_fail();
         }
         let mut request: Value = serde_json::from_str(raw).or_fail()?;
@@ -607,7 +607,7 @@ impl Backend {
             return Err(failure("Missing native data job request"));
         }
         if request["operation"].as_str() != Some("library_scan_incremental") {
-            return mornye_mobile::run_native_data_job(raw.to_owned(), bytes, Some(lease))
+            return morphie_mobile::run_native_data_job(raw.to_owned(), bytes, Some(lease))
                 .or_fail();
         }
         let folder = request["folder_path"]

@@ -4,35 +4,35 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/album_gap_fill_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/album_gap_fill.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/widgets/album_gap_fill_sheet.dart';
-import 'package:mornye/widgets/create_playlist_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/album_gap_fill_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/album_gap_fill.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/widgets/album_gap_fill_sheet.dart';
+import 'package:morphie/widgets/create_playlist_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter/services.dart' show MethodChannel, PlatformException;
-import 'package:mornye/widgets/open_on_platform_sheet.dart';
-import 'package:mornye/widgets/song_share_sheet.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/widgets/audio_info_sheet.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/playlist_pocket/playlist_pocket_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/download_service_picker.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart' show AppDialogAction;
-import 'package:mornye/widgets/prompt_sheet.dart' show PromptProgress;
+import 'package:morphie/widgets/open_on_platform_sheet.dart';
+import 'package:morphie/widgets/song_share_sheet.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/widgets/audio_info_sheet.dart';
+import 'package:morphie/widgets/playback_tempo_sheet.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart';
+import 'package:morphie/widgets/playlist_pocket/playlist_pocket_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/download_service_picker.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart' show AppDialogAction;
+import 'package:morphie/widgets/prompt_sheet.dart' show PromptProgress;
 
 import 'support/fixed_settings.dart';
 
@@ -79,7 +79,7 @@ class _Extensions extends ExtensionNotifier {
 
 Future<void> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required void Function(BuildContext, WidgetRef) open,
   List<Object> overrides = const [],
   AppSettings settings = const AppSettings(),
@@ -97,8 +97,8 @@ Future<void> _pump(
         ...overrides.cast(),
       ],
       child: MaterialApp(
-        theme: mornye
-            ? MornyeTheme.build(Brightness.dark)
+        theme: morphie
+            ? morphieTheme.build(Brightness.dark)
             : ThemeData(platform: TargetPlatform.macOS),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -160,12 +160,12 @@ void main() {
       onSelect: onSelect,
     );
 
-    testWidgets('Mornye computer lists services and qualities as plain '
+    testWidgets('morphie computer lists services and qualities as plain '
         'rows', (tester) async {
       (String, String)? chosen;
       await _pump(
         tester,
-        mornye: true,
+        morphie: true,
         open: (context, ref) => open(
           context,
           ref,
@@ -201,13 +201,13 @@ void main() {
       expect(picker, findsNothing);
     });
 
-    testWidgets('Mornye computer Cancel closes without a choice', (
+    testWidgets('morphie computer Cancel closes without a choice', (
       tester,
     ) async {
       (String, String)? chosen;
       await _pump(
         tester,
-        mornye: true,
+        morphie: true,
         open: (context, ref) => open(
           context,
           ref,
@@ -223,7 +223,7 @@ void main() {
     testWidgets('Material keeps its chips and grouped rows', (tester) async {
       await _pump(
         tester,
-        mornye: false,
+        morphie: false,
         open: (context, ref) => open(context, ref, (_, _) {}),
       );
       expect(
@@ -254,11 +254,11 @@ void main() {
       albums: 2,
     );
 
-    testWidgets('Mornye computer ends in push buttons, the download one '
+    testWidgets('morphie computer ends in push buttons, the download one '
         'last', (tester) async {
       await _pump(
         tester,
-        mornye: true,
+        morphie: true,
         open: (context, ref) => unawaited(showAlbumGapFill(context, ref)),
         overrides: [finder(found)],
       );
@@ -286,7 +286,7 @@ void main() {
         'Download first', (tester) async {
       await _pump(
         tester,
-        mornye: false,
+        morphie: false,
         open: (context, ref) => unawaited(showAlbumGapFill(context, ref)),
         overrides: [finder(found)],
       );
@@ -310,7 +310,7 @@ void main() {
       addTearDown(() => searching.complete(null));
       await _pump(
         tester,
-        mornye: false,
+        morphie: false,
         open: (context, ref) => unawaited(showAlbumGapFill(context, ref)),
         overrides: [
           albumGapFinderProvider.overrideWithValue(({
@@ -359,11 +359,11 @@ void main() {
       ],
     );
 
-    testWidgets('Mornye computer lists playlists as 48 pt rows with '
+    testWidgets('morphie computer lists playlists as 48 pt rows with '
         'checkboxes', (tester) async {
       await _pump(
         tester,
-        mornye: true,
+        morphie: true,
         open: (context, ref) =>
             showAddTracksToPlaylistSheet(context, ref, [track]),
         overrides: [summaries],
@@ -396,7 +396,7 @@ void main() {
     testWidgets('Material shows its pockets', (tester) async {
       await _pump(
         tester,
-        mornye: false,
+        morphie: false,
         open: (context, ref) =>
             showAddTracksToPlaylistSheet(context, ref, [track]),
         overrides: [
@@ -424,11 +424,11 @@ void main() {
   group('speed and pitch', () {
     const tempo = AppSettings(playbackSpeed: 1.25);
 
-    testWidgets('Mornye computer uses thin sliders, a checkbox and push '
+    testWidgets('morphie computer uses thin sliders, a checkbox and push '
         'buttons with no cards', (tester) async {
       await _pump(
         tester,
-        mornye: true,
+        morphie: true,
         open: (context, ref) => showPlaybackTempoSheet(context),
         settings: tempo,
       );
@@ -465,7 +465,7 @@ void main() {
     testWidgets('Material keeps its grouped rows', (tester) async {
       await _pump(
         tester,
-        mornye: false,
+        morphie: false,
         open: (context, ref) => showPlaybackTempoSheet(context),
         settings: tempo,
       );
@@ -479,11 +479,11 @@ void main() {
   });
 
   group('audio info', () {
-    for (final mornye in [true, false]) {
-      testWidgets('Mornye=$mornye lists the same facts', (tester) async {
+    for (final morphie in [true, false]) {
+      testWidgets('morphie=$morphie lists the same facts', (tester) async {
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(
-              const MethodChannel('com.zarz.mornye/audio_route'),
+              const MethodChannel('com.zarz.morphie/audio_route'),
               (call) async => null,
             );
         addTearDown(
@@ -491,7 +491,7 @@ void main() {
               .instance
               .defaultBinaryMessenger
               .setMockMethodCallHandler(
-                const MethodChannel('com.zarz.mornye/audio_route'),
+                const MethodChannel('com.zarz.morphie/audio_route'),
                 null,
               ),
         );
@@ -508,21 +508,21 @@ void main() {
         );
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           open: (context, ref) =>
               showAudioInfoSheet(context, metadata: metadata),
         );
         expect(find.text('Volume normalization'), findsOneWidget);
         final copy = find.byKey(const ValueKey('audio-info-copy'));
-        expect(copy, mornye ? findsOneWidget : findsNothing);
+        expect(copy, morphie ? findsOneWidget : findsNothing);
         expect(
           find.byType(DesktopSheetHeading),
-          mornye ? findsWidgets : findsNothing,
+          morphie ? findsWidgets : findsNothing,
         );
-        if (mornye) {
+        if (morphie) {
           // No filled group sits behind the rows.
           final row = find.text('Volume normalization');
-          final fill = MornyeTheme.controlFill(tester.element(row));
+          final fill = morphieTheme.controlFill(tester.element(row));
           expect(
             find.ancestor(
               of: row,
@@ -539,11 +539,11 @@ void main() {
   });
 
   group('share', () {
-    for (final mornye in [true, false]) {
-      testWidgets('Mornye=$mornye keeps both ways to share', (tester) async {
+    for (final morphie in [true, false]) {
+      testWidgets('morphie=$morphie keeps both ways to share', (tester) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           open: (context, ref) =>
               showSongShare(context, title: 'A song', artist: 'Someone'),
         );
@@ -551,9 +551,9 @@ void main() {
         expect(find.byKey(const ValueKey('song-share-link')), findsOneWidget);
         expect(
           find.byKey(const ValueKey('song-share-desktop')),
-          mornye ? findsOneWidget : findsNothing,
+          morphie ? findsOneWidget : findsNothing,
         );
-        if (!mornye) return;
+        if (!morphie) return;
         expect(find.byType(DesktopPlainRow), findsNWidgets(2));
         await tester.tap(find.widgetWithText(DesktopPushButton, 'Cancel'));
         await tester.pumpAndSettle();
@@ -563,9 +563,9 @@ void main() {
   });
 
   group('open on', () {
-    const backend = MethodChannel('com.zarz.mornye/backend');
+    const backend = MethodChannel('com.zarz.morphie/backend');
     for (final failed in [false, true]) {
-      testWidgets('Mornye lists links as plain rows (failed=$failed)', (
+      testWidgets('morphie lists links as plain rows (failed=$failed)', (
         tester,
       ) async {
         var calls = 0;
@@ -589,7 +589,7 @@ void main() {
               .setMockMethodCallHandler(backend, null),
         );
         Widget app() => MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: OpenOnPlatformSheet(isrc: 'XX0000000000')),
@@ -627,23 +627,23 @@ void main() {
   });
 
   group('create playlist', () {
-    for (final mornye in [true, false]) {
-      testWidgets('Mornye=$mornye offers the same three sources', (
+    for (final morphie in [true, false]) {
+      testWidgets('morphie=$morphie offers the same three sources', (
         tester,
       ) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           open: (context, ref) => showCreatePlaylistSheet(context, ref),
         );
         final desktop = find.byKey(const ValueKey('create-playlist-desktop'));
-        expect(desktop, mornye ? findsOneWidget : findsNothing);
+        expect(desktop, morphie ? findsOneWidget : findsNothing);
         expect(
           find.byType(DesktopPlainRow),
-          mornye ? findsNWidgets(3) : findsNothing,
+          morphie ? findsNWidgets(3) : findsNothing,
         );
         for (final source
-            in mornye
+            in morphie
                 ? [
                     find.text('Empty playlist'),
                     find.text('From a folder'),
@@ -655,7 +655,7 @@ void main() {
                   ]) {
           expect(source, findsOneWidget);
         }
-        if (mornye) {
+        if (morphie) {
           await tester.tap(find.widgetWithText(DesktopPushButton, 'Cancel'));
           await tester.pumpAndSettle();
           expect(desktop, findsNothing);

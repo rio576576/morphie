@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/services/music_player_service.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/services/music_player_service.dart';
 
 /// Records the requested first song separately from the queue that follows.
 class LibraryPlaybackRecorder extends PlaybackController {

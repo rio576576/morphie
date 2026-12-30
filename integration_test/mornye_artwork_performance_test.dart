@@ -6,20 +6,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/mornye_player_artwork.dart';
-import 'package:mornye/widgets/mornye_player_layout.dart';
-import 'package:mornye/widgets/material_player_layout.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/morphie_player_artwork.dart';
+import 'package:morphie/widgets/morphie_player_layout.dart';
+import 'package:morphie/widgets/material_player_layout.dart';
+import 'package:morphie/widgets/player_volume_control.dart';
 
 import 'performance_probe.dart';
 
@@ -33,12 +33,12 @@ class _Collections extends LibraryCollectionsNotifier {
   LibraryCollectionsState build() => LibraryCollectionsState(isLoaded: true);
 }
 
-void main() => runArtworkPerformanceTests(mornye: true);
+void main() => runArtworkPerformanceTests(morphie: true);
 
 /// The same source image and panel gestures exercise both player layouts.
-void runArtworkPerformanceTests({required bool mornye}) {
+void runArtworkPerformanceTests({required bool morphie}) {
   final binding = PerformanceTestBinding.ensureInitialized();
-  final style = mornye ? 'mornye' : 'material';
+  final style = morphie ? 'morphie' : 'material';
   testWidgets('$style player panel transitions and artwork cache', (
     tester,
   ) async {
@@ -76,7 +76,7 @@ void runArtworkPerformanceTests({required bool mornye}) {
       duration: const Duration(minutes: 4),
       artUri: cover.uri,
     );
-    final theme = mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark();
+    final theme = morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark();
     final page = ValueNotifier(0);
     final metadata = PlayerMetadataController();
     final seek = PlaybackSeekPreview();
@@ -131,7 +131,7 @@ void runArtworkPerformanceTests({required bool mornye}) {
             body: SafeArea(
               child: ValueListenableBuilder<int>(
                 valueListenable: page,
-                builder: (context, value, _) => !mornye
+                builder: (context, value, _) => !morphie
                     ? MaterialPlayerLayout(
                         mediaItem: item,
                         metadata: metadata,
@@ -147,13 +147,13 @@ void runArtworkPerformanceTests({required bool mornye}) {
                         ),
                         onOpenQueue: () {},
                       )
-                    : MornyePlayerLayout(
+                    : morphiePlayerLayout(
                         mediaItem: item,
                         metadata: metadata,
                         seekPreview: seek,
                         colorScheme: theme.colorScheme,
                         page: value,
-                        motionArtwork: MornyePlayerArtwork(mediaItem: item),
+                        motionArtwork: morphiePlayerArtwork(mediaItem: item),
                         insetArtwork: true,
                         artworkTopInset: 0,
                         artworkKeys: keys,
@@ -186,7 +186,7 @@ void runArtworkPerformanceTests({required bool mornye}) {
         await probe.wait(const Duration(milliseconds: 500));
       }
     });
-    if (mornye) {
+    if (morphie) {
       await probe.measure('player_lyrics_queue_transitions', () async {
         for (final value in [1, 0, 2, 0]) {
           page.value = value;
@@ -206,7 +206,7 @@ void runArtworkPerformanceTests({required bool mornye}) {
     await probe.finish(
       metadata: {
         'fixture':
-            'Production ${mornye ? 'MornyePlayerLayout' : 'MaterialPlayerLayout'}, local 2400px static cover; '
+            'Production ${morphie ? 'morphiePlayerLayout' : 'MaterialPlayerLayout'}, local 2400px static cover; '
             'synthetic lyrics/queue and no playback or persistent data',
         'style': style,
         'cache_snapshots': snapshots,

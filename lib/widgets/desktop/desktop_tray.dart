@@ -5,22 +5,22 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_progress.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/app_actions.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/outside/notice_pictures.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/desktop/desktop_downloads_button.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_tray_card.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_progress.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/app_actions.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/outside/notice_pictures.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/desktop/desktop_downloads_button.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_tray_card.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
 
 typedef DesktopTrayState = ({
   DesktopCloseBehavior behavior,
@@ -105,7 +105,7 @@ Map<String, Object> desktopTrayMenu(
         state.behavior == DesktopCloseBehavior.always ||
         (state.behavior == DesktopCloseBehavior.whileActive &&
             (state.playing || state.downloading)),
-    'show': l10n.desktopShowMornye,
+    'show': l10n.desktopShowmorphie,
     if (state.title.isNotEmpty) ...{
       'title': String.fromCharCodes(title.runes.take(120)),
       'previous': l10n.nowPlayingPreviousTrack,

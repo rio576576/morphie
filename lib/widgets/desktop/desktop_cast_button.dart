@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/cast_device_picker.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/cast_output.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/cast_device_picker.dart';
 
 /// Opens the receivers of every kind on the network. The glyph shows an
 /// active session, whose name the tooltip gives.
@@ -20,7 +20,7 @@ class DesktopCastButton extends StatelessWidget {
     return ListenableBuilder(
       listenable: output,
       builder: (context, _) {
-        final mornye = context.isMornye;
+        final morphie = context.ismorphie;
         final colorScheme = Theme.of(context).colorScheme;
         return AppIconButton(
           key: const ValueKey('desktop-cast-button'),
@@ -29,12 +29,12 @@ class DesktopCastButton extends StatelessWidget {
               : context.l10n.audioOutputCast,
           color: output.connected
               ? colorScheme.primary
-              : mornye
+              : morphie
               ? colorScheme.onSurface
               : null,
           icon: AppIcon(
             output.connected ? Icons.cast_connected : Icons.cast,
-            size: mornye ? 18 : 24,
+            size: morphie ? 18 : 24,
           ),
           onPressed: () => showCastDevicePicker(context, output: output),
         );

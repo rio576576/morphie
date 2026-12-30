@@ -1,6 +1,6 @@
-import 'package:mornye/services/listening_chart.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
+import 'package:morphie/services/listening_chart.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/services/listening_statistics.dart';
 
 /// The day the records below end on.
 final listeningToday = DateTime(2026, 12, 25, 15);

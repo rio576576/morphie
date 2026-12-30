@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart'
     show DesktopPushButton;
-import 'package:mornye/models/selection_action_id.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:morphie/models/selection_action_id.dart';
+import 'package:morphie/widgets/expressive_button.dart';
 
-export 'package:mornye/models/selection_action_id.dart';
+export 'package:morphie/models/selection_action_id.dart';
 
 /// Responsive rows shared by selection-mode action buttons.
 class SelectionActionGrid extends StatelessWidget {
@@ -85,7 +85,7 @@ class SelectionActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       // A computer's toolbar: small gray capsules, delete in red text.
       return DesktopPushButton(
         label: label,
@@ -93,7 +93,7 @@ class SelectionActionButton extends StatelessWidget {
         onPressed: onPressed,
       );
     }
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return AppActionButton(
         outlined: !destructive,
         tonal: !destructive,

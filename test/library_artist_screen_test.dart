@@ -4,29 +4,29 @@ import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_artist_songs_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_artist_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart'
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_artist_songs_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/library_artist_screen.dart';
+import 'package:morphie/screens/morphie_library_screen.dart'
     show LibraryBrowseArtwork;
-import 'package:mornye/services/playable_media.dart' show PlayableMedia;
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/collection_hero/album_carousel.dart';
-import 'package:mornye/widgets/collection_hero/album_row.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/library_view_toggle.dart';
-import 'package:mornye/widgets/row_player.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/services/playable_media.dart' show PlayableMedia;
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/collection_hero/album_carousel.dart';
+import 'package:morphie/widgets/collection_hero/album_row.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/library_view_toggle.dart';
+import 'package:morphie/widgets/row_player.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/counting_list.dart';
 import 'support/fixed_settings.dart';
@@ -89,7 +89,7 @@ const _phone = Size(390, 844);
 
 Future<(_Player, ProviderContainer)> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   bool songs = false,
   List<UnifiedLibraryItem>? tracks,
   Stream<MediaItem?>? current,
@@ -128,7 +128,7 @@ Future<(_Player, ProviderContainer)> _pump(
         musicPlayerControllerProvider.overrideWithValue(player),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const LibraryArtistScreen(artist: 'Ana'),
@@ -158,7 +158,7 @@ void main() {
     addTearDown(media.close);
     await _pump(
       tester,
-      mornye: true,
+      morphie: true,
       songs: true,
       tracks: songs,
       current: media.stream,
@@ -200,7 +200,7 @@ void main() {
       addTearDown(media.close);
       final (player, _) = await _pump(
         tester,
-        mornye: false,
+        morphie: false,
         tracks: songs,
         current: media.stream,
         albumsLoad: false,
@@ -255,14 +255,14 @@ void main() {
   }
 
   testWidgets('an artist\'s albums start on the page edge', (tester) async {
-    await _pump(tester, mornye: true);
+    await _pump(tester, morphie: true);
     final cover = tester.getRect(find.byType(LibraryBrowseArtwork));
     expect(cover.left, 20);
   });
 
   testWidgets('an artist opens on their albums and switches to all their '
       'songs', (tester) async {
-    final (player, container) = await _pump(tester, mornye: true);
+    final (player, container) = await _pump(tester, morphie: true);
 
     expect(find.text('Ana'), findsWidgets);
     expect(find.text('First Album'), findsOneWidget);
@@ -299,7 +299,7 @@ void main() {
   testWidgets('an artist opens on their songs when that view was chosen last', (
     tester,
   ) async {
-    await _pump(tester, mornye: true, songs: true);
+    await _pump(tester, morphie: true, songs: true);
 
     expect(find.byType(TrackCard), findsNWidgets(2));
     expect(find.text('First Album'), findsNothing);

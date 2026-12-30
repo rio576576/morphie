@@ -40,7 +40,7 @@ namespace {
 using flutter::EncodableMap;
 using flutter::EncodableValue;
 
-constexpr wchar_t kWindowClass[] = L"MornyeDolbyMediaPlayers";
+constexpr wchar_t kWindowClass[] = L"morphieDolbyMediaPlayers";
 // Inside the application range, which ends at 0xBFFF.
 constexpr UINT kEngineEventMessage = WM_APP + 0x0D44;
 constexpr UINT kOutputChangedMessage = WM_APP + 0x0D45;
@@ -50,7 +50,7 @@ constexpr UINT_PTR kOutputSettleTimer = 0x4D44;
 // Bluetooth headphones can change the default output more than once as
 // they connect; the Dolby songs reload once it has been quiet this long.
 constexpr UINT kOutputSettleMs = 1000;
-constexpr char kChannel[] = "com.zarz.mornye/windows_media_player";
+constexpr char kChannel[] = "com.zarz.morphie/windows_media_player";
 
 static_assert(sizeof(LPARAM) == 8 && sizeof(WPARAM) == 8,
               "Engine events are packed for 64-bit Windows.");

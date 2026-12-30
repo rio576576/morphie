@@ -8,34 +8,34 @@ import 'package:flutter/rendering.dart' show RenderSliverToBoxAdapter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/radio/radio_screen.dart';
-import 'package:mornye/theme/app_scroll_physics.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/page_choices.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/browse_widgets.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/radio/media_wall.dart';
-import 'package:mornye/widgets/radio/radio_common.dart';
-import 'package:mornye/widgets/radio/radio_services.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/radio/radio_station_cards.dart';
-import 'package:mornye/widgets/radio/radio_station_logo.dart';
-import 'package:mornye/widgets/radio/radio_tab_toolbar.dart';
-import 'package:mornye/widgets/radio/radio_tuner.dart';
-import 'package:mornye/widgets/radio/radio_view.dart';
-import 'package:mornye/widgets/song_menu/lifted_cover.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/radio/radio_screen.dart';
+import 'package:morphie/theme/app_scroll_physics.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/page_choices.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_refresh_indicator.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/browse_widgets.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/now_playing_indicator.dart';
+import 'package:morphie/widgets/radio/media_wall.dart';
+import 'package:morphie/widgets/radio/radio_common.dart';
+import 'package:morphie/widgets/radio/radio_services.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/radio/radio_station_cards.dart';
+import 'package:morphie/widgets/radio/radio_station_logo.dart';
+import 'package:morphie/widgets/radio/radio_tab_toolbar.dart';
+import 'package:morphie/widgets/radio/radio_tuner.dart';
+import 'package:morphie/widgets/radio/radio_view.dart';
+import 'package:morphie/widgets/song_menu/lifted_cover.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -214,7 +214,7 @@ class _Files extends RadioStationFiles {
 
 Future<void> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   required _Radio radio,
   _Directory? directory,
   StreamProbe? probe,
@@ -255,7 +255,7 @@ Future<void> _pump(
         playbackLoadingProvider.overrideWith((ref) => false),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         // The app's own on Android.
         scrollBehavior: const MaterialScrollBehavior().copyWith(
           physics: const AndroidGlideScrollPhysics(
@@ -293,15 +293,15 @@ Future<void> _openMore(WidgetTester tester) async {
 }
 
 /// Shows the search field, which a Material phone keeps behind a button.
-Future<void> _openSearch(WidgetTester tester, {required bool mornye}) async {
-  if (mornye) return;
+Future<void> _openSearch(WidgetTester tester, {required bool morphie}) async {
+  if (morphie) return;
   await tester.tap(findByTooltip('Search stations'));
   await tester.pumpAndSettle();
 }
 
 /// Opens Add a station, which a Material phone keeps in More.
-Future<void> _openAdd(WidgetTester tester, {required bool mornye}) async {
-  if (mornye) {
+Future<void> _openAdd(WidgetTester tester, {required bool morphie}) async {
+  if (morphie) {
     await tester.tap(findByTooltip('Add a station'));
   } else {
     await _openMore(tester);
@@ -310,9 +310,9 @@ Future<void> _openAdd(WidgetTester tester, {required bool mornye}) async {
   await tester.pumpAndSettle();
 }
 
-/// The first field of Add a station. Mornye's page has its search before it.
-Finder _linkField({required bool mornye}) =>
-    find.byType(EditableText).at(mornye ? 1 : 0);
+/// The first field of Add a station. morphie's page has its search before it.
+Finder _linkField({required bool morphie}) =>
+    find.byType(EditableText).at(morphie ? 1 : 0);
 
 MediaItem _playing(RadioStation station) => MediaItem(
   id: station.id,
@@ -355,7 +355,7 @@ void main() {
     // changes from its code to its name while the stations load.
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       radio: _Radio(),
       directory: _Directory(stations: [_a, _b]),
       showHeader: false,
@@ -366,12 +366,12 @@ void main() {
     expect(builds, 1);
   });
 
-  for (final mornye in [false, true]) {
-    group(mornye ? 'Mornye' : 'Material', () {
+  for (final morphie in [false, true]) {
+    group(morphie ? 'morphie' : 'Material', () {
       testWidgets('starts with the popular stations until one is saved', (
         tester,
       ) async {
-        await _pump(tester, mornye: mornye, radio: _Radio());
+        await _pump(tester, morphie: morphie, radio: _Radio());
         expect(find.text('Live radio'), findsWidgets);
         // The dial has what is popular; no heading stands over nothing.
         expect(find.byType(RadioTuner), findsOneWidget);
@@ -382,14 +382,14 @@ void main() {
         expect(find.text('Recently played'), findsNothing);
         expect(find.text('Popular near you'), findsOneWidget);
         expect(find.byType(RadioLogoTile), findsNWidgets(3));
-        // Mornye captions a card's cover in small regular type.
+        // morphie captions a card's cover in small regular type.
         final caption = tester.widget<Text>(
           find.descendant(
             of: find.byType(RadioStationShelf),
             matching: find.text('Station A'),
           ),
         );
-        expect(caption.style?.fontSize, mornye ? 13 : isNot(13));
+        expect(caption.style?.fontSize, morphie ? 13 : isNot(13));
         expect(find.text('Popular worldwide'), findsOneWidget);
         // Where it is from and what it plays, never how it is encoded.
         expect(find.text('Germany · Jazz, Blues'), findsOneWidget);
@@ -404,9 +404,9 @@ void main() {
         expect(find.byType(BrowseTileGrid), findsNothing);
       });
 
-      testWidgets('the country button ends the heading in Mornye and leads '
+      testWidgets('the country button ends the heading in morphie and leads '
           'the chips in Material', (tester) async {
-        await _pump(tester, mornye: mornye, radio: _Radio());
+        await _pump(tester, morphie: morphie, radio: _Radio());
         final button = find.byType(ExpressiveButton);
         // A Material phone leads them with the country as a quiet chip.
         expect(
@@ -418,7 +418,7 @@ void main() {
             of: find.byType(ChoiceChipRow),
             matching: find.widgetWithText(ActionChip, 'Germany'),
           ),
-          mornye ? findsNothing : findsOneWidget,
+          morphie ? findsNothing : findsOneWidget,
         );
         final heading = find.ancestor(
           of: find.text('Popular near you'),
@@ -429,15 +429,15 @@ void main() {
             of: heading,
             matching: find.byIcon(CupertinoIcons.chevron_up_chevron_down),
           ),
-          mornye ? findsOneWidget : findsNothing,
+          morphie ? findsOneWidget : findsNothing,
         );
-        // A heading that opens a list is marked with a chevron in Mornye.
+        // A heading that opens a list is marked with a chevron in morphie.
         expect(
           find.descendant(
             of: heading,
             matching: find.byIcon(CupertinoIcons.forward),
           ),
-          mornye ? findsOneWidget : findsNothing,
+          morphie ? findsOneWidget : findsNothing,
         );
       });
 
@@ -447,7 +447,7 @@ void main() {
         final directory = _Directory(stations: [_a])..countriesFail = true;
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: directory,
         );
@@ -467,7 +467,7 @@ void main() {
         final directory = _Directory(stations: [_a, _b]);
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: directory,
         );
@@ -496,7 +496,7 @@ void main() {
       testWidgets('lists the saved stations in their order', (tester) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(favorites: [_c, _a, _b]),
           directory: _Directory(),
         );
@@ -515,7 +515,7 @@ void main() {
         final radio = _Radio(favorites: [_a, _b, _c]);
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(),
         );
@@ -533,7 +533,7 @@ void main() {
         final radio = _Radio(recents: [_b, _a]);
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(),
         );
@@ -547,7 +547,7 @@ void main() {
         final radio = _Radio();
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(stations: [_a]),
         );
@@ -571,11 +571,11 @@ void main() {
         final directory = _Directory(stations: [_a, _station('Jazz One')]);
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: directory,
         );
-        await _openSearch(tester, mornye: mornye);
+        await _openSearch(tester, morphie: morphie);
         await tester.enterText(find.byType(EditableText).first, 'jazz');
         await tester.pump(const Duration(milliseconds: 500));
         await tester.pumpAndSettle();
@@ -588,7 +588,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('No stations found'), findsOneWidget);
 
-        if (mornye) return;
+        if (morphie) return;
         // Back closes a Material phone's field, and the page returns.
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
@@ -603,20 +603,20 @@ void main() {
         );
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: directory,
         );
         // A Material phone says it in the shared notice: what failed, then why.
         expect(find.text('Could not load stations'), findsOneWidget);
-        expect(find.byType(ErrorCard), mornye ? findsNothing : findsOneWidget);
+        expect(find.byType(ErrorCard), morphie ? findsNothing : findsOneWidget);
         const offline =
             'You are offline. Connect to the internet and try again.';
         expect(find.text(offline), findsOneWidget);
         expect(find.text('Station A'), findsNothing);
 
         directory.failure = null;
-        await tester.tap(find.text(mornye ? 'Try again' : 'Retry'));
+        await tester.tap(find.text(morphie ? 'Try again' : 'Retry'));
         await tester.pumpAndSettle();
         expect(find.text(offline), findsNothing);
         expect(find.text('Station A'), findsWidgets);
@@ -625,11 +625,11 @@ void main() {
       testWidgets('a failed search words the failure', (tester) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: _Directory(failure: RadioDirectoryFailure.timeout),
         );
-        await _openSearch(tester, mornye: mornye);
+        await _openSearch(tester, morphie: morphie);
         await tester.enterText(find.byType(EditableText).first, 'jazz');
         await tester.pump(const Duration(milliseconds: 500));
         await tester.pumpAndSettle();
@@ -646,7 +646,7 @@ void main() {
         final link = 'https://stream.example.com/live';
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(),
           probed: probed,
@@ -657,8 +657,8 @@ void main() {
             icy: const IcyHeaders(name: 'Example FM', bitrate: 128),
           ),
         );
-        await _openAdd(tester, mornye: mornye);
-        if (!mornye) {
+        await _openAdd(tester, morphie: morphie);
+        if (!morphie) {
           // The form is the next page of More.
           expect(openSurfaces(), 1);
           await tester.tap(backButton());
@@ -667,7 +667,7 @@ void main() {
           await tester.tap(find.text('Add a station'));
           await tester.pumpAndSettle();
         }
-        await tester.enterText(_linkField(mornye: mornye), link);
+        await tester.enterText(_linkField(morphie: morphie), link);
         await tester.pump();
         await tester.tap(find.text('Check link'));
         await tester.pumpAndSettle();
@@ -684,7 +684,7 @@ void main() {
         final link = 'https://example.com/station';
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: _Directory(),
           probe: FailedStreamProbe(
@@ -694,8 +694,8 @@ void main() {
             ),
           ),
         );
-        await _openAdd(tester, mornye: mornye);
-        await tester.enterText(_linkField(mornye: mornye), link);
+        await _openAdd(tester, morphie: morphie);
+        await tester.enterText(_linkField(morphie: morphie), link);
         await tester.pump();
         await tester.tap(find.text('Check link'));
         await tester.pumpAndSettle();
@@ -715,7 +715,7 @@ void main() {
         final link = 'https://down.example.com/live';
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(),
           probe: FailedStreamProbe(
@@ -726,8 +726,8 @@ void main() {
             ),
           ),
         );
-        await _openAdd(tester, mornye: mornye);
-        await tester.enterText(_linkField(mornye: mornye), link);
+        await _openAdd(tester, morphie: morphie);
+        await tester.enterText(_linkField(morphie: morphie), link);
         await tester.pump();
         await tester.tap(find.text('Check link'));
         await tester.pumpAndSettle();
@@ -748,14 +748,14 @@ void main() {
         final probed = <Uri>[];
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: _Directory(),
           probed: probed,
         );
-        await _openAdd(tester, mornye: mornye);
+        await _openAdd(tester, morphie: morphie);
         await tester.enterText(
-          _linkField(mornye: mornye),
+          _linkField(morphie: morphie),
           'ftp://example.com/live',
         );
         await tester.pump();
@@ -774,7 +774,7 @@ void main() {
         final radio = _Radio();
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(),
           files: _Files(
@@ -797,7 +797,7 @@ void main() {
         final files = _Files('');
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(favorites: [_a]),
           directory: _Directory(),
           files: files,
@@ -811,7 +811,7 @@ void main() {
       testWidgets('marks the playing station', (tester) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(favorites: [_a, _b]),
           directory: _Directory(),
           current: _playing(_a),
@@ -838,7 +838,7 @@ void main() {
         final radio = _Radio(favorites: [_a]);
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(),
         );
@@ -850,15 +850,15 @@ void main() {
             of: find.byType(CoverFlight),
             matching: find.byType(RadioStationArtwork),
           ),
-          mornye ? findsNothing : findsWidgets,
+          morphie ? findsNothing : findsWidgets,
         );
         await tester.tap(
-          find.text(mornye ? 'Remove from your stations' : 'Loved'),
+          find.text(morphie ? 'Remove from your stations' : 'Loved'),
         );
         await tester.pumpAndSettle();
         expect(radio.state.favorites, isEmpty);
         // A Material phone says so in place; the menu stays.
-        if (!mornye) expect(find.text('Love'), findsOneWidget);
+        if (!morphie) expect(find.text('Love'), findsOneWidget);
       });
 
       testWidgets('a saved station takes another name from its menu', (
@@ -867,7 +867,7 @@ void main() {
         final radio = _Radio(favorites: [_a]);
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(),
         );
@@ -875,7 +875,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Rename station'));
         await tester.pumpAndSettle();
-        if (!mornye) {
+        if (!morphie) {
           // The name is asked on a page of the menu, with Back to it.
           expect(openSurfaces(), 1);
           await tester.tap(backButton());
@@ -898,7 +898,7 @@ void main() {
       ) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: _Directory(),
           showHeader: false,
@@ -907,9 +907,9 @@ void main() {
         // A Material phone hands its tools to the tab's title line.
         expect(
           findByTooltip('Add a station'),
-          mornye ? findsOneWidget : findsNothing,
+          morphie ? findsOneWidget : findsNothing,
         );
-        if (!mornye) return;
+        if (!morphie) return;
         await _openMore(tester);
         expect(find.text('Import stations'), findsOneWidget);
       });
@@ -920,7 +920,7 @@ void main() {
         final radio = _Radio(favorites: [_a, _b, _c]);
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(),
           current: _playing(_a),
@@ -943,7 +943,7 @@ void main() {
         final radio = _Radio(favorites: [_a, _b, _c]);
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           directory: _Directory(),
         );
@@ -966,7 +966,7 @@ void main() {
           'only', (tester) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(favorites: [_a, _b, _c]),
           directory: _Directory(),
         );
@@ -997,7 +997,7 @@ void main() {
         testWidgets('a flick rests on a station, of $count', (tester) async {
           await _pump(
             tester,
-            mornye: mornye,
+            morphie: morphie,
             radio: _Radio(),
             directory: _Directory(
               stations: [for (var n = 0; n < count; n++) _station('$n')],
@@ -1029,7 +1029,7 @@ void main() {
       testWidgets('the dial opens on the station played last', (tester) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(recents: [_c]),
           directory: _Directory(
             stations: [for (var n = 0; n < 9; n++) _station('$n'), _a, _b, _c],
@@ -1053,7 +1053,7 @@ void main() {
   testWidgets('a Material phone sets the popular logos three across', (
     tester,
   ) async {
-    await _pump(tester, mornye: false, radio: _Radio(), showHeader: false);
+    await _pump(tester, morphie: false, radio: _Radio(), showHeader: false);
     final tiles = find.byType(RadioLogoTile);
     final first = tester.getRect(tiles.at(0));
     expect(first.left, 16);
@@ -1077,7 +1077,7 @@ void main() {
 
   testWidgets('a Material phone keeps two buttons on its title line, with '
       'Add in More', (tester) async {
-    await _pump(tester, mornye: false, radio: _Radio());
+    await _pump(tester, morphie: false, radio: _Radio());
     final tools = find.descendant(
       of: find.byType(HeaderToolbarGroup),
       matching: find.byType(IconButton),
@@ -1094,7 +1094,7 @@ void main() {
     final link = 'https://example.com/station';
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       motion: true,
       radio: _Radio(),
       directory: _Directory(),
@@ -1106,8 +1106,8 @@ void main() {
         ),
       ),
     );
-    await _openAdd(tester, mornye: false);
-    final field = _linkField(mornye: false);
+    await _openAdd(tester, morphie: false);
+    final field = _linkField(morphie: false);
     await tester.enterText(field, link);
     await tester.pumpAndSettle();
     // The button stands under the result, the sheet on the bottom edge.
@@ -1143,7 +1143,7 @@ void main() {
       final radio = _Radio(favorites: [_a]);
       await _pump(
         tester,
-        mornye: false,
+        morphie: false,
         radio: radio,
         directory: _Directory(),
         motion: true,
@@ -1167,7 +1167,7 @@ void main() {
     });
 
     testWidgets('a station\'s heart pops in when it is saved', (tester) async {
-      await _pump(tester, mornye: false, radio: _Radio(), motion: true);
+      await _pump(tester, morphie: false, radio: _Radio(), motion: true);
       final button = find.descendant(
         of: find.byType(RadioTuner),
         matching: find.byType(AppIconButton),
@@ -1213,7 +1213,7 @@ void main() {
     });
   });
 
-  group('Mornye computer', () {
+  group('morphie computer', () {
     setUp(() => debugDesktopPlatformOverride = true);
     tearDown(() => debugDesktopPlatformOverride = null);
 
@@ -1223,7 +1223,7 @@ void main() {
       final directory = _Directory(stations: [_a, _b, _c]);
       await _pump(
         tester,
-        mornye: true,
+        morphie: true,
         radio: _Radio(),
         directory: directory,
         width: 1200,
@@ -1250,13 +1250,13 @@ void main() {
         'toolbar', (tester) async {
       await _pump(
         tester,
-        mornye: true,
+        morphie: true,
         radio: _Radio(),
         width: 1200,
         inTab: true,
       );
       for (final part in [
-        find.byType(MornyeSegmentedControl),
+        find.byType(morphieSegmentedControl),
         find.byType(AppSearchField),
         findByTooltip('Add a station'),
         findByTooltip('More'),
@@ -1276,8 +1276,8 @@ void main() {
     });
   });
 
-  for (final mornye in [false, true]) {
-    group('${mornye ? 'Mornye' : 'Material'} computer wall', () {
+  for (final morphie in [false, true]) {
+    group('${morphie ? 'morphie' : 'Material'} computer wall', () {
       setUp(() => debugDesktopPlatformOverride = true);
       tearDown(() => debugDesktopPlatformOverride = null);
 
@@ -1295,7 +1295,7 @@ void main() {
       ) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(recents: [_b]),
           showHeader: false,
           width: 1200,
@@ -1318,7 +1318,7 @@ void main() {
         final radio = _Radio();
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: radio,
           showHeader: false,
           width: 1200,
@@ -1352,7 +1352,7 @@ void main() {
       ) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(recents: [_c, _b]),
           showHeader: false,
           width: 1200,
@@ -1381,7 +1381,7 @@ void main() {
       ) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           directory: _Directory(
             stations: [for (var n = 0; n < 90; n++) _station('$n')],
@@ -1411,7 +1411,7 @@ void main() {
       testWidgets('a narrow pane sets the choices as chips', (tester) async {
         await _pump(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           radio: _Radio(),
           showHeader: false,
           width: 520,
@@ -1429,7 +1429,7 @@ void main() {
   ) async {
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       radio: _Radio(),
       directory: _Directory(
         stations: [for (var n = 0; n < 12; n++) _station('$n')],
@@ -1478,7 +1478,7 @@ void main() {
   testWidgets('a Material phone brings the saved stations in with the '
       'rest of the page', (tester) async {
     final radio = _Radio(favorites: [_a], recents: [_b], loaded: false);
-    await _pump(tester, mornye: false, radio: radio, motion: true);
+    await _pump(tester, morphie: false, radio: radio, motion: true);
     radio.load();
     await tester.pump();
     expect(shown(tester, popular.last), lessThan(0.5));
@@ -1492,7 +1492,7 @@ void main() {
   testWidgets('the first saved station opens its row, the last one closes '
       'it', (tester) async {
     final radio = _Radio();
-    await _pump(tester, mornye: false, radio: radio, motion: true);
+    await _pump(tester, morphie: false, radio: radio, motion: true);
     final without = tester.getTopLeft(popular).dy;
     await radio.toggleFavorite(_a);
     await tester.pump();
@@ -1518,7 +1518,7 @@ void main() {
     );
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       radio: radio,
       directory: _Directory(),
       motion: true,
@@ -1540,7 +1540,7 @@ void main() {
     final radio = _Radio(recents: [_a], loaded: false);
     await _pump(
       tester,
-      mornye: false,
+      morphie: false,
       radio: radio,
       showHeader: false,
       width: 1200,
@@ -1562,7 +1562,7 @@ void main() {
     addTearDown(PageChoices.debugReset);
     PageChoices.setRadioCountryName('DE', 'Germany');
     final directory = _Directory(stations: [_a, _b])..countriesFail = true;
-    await _pump(tester, mornye: false, radio: _Radio(), directory: directory);
+    await _pump(tester, morphie: false, radio: _Radio(), directory: directory);
     expect(find.widgetWithText(ActionChip, 'Germany'), findsOneWidget);
     // Another country's name is not taken for it.
     expect(PageChoices.radioCountryName('JP'), isNull);

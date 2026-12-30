@@ -8,9 +8,9 @@ import 'package:material_3_expressive/material_3_expressive.dart'
         M3EButtonGroupType,
         M3EButtonSize,
         M3EButtonStyle;
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
 /// One tool in a [ToolButtonGroup].
 class ToolButton {

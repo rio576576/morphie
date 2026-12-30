@@ -1,10 +1,10 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.mornye.backend.CancellationDomain
-import com.mornye.backend.CancellationRegistry
-import com.mornye.backend.ExtensionManager
+import com.morphie.backend.CancellationDomain
+import com.morphie.backend.CancellationRegistry
+import com.morphie.backend.ExtensionManager
 import java.io.File
 import org.json.JSONObject
 import org.junit.Assert.assertEquals

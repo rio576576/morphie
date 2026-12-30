@@ -6,13 +6,13 @@ import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/mornye_artwork_contrast.dart';
-import 'package:mornye/widgets/mornye_moving_backdrop.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/utils/raster_snapshots.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/decorative_phase.dart';
+import 'package:morphie/widgets/morphie_artwork_contrast.dart';
+import 'package:morphie/widgets/morphie_moving_backdrop.dart';
+import 'package:morphie/widgets/player_artwork.dart';
 
 /// A cover file with one colour in each half, decoded into the image cache
 /// the way the backdrop asks for it.
@@ -112,7 +112,7 @@ void main() {
             ).copyWith(disableAnimations: reducedMotion),
             child: RepaintBoundary(
               key: painting,
-              child: MornyeMovingBackdrop(
+              child: morphieMovingBackdrop(
                 artUri: artUri,
                 visible: visible,
                 moving: moving,
@@ -128,7 +128,7 @@ void main() {
   double opacity(WidgetTester tester) => tester
       .widget<AnimatedOpacity>(
         find.descendant(
-          of: find.byType(MornyeMovingBackdrop),
+          of: find.byType(morphieMovingBackdrop),
           matching: find.byType(AnimatedOpacity),
         ),
       )
@@ -157,7 +157,7 @@ void main() {
     for (final (x, y) in [(20, 20), (200, 400), (380, 780)]) {
       expect(
         luminance(pixel(page, x, y)),
-        lessThanOrEqualTo(mornyeLabelBackgroundLuminance + 0.01),
+        lessThanOrEqualTo(morphieLabelBackgroundLuminance + 0.01),
         reason: '$x,$y',
       );
     }
@@ -171,7 +171,7 @@ void main() {
     await tester.pumpAndSettle();
     final boundary = tester.renderObject<RenderRepaintBoundary>(
       find.descendant(
-        of: find.byType(MornyeMovingBackdrop),
+        of: find.byType(morphieMovingBackdrop),
         matching: find.byType(RepaintBoundary),
       ),
     );
@@ -199,14 +199,14 @@ void main() {
     expect(DecorativePhase.debugClockRunning, isTrue);
     final start = await painted(tester);
     // A quarter of the loop on.
-    await tester.pump(MornyeMovingBackdrop.loop ~/ 4);
+    await tester.pump(morphieMovingBackdrop.loop ~/ 4);
     final later = await painted(tester);
     expect(later, isNot(start));
 
     // Paused: it keeps the frame it stopped on.
     await pumpBackdrop(tester, artUri: cover, moving: false);
     expect(DecorativePhase.debugClockRunning, isFalse);
-    await tester.pump(MornyeMovingBackdrop.loop ~/ 4);
+    await tester.pump(morphieMovingBackdrop.loop ~/ 4);
     expect(await painted(tester), later);
 
     await pumpBackdrop(tester, artUri: cover);
@@ -255,7 +255,7 @@ void main() {
   testWidgets('waits for a shown surface to draw, keeping the old colours', (
     tester,
   ) async {
-    const surface = MethodChannel('com.zarz.mornye/surface');
+    const surface = MethodChannel('com.zarz.morphie/surface');
     final messenger = tester.binding.defaultBinaryMessenger;
     Future<void> display(bool displayed) => messenger.handlePlatformMessage(
       surface.name,

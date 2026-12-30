@@ -1,9 +1,9 @@
 import 'package:path/path.dart' as p;
 
-import 'package:mornye/services/lyrics_sidecar.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/lyrics_metadata_helper.dart';
+import 'package:morphie/services/lyrics_sidecar.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/lyrics_metadata_helper.dart';
 
 /// Whether [source] has lyrics in its tags or in a file beside it, read from
 /// the files themselves. For a song on network storage [local] is the copy

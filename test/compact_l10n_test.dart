@@ -3,9 +3,9 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/l10n/app_localizations_en.dart';
-import 'package:mornye/l10n/supported_locales.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/l10n/app_localizations_en.dart';
+import 'package:morphie/l10n/supported_locales.dart';
 
 import '../scripts/gen_l10n.dart';
 

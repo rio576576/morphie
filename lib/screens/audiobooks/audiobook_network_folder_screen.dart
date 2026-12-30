@@ -1,32 +1,32 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/screens/network_storage_screen.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/places/settings_place_route.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_add_folder.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/screens/network_storage_screen.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/places/settings_place_route.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_add_folder.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart'
     show DesktopHairline;
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart'
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/network_desktop_list.dart'
     show networkDesktopInset;
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
 
 /// A server and the folders opened inside it, outermost first.
 typedef AudiobookNetworkPlace = ({
@@ -238,7 +238,7 @@ class _AudiobookNetworkFolderScreenState
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _up();
       },
-      child: MornyeSettingsTheme(
+      child: morphieSettingsTheme(
         child: Scaffold(
           body: CustomScrollView(
             slivers: [
@@ -343,7 +343,7 @@ class _AudiobookNetworkFolderScreenState
               SettingsItem(
                 key: ValueKey('audiobook-server:${connection.id}'),
                 icon: Icons.cloud_outlined,
-                showIconInMornye: true,
+                showIconInmorphie: true,
                 title: connection.name,
                 subtitle: connection.root.host,
                 showDivider: index < connections.length - 1,
@@ -561,7 +561,7 @@ class _AudiobookNetworkFolderScreenState
   }
 }
 
-bool _desktop(BuildContext context) => context.isMornye && isDesktopPlatform;
+bool _desktop(BuildContext context) => context.ismorphie && isDesktopPlatform;
 
 /// The small gray chevron at the end of a row that opens a folder.
 class _DesktopChevron extends StatelessWidget {

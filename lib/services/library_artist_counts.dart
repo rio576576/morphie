@@ -1,8 +1,8 @@
 import 'dart:collection';
 
-import 'package:mornye/models/library_artist_grouping.dart';
-import 'package:mornye/services/sqlite_helpers.dart' show libraryArtistLabelSql;
-import 'package:mornye/utils/library_artist_name.dart';
+import 'package:morphie/models/library_artist_grouping.dart';
+import 'package:morphie/services/sqlite_helpers.dart' show libraryArtistLabelSql;
+import 'package:morphie/utils/library_artist_name.dart';
 
 /// Shared by the Artists list and Library search. SQLite counts identical
 /// pairs of credits first, so we only split their names once per group.

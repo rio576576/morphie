@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/download_progress.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
+import 'package:morphie/providers/download_progress.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
 
 /// How the bar on the app's icon looks: [failing] while nothing in the run
 /// has come through yet, only errors.
@@ -88,7 +88,7 @@ class _IconProgress {
 
   static Future<void> _send(DesktopIconProgress progress) async {
     try {
-      await const MethodChannel('com.zarz.mornye/window').invokeMethod<void>(
+      await const MethodChannel('com.zarz.morphie/window').invokeMethod<void>(
         'setDownloadProgress',
         {'state': progress.state.name, 'percent': progress.percent},
       );

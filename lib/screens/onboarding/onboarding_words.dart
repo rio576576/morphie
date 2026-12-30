@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_stage.dart';
 
 /// How large the words of a page are.
 @immutable

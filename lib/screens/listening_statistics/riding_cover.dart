@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/cached_cover_image.dart' show coverImageProvider;
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/cached_cover_image.dart' show coverImageProvider;
+import 'package:morphie/widgets/player_artwork.dart';
 
 /// Repaints without a rebuild.
 class PaintFrame extends ChangeNotifier {

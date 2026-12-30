@@ -3,28 +3,28 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/services/album_completeness.dart';
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/lazy_tab_view.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/track_provider.dart';
+import 'package:morphie/providers/user_profile_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/screens/queue_tab.dart';
+import 'package:morphie/services/album_completeness.dart';
+import 'package:morphie/services/user_profile_store.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/lazy_tab_view.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
 
 import '../test/support/tooltip_finder.dart';
 import 'performance_probe.dart';
@@ -65,10 +65,10 @@ final _albums = List.generate(
 void main() {
   final binding = PerformanceTestBinding.ensureInitialized();
 
-  testWidgets('Mornye production screens with deterministic 2000-track data', (
+  testWidgets('morphie production screens with deterministic 2000-track data', (
     tester,
   ) async {
-    final probe = PerformanceProbe(binding, tester, suite: 'mornye_screens');
+    final probe = PerformanceProbe(binding, tester, suite: 'morphie_screens');
     final preferences = (await tester.runAsync(SharedPreferences.getInstance))!;
     final settingsBefore = preferences.getString('app_settings');
     const databaseChannel = MethodChannel('com.tekartik.sqflite');
@@ -130,7 +130,7 @@ void main() {
           }),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: morphieTheme.build(Brightness.dark),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -267,7 +267,7 @@ void main() {
       for (final value in [0, 1, 2, 3, 0]) {
         await tester.tap(
           find.descendant(
-            of: find.byType(MornyeTabBar),
+            of: find.byType(morphieTabBar),
             matching: find.text(
               ['Home', 'Library', 'Search', 'Downloads'][value],
             ),
@@ -294,7 +294,7 @@ void main() {
     await probe.finish(
       metadata: {
         'scope':
-            'Production QueueTab, MornyeLibraryScreen, HomeTab, LazyTabView and MornyeTabBar; synthetic provider data, no artwork/network/database/IME.',
+            'Production QueueTab, morphieLibraryScreen, HomeTab, LazyTabView and morphieTabBar; synthetic provider data, no artwork/network/database/IME.',
         'trackCount': _tracks.length,
         'albumCount': _albums.length,
         'queueCount': 2000,
@@ -329,7 +329,7 @@ class _Tabs extends StatelessWidget {
           QueueTab(key: ValueKey('downloads'), librarySection: 'downloads'),
         ],
       ),
-      bottomNavigationBar: MornyeTabBar(
+      bottomNavigationBar: morphieTabBar(
         destinations: const [
           NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
           NavigationDestination(

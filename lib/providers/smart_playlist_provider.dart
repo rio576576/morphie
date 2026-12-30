@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/smart_playlist.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/smart_playlist.dart';
 
 /// What the smart playlist screens ask of the Library: which rules exist,
 /// whether a set of them can run, what it matches and where it is kept.

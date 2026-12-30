@@ -7,11 +7,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart'
+import 'package:morphie/screens/onboarding/onboarding_motion.dart'
     show StageSpring;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/motion/rolling_count_text.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/motion/rolling_count_text.dart';
 
 /// The round corners of a sleeve's leading edge.
 const double sleeveCorner = 32;

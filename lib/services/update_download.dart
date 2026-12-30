@@ -4,15 +4,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
-import 'package:mornye/services/apk_downloader.dart';
-import 'package:mornye/services/desktop_diagnostics.dart';
-import 'package:mornye/services/desktop_updater.dart';
-import 'package:mornye/services/media_kit_playback_deck.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/services/update_progress_notifications.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/apk_downloader.dart';
+import 'package:morphie/services/desktop_diagnostics.dart';
+import 'package:morphie/services/desktop_updater.dart';
+import 'package:morphie/services/media_kit_playback_deck.dart';
+import 'package:morphie/services/notification_service.dart';
+import 'package:morphie/services/update_checker.dart';
+import 'package:morphie/services/update_progress_notifications.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('UpdateDownload');
 

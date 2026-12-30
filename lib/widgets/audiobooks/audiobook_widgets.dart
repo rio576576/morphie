@@ -2,20 +2,20 @@ import 'dart:math' as math;
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/radio/radio_common.dart'
     show MediaSectionHeading;
-import 'package:mornye/widgets/radio/radio_station_logo.dart'
+import 'package:morphie/widgets/radio/radio_station_logo.dart'
     show nameMarkColor;
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
 
 /// A listening length in words: "3 h 12 min", "3 h", or "42 min" under an
@@ -38,8 +38,8 @@ String audiobookClock(Duration position) {
 }
 
 /// The glyph of audiobooks, wherever a book has no cover or a page no book.
-IconData audiobookIcon({required bool mornye}) =>
-    mornye ? CupertinoIcons.book : Icons.auto_stories_outlined;
+IconData audiobookIcon({required bool morphie}) =>
+    morphie ? CupertinoIcons.book : Icons.auto_stories_outlined;
 
 /// A book's cover, or its title on a colour for a book without one.
 class AudiobookCover extends StatelessWidget {
@@ -103,7 +103,7 @@ class AudiobookTitleCover extends StatelessWidget {
         child: size < _titleFrom
             ? Center(
                 child: AppIcon.adaptive(
-                  audiobookIcon(mornye: context.isMornye),
+                  audiobookIcon(morphie: context.ismorphie),
                   size: size * 0.42,
                   color: Colors.white,
                 ),
@@ -150,7 +150,7 @@ class AudiobookProgressLine extends StatelessWidget {
       minHeight: 4,
       borderRadius: BorderRadius.circular(2),
       // The refreshed look takes the episode line's neutral track.
-      trackColor: context.isMornye || materialRefreshedLayout(context)
+      trackColor: context.ismorphie || materialRefreshedLayout(context)
           ? colorScheme.onSurface.withValues(alpha: 0.12)
           : colorScheme.secondaryContainer,
       semanticsLabel: context.l10n.audiobookListened((value * 100).round()),
@@ -201,18 +201,18 @@ class AudiobookSectionTitle extends StatelessWidget {
   final double inset;
   final Widget? trailing;
 
-  /// The title's start edge on a Mornye computer, when not set by [inset].
+  /// The title's start edge on a morphie computer, when not set by [inset].
   final double? start;
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    if (context.isMornye && isDesktopPlatform) return _desktop(context);
+    if (context.ismorphie && isDesktopPlatform) return _desktop(context);
     // The refreshed look sets it as the Radio tab's other headings.
     if (materialRefreshedLayout(context)) {
       return MediaSectionHeading(title: title, trailing: trailing);
     }
-    final start = (context.isMornye ? 20.0 : tokens.gapLg + 4) + inset;
+    final start = (context.ismorphie ? 20.0 : tokens.gapLg + 4) + inset;
     return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(
         start,
@@ -273,7 +273,7 @@ class AudiobookSectionTitle extends StatelessWidget {
   BuildContext context,
   double width,
 ) {
-  final spacing = context.isMornye ? 20.0 : 12.0;
+  final spacing = context.ismorphie ? 20.0 : 12.0;
   final columns = math.max(2, (width / (180 + spacing)).ceil());
   final extent = (width - spacing * (columns - 1)) / columns;
   return (columns: columns, extent: extent, spacing: spacing);
@@ -281,7 +281,7 @@ class AudiobookSectionTitle extends StatelessWidget {
 
 /// The corners of a cover in the book grid: 16 in the refreshed Material
 /// look, as the other shelf and grid covers there.
-double audiobookGridRadius(BuildContext context) => context.isMornye
+double audiobookGridRadius(BuildContext context) => context.ismorphie
     ? 8
     : materialRefreshedLayout(context)
     ? 16
@@ -291,7 +291,7 @@ double audiobookGridRadius(BuildContext context) => context.isMornye
 /// progress line or finished mark.
 double audiobookGridTextHeight(BuildContext context) {
   final scaler = MediaQuery.textScalerOf(context);
-  if (context.isMornye && isDesktopPlatform) {
+  if (context.ismorphie && isDesktopPlatform) {
     // Two 12 pt caption lines on 15 pt, as under the shelf covers.
     return 7 + scaler.scale(15) * 2 + 6 + scaler.scale(18);
   }

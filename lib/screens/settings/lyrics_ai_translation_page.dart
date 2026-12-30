@@ -2,29 +2,29 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/services/lyrics_translation_languages.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/lyrics_options_button.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews_lyrics.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/lyrics_ai_client.dart';
+import 'package:morphie/services/lyrics_translation_languages.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/app_text_field.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/lyrics_options_button.dart';
+import 'package:morphie/widgets/settings_choice_item.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews_lyrics.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
 
 class LyricsAiTranslationPage extends ConsumerStatefulWidget {
   const LyricsAiTranslationPage({super.key});
@@ -60,7 +60,7 @@ class _LyricsAiTranslationPageState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final form = MornyeSettingsForm.of(context);
+    final form = morphieSettingsForm.of(context);
     final settings = ref.watch(settingsProvider);
     final notifier = ref.read(settingsProvider.notifier);
     final provider = LyricsAiProvider.fromId(settings.lyricsAiProvider);
@@ -90,7 +90,7 @@ class _LyricsAiTranslationPageState
     // Material at every size: the short layout below.
     final phone = materialRefreshedLayout(context);
     // A row's description and its notes: Material takes the short
-    // description and a line each, Mornye keeps paragraphs.
+    // description and a line each, morphie keeps paragraphs.
     String notes(String short, String full, [List<String> more = const []]) =>
         [phone ? short : full, ...more].join(phone ? '\n' : '\n\n');
 
@@ -307,7 +307,7 @@ class _LyricsAiTranslationPageState
       showDivider: false,
     );
 
-    return MornyeSettingsTheme(
+    return morphieSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
@@ -696,7 +696,7 @@ class _TextSheetBodyState extends State<_TextSheetBody> {
             onPressed: _paste,
           )
         : null;
-    final field = context.isMornye
+    final field = context.ismorphie
         ? CupertinoTextField(
             controller: _controller,
             autofocus: true,
@@ -712,7 +712,7 @@ class _TextSheetBodyState extends State<_TextSheetBody> {
             placeholder: widget.hint,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: MornyeTheme.controlFill(context),
+              color: morphieTheme.controlFill(context),
               borderRadius: BorderRadius.circular(12),
             ),
             style: theme.textTheme.bodyLarge,
@@ -776,7 +776,7 @@ class _TextSheetBodyState extends State<_TextSheetBody> {
         children: [
           field,
           // Material fields show the error themselves.
-          if (_error != null && context.isMornye)
+          if (_error != null && context.ismorphie)
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 4, top: 6),
               child: Text(
@@ -919,7 +919,7 @@ class _ModelSheetState extends State<_ModelSheet> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
-            child: context.isMornye
+            child: context.ismorphie
                 ? CupertinoTextField(
                     controller: _controller,
                     autocorrect: false,
@@ -927,7 +927,7 @@ class _ModelSheetState extends State<_ModelSheet> {
                     placeholder: widget.defaultModel ?? l10n.lyricsAiModelHint,
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: MornyeTheme.controlFill(context),
+                      color: morphieTheme.controlFill(context),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     style: theme.textTheme.bodyLarge,

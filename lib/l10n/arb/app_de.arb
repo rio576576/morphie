@@ -1555,7 +1555,7 @@
   "@snackbarFileNotFound": {
     "description": "Snackbar - file doesn't exist"
   },
-  "snackbarSelectExtFile": "Bitte wähle eine .mornye-ext Datei",
+  "snackbarSelectExtFile": "Bitte wähle eine .morphie-ext Datei",
   "@snackbarSelectExtFile": {
     "description": "Snackbar - wrong file type selected"
   },
@@ -2545,7 +2545,7 @@
   "@extensionsNoExtensions": {
     "description": "Empty state - no extensions"
   },
-  "extensionsNoExtensionsSubtitle": "Installiere .mornye-ext Dateien um neue Anbieter hinzuzufügen",
+  "extensionsNoExtensionsSubtitle": "Installiere .morphie-ext Dateien um neue Anbieter hinzuzufügen",
   "@extensionsNoExtensionsSubtitle": {
     "description": "Empty state subtitle"
   },
@@ -5008,7 +5008,7 @@
     "description": "Subtitle shown in the download location picker sheet"
   },
   "storageAutomaticFolder": "Automatic folder",
-  "storageAutomaticDownloadFolder": "Uses Download/Mornye when writable, otherwise app storage",
+  "storageAutomaticDownloadFolder": "Uses Download/morphie when writable, otherwise app storage",
   "storageSafRecommended": "Choose folder (Recommended)",
   "storageDownloadFolderHint": "In the Android folder picker, open Download and select Morphie. If it does not exist, create it using New folder, then tap Use this folder to grant access.",
   "downloadFolderAccessLostTitle": "Download folder access lost",
@@ -8164,8 +8164,8 @@
   "@metadataCopyField": {
     "description": "Metadata menu action that copies the selected key and value"
   },
-  "mornyeSearch": "Suche",
-  "mornyeContinuePlaying": "Continue Playing",
+  "morphieSearch": "Suche",
+  "morphieContinuePlaying": "Continue Playing",
   "metadataCopyAll": "Copy all metadata",
   "@metadataCopyAll": {
     "description": "Metadata menu action that copies every visible key and value"
@@ -8178,17 +8178,17 @@
   "@optionsEmbeddedCoverSizeDescription": {
     "description": "Description shown in the embedded cover size picker"
   },
-  "mornyeFavorite": "Favorit",
-  "mornyeGoToArtist": "Zum Künstler",
+  "morphieFavorite": "Favorit",
+  "morphieGoToArtist": "Zum Künstler",
   "artistInYourLibrary": "In deiner Bibliothek",
   "artistOnline": "Online",
   "artistOnlineHint": "Alle Alben und Titel nachschlagen",
   "artistOnlineSavedHint": "Die Seite, wie du sie zuletzt gesehen hast",
-  "@mornyeFavorite": {
+  "@morphieFavorite": {
     "description": "Compact context menu action that adds a track to Loved"
   },
-  "mornyeFavorited": "Favorisiert",
-  "@mornyeFavorited": {
+  "morphieFavorited": "Favorisiert",
+  "@morphieFavorited": {
     "description": "Selected state of the compact favorite action"
   },
   "autoMixDescription": "Blend songs with beat matching and pitch-preserving tempo adjustment. Uses crossfade when beats cannot be matched.",
@@ -11209,7 +11209,7 @@
   "outputUsbDacHint": "Androids bitgenauer Mixermodus: kein Resampling, kein Mischen",
   "outputUsbDacNeedsAndroid": "Benötigt Android 14 oder neuer",
   "outputUsbDirect": "USB-DAC, direkt",
-  "outputUsbDirectHint": "Mornyes eigener USB-Treiber: PCM, DoP und natives DSD",
+  "outputUsbDirectHint": "morphies eigener USB-Treiber: PCM, DoP und natives DSD",
   "outputHiResPlayer": "Hi-Res-Player",
   "outputHiResPlayerHint": "AAudio, geöffnet mit der eigenen Abtastrate jedes Titels",
   "outputConnected": "{name} ist angeschlossen",

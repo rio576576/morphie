@@ -1,21 +1,21 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/mornye_glass_press.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart';
+import 'package:morphie/widgets/morphie_glass_press.dart';
+import 'package:morphie/widgets/profile_avatar.dart';
 
 const _still = AppMotionSpec(Duration.zero, Curves.linear);
 
 /// The Library title's trailing controls: Search and Edit in one glass
 /// capsule beside the profile avatar, and one accent Done button while the
 /// rows are edited. [swap] runs from 0 at rest to 1 while editing.
-class MornyeLibraryHeaderControls extends StatelessWidget {
-  const MornyeLibraryHeaderControls({
+class morphieLibraryHeaderControls extends StatelessWidget {
+  const morphieLibraryHeaderControls({
     super.key,
     required this.swap,
     required this.editing,
@@ -66,7 +66,7 @@ class MornyeLibraryHeaderControls extends StatelessWidget {
         child: Center(
           child: SizedBox.square(
             dimension: 44,
-            child: MornyeGlassPress(
+            child: morphieGlassPress(
               radius: 22,
               child: CupertinoButton(
                 padding: EdgeInsets.zero,
@@ -142,11 +142,11 @@ class MornyeLibraryHeaderControls extends StatelessWidget {
   }
 }
 
-/// One row of the Mornye Library overview. While [edit] runs toward 1 a
+/// One row of the morphie Library overview. While [edit] runs toward 1 a
 /// selection circle slides in before the icon and the chevron gives way to
 /// a drag handle.
-class MornyeLibrarySectionRow extends StatelessWidget {
-  const MornyeLibrarySectionRow({
+class morphieLibrarySectionRow extends StatelessWidget {
+  const morphieLibrarySectionRow({
     super.key,
     required this.index,
     required this.icon,
@@ -341,7 +341,7 @@ class _SelectionCircle extends StatelessWidget {
     final motion = AppMotion.spatialFast(
       context,
       _still,
-      mornye: MornyeMotion.fast,
+      morphie: morphieMotion.fast,
     );
     return TweenAnimationBuilder<double>(
       tween: Tween(end: checked ? 1 : 0),
@@ -350,8 +350,8 @@ class _SelectionCircle extends StatelessWidget {
       builder: (context, value, _) {
         final fill = value.clamp(0.0, 1.0);
         return Container(
-          width: MornyeLibrarySectionRow._circle,
-          height: MornyeLibrarySectionRow._circle,
+          width: morphieLibrarySectionRow._circle,
+          height: morphieLibrarySectionRow._circle,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: colors.primary.withValues(alpha: fill),

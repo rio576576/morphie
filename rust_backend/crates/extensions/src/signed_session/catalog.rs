@@ -3,7 +3,7 @@
 use super::coordinator::{Check, Flight};
 use super::pow::Policy;
 use crate::environment::PackageSource;
-use mornye_network::{HttpRequest, NetworkSession, url::UrlParts};
+use morphie_network::{HttpRequest, NetworkSession, url::UrlParts};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::sync::{Arc, Mutex};
@@ -15,7 +15,7 @@ const TIMEOUT: Duration = Duration::from_secs(5);
 const MAX_BYTES: usize = 256 * 1024;
 const UNAVAILABLE: &str = "Extension verification unavailable. Try again shortly.";
 const DENIED: &str = "This extension version is not approved for shared verification.";
-const DISCOVERY: &str = "/.well-known/mornye-device-catalog.json";
+const DISCOVERY: &str = "/.well-known/morphie-device-catalog.json";
 
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) struct Scope {
@@ -61,7 +61,7 @@ impl Scope {
 
     pub(super) fn key(&self) -> String {
         let name = format!("{}\n{}\n{}", self.origin, self.base_path, self.namespace);
-        mornye_core::lower_hex(&Sha256::digest(name.as_bytes()))
+        morphie_core::lower_hex(&Sha256::digest(name.as_bytes()))
     }
 
     pub(super) fn contains(&self, target: &str) -> bool {
@@ -101,7 +101,7 @@ pub(super) struct Package {
 
 impl Package {
     pub(super) fn from_source(id: &str, version: &str, source: PackageSource<'_>) -> Self {
-        let hash = |text: &str| mornye_core::lower_hex(&Sha256::digest(text.as_bytes()));
+        let hash = |text: &str| morphie_core::lower_hex(&Sha256::digest(text.as_bytes()));
         Self {
             id: id.into(),
             version: version.into(),
@@ -272,7 +272,7 @@ impl Catalog {
                     ]
                     .into(),
                     default_json: false,
-                    user_agent: "Mornye/1".into(),
+                    user_agent: "morphie/1".into(),
                 },
                 check,
             )

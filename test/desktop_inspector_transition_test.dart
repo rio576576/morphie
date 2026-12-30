@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
 
 void main() {
   testWidgets('the pane beside the content never grows past its width', (
@@ -64,13 +64,13 @@ void main() {
     expect(paneLefts.where((left) => left > settled), isNotEmpty);
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
     const lyrics = DesktopInspectorPanel.lyrics;
     const queue = DesktopInspectorPanel.upNext;
     Widget scene(DesktopInspectorPanel? panel, {bool reduced = false}) =>
         MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+          theme: morphie ? morphieTheme.build(Brightness.light) : null,
           home: MediaQuery(
             data: MediaQueryData(disableAnimations: reduced),
             child: Align(
@@ -144,7 +144,7 @@ void main() {
     ) async {
       final taps = <String>[];
       Widget overlay(DesktopInspectorPanel? panel) => MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+        theme: morphie ? morphieTheme.build(Brightness.light) : null,
         home: Stack(
           fit: StackFit.expand,
           children: [
@@ -280,7 +280,7 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('${mornye ? 'Mornye' : 'Material'}: a pane reversed mid-move '
+    testWidgets('${morphie ? 'morphie' : 'Material'}: a pane reversed mid-move '
         'goes on from where it is', (tester) async {
       tester.view.physicalSize = const Size(1000, 800);
       tester.view.devicePixelRatio = 1;
@@ -290,7 +290,7 @@ void main() {
       DesktopInspectorPanel? panel;
       await tester.pumpWidget(
         MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+          theme: morphie ? morphieTheme.build(Brightness.light) : null,
           home: StatefulBuilder(
             builder: (context, setState) {
               rebuild = setState;
@@ -319,9 +319,9 @@ void main() {
         ),
       );
 
-      // Mornye's pane pushes the content aside; Material's slides into a
+      // morphie's pane pushes the content aside; Material's slides into a
       // slot the content gave up at once.
-      double position() => mornye
+      double position() => morphie
           ? contentWidths.last
           : tester.getTopLeft(find.byKey(const ValueKey('pane'))).dx;
 
@@ -348,7 +348,7 @@ void main() {
       rebuild(() => panel = DesktopInspectorPanel.lyrics);
       expect(await largestStep(4), lessThan(desktopInspectorWidth / 5));
       // Material's content kept its width through both turns.
-      if (!mornye) expect(contentWidths.last, settled);
+      if (!morphie) expect(contentWidths.last, settled);
 
       await tester.pumpAndSettle();
       expect(contentWidths.last, settled);
@@ -356,7 +356,7 @@ void main() {
     });
   }
 
-  testWidgets('Mornye moves the pane in 250 ms, easing in and out both ways', (
+  testWidgets('morphie moves the pane in 250 ms, easing in and out both ways', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1000, 800);
@@ -366,7 +366,7 @@ void main() {
     DesktopInspectorPanel? panel;
     await tester.pumpWidget(
       MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: morphieTheme.build(Brightness.dark),
         home: StatefulBuilder(
           builder: (context, setState) {
             rebuild = setState;
@@ -377,7 +377,7 @@ void main() {
                 DesktopInspectorTransition(
                   panel: panel,
                   builder: (context, panel) =>
-                      const SizedBox(width: mornyeInspectorWidth),
+                      const SizedBox(width: morphieInspectorWidth),
                 ),
               ],
             );
@@ -392,16 +392,16 @@ void main() {
     await tester.pump();
     // Slow to start, halfway at half time, slow to land.
     await tester.pump(const Duration(milliseconds: 25));
-    expect(width(), lessThan(mornyeInspectorWidth * 0.05));
+    expect(width(), lessThan(morphieInspectorWidth * 0.05));
     await tester.pump(const Duration(milliseconds: 100));
-    expect(width(), closeTo(mornyeInspectorWidth / 2, 1));
+    expect(width(), closeTo(morphieInspectorWidth / 2, 1));
     await tester.pump(const Duration(milliseconds: 125));
-    expect(width(), mornyeInspectorWidth);
+    expect(width(), morphieInspectorWidth);
 
     rebuild(() => panel = null);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 125));
-    expect(width(), closeTo(mornyeInspectorWidth / 2, 1));
+    expect(width(), closeTo(morphieInspectorWidth / 2, 1));
     await tester.pump(const Duration(milliseconds: 125));
     await tester.pump();
     expect(width(), 0);

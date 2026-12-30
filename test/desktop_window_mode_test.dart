@@ -8,27 +8,27 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart'
     show desktopNowPlayingOpen;
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/desktop/desktop_window_controls.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/widgets/desktop/desktop_player_bar.dart';
+import 'package:morphie/widgets/desktop/desktop_shortcuts.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/desktop/desktop_window_controls.dart';
+import 'package:morphie/widgets/settings_group.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/tooltip_finder.dart';
 
-const _channel = MethodChannel('com.zarz.mornye/window');
+const _channel = MethodChannel('com.zarz.morphie/window');
 
 class _Player implements MusicPlayerController {
   @override
@@ -231,7 +231,7 @@ void main() {
 
   Future<void> pumpApp(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     required Widget home,
     bool shortcuts = false,
     GlobalKey<NavigatorState>? navigator,
@@ -251,8 +251,8 @@ void main() {
         ],
         child: MaterialApp(
           navigatorKey: navigatorKey,
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -279,7 +279,7 @@ void main() {
       'the navigator or changing native mode', (tester) async {
     await emitMode(DesktopWindowMode.borderless);
     var mounts = 0;
-    await pumpApp(tester, mornye: false, home: _MountProbe(() => mounts++));
+    await pumpApp(tester, morphie: false, home: _MountProbe(() => mounts++));
     final settings = ProviderScope.containerOf(
       tester.element(find.byType(_MountProbe)),
       listen: false,
@@ -328,7 +328,7 @@ void main() {
     var taps = 0;
     await pumpApp(
       tester,
-      mornye: false,
+      morphie: false,
       home: Scaffold(
         body: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -380,7 +380,7 @@ void main() {
     desktopNowPlayingOpen.value = true;
     await pumpApp(
       tester,
-      mornye: true,
+      morphie: true,
       shortcuts: true,
       home: const Scaffold(),
     );
@@ -422,7 +422,7 @@ void main() {
     desktopNowPlayingOpen.value = true;
     await pumpApp(
       tester,
-      mornye: false,
+      morphie: false,
       home: const Scaffold(),
       shortcuts: true,
     );
@@ -453,7 +453,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await emitMode(DesktopWindowMode.borderless);
     desktopNowPlayingOpen.value = true;
-    await pumpApp(tester, mornye: true, home: const Scaffold());
+    await pumpApp(tester, morphie: true, home: const Scaffold());
     final mouse = await mouseAbovePage(tester);
     await mouse.moveTo(const Offset(400, 1));
     await tester.pump();
@@ -470,14 +470,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'window mode changes preserve mounted content and text (Mornye: $mornye)',
+      'window mode changes preserve mounted content and text (morphie: $morphie)',
       (tester) async {
         var mounts = 0;
         await pumpApp(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           home: _MountProbe(() => mounts++),
         );
         await tester.enterText(find.byType(TextField), 'kept text');
@@ -496,12 +496,12 @@ void main() {
     );
 
     testWidgets(
-      'borderless controls invoke native window actions (Mornye: $mornye)',
+      'borderless controls invoke native window actions (morphie: $morphie)',
       (tester) async {
         await emitMode(DesktopWindowMode.borderless);
         await pumpApp(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           home: const Scaffold(body: Text('content')),
         );
         for (final tooltip in [
@@ -531,11 +531,11 @@ void main() {
     );
 
     testWidgets(
-      'the window mode sheet marks the current mode (Mornye: $mornye)',
+      'the window mode sheet marks the current mode (morphie: $morphie)',
       (tester) async {
         await pumpApp(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           home: const Scaffold(body: DesktopWindowModeSetting()),
         );
         await tester.tap(find.text('Window mode'));
@@ -556,18 +556,18 @@ void main() {
         );
         // Only the setting row behind the sheet opens something.
         expect(
-          findAppIcon(mornye ? CupertinoIcons.forward : Icons.chevron_right),
+          findAppIcon(morphie ? CupertinoIcons.forward : Icons.chevron_right),
           findsOneWidget,
         );
       },
     );
 
     testWidgets(
-      'fullscreen fills the window and exits with F11 or Escape (Mornye: $mornye)',
+      'fullscreen fills the window and exits with F11 or Escape (morphie: $morphie)',
       (tester) async {
         await pumpApp(
           tester,
-          mornye: mornye,
+          morphie: morphie,
           shortcuts: true,
           home: const Scaffold(body: DesktopWindowModeSetting()),
         );
@@ -597,7 +597,7 @@ void main() {
     final navigator = GlobalKey<NavigatorState>();
     await pumpApp(
       tester,
-      mornye: false,
+      morphie: false,
       shortcuts: true,
       navigator: navigator,
       home: const Scaffold(body: Text('home')),
@@ -631,7 +631,7 @@ void main() {
     );
     await pumpApp(
       tester,
-      mornye: true,
+      morphie: true,
       shortcuts: true,
       home: const Scaffold(body: Text('content')),
     );
@@ -657,7 +657,7 @@ void main() {
     final navigator = GlobalKey<NavigatorState>();
     await pumpApp(
       tester,
-      mornye: false,
+      morphie: false,
       shortcuts: true,
       navigator: navigator,
       home: const Scaffold(body: Text('home')),

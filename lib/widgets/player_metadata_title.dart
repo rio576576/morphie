@@ -1,8 +1,8 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/utils/string_utils.dart';
+import 'package:morphie/widgets/audio_quality_badges.dart';
 
 /// File metadata can arrive after playback starts without rebuilding the layout.
 /// An explicit mark that only the file knows grows in beside the title.

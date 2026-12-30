@@ -1,27 +1,27 @@
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/transcript_provider.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/transcript_provider.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/utils/playback_seek_preview.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart'
     show DesktopPushButtonScope;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/lyrics_text_scale.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_transcript_options.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/lyrics_text_scale.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_kinds/player_transcript_options.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
 
-export 'package:mornye/widgets/player_kinds/player_transcript_options.dart'
+export 'package:morphie/widgets/player_kinds/player_transcript_options.dart'
     show TranscriptOptionsButton;
 
 /// The transcript of the playing episode or book part, read as lyrics are:
@@ -40,7 +40,7 @@ class PlayerTranscript extends ConsumerWidget {
   /// The player's colors, which the lyrics use too.
   final ColorScheme colorScheme;
 
-  /// Usually a [TranscriptOptionsButton]. Mornye phones place theirs in the
+  /// Usually a [TranscriptOptionsButton]. morphie phones place theirs in the
   /// player's header instead.
   final Widget? options;
 
@@ -145,7 +145,7 @@ class _ReaderState extends ConsumerState<_Reader> {
       children: [
         content,
         PositionedDirectional(
-          end: context.isMornye ? mornyeLyricsContentInset : 24,
+          end: context.ismorphie ? morphieLyricsContentInset : 24,
           bottom: 8,
           child: options,
         ),
@@ -229,7 +229,7 @@ class _TranscriptEmpty extends ConsumerWidget {
         job != null &&
         (job.task == TranscriptTask.download || job.title == media.title);
     final installed = ref.watch(speechModelInstalledProvider).value == true;
-    final content = context.isMornye && isDesktopPlatform
+    final content = context.ismorphie && isDesktopPlatform
         ? _desktop(context, ref, job, ownJob ? job : null, installed)
         : _phone(context, ref, job, ownJob ? job : null, installed);
     // Centered in the part the controls leave visible, and scrolls when a
@@ -264,7 +264,7 @@ class _TranscriptEmpty extends ConsumerWidget {
 
   Widget _bar(BuildContext context, TranscriptProgress job) {
     final value = job.percent == 0 ? null : job.percent / 100;
-    if (!context.isMornye) {
+    if (!context.ismorphie) {
       return AppProgressIndicator.linear(
         key: const ValueKey('transcript-job-bar'),
         value: value,
@@ -272,7 +272,7 @@ class _TranscriptEmpty extends ConsumerWidget {
         trackColor: colorScheme.secondaryContainer,
       );
     }
-    // Mornye's thin capsule, as the timeline under it.
+    // morphie's thin capsule, as the timeline under it.
     return AppProgressIndicator.linear(
       key: const ValueKey('transcript-job-bar'),
       value: value,

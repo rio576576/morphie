@@ -2,19 +2,19 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/utils/logger.dart';
 
 final _log = AppLogger('PreviewPlayer');
 
 /// Extensions that require the `deferredPreview` runtime feature can defer a
 /// preview lookup until it plays, with a link such as
-/// `mornye-preview:<extension id>/<track id>` (both segments URI-encoded).
+/// `morphie-preview:<extension id>/<track id>` (both segments URI-encoded).
 /// The extension's `resolvePreview({id})` returns the URL.
-const deferredPreviewScheme = 'mornye-preview';
+const deferredPreviewScheme = 'morphie-preview';
 
 Future<String> _playablePreviewUrl(String url) async {
   final link = Uri.tryParse(url);

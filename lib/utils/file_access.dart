@@ -7,13 +7,13 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/source_deletion_events.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/ios_container_paths.dart';
-import 'package:mornye/utils/mime_utils.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/services/network_storage_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/source_deletion_events.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/ios_container_paths.dart';
+import 'package:morphie/utils/mime_utils.dart';
 
 /// Returns whether [path] is an absolute local filesystem path (POSIX `/...`
 /// or Windows drive/UNC path, excluding root-relative `\...` paths).
@@ -123,7 +123,7 @@ bool isValidIosWritablePath(String path) {
 /// Returns a valid Documents subdirectory path if the input is invalid.
 Future<String> validateOrFixIosPath(
   String path, {
-  String subfolder = 'Mornye',
+  String subfolder = 'morphie',
 }) async {
   if (!Platform.isIOS) return path;
 

@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -33,8 +33,8 @@ import org.json.JSONObject
 /** Bottom sheet that styles one player or downloads widget, previewing the real widget live. */
 class PlayerWidgetConfigurationActivity : Activity() {
     companion object {
-        private const val EDIT_DEFAULTS = "com.zarz.mornye.EDIT_PLAYER_WIDGET_DEFAULTS"
-        private const val EDIT_DOWNLOADS_DEFAULTS = "com.zarz.mornye.EDIT_DOWNLOADS_WIDGET_DEFAULTS"
+        private const val EDIT_DEFAULTS = "com.zarz.morphie.EDIT_PLAYER_WIDGET_DEFAULTS"
+        private const val EDIT_DOWNLOADS_DEFAULTS = "com.zarz.morphie.EDIT_DOWNLOADS_WIDGET_DEFAULTS"
 
         /** The tallest the preview grows, in dp; a taller widget is drawn smaller. */
         private const val PREVIEW_MAX_HEIGHT = 220
@@ -370,7 +370,7 @@ class PlayerWidgetConfigurationActivity : Activity() {
             canvas.drawPath(cut.path(SoftShape.COOKIE9, 24f, 24f, 23f), OutsideArt.fill(accent))
             if (key.isEmpty()) {
                 OutsideArt.icon(
-                    this, canvas, R.drawable.ic_notification_mornye, 24f, 24f, 24f, getColor(R.color.widgetOnAccent),
+                    this, canvas, R.drawable.ic_notification_morphie, 24f, 24f, 24f, getColor(R.color.widgetOnAccent),
                 )
             }
         }

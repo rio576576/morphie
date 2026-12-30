@@ -4,7 +4,7 @@ import 'dart:math' as math;
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mornye/theme/material_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Preserve the image cache and glass defaults independently of how much
@@ -42,7 +42,7 @@ class RuntimeProfile {
   int get imageCacheMaximumSizeBytes => _memory.mebibytes << 20;
   bool get disableOverscrollEffects => _memory == _MemoryTier.low;
 
-  /// Whether the Mornye style leaves its costly effects out too. Only
+  /// Whether the morphie style leaves its costly effects out too. Only
   /// Android: an iPhone with 3 GB still draws its glass.
   bool get lowEnd =>
       _memory == _MemoryTier.low ||

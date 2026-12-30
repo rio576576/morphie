@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/settings.dart' show playbackSpeedFromJson;
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
+import 'package:morphie/models/settings.dart' show playbackSpeedFromJson;
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/sqlite_helpers.dart' as sqlite;
 import 'package:sqflite/sqflite.dart';
 
 /// How far the listener got in one episode or audiobook file.

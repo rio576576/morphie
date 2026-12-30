@@ -3,15 +3,15 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/autoplay_history.dart';
-import 'package:mornye/services/autoplay_personalization.dart';
-import 'package:mornye/services/autoplay_ranker.dart';
-import 'package:mornye/services/autoplay_taste.dart';
-import 'package:mornye/services/learning_backup.dart';
-import 'package:mornye/services/link/sync/link_history_sync_schema.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/sqlite_helpers.dart';
-import 'package:mornye/services/suggestion_outcomes.dart';
+import 'package:morphie/services/autoplay_history.dart';
+import 'package:morphie/services/autoplay_personalization.dart';
+import 'package:morphie/services/autoplay_ranker.dart';
+import 'package:morphie/services/autoplay_taste.dart';
+import 'package:morphie/services/learning_backup.dart';
+import 'package:morphie/services/link/sync/link_history_sync_schema.dart';
+import 'package:morphie/services/listening_statistics.dart';
+import 'package:morphie/services/sqlite_helpers.dart';
+import 'package:morphie/services/suggestion_outcomes.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 Future<Directory> _directory() async {

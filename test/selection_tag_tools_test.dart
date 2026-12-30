@@ -5,16 +5,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/re_enrich_undo.dart';
-import 'package:mornye/services/re_enrich_undo_store.dart';
-import 'package:mornye/services/song_lyrics_check.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/re_enrich_field_dialog.dart';
+import 'package:morphie/controllers/local_track_batch_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/batch_metadata_re_enrich.dart';
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/services/re_enrich_undo.dart';
+import 'package:morphie/services/re_enrich_undo_store.dart';
+import 'package:morphie/services/song_lyrics_check.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/re_enrich_field_dialog.dart';
 
 import 'support/re_enrich_settings.dart';
 
@@ -38,7 +38,7 @@ LocalLibraryItem _song(
   scannedAt: DateTime(2026),
 );
 
-const _channel = MethodChannel('com.zarz.mornye/backend');
+const _channel = MethodChannel('com.zarz.morphie/backend');
 
 void _backend(
   WidgetTester? tester,
@@ -50,10 +50,10 @@ void _backend(
   addTearDown(() => messenger.setMockMethodCallHandler(_channel, null));
 }
 
-Widget _app(Widget child, {bool mornye = false}) => ProviderScope(
+Widget _app(Widget child, {bool morphie = false}) => ProviderScope(
   overrides: [settingsProvider.overrideWith(ReEnrichTestSettings.new)],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+    theme: morphie ? morphieTheme.build(Brightness.dark) : null,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -101,8 +101,8 @@ void main() {
     });
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('Edit details returns only what was changed ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Edit details returns only what was changed ($morphie)', (
       tester,
     ) async {
       await tester.binding.setSurfaceSize(const Size(390, 1600));
@@ -110,7 +110,7 @@ void main() {
       ReEnrichFieldSelection? result;
       await tester.pumpWidget(
         _app(
-          mornye: mornye,
+          morphie: morphie,
           Builder(
             builder: (context) => TextButton(
               onPressed: () async => result = await showReEnrichFieldDialog(

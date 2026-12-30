@@ -1,6 +1,6 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
 
 /// How the end of the first run hands over to Home. Home is built while the
 /// last picture of the first run still covers it.

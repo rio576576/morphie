@@ -4,27 +4,27 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/audiobooks/audiobook_screen.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_view_data.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_widgets.dart';
-import 'package:mornye/widgets/audiobooks/audiobooks_view.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/radio/media_wall.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/spoken/spoken_rows.dart' show SpokenRow;
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/audiobooks/audiobook_screen.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/media_progress.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_view_data.dart';
+import 'package:morphie/widgets/audiobooks/audiobook_widgets.dart';
+import 'package:morphie/widgets/audiobooks/audiobooks_view.dart';
+import 'package:morphie/widgets/desktop/desktop_media_row.dart';
+import 'package:morphie/widgets/desktop/network_desktop_list.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/radio/media_wall.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/spoken/spoken_rows.dart' show SpokenRow;
+import 'package:morphie/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart' show Database;
 
@@ -116,7 +116,7 @@ Map<String, MediaProgress> _progress() => {
 Future<void> _pump(
   WidgetTester tester,
   Widget home, {
-  bool mornye = true,
+  bool morphie = true,
   AudiobooksState? state,
   Set<String> missing = const {},
   int? playingPart,
@@ -170,7 +170,7 @@ Future<void> _pump(
         playbackPlayingProvider.overrideWith((ref) => false),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -186,7 +186,7 @@ Finder _rowOf(String title) =>
     find.ancestor(of: find.text(title), matching: find.byType(DesktopMediaRow));
 
 void main() {
-  group('Mornye computer', () {
+  group('morphie computer', () {
     setUp(() => debugDesktopPlatformOverride = true);
     tearDown(() => debugDesktopPlatformOverride = null);
 
@@ -236,8 +236,8 @@ void main() {
     });
   });
 
-  for (final mornye in [false, true]) {
-    group('${mornye ? 'Mornye' : 'Material'} computer wall', () {
+  for (final morphie in [false, true]) {
+    group('${morphie ? 'morphie' : 'Material'} computer wall', () {
       setUp(() => debugDesktopPlatformOverride = true);
       tearDown(() => debugDesktopPlatformOverride = null);
 
@@ -280,7 +280,7 @@ void main() {
       const page = Scaffold(body: AudiobooksView());
 
       testWidgets('leads with the book to go on with', (tester) async {
-        await _pump(tester, page, mornye: mornye, state: state);
+        await _pump(tester, page, morphie: morphie, state: state);
         expect(shown(tester).first, 'Novel');
         expect(shown(tester), hasLength(4));
         // Three files of half an hour, less what is heard of the second.
@@ -296,7 +296,7 @@ void main() {
       testWidgets('the column narrows to the started books or an author', (
         tester,
       ) async {
-        await _pump(tester, page, mornye: mornye, state: state);
+        await _pump(tester, page, morphie: morphie, state: state);
         await tester.tap(inColumn('Continue'));
         await tester.pumpAndSettle();
         expect(shown(tester), ['Novel']);
@@ -311,7 +311,7 @@ void main() {
 
       testWidgets('shows what is left and Play under the pointer, and opens '
           'the book on a click', (tester) async {
-        await _pump(tester, page, mornye: mornye, state: state);
+        await _pump(tester, page, morphie: morphie, state: state);
         final tile = find.byType(MediaWallTile).at(1);
         final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
         addTearDown(mouse.removePointer);
@@ -342,7 +342,7 @@ void main() {
   testWidgets('Material on a computer has rows of its own', (tester) async {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
-    await _pump(tester, AudiobookScreen(bookId: _book.id), mornye: false);
+    await _pump(tester, AudiobookScreen(bookId: _book.id), morphie: false);
     expect(find.byType(SpokenRow), findsNWidgets(3));
     expect(find.byType(TrackCard), findsNothing);
     expect(find.byType(DesktopMediaRow), findsNothing);

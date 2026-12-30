@@ -1,24 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/screens/settings/lyrics_ai_translation_page.dart';
-import 'package:mornye/screens/settings/lyrics_settings_page.dart';
-import 'package:mornye/screens/settings/places/place_parts.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_previews.dart';
-import 'package:mornye/widgets/settings_previews_lyrics.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/theme_provider.dart';
+import 'package:morphie/screens/settings/lyrics_ai_translation_page.dart';
+import 'package:morphie/screens/settings/lyrics_settings_page.dart';
+import 'package:morphie/screens/settings/places/place_parts.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/services/lyrics_translation.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_previews.dart';
+import 'package:morphie/widgets/settings_previews_lyrics.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'lyrics_translation_provider_test.dart' show MemoryLyricsAiKeyStore;
@@ -46,7 +46,7 @@ Future<ProviderContainer> _pump(
   WidgetTester tester,
   Widget home, {
   AppSettings settings = const AppSettings(),
-  bool mornye = false,
+  bool morphie = false,
   bool dark = false,
   bool tablet = false,
 }) async {
@@ -69,15 +69,15 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye
-            ? MornyeTheme.build(dark ? Brightness.dark : Brightness.light)
+        theme: morphie
+            ? morphieTheme.build(dark ? Brightness.dark : Brightness.light)
             : dark
             ? AppTheme.dark()
             : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: mornye ? MornyeSettingsTheme(child: home) : home,
+        home: morphie ? morphieSettingsTheme(child: home) : home,
       ),
     ),
   );
@@ -100,7 +100,7 @@ void main() {
   testWidgets('every Lyrics search result lands on its row', (tester) async {
     final parts = settingsPartEntries(
       _l10n,
-      SettingsSearchCatalog(_l10n, mornye: false),
+      SettingsSearchCatalog(_l10n, morphie: false),
     );
     // Lock screen rows are hidden and the lyric line is off, so the
     // results also open reveals.
@@ -353,11 +353,11 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye keeps one page', (tester) async {
+  testWidgets('morphie keeps one page', (tester) async {
     await _pump(
       tester,
       const LyricsSettingsPage(section: LyricsSettingsSection.reading),
-      mornye: true,
+      morphie: true,
       tablet: true,
     );
     expect(find.byType(SettingsPreviewRow), findsNothing);
@@ -371,7 +371,7 @@ void main() {
     await _pump(
       tester,
       const LyricsAiTranslationPage(),
-      mornye: true,
+      morphie: true,
       tablet: true,
     );
     expect(find.byType(SettingsInfoCard), findsOneWidget);
@@ -435,32 +435,32 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
     testWidgets('a $style computer leaves out the phone player line', (
       tester,
     ) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       for (final page in <Widget>[
-        if (mornye)
+        if (morphie)
           const LyricsSettingsPage()
         else
           for (final part in SettingsPlace.lyrics.parts)
             SettingsPartPage(part, key: UniqueKey()),
       ]) {
-        await _pump(tester, page, tablet: true, mornye: mornye);
+        await _pump(tester, page, tablet: true, morphie: morphie);
         // Tall enough to build every row.
         tester.view.physicalSize = const Size(900, 8000);
         await tester.pumpAndSettle();
-        if (mornye ||
+        if (morphie ||
             page is SettingsPartPage && page.part == SettingsPart.language) {
           expect(find.text(_l10n.lyricsRomanize), findsOneWidget);
         }
         for (final label in [
           _l10n.lyricsPlayerPreview,
           _l10n.lyricsPlayerPreviewTranslation,
-          if (!mornye) _l10n.lyricsLockScreen,
+          if (!morphie) _l10n.lyricsLockScreen,
         ]) {
           expect(find.text(label, skipOffstage: false), findsNothing);
         }

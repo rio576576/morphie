@@ -5,17 +5,17 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/player_queue_dismissible.dart';
-import 'package:mornye/widgets/player_queue_sheet.dart';
-import 'package:mornye/widgets/reorder_lift.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/expressive_icon_button.dart';
+import 'package:morphie/widgets/morphie_player_queue.dart';
+import 'package:morphie/widgets/player_queue_dismissible.dart';
+import 'package:morphie/widgets/player_queue_sheet.dart';
+import 'package:morphie/widgets/reorder_lift.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -59,13 +59,13 @@ final _queue = [
 
 Future<(_Player, ProviderContainer)> _pump(
   WidgetTester tester, {
-  required bool mornye,
+  required bool morphie,
   bool locked = false,
   bool menuHeader = false,
   bool editable = true,
 }) async {
   final player = _Player();
-  final theme = mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light();
+  final theme = morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light();
   final container = ProviderContainer(
     overrides: [
       settingsProvider.overrideWith(
@@ -92,8 +92,8 @@ Future<(_Player, ProviderContainer)> _pump(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: mornye
-              ? MornyePlayerQueue(colorScheme: theme.colorScheme)
+          body: morphie
+              ? morphiePlayerQueue(colorScheme: theme.colorScheme)
               : PlayerQueueSheet(
                   colorScheme: theme.colorScheme,
                   scrollController: ScrollController(),
@@ -113,11 +113,11 @@ Future<void> _swipeAway(WidgetTester tester, String title) async {
 }
 
 void main() {
-  for (final mornye in [false, true]) {
-    testWidgets('the header lock blocks dragging and swiping ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('the header lock blocks dragging and swiping ($morphie)', (
       tester,
     ) async {
-      final (player, container) = await _pump(tester, mornye: mornye);
+      final (player, container) = await _pump(tester, morphie: morphie);
       expect(find.byType(ReorderableDragStartListener), findsWidgets);
 
       await tester.tap(findByTooltip('Lock queue'));
@@ -145,10 +145,10 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a device that takes no queue edits shows none ($mornye)', (
+    testWidgets('a device that takes no queue edits shows none ($morphie)', (
       tester,
     ) async {
-      final (player, _) = await _pump(tester, mornye: mornye, editable: false);
+      final (player, _) = await _pump(tester, morphie: morphie, editable: false);
       expect(find.byType(ReorderableDragStartListener), findsNothing);
       for (final row in tester.widgetList<PlayerQueueDismissible>(
         find.byType(PlayerQueueDismissible),
@@ -187,7 +187,7 @@ void main() {
       );
       final (player, _) = await _pump(
         tester,
-        mornye: false,
+        morphie: false,
         locked: locked,
         editable: editable,
       );
@@ -217,7 +217,7 @@ void main() {
     ) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
       try {
-        final (player, _) = await _pump(tester, mornye: false, locked: locked);
+        final (player, _) = await _pump(tester, morphie: false, locked: locked);
         final rows = find.byType(ListTile).evaluate().length;
         expect(rows, _queue.length);
         // The list paints no handle of its own over the row's.
@@ -246,7 +246,7 @@ void main() {
   testWidgets('a phone header keeps one More button that locks the queue', (
     tester,
   ) async {
-    final (_, container) = await _pump(tester, mornye: false, menuHeader: true);
+    final (_, container) = await _pump(tester, morphie: false, menuHeader: true);
     final more = find.byKey(const ValueKey('queue-more'));
     expect(more, findsOneWidget);
     expect(find.byType(ExpressiveIconButton), findsNothing);
@@ -331,7 +331,7 @@ void main() {
   });
 
   testWidgets('a saved lock applies when the queue opens', (tester) async {
-    await _pump(tester, mornye: false, locked: true);
+    await _pump(tester, morphie: false, locked: true);
     expect(findByTooltip('Unlock queue'), findsOneWidget);
     expect(find.byType(ReorderableDragStartListener), findsNothing);
   });

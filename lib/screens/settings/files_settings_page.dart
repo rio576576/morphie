@@ -3,52 +3,52 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/theme/mornye_icons.dart' show mornyeArrowForward;
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/material_expressive.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_switch.dart';
+import 'package:morphie/widgets/app_text_field.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/theme/morphie_icons.dart' show morphieArrowForward;
+import 'package:morphie/theme/morphie_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/network_storage_screen.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/screens/settings/places/settings_place_route.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/network_storage_screen.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/screens/settings/places/settings_place_route.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart'
     show playbackResumeProvider;
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/saf_download_tree.dart';
-import 'package:mornye/widgets/paged_sheet.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/batch_progress_dialog.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/folder_path_template.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_folders.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/utils/file_access.dart';
+import 'package:morphie/utils/saf_download_tree.dart';
+import 'package:morphie/widgets/paged_sheet.dart';
+import 'package:morphie/widgets/settings_choice_item.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/batch_progress_dialog.dart';
 
 part 'files_settings_page_widgets.dart';
 part 'files_settings_page_reorganize.dart';
@@ -184,7 +184,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
               ? context.l10n.setupAppDocumentsFolder
               : isDesktopPlatform
               ? 'Music/$desktopOutputFolderName'
-              : 'Download/Mornye')
+              : 'Download/morphie')
         : settings.downloadDirectory,
     onTap: () => _pickDirectory(context, ref),
   );
@@ -297,7 +297,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
     showDivider: false,
   );
 
-  /// Every part in one list, as in Mornye and on a TV.
+  /// Every part in one list, as in morphie and on a TV.
   List<Widget> _allSlivers() {
     final colorScheme = Theme.of(context).colorScheme;
     return [
@@ -334,9 +334,9 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
           _albumArtistFoldersRow(),
           // The desktop form shows both filters as checkboxes, with no
           // row to fold them away.
-          if (!MornyeSettingsForm.of(context)) _artistFiltersFoldRow(),
+          if (!morphieSettingsForm.of(context)) _artistFiltersFoldRow(),
           if (_artistFolderFiltersExpanded ||
-              MornyeSettingsForm.of(context)) ...[
+              morphieSettingsForm.of(context)) ...[
             _primaryArtistOnlyRow(),
             _filterContributingRow(),
           ],
@@ -429,7 +429,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
     onSelected: ref.read(settingsProvider.notifier).setAlbumFolderStructure,
   );
 
-  Widget _folderOrganizationRow() => MornyeSettingsForm.of(context)
+  Widget _folderOrganizationRow() => morphieSettingsForm.of(context)
       ? _folderOrganizationFormRow(context, settings)
       : SettingsItem(
           icon: Icons.create_new_folder_outlined,
@@ -734,7 +734,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
   }
 
   Future<String> _getDefaultAndroidDirectory() async {
-    const directDownloadPath = '/storage/emulated/0/Download/Mornye';
+    const directDownloadPath = '/storage/emulated/0/Download/morphie';
     try {
       final downloadDir = Directory(directDownloadPath);
       if (!await downloadDir.exists()) {
@@ -746,7 +746,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
       final externalDir = await getExternalStorageDirectory();
       if (externalDir != null) {
         final downloadDir = Directory(
-          '${externalDir.parent.parent.parent.parent.path}/Download/Mornye',
+          '${externalDir.parent.parent.parent.parent.path}/Download/morphie',
         );
         if (!await downloadDir.exists()) {
           await downloadDir.create(recursive: true);
@@ -755,7 +755,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
       }
     } catch (_) {}
     final appDir = await getApplicationDocumentsDirectory();
-    final fallbackDir = Directory('${appDir.path}/Mornye');
+    final fallbackDir = Directory('${appDir.path}/morphie');
     if (!await fallbackDir.exists()) await fallbackDir.create(recursive: true);
     return fallbackDir.path;
   }
@@ -855,7 +855,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
                 AppSheetOption.choice(
                   leading: AppIcon(
                     Icons.cloud,
-                    color: context.isMornye
+                    color: context.ismorphie
                         ? colorScheme.primary
                         : colorScheme.onSurfaceVariant,
                   ),
@@ -1082,31 +1082,31 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
                     'none',
                     context.l10n.folderOrganizationNone,
                     context.l10n.folderOrganizationNoneSubtitle,
-                    'Mornye/$track',
+                    'morphie/$track',
                   ),
                   (
                     'playlist',
                     context.l10n.folderOrganizationByPlaylist,
                     context.l10n.folderOrganizationByPlaylistSubtitle,
-                    'Mornye/${l10n.folderExamplePlaylistName}/$track',
+                    'morphie/${l10n.folderExamplePlaylistName}/$track',
                   ),
                   (
                     'artist',
                     context.l10n.folderOrganizationByArtist,
                     context.l10n.folderOrganizationByArtistSubtitle,
-                    'Mornye/${l10n.folderExampleArtistName}/$track',
+                    'morphie/${l10n.folderExampleArtistName}/$track',
                   ),
                   (
                     'album',
                     context.l10n.folderOrganizationByAlbum,
                     context.l10n.folderOrganizationByAlbumSubtitle,
-                    'Mornye/${l10n.folderExampleAlbumName}/$track',
+                    'morphie/${l10n.folderExampleAlbumName}/$track',
                   ),
                   (
                     'artist_album',
                     context.l10n.folderOrganizationByArtistAlbum,
                     context.l10n.folderOrganizationByArtistAlbumSubtitle,
-                    'Mornye/${l10n.trackArtist}/${l10n.trackAlbum}/$track',
+                    'morphie/${l10n.trackArtist}/${l10n.trackAlbum}/$track',
                   ),
                   (
                     'custom',

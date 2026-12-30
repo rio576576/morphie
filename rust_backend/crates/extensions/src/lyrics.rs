@@ -1,10 +1,10 @@
 //! Lyrics service adapter for installed providers and the shared built-in clients.
 
 use crate::manager::ExtensionManager;
-use mornye_core::cancellation::{CancellationDomain, CancellationRegistry};
-use mornye_core::lyrics::LyricsResponse;
-use mornye_core::matching::lowercase;
-use mornye_providers::lyrics::{
+use morphie_core::cancellation::{CancellationDomain, CancellationRegistry};
+use morphie_core::lyrics::LyricsResponse;
+use morphie_core::matching::lowercase;
+use morphie_providers::lyrics::{
     CallGraph, Check, LyricsError, LyricsFetcher, SearchRequest, builtin::BuiltinLyricsClient,
 };
 use serde_json::json;

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_bar_stage.dart';
-import 'package:mornye/screens/listening_statistics/desk/desk_choice.dart';
-import 'package:mornye/services/listening_chart.dart';
-import 'package:mornye/services/listening_spans.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_bar_stage.dart';
+import 'package:morphie/screens/listening_statistics/desk/desk_choice.dart';
+import 'package:morphie/services/listening_chart.dart';
+import 'package:morphie/services/listening_spans.dart';
 
 import 'support/listening_desk.dart';
 import 'support/listening_year.dart';

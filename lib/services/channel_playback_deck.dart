@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/utils/logger.dart';
 
 /// Transport shared by the Android and Windows players that use a method
 /// channel per engine and an event channel per player. The engine owns its

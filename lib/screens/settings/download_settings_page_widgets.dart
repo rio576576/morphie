@@ -179,7 +179,7 @@ class _ServiceSelector extends ConsumerWidget {
 
     // The desktop form: a note on its column, or a pop-up of the services
     // that reads Not set until one is chosen.
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       if (extensionProviders.isEmpty) {
         return SettingsInfoCard(
           icon: Icons.info_outline,
@@ -233,7 +233,7 @@ class _ServiceSelector extends ConsumerWidget {
           : LayoutBuilder(
               builder: (context, constraints) {
                 const spacing = 8.0;
-                if (MornyeSettingsTheme.desktopList(context)) {
+                if (morphieSettingsTheme.desktopList(context)) {
                   // A computer's capsules wrap from the row's leading edge.
                   return SizedBox(
                     width: constraints.maxWidth,
@@ -325,7 +325,7 @@ class _MetadataSourceSelector extends ConsumerWidget {
       ].join('\n\n');
     }
 
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       final choices = {
         '': defaultProviderLabel,
         for (final ext in extState.extensions.where(
@@ -419,7 +419,7 @@ class _DefaultSearchTabSelector extends ConsumerWidget {
     final current = settings.defaultSearchTab;
     const tabs = ['all', 'track', 'artist', 'album', 'playlist'];
 
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return SettingsSearchTarget(
         label: context.l10n.optionsDefaultSearchTab,
         child: SettingsFormChoiceRow(

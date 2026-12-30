@@ -2,19 +2,19 @@ import 'dart:math';
 
 import 'package:flutter/gestures.dart' show kPrimaryButton;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart' show MornyeSettingsTheme;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart' show morphieSettingsTheme;
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSlider;
 
-/// Sets the desktop Settings pane in the Mornye style. Inside it the shared
+/// Sets the desktop Settings pane in the morphie style. Inside it the shared
 /// settings rows draw themselves as the reference app's Settings window form:
 /// one centered column, checkboxes and push buttons in 13pt, notes in 11pt,
 /// and a thin line closing each group. Text and row spacing shrink to match.
-class MornyeSettingsForm extends StatelessWidget {
-  const MornyeSettingsForm({super.key, required this.child});
+class morphieSettingsForm extends StatelessWidget {
+  const morphieSettingsForm({super.key, required this.child});
 
   final Widget child;
 
@@ -127,9 +127,9 @@ abstract final class SettingsFormMetrics {
 EdgeInsetsGeometry settingsRowPadding(
   BuildContext context,
   EdgeInsetsGeometry elsewhere,
-) => MornyeSettingsForm.of(context)
+) => morphieSettingsForm.of(context)
     ? const EdgeInsets.symmetric(vertical: 5)
-    : MornyeSettingsTheme.desktopList(context)
+    : morphieSettingsTheme.desktopList(context)
     ? EdgeInsets.symmetric(horizontal: context.tokens.rowPaddingH, vertical: 8)
     : elsewhere;
 
@@ -339,7 +339,7 @@ class SettingsFormPushButton extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final enabled = onPressed != null;
     // Outside the form, a computer's panels use the window's capsule.
-    if (!MornyeSettingsForm.of(context)) {
+    if (!morphieSettingsForm.of(context)) {
       final tinted = titleColor != null && titleColor != colors.error;
       return DesktopPushButton(
         label: tinted ? null : title,

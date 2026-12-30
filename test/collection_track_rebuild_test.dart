@@ -1,27 +1,27 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/playlist_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/collection_hero/hero_buttons.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/in_library_badge.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/track_list_tile.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/album_screen.dart';
+import 'package:morphie/screens/playlist_screen.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_detail_header.dart';
+import 'package:morphie/widgets/collection_hero/hero_buttons.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/in_library_badge.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/track_list_tile.dart';
+import 'package:morphie/widgets/track_detail_actions.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/hero_search.dart';
@@ -74,11 +74,11 @@ class _Recent extends RecentAccessNotifier {
   }) {}
 }
 
-Widget _app(ProviderContainer container, Widget child, {bool mornye = false}) =>
+Widget _app(ProviderContainer container, Widget child, {bool morphie = false}) =>
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: child),
@@ -157,9 +157,9 @@ void main() {
     },
   );
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets(
-      'Love All action keeps its add/remove feedback in Mornye=$mornye',
+      'Love All action keeps its add/remove feedback in morphie=$morphie',
       (tester) async {
         final collections = _Collections();
         final container = ProviderContainer(
@@ -177,7 +177,7 @@ void main() {
                 child: const Text('Apply'),
               ),
             ),
-            mornye: mornye,
+            morphie: morphie,
           ),
         );
         await tester.tap(find.text('Apply'));
@@ -187,13 +187,13 @@ void main() {
           find.text(context.l10n.snackbarAddedTracksToLoved(1)),
           findsOneWidget,
         );
-        // The Mornye style shows its glass message, not a plain bar.
+        // The morphie style shows its glass message, not a plain bar.
         expect(
           find.ancestor(
             of: find.text(context.l10n.snackbarAddedTracksToLoved(1)),
-            matching: find.byType(MornyeGlassPanel),
+            matching: find.byType(morphieGlassPanel),
           ),
-          mornye ? findsOneWidget : findsNothing,
+          morphie ? findsOneWidget : findsNothing,
         );
         ScaffoldMessenger.of(context).removeCurrentSnackBar();
         await tester.pumpAndSettle();
@@ -263,7 +263,7 @@ void main() {
                     playlistName: 'Example playlist',
                     tracks: tracks,
                   ),
-            mornye: mornye,
+            morphie: morphie,
           ),
         );
         await tester.pumpAndSettle();
@@ -271,8 +271,8 @@ void main() {
       }
 
       final page = album ? 'album' : 'playlist';
-      // Cover both the Mornye album's marked rows and the Material table.
-      if (mornye == album) {
+      // Cover both the morphie album's marked rows and the Material table.
+      if (morphie == album) {
         testWidgets('desktop $page checks history by original row', (
           tester,
         ) async {
@@ -333,7 +333,7 @@ void main() {
           await tester.pumpWidget(const SizedBox());
         });
       }
-      if (!mornye) {
+      if (!morphie) {
         testWidgets('long $page checks history near the visible rows', (
           tester,
         ) async {
@@ -381,7 +381,7 @@ void main() {
         });
       }
 
-      testWidgets('history updates one $page row in Mornye=$mornye', (
+      testWidgets('history updates one $page row in morphie=$morphie', (
         tester,
       ) async {
         var downloaded = false;
@@ -416,7 +416,7 @@ void main() {
         await tester.pumpWidget(const SizedBox());
       });
 
-      testWidgets('Love All isolates the $page page in Mornye=$mornye', (
+      testWidgets('Love All isolates the $page page in morphie=$morphie', (
         tester,
       ) async {
         final collections = _Collections();

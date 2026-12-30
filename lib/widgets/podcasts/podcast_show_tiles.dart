@@ -1,23 +1,23 @@
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/providers/podcast_episode_sort_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_show_screen.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/cover_caption.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/providers/podcast_episode_sort_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/screens/podcasts/podcast_show_screen.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/cover_caption.dart';
+import 'package:morphie/widgets/desktop/desktop_media_row.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/podcasts/podcast_common.dart';
+import 'package:morphie/widgets/radio/radio_common.dart'
     show mediaRowCoverRadius, mediaRowCoverSize, mediaRowStyle;
-import 'package:mornye/widgets/shelf_tile_ink.dart';
-import 'package:mornye/widgets/spoken/spoken_now.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/shelf_tile_ink.dart';
+import 'package:morphie/widgets/spoken/spoken_now.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 /// Opens the show behind [feedUrl], followed or not. [known] is what the
 /// row it opens from shows of it.
@@ -43,7 +43,7 @@ class PodcastShowRow extends StatelessWidget {
 
   final PodcastSearchResult result;
 
-  /// The place in a chart, shown on a Mornye computer.
+  /// The place in a chart, shown on a morphie computer.
   final int? rank;
 
   @override
@@ -54,7 +54,7 @@ class PodcastShowRow extends StatelessWidget {
       if (result.genre case final genre? when genre.trim().isNotEmpty)
         genre.trim(),
     ];
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       final artwork = PodcastArtwork(
         url: result.imageUrl,
         size: DesktopMediaRowLayout.cover,
@@ -113,13 +113,13 @@ class PodcastShowRow extends StatelessWidget {
   }
 }
 
-/// The corner radius of a show cover in a grid or shelf: 6 on a Mornye
+/// The corner radius of a show cover in a grid or shelf: 6 on a morphie
 /// computer, as the reference app's station tiles, 16 in the refreshed
 /// Material look.
 double podcastCoverRadius(BuildContext context) =>
     materialRefreshedLayout(context)
     ? materialTileCoverRadius
-    : !context.isMornye
+    : !context.ismorphie
     ? context.tokens.radiusCover
     : isDesktopPlatform
     ? 6
@@ -190,10 +190,10 @@ class PodcastShowTile extends StatelessWidget {
                           )
                         : theme.textTheme.labelLarge?.copyWith(
                             color: colorScheme.onSurface,
-                            // Small regular type under a cover in Mornye, as
+                            // Small regular type under a cover in morphie, as
                             // on Home.
-                            fontSize: context.isMornye ? 13 : null,
-                            fontWeight: context.isMornye
+                            fontSize: context.ismorphie ? 13 : null,
+                            fontWeight: context.ismorphie
                                 ? FontWeight.w400
                                 : null,
                           ),

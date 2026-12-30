@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/backup_service.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/history_row_mapper.dart';
-import 'package:mornye/services/history_schema.dart';
+import 'package:morphie/services/backup_service.dart';
+import 'package:morphie/services/history_database.dart';
+import 'package:morphie/services/history_row_mapper.dart';
+import 'package:morphie/services/history_schema.dart';
 
 import 'support/sqlite_process_database.dart';
 
@@ -22,7 +22,7 @@ Map<String, dynamic> _entry(String id) => {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));

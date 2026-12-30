@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/lyric_line_scroller.dart';
+import 'package:morphie/widgets/lyric_line_scroller.dart';
 
 const _text =
     '01234567890123456789012345678901234567890123456789'

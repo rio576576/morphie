@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playing_pick_provider.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/remote_playback.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playing_pick_provider.dart';
+import 'package:morphie/services/music_player_service.dart';
+import 'package:morphie/services/remote_playback.dart';
 
 class _Handler extends Fake implements MusicPlayerHandler {
   @override

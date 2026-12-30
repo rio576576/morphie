@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/code_scanner.dart';
+import 'package:morphie/services/code_scanner.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/scanner');
+  const channel = MethodChannel('com.zarz.morphie/scanner');
   const scanner = CodeScanner();
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

@@ -8,24 +8,24 @@ import 'package:flutter/rendering.dart' show RenderOpacity;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_now_playing.dart';
-import 'package:mornye/widgets/mornye_moving_backdrop.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_lyrics_section.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/widgets/desktop/desktop_inspector.dart';
+import 'package:morphie/widgets/desktop/desktop_now_playing.dart';
+import 'package:morphie/widgets/morphie_moving_backdrop.dart';
+import 'package:morphie/widgets/morphie_player_queue.dart';
+import 'package:morphie/widgets/playback_seek_slider.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/player_lyrics_section.dart';
+import 'package:morphie/widgets/player_playback_controls.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -74,7 +74,7 @@ void main() {
   Future<void> pumpPage(
     WidgetTester tester,
     Stream<MediaItem?> items, {
-    bool mornye = false,
+    bool morphie = false,
     Stream<PlaybackState>? playback,
   }) async {
     tester.view.physicalSize = const Size(1520, 1000);
@@ -98,7 +98,7 @@ void main() {
           systemVolumeProvider.overrideWith((ref) => Stream.value(0.5)),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -120,14 +120,14 @@ void main() {
   Widget controls(WidgetTester tester) =>
       tester.widget(find.byType(PlayerPlaybackControls));
 
-  for (final mornye in [true, false]) {
+  for (final morphie in [true, false]) {
     testWidgets('a paused song can seek after returning in one frame '
-        '(mornye: $mornye)', (tester) async {
+        '(morphie: $morphie)', (tester) async {
       final items = StreamController<MediaItem?>();
       addTearDown(items.close);
       final song = _track('a', _coverA);
       items.add(song);
-      await pumpPage(tester, items.stream, mornye: mornye);
+      await pumpPage(tester, items.stream, morphie: morphie);
       // Both changes arrive before the page next lays out its cached column.
       items
         ..add(_track('b', _coverB))
@@ -147,10 +147,10 @@ void main() {
     });
 
     testWidgets('the page drifts the cover colours once chosen, '
-        'mornye $mornye', (tester) async {
-      final drift = find.byType(MornyeMovingBackdrop);
+        'morphie $morphie', (tester) async {
+      final drift = find.byType(morphieMovingBackdrop);
       final song = _track('a', _coverA);
-      await pumpPage(tester, Stream.value(song), mornye: mornye);
+      await pumpPage(tester, Stream.value(song), morphie: morphie);
       expect(drift, findsNothing, reason: 'off by default');
       await tester.pumpWidget(const SizedBox.shrink());
 
@@ -159,16 +159,16 @@ void main() {
           const AppSettings().copyWith(playerMovingBackground: true).toJson(),
         ),
       });
-      await pumpPage(tester, Stream.value(song), mornye: mornye);
+      await pumpPage(tester, Stream.value(song), morphie: morphie);
       expect(drift, findsOneWidget);
       // White labels need the black shade; Material tints with its surface.
-      expect(tester.widget<MornyeMovingBackdrop>(drift).shaded, mornye);
+      expect(tester.widget<morphieMovingBackdrop>(drift).shaded, morphie);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     });
   }
 
-  testWidgets('Mornye steps the cover back while paused and springs it out '
+  testWidgets('morphie steps the cover back while paused and springs it out '
       'on play', (tester) async {
     final items = StreamController<MediaItem?>();
     addTearDown(items.close);
@@ -179,7 +179,7 @@ void main() {
     await pumpPage(
       tester,
       items.stream,
-      mornye: true,
+      morphie: true,
       playback: playback.stream,
     );
     double cover() => tester
@@ -285,19 +285,19 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('${mornye ? 'Mornye' : 'Material'} page buttons name their '
+  for (final morphie in [false, true]) {
+    testWidgets('${morphie ? 'morphie' : 'Material'} page buttons name their '
         'shortcuts', (tester) async {
-      await pumpPage(tester, Stream.value(null), mornye: mornye);
+      await pumpPage(tester, Stream.value(null), morphie: morphie);
       expect(findByTooltip('Close (Esc)'), findsOneWidget);
       expect(findByTooltip('Lyrics (Ctrl+Shift+L)'), findsOneWidget);
       expect(findByTooltip('Up next (Ctrl+Shift+U)'), findsOneWidget);
-      // Mornye draws the mini player glyph, as the icon sets lack it.
+      // morphie draws the mini player glyph, as the icon sets lack it.
       final glyph = find.byKey(
         const ValueKey('desktop-now-playing-mini-glyph'),
       );
-      expect(glyph, mornye ? findsOneWidget : findsNothing);
-      if (mornye) {
+      expect(glyph, morphie ? findsOneWidget : findsNothing);
+      if (morphie) {
         expect(tester.getSize(glyph), const Size(22, 17.5));
         expect(
           tester.getCenter(glyph),
@@ -311,7 +311,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
-    testWidgets('${mornye ? 'Mornye' : 'Material'} panel motion and window '
+    testWidgets('${morphie ? 'morphie' : 'Material'} panel motion and window '
         'resize keep the column, lyrics and queue built', (tester) async {
       palette.cached[_coverA] = ColorScheme.fromSeed(
         seedColor: Colors.red,
@@ -320,9 +320,9 @@ void main() {
       await pumpPage(
         tester,
         Stream.value(_track('a', _coverA)),
-        mornye: mornye,
+        morphie: morphie,
       );
-      final queueType = mornye ? MornyePlayerQueue : DesktopMaterialQueue;
+      final queueType = morphie ? morphiePlayerQueue : DesktopMaterialQueue;
       final column = controls(tester);
       final cover = find.byWidgetPredicate(
         (widget) => widget is PlayerArtwork && widget.iconSize == 96,
@@ -356,11 +356,11 @@ void main() {
           reason: 'open frame $frame',
         );
       }
-      // Mornye opens the panel side; Material rests with it open, on Up
+      // morphie opens the panel side; Material rests with it open, on Up
       // next, and only turns to the lyrics.
       expect(
         opacities.where((value) => value > 0 && value < 1),
-        mornye ? isNotEmpty : isEmpty,
+        morphie ? isNotEmpty : isEmpty,
       );
       expect(panelOpacity(), 1);
 
@@ -382,7 +382,7 @@ void main() {
       desktopInspectorPanel.value = null;
       await tester.pump();
       final queue = tester.widget(find.byType(queueType));
-      if (!mornye) {
+      if (!morphie) {
         // Material never closes the panel side: it rests on the last panel.
         await tester.pump(const Duration(milliseconds: 500));
         expect(tester.widget(find.byType(queueType)), same(queue));

@@ -48,7 +48,7 @@ impl SignedSessionClient {
         body: &str,
         headers: &BTreeMap<String, String>,
         timeout: Option<Duration>,
-        lease: Option<&Arc<mornye_core::cancellation::RequestLease>>,
+        lease: Option<&Arc<morphie_core::cancellation::RequestLease>>,
         check: impl Fn() -> Result<(), String>,
     ) -> Result<Value, String> {
         let advertised = self.authorize(&check)?;
@@ -340,7 +340,7 @@ mod signed_session_mint_tests {
     use crate::auth::AuthRegistry;
     use crate::manifest::SignedSession;
     use crate::signed_session::SignedRegistry;
-    use mornye_network::NetworkService;
+    use morphie_network::NetworkService;
     use std::collections::BTreeMap;
     use std::net::TcpListener;
     use std::sync::Arc;

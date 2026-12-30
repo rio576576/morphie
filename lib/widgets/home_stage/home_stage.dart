@@ -5,24 +5,24 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/home_stage/cover_kick.dart';
-import 'package:mornye/widgets/home_stage/page_fold.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/home_stage/cover_kick.dart';
+import 'package:morphie/widgets/home_stage/page_fold.dart'
     show FoldCover, FoldPart;
-import 'package:mornye/widgets/home_stage/stage_layout.dart';
-import 'package:mornye/widgets/home_stage/stage_songs.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/motion/rolling_line.dart';
-import 'package:mornye/widgets/progress_wave.dart';
+import 'package:morphie/widgets/home_stage/stage_layout.dart';
+import 'package:morphie/widgets/home_stage/stage_songs.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/motion/rolling_line.dart';
+import 'package:morphie/widgets/progress_wave.dart';
 
 /// Where a pick's song stands: the one on air, or a saved session's.
 @immutable

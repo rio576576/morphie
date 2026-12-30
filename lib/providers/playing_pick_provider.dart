@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
 
 /// Which of Home's Top Picks this device plays from, or null once another
 /// queue took its place or another device plays.

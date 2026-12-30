@@ -4,22 +4,22 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/models/library_artist_grouping.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/library_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/album_track_time.dart';
+import 'package:morphie/models/library_artist_grouping.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/library_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/song_row_tap.dart';
 
 import 'support/settings_part_page.dart';
 
@@ -41,7 +41,7 @@ class _Extensions extends ExtensionNotifier {
 
 Future<ProviderContainer> _pumpPage(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   AppSettings settings = const AppSettings(),
   String target = _title,
 }) async {
@@ -62,10 +62,10 @@ Future<ProviderContainer> _pumpPage(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: mornye
+        home: morphie
             ? const LibrarySettingsPage()
             : const SettingsPartPage(SettingsPart.folders),
       ),
@@ -88,20 +88,20 @@ Finder _option(String label) => find.text(label).first;
 void main() {
   tearDown(() => debugDesktopPlatformOverride = null);
 
-  for (final mornye in [false, true]) {
-    testWidgets('album duration choices apply in place and persist ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('album duration choices apply in place and persist ($morphie)', (
       tester,
     ) async {
       const title = 'Track duration in albums';
-      final container = await _pumpPage(tester, mornye: mornye, target: title);
+      final container = await _pumpPage(tester, morphie: morphie, target: title);
       final row = find.byWidgetPredicate(
         (w) => w is SettingsSegmentedRow && w.title == title,
       );
       expect(
         find.descendant(
           of: row,
-          matching: mornye
-              ? find.byType(MornyeSegmentedControl)
+          matching: morphie
+              ? find.byType(morphieSegmentedControl)
               : find.byType(SettingsSegmentedChoice<String>),
         ),
         findsOneWidget,
@@ -135,11 +135,11 @@ void main() {
       }
     });
 
-    testWidgets('the album file format switch saves its value ($mornye)', (
+    testWidgets('the album file format switch saves its value ($morphie)', (
       tester,
     ) async {
       const title = 'Show file format in albums';
-      final container = await _pumpPage(tester, mornye: mornye, target: title);
+      final container = await _pumpPage(tester, morphie: morphie, target: title);
       final row = find.byWidgetPredicate(
         (w) => w is SettingsSwitchItem && w.title == title,
       );
@@ -155,11 +155,11 @@ void main() {
       );
     });
 
-    testWidgets('artist grouping is searchable and persists ($mornye)', (
+    testWidgets('artist grouping is searchable and persists ($morphie)', (
       tester,
     ) async {
       const title = 'Artist grouping';
-      final container = await _pumpPage(tester, mornye: mornye, target: title);
+      final container = await _pumpPage(tester, morphie: morphie, target: title);
       final l10n = tester.element(find.text(title)).l10n;
       expect(
         SettingsSearchCatalog(l10n).library
@@ -184,9 +184,9 @@ void main() {
     });
 
     testWidgets('the artist pictures switch is off, saves on and is found '
-        'by search ($mornye)', (tester) async {
+        'by search ($morphie)', (tester) async {
       const title = 'Find artist pictures';
-      final container = await _pumpPage(tester, mornye: mornye, target: title);
+      final container = await _pumpPage(tester, morphie: morphie, target: title);
       final row = find.byWidgetPredicate(
         (w) => w is SettingsSwitchItem && w.title == title,
       );
@@ -213,18 +213,18 @@ void main() {
       );
     });
 
-    testWidgets('a two-way choice that opens details by default ($mornye)', (
+    testWidgets('a two-way choice that opens details by default ($morphie)', (
       tester,
     ) async {
-      final container = await _pumpPage(tester, mornye: mornye);
+      final container = await _pumpPage(tester, morphie: morphie);
       final row = find.byWidgetPredicate(
         (w) => w is SettingsSearchTarget && w.label == _title,
       );
       expect(
         find.descendant(
           of: row,
-          matching: mornye
-              ? find.byType(MornyeSegmentedControl)
+          matching: morphie
+              ? find.byType(morphieSegmentedControl)
               : find.byType(SettingsSegmentedChoice<String>),
         ),
         findsOneWidget,

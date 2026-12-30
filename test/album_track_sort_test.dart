@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/album_track_order.dart';
-import 'package:mornye/providers/album_track_sort_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_track_sort_button.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/album_track_order.dart';
+import 'package:morphie/providers/album_track_sort_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_track_sort_button.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/menu_flow.dart';
@@ -101,8 +101,8 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('the button offers the sorts (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('the button offers the sorts (morphie: $morphie)', (
       tester,
     ) async {
       final container = ProviderContainer();
@@ -116,7 +116,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+            theme: morphie ? morphieTheme.build(Brightness.dark) : null,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -168,14 +168,14 @@ void main() {
   }
 
   for (final desktop in [false, true]) {
-    testWidgets('Mornye custom order rows are 30 pt panel rows only on a '
+    testWidgets('morphie custom order rows are 30 pt panel rows only on a '
         'computer (desktop=$desktop)', (tester) async {
       debugDesktopPlatformOverride = desktop;
       addTearDown(() => debugDesktopPlatformOverride = null);
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: morphieTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const Scaffold(

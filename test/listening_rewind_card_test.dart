@@ -6,18 +6,18 @@ import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/played_songs_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_rewind/rewind_card.dart';
-import 'package:mornye/screens/listening_rewind/rewind_covers.dart';
-import 'package:mornye/screens/listening_rewind/rewind_route.dart';
-import 'package:mornye/screens/listening_rewind/rewind_stage.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/played_songs_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/listening_rewind/rewind_card.dart';
+import 'package:morphie/screens/listening_rewind/rewind_covers.dart';
+import 'package:morphie/screens/listening_rewind/rewind_route.dart';
+import 'package:morphie/screens/listening_rewind/rewind_stage.dart';
+import 'package:morphie/screens/listening_rewind_screen.dart';
+import 'package:morphie/services/listening_rewind.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/animated_cover.dart';
@@ -32,7 +32,7 @@ Future<void> _pump(
   List<String> covers = const [],
   double width = 412,
   double text = 1,
-  bool mornye = false,
+  bool morphie = false,
   bool still = true,
   MaterialMotionTier tier = MaterialMotionTier.flagship,
   TextDirection? direction,
@@ -56,7 +56,7 @@ Future<void> _pump(
         shownSongsInLibraryProvider.overrideWith((ref, shown) async => []),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
@@ -469,10 +469,10 @@ void main() {
     }
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final width in [320.0, 412.0, 800.0, 1440.0]) {
       testWidgets('the cards fill $width points in a row, also with large text '
-          '(Mornye: $mornye)', (tester) async {
+          '(morphie: $morphie)', (tester) async {
         for (final direction in TextDirection.values) {
           await _pump(
             tester,
@@ -489,7 +489,7 @@ void main() {
             spotlight: ListeningRewindSpotlight.yearly,
             width: width,
             text: 1.6,
-            mornye: mornye,
+            morphie: morphie,
             direction: direction,
           );
           expect(tester.takeException(), isNull);

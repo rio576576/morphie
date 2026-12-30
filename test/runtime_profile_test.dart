@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/runtime_profile.dart';
-import 'package:mornye/theme/material_motion.dart';
+import 'package:morphie/services/runtime_profile.dart';
+import 'package:morphie/theme/material_motion.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 RuntimeProfile _device({

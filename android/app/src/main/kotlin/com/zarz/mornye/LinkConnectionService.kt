@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -119,7 +119,7 @@ class LinkConnectionService : Service() {
     private var stopRequested = false
     private var shownName: String? = null
     private val mainThread = Handler(Looper.getMainLooper())
-    private val workLock = ForegroundWorkLock(this, "Mornye:LinkHost", TAG)
+    private val workLock = ForegroundWorkLock(this, "morphie:LinkHost", TAG)
     private val renew = Runnable { updateWorkLock() }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -141,7 +141,7 @@ class LinkConnectionService : Service() {
         stopRequested = name == null
         try {
             if (!inForeground) {
-                val notification = notification(name ?: "Mornye")
+                val notification = notification(name ?: "morphie")
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     startForeground(
                         NOTIFICATION_ID,

@@ -3,22 +3,22 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/hires_check_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/hires_batch_check_sheet.dart';
-import 'package:mornye/widgets/hires_report_content.dart';
-import 'package:mornye/widgets/hires_report_view.dart';
-import 'package:mornye/widgets/motion/glyph_swap.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart' show ConnectedGroupRow;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/services/audio_analysis_jobs.dart';
+import 'package:morphie/services/hires_check_service.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/hires_batch_check_sheet.dart';
+import 'package:morphie/widgets/hires_report_content.dart';
+import 'package:morphie/widgets/hires_report_view.dart';
+import 'package:morphie/widgets/motion/glyph_swap.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart' show ConnectedGroupRow;
 
 UnifiedLibraryItem _song(
   String name, {
@@ -404,8 +404,8 @@ void main() {
   for (final desktop in [true, false]) {
     testWidgets(
       desktop
-          ? 'a Mornye computer lists the songs as plain rows'
-          : 'a Mornye phone keeps its sheet rows',
+          ? 'a morphie computer lists the songs as plain rows'
+          : 'a morphie phone keeps its sheet rows',
       (tester) async {
         debugDesktopPlatformOverride = desktop;
         addTearDown(() => debugDesktopPlatformOverride = null);
@@ -414,7 +414,7 @@ void main() {
         addTearDown(tester.view.reset);
         await tester.pumpWidget(
           MaterialApp(
-            theme: MornyeTheme.build(Brightness.light),
+            theme: morphieTheme.build(Brightness.light),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -431,7 +431,7 @@ void main() {
 
         expect(find.byType(DesktopPlainRow), findsNWidgets(desktop ? 2 : 0));
         expect(find.byType(AppSheetOption), findsNWidgets(desktop ? 0 : 2));
-        // Mornye's rows take their glyph bare, so it can become a symbol.
+        // morphie's rows take their glyph bare, so it can become a symbol.
         expect(find.byType(GlyphSwap), findsNothing);
         expect(find.byType(ConnectedGroupRow), findsNothing);
         expect(

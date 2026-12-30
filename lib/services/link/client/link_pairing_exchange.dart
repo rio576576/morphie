@@ -45,7 +45,7 @@ abstract interface class LinkPairingExchange {
 /// replies are JSON text.
 class ChannelLinkPairingExchange implements LinkPairingExchange {
   const ChannelLinkPairingExchange([
-    this._channel = const MethodChannel('com.zarz.mornye/link'),
+    this._channel = const MethodChannel('com.zarz.morphie/link'),
   ]);
 
   final MethodChannel _channel;

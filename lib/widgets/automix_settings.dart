@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/usb_output_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
-import 'package:mornye/widgets/slider_hold.dart' show SliderHoldScope;
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/automix_options.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/usb_output_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/settings_choice_item.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
+import 'package:morphie/widgets/slider_hold.dart' show SliderHoldScope;
+import 'package:morphie/widgets/slider_value_header.dart';
 
 class AutoMixSettings extends ConsumerStatefulWidget {
   const AutoMixSettings({super.key});
@@ -142,7 +142,7 @@ class _AutoMixSettingsState extends ConsumerState<AutoMixSettings> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (context.isMornye)
+              if (context.ismorphie)
                 Text('$label: $valueLabel')
               else
                 SliderValueHeader(
@@ -211,8 +211,8 @@ class _AutoMixSettingsState extends ConsumerState<AutoMixSettings> {
           onSelected: notifier.setAutoMixMatching,
         ),
         // The form picks the effect from a pop-up and Material from the
-        // shared choice sheet; Mornye phones and television keep theirs.
-        if (MornyeSettingsForm.of(context) || materialRefreshedLayout(context))
+        // shared choice sheet; morphie phones and television keep theirs.
+        if (morphieSettingsForm.of(context) || materialRefreshedLayout(context))
           SettingsChoiceItem<AutoMixEffect>(
             icon: Icons.tune,
             title: l10n.autoMixEffect,

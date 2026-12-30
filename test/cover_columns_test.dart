@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/cover_columns.dart';
+import 'package:morphie/widgets/cover_columns.dart';
 
 void main() {
   test('a stored number of columns snaps to the nearest step', () {

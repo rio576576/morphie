@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/services/cross_extension_share_service.dart';
-import 'package:mornye/widgets/cross_extension_share_sheet.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/models/extension.dart';
+import 'package:morphie/services/cross_extension_share_service.dart';
+import 'package:morphie/widgets/cross_extension_share_sheet.dart';
 
 Extension _extension(String id, {bool search = true, bool enabled = true}) =>
     Extension(

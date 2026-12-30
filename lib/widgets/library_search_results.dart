@@ -3,51 +3,51 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/library_lyrics_search_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_hit_page.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_track_tile.dart' show AlbumTrackPlayButton;
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_hero/collection_press.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_album_grid.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
-import 'package:mornye/widgets/desktop/song_drag.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/library_source_note.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/library_view_toggle.dart' show LibraryPill;
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_search_provider.dart';
+import 'package:morphie/providers/library_lyrics_search_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/library_hit_page.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/library_search.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/album_track_tile.dart' show AlbumTrackPlayButton;
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/collection_hero/collection_press.dart';
+import 'package:morphie/widgets/desktop/context_menu.dart';
+import 'package:morphie/widgets/desktop/desktop_album_grid.dart';
+import 'package:morphie/widgets/desktop/desktop_media_row.dart';
+import 'package:morphie/widgets/desktop/desktop_push_button.dart';
+import 'package:morphie/widgets/desktop/hover_play_button.dart';
+import 'package:morphie/widgets/desktop/song_drag.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/library_source_note.dart';
+import 'package:morphie/widgets/library_track_selection_bar.dart';
+import 'package:morphie/widgets/library_view_toggle.dart' show LibraryPill;
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/widgets/queue_swipe.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/song_row_tap.dart';
+import 'package:morphie/widgets/track_card.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/expressive_button.dart';
 
-/// Slivers shared by Material's Library and Mornye's Library/Songs screens.
+/// Slivers shared by Material's Library and morphie's Library/Songs screens.
 /// Only the current query's provider families are watched; late results from
 /// an earlier query cannot replace what the user is currently searching for.
 class LibrarySearchResults extends ConsumerStatefulWidget {
@@ -431,7 +431,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults>
       );
     }
 
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       // A computer's list row: a 34 pt cover, 13 pt title, 11 pt gray line.
       final gray = Theme.of(context).colorScheme.onSurfaceVariant;
       Widget emptyCover(BuildContext context) => ColoredBox(
@@ -598,7 +598,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults>
     );
   }
 
-  /// A kind's heading above its rows on a Mornye computer: 15 pt semibold,
+  /// A kind's heading above its rows on a morphie computer: 15 pt semibold,
   /// with a small gray chevron while it opens that kind alone.
   Widget _desktopHeading(LibrarySearchKind kind, Widget? viewToggle) {
     final theme = Theme.of(context);
@@ -671,7 +671,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults>
   }
 
   Widget _shelfHeader(LibrarySearchKind kind, {Widget? trailing}) {
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _desktopHeading(kind, trailing);
     }
     final header = Align(
@@ -724,8 +724,8 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults>
     final scaler = MediaQuery.textScalerOf(context);
     double line(TextStyle? style, double fontSize) =>
         scaler.scale(style?.fontSize ?? fontSize) * (style?.height ?? 1.3);
-    // A Mornye computer sets the Library album grid's two 13 pt lines.
-    if (context.isMornye && isDesktopPlatform) {
+    // A morphie computer sets the Library album grid's two 13 pt lines.
+    if (context.ismorphie && isDesktopPlatform) {
       return scaler.scale(13) * 16 / 13 * (artist ? 1 : 2);
     }
     return line(textTheme.bodyLarge, 17) +
@@ -758,7 +758,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults>
       key: song ? null : key,
       width: size,
       // On a computer the shared region opens the menu (on the press in
-      // Mornye) and takes the menu key.
+      // morphie) and takes the menu key.
       child: DesktopContextMenuRegion(
         onContextMenu: (position) => _showHitMenu(hit, position),
         child: GestureDetector(
@@ -826,7 +826,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults>
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: artist ? TextAlign.center : TextAlign.start,
-                  style: context.isMornye && isDesktopPlatform
+                  style: context.ismorphie && isDesktopPlatform
                       ? textTheme.bodyMedium?.copyWith(
                           fontSize: 13,
                           height: 16 / 13,
@@ -842,7 +842,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults>
                         : hit.artist,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: context.isMornye && isDesktopPlatform
+                    style: context.ismorphie && isDesktopPlatform
                         ? textTheme.bodyMedium?.copyWith(
                             fontSize: 13,
                             height: 16 / 13,
@@ -877,8 +877,8 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults>
 
   Widget _shelf(LibrarySearchKind kind, List<LibrarySearchHit> hits) {
     final artist = kind == LibrarySearchKind.artists;
-    // A Mornye computer takes the online search's shelf covers (Home's).
-    final size = context.isMornye && isDesktopPlatform
+    // A morphie computer takes the online search's shelf covers (Home's).
+    final size = context.ismorphie && isDesktopPlatform
         ? searchShelfExtentFor(context, 0, round: artist)
         : (artist ? 160.0 : 180.0);
     return SizedBox(
@@ -910,8 +910,8 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults>
       sliver: SliverLayoutInfoBuilder<double>(
         select: (constraints) => constraints.crossAxisExtent,
         builder: (context, width) {
-          // A Mornye computer takes the Library album grid's columns.
-          final desktop = context.isMornye && isDesktopPlatform;
+          // A morphie computer takes the Library album grid's columns.
+          final desktop = context.ismorphie && isDesktopPlatform;
           final columns = desktop
               ? DesktopAlbumGrid.columns(width)
               : searchCoverGridColumns(width);
@@ -1087,12 +1087,12 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults>
             final viewToggle = takeToggle();
             slivers.add(
               SliverToBoxAdapter(
-                child: context.isMornye && isDesktopPlatform
+                child: context.ismorphie && isDesktopPlatform
                     ? _desktopHeading(kind, viewToggle)
                     : materialPhoneLayout(context)
                     ? _phoneHeading(kind, viewToggle)
                     : ListTile(
-                        contentPadding: context.isMornye
+                        contentPadding: context.ismorphie
                             ? null
                             : const EdgeInsetsDirectional.only(
                                 start: connectedRunTitleInset,
@@ -1145,7 +1145,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults>
           slivers.add(
             SliverToBoxAdapter(
               child: Center(
-                // A Mornye computer draws it as a small push button.
+                // A morphie computer draws it as a small push button.
                 child: DesktopPushButtonScope(
                   child: ExpressiveButton(
                     text: true,

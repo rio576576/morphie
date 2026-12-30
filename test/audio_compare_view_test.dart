@@ -7,22 +7,22 @@ import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/audio_compare_dsp.dart';
-import 'package:mornye/services/audio_compare_engine.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/audio_analysis_widget.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/mornye_chrome.dart'
-    show MornyeGlassPanel, MornyeSegmentedControl;
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/audio_compare_dsp.dart';
+import 'package:morphie/services/audio_compare_engine.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/audio_analysis_widget.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/morphie_chrome.dart'
+    show morphieGlassPanel, morphieSegmentedControl;
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _reference = AudioCompareFileInfo(
@@ -101,9 +101,9 @@ class _FailingPicker extends FilePickerPlatform {
   }) async => throw Exception('picker unavailable');
 }
 
-Widget _host(Widget child, {required bool mornye}) => ProviderScope(
+Widget _host(Widget child, {required bool morphie}) => ProviderScope(
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+    theme: morphie ? morphieTheme.build(Brightness.light) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -125,8 +125,8 @@ Color? _noticeColor(WidgetTester tester, String key) => tester
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('$style: progress offers cancel', (tester) async {
       var cancelled = false;
@@ -136,7 +136,7 @@ void main() {
             stage: AudioCompareStage.measuring,
             onCancel: () => cancelled = true,
           ),
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       expect(find.text('Measuring the difference'), findsOneWidget);
@@ -154,7 +154,7 @@ void main() {
       await tester.pumpWidget(
         _host(
           AudioCompareView(result: result, onSeek: (s) => seeked = s),
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       expect(result.notices, isEmpty);
@@ -211,7 +211,7 @@ void main() {
       await tester.pumpWidget(
         _host(
           AudioCompareView(result: result, onSeek: (_) {}),
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       await tester.tap(find.byKey(const ValueKey('audio-compare-timeline')));
@@ -230,7 +230,7 @@ void main() {
       final result = _result();
       addTearDown(result.dispose);
       await tester.pumpWidget(
-        _host(AudioCompareView(result: result), mornye: mornye),
+        _host(AudioCompareView(result: result), morphie: morphie),
       );
       await tester.tap(find.byKey(const ValueKey('audio-compare-timeline')));
       await tester.pump();
@@ -253,7 +253,7 @@ void main() {
       );
       addTearDown(result.dispose);
       await tester.pumpWidget(
-        _host(AudioCompareView(result: result), mornye: mornye),
+        _host(AudioCompareView(result: result), morphie: morphie),
       );
       expect(
         result.notices,
@@ -295,7 +295,7 @@ void main() {
             ),
             onRetry: () => retried = true,
           ),
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       expect(find.byKey(const ValueKey('audio-compare-error')), findsOneWidget);
@@ -317,7 +317,7 @@ void main() {
           const AudioCompareView(
             error: UnsupportedAudioAnalysisCodecException('AC-4'),
           ),
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       expect(find.text('Unsupported audio format: AC-4'), findsOneWidget);
@@ -340,7 +340,7 @@ void main() {
               );
             },
           ),
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       double bar() => tester
@@ -349,8 +349,8 @@ void main() {
       update(() => stage = AudioCompareStage.aligning);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 16));
-      // The Material bar fills on toward the next stage; Mornye's jumps.
-      if (mornye) {
+      // The Material bar fills on toward the next stage; morphie's jumps.
+      if (morphie) {
         expect(bar(), 0.4);
       } else {
         expect(bar(), inExclusiveRange(0.2, 0.4));
@@ -366,7 +366,7 @@ void main() {
         (widget) => widget is StepSwap && widget.value == 'result',
       );
       final motion = StepSwap.debugMotionOf(tester.renderObject(swap));
-      if (mornye) {
+      if (morphie) {
         expect(motion, isNull);
       } else {
         expect(motion, hasLength(2));
@@ -394,16 +394,16 @@ void main() {
               child: const Text('Compare'),
             ),
           ),
-          mornye: mornye,
+          morphie: morphie,
         ),
       );
       await tester.tap(find.text('Compare'));
       await tester.pumpAndSettle();
       final message = find.textContaining('picker unavailable');
       expect(message, findsOneWidget);
-      if (mornye) {
+      if (morphie) {
         expect(
-          find.ancestor(of: message, matching: find.byType(MornyeGlassPanel)),
+          find.ancestor(of: message, matching: find.byType(morphieGlassPanel)),
           findsOneWidget,
         );
       } else {
@@ -421,7 +421,7 @@ void main() {
     final result = _result();
     addTearDown(result.dispose);
     await tester.pumpWidget(
-      _host(AudioCompareView(result: result, onSeek: (_) {}), mornye: false),
+      _host(AudioCompareView(result: result, onSeek: (_) {}), morphie: false),
     );
     final swap = find.byWidgetPredicate(
       (widget) => widget is StepSwap && widget.value is bool,
@@ -514,7 +514,7 @@ void main() {
       () => createTestImage(width: 16, height: 8),
     );
     await tester.pumpWidget(
-      _host(AudioCompareView(result: result), mornye: false),
+      _host(AudioCompareView(result: result), morphie: false),
     );
     await tester.scrollUntilVisible(
       find.text('Spectrogram of the difference'),
@@ -527,7 +527,7 @@ void main() {
     );
   });
 
-  group('Mornye on a computer', () {
+  group('morphie on a computer', () {
     setUp(() => debugDesktopPlatformOverride = true);
     tearDown(() => debugDesktopPlatformOverride = null);
 
@@ -541,7 +541,7 @@ void main() {
             stage: AudioCompareStage.measuring,
             onCancel: () => cancelled = true,
           ),
-          mornye: true,
+          morphie: true,
         ),
       );
       final bar = find.byKey(const ValueKey('audio-compare-desktop-bar'));
@@ -569,7 +569,7 @@ void main() {
       );
       addTearDown(result.dispose);
       await tester.pumpWidget(
-        _host(AudioCompareView(result: result), mornye: true),
+        _host(AudioCompareView(result: result), morphie: true),
       );
       expect(
         find.byKey(const ValueKey('audio-compare-notice')),
@@ -593,7 +593,7 @@ void main() {
             ),
             onRetry: () => retried = true,
           ),
-          mornye: true,
+          morphie: true,
         ),
       );
       expect(find.byType(AppContentCard), findsNothing);
@@ -612,11 +612,11 @@ void main() {
       await tester.pumpWidget(
         _host(
           AudioCompareView(result: result, onSeek: (s) => seeked = s),
-          mornye: true,
+          morphie: true,
         ),
       );
       expect(find.byType(SettingsSectionHeader), findsNothing);
-      expect(find.byType(MornyeSegmentedControl), findsNothing);
+      expect(find.byType(morphieSegmentedControl), findsNothing);
       expect(
         find.byType(DesktopSegmentedControl<AudioCompareChannel>),
         findsOneWidget,
@@ -654,7 +654,7 @@ void main() {
             ),
             onRetry: () {},
           ),
-          mornye: false,
+          morphie: false,
         ),
       );
       expect(

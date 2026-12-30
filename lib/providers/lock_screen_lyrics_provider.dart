@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/lock_screen_lyrics.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/lock_screen_lyrics.dart';
 
 /// Gives the lock screen, the notification and the widget the AI
 /// translations the player shows, while they show one of those versions.

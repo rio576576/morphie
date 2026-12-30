@@ -34,7 +34,7 @@ final class LinkNowPlayingClient: Sendable {
     }
 
     private func request(_ operation: String, body: [String: Any]? = nil) async throws -> Data {
-        let url = connection.address.appendingPathComponent("mornye/v1/\(operation)")
+        let url = connection.address.appendingPathComponent("morphie/v1/\(operation)")
         var request = URLRequest(url: url)
         request.setValue("Bearer \(connection.apiKey)", forHTTPHeaderField: "Authorization")
         if let body {
@@ -74,7 +74,7 @@ final class LinkNowPlayingClient: Sendable {
         let sameOrigin = url.host == connection.address.host && url.port == connection.address.port
         var source = url
         // The desktop's Subsonic routes take the key as `apiKey`, which the
-        // app strips from the shared URL; only `/mornye/v1` reads Bearer.
+        // app strips from the shared URL; only `/morphie/v1` reads Bearer.
         if sameOrigin, url.path.hasPrefix("/rest/"),
            var components = URLComponents(url: url, resolvingAgainstBaseURL: false) {
             components.queryItems = (components.queryItems ?? []) + [URLQueryItem(name: "apiKey", value: connection.apiKey)]

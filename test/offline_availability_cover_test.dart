@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/network_offline_actions.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/network_offline_actions.dart';
 
 UnifiedLibraryItem _item(String path) => UnifiedLibraryItem(
   id: path,
@@ -90,15 +90,15 @@ void main() {
     expect(badge.right, cover.right);
   });
 
-  for (final mornye in [false, true]) {
-    testWidgets('the badge uses the tonal icon container (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('the badge uses the tonal icon container (morphie: $morphie)', (
       tester,
     ) async {
-      final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
+      final theme = morphie
+          ? morphieTheme.build(Brightness.dark)
           : ThemeData(colorSchemeSeed: Colors.teal);
       await _pump(tester, _item(server), theme: theme);
-      // The nearest box is the badge; Mornye's page transition adds its own.
+      // The nearest box is the badge; morphie's page transition adds its own.
       final decoration =
           tester
                   .widget<DecoratedBox>(

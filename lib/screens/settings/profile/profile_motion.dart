@@ -3,14 +3,14 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/stage_clock.dart';
-import 'package:mornye/screens/settings/profile/profile_figures.dart';
-import 'package:mornye/screens/settings/profile/profile_ring.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/transition_tap_guard.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/stage_clock.dart';
+import 'package:morphie/screens/settings/profile/profile_figures.dart';
+import 'package:morphie/screens/settings/profile/profile_ring.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/transition_tap_guard.dart';
 
 /// The shapes the photo can have, in the order they stand around it.
 const profilePhotoShapes = [

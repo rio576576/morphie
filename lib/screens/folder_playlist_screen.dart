@@ -2,43 +2,43 @@ import 'dart:math' show Random;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/folder_playlists_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/services/folder_playlists.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/utils/adaptive_layout.dart' show wideListInset;
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/album_detail_header.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/folder_playlists_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/services/folder_playlists.dart';
+import 'package:morphie/services/playable_media.dart';
+import 'package:morphie/utils/adaptive_layout.dart' show wideListInset;
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/album_detail_header.dart'
     show HeaderCircleButton, HeaderMoreButton;
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/animation_utils.dart'
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/animation_utils.dart'
     show AlbumTrackListSkeleton;
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/collection_find.dart';
-import 'package:mornye/widgets/collection_queue_actions.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenuPress;
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/collection_find.dart';
+import 'package:morphie/widgets/collection_queue_actions.dart';
+import 'package:morphie/widgets/collection_scaffold.dart';
+import 'package:morphie/widgets/desktop/compact_menu.dart' show CompactMenuPress;
+import 'package:morphie/widgets/desktop/context_menu.dart'
     show ContextMenuAction, DesktopContextMenuRegion, MenuKind;
-import 'package:mornye/widgets/desktop/library_track_menu.dart'
+import 'package:morphie/widgets/desktop/library_track_menu.dart'
     show libraryTrackMenuSubject, showLibrarySongMenu;
-import 'package:mornye/widgets/desktop/song_drag.dart';
-import 'package:mornye/widgets/device_transfer_sheet.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart'
+import 'package:morphie/widgets/desktop/song_drag.dart';
+import 'package:morphie/widgets/device_transfer_sheet.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/header_toolbar_actions.dart'
     show HeaderToolbarGroup, showHeaderMenu;
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
-import 'package:mornye/widgets/motion/rolling_count_text.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart'
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart' show fadeLoadedState;
+import 'package:morphie/widgets/motion/rolling_count_text.dart';
+import 'package:morphie/widgets/playlist_picker_sheet.dart'
     show promptPlaylistName;
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/track_card.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
 
 final _log = AppLogger('FolderPlaylist');
 

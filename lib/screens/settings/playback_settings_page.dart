@@ -4,11 +4,11 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/output_tuning.dart';
-import 'package:mornye/models/playback_output.dart';
-import 'package:mornye/models/settings.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/output_tuning.dart';
+import 'package:morphie/models/playback_output.dart';
+import 'package:morphie/models/settings.dart'
     show
         AppSettings,
         headphoneResumeModes,
@@ -16,66 +16,66 @@ import 'package:mornye/models/settings.dart'
         maxPlayerCoverSize,
         minPlayerCoverSize,
         skipIntervalChoices;
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/usb_output_provider.dart';
-import 'package:mornye/services/alsa_output_devices.dart';
-import 'package:mornye/services/audio_route_info.dart';
-import 'package:mornye/services/autoplay_ranker.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_output_volume.dart';
-import 'package:mornye/services/music_player_service.dart'
+import 'package:morphie/providers/home_recommendations_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/usb_output_provider.dart';
+import 'package:morphie/services/alsa_output_devices.dart';
+import 'package:morphie/services/audio_route_info.dart';
+import 'package:morphie/services/autoplay_ranker.dart';
+import 'package:morphie/services/music_playback_deck.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/services/playback_output_volume.dart';
+import 'package:morphie/services/music_player_service.dart'
     show resetAutoplayLearning;
-import 'package:mornye/services/song_analysis.dart';
-import 'package:mornye/services/spatial_audio.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/track_artwork_folder.dart';
-import 'package:mornye/services/usb_output.dart';
-import 'package:mornye/services/windows_media_playback_deck.dart'
+import 'package:morphie/services/song_analysis.dart';
+import 'package:morphie/services/spatial_audio.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/services/track_artwork_folder.dart';
+import 'package:morphie/services/usb_output.dart';
+import 'package:morphie/services/windows_media_playback_deck.dart'
     show windowsDolbySupport;
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/services/suggestion_outcomes.dart';
-import 'package:mornye/screens/listening_statistics_screen.dart';
-import 'package:mornye/screens/equalizer_screen.dart';
-import 'package:mornye/screens/settings/windows_dolby_setting_item.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/exclusive_output_labels.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/usb_output_status_label.dart';
-import 'package:mornye/widgets/account_logo.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_page_frame.dart';
-import 'package:mornye/widgets/settings_part_scope.dart';
-import 'package:mornye/widgets/settings_percent_slider.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
-import 'package:mornye/widgets/discord_presence_settings.dart';
-import 'package:mornye/widgets/dither_type_choice.dart';
-import 'package:mornye/widgets/lastfm_settings.dart';
-import 'package:mornye/widgets/lyrics_accessibility.dart';
-import 'package:mornye/widgets/scrobble_settings.dart';
-import 'package:mornye/widgets/automix_settings.dart';
-import 'package:mornye/widgets/autoplay_randomness_slider.dart';
-import 'package:mornye/widgets/music_haptics_settings.dart';
-import 'package:mornye/widgets/output_volume_question.dart';
-import 'package:mornye/widgets/playback_gain_sheet.dart';
-import 'package:mornye/widgets/playback_normalization_settings.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
+import 'package:morphie/utils/desktop_folders.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/services/suggestion_outcomes.dart';
+import 'package:morphie/screens/listening_statistics_screen.dart';
+import 'package:morphie/screens/equalizer_screen.dart';
+import 'package:morphie/screens/settings/windows_dolby_setting_item.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/android_tv.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/exclusive_output_labels.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/utils/usb_output_status_label.dart';
+import 'package:morphie/widgets/account_logo.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/beta_badge.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/player_volume_control.dart';
+import 'package:morphie/widgets/settings_form.dart';
+import 'package:morphie/widgets/settings_form_choice.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/settings_page_frame.dart';
+import 'package:morphie/widgets/settings_part_scope.dart';
+import 'package:morphie/widgets/settings_percent_slider.dart';
+import 'package:morphie/widgets/settings_reveal_group.dart';
+import 'package:morphie/widgets/discord_presence_settings.dart';
+import 'package:morphie/widgets/dither_type_choice.dart';
+import 'package:morphie/widgets/lastfm_settings.dart';
+import 'package:morphie/widgets/lyrics_accessibility.dart';
+import 'package:morphie/widgets/scrobble_settings.dart';
+import 'package:morphie/widgets/automix_settings.dart';
+import 'package:morphie/widgets/autoplay_randomness_slider.dart';
+import 'package:morphie/widgets/music_haptics_settings.dart';
+import 'package:morphie/widgets/output_volume_question.dart';
+import 'package:morphie/widgets/playback_gain_sheet.dart';
+import 'package:morphie/widgets/playback_normalization_settings.dart';
+import 'package:morphie/widgets/playback_tempo_sheet.dart';
 
 part 'playback_output_rows.dart';
 
@@ -179,7 +179,7 @@ bool get playbackHasOutput =>
 class PlaybackSettingsPage extends ConsumerStatefulWidget {
   const PlaybackSettingsPage({super.key, this.section});
 
-  /// The part Material shows; null shows the sound. Mornye and a TV keep
+  /// The part Material shows; null shows the sound. morphie and a TV keep
   /// every part on one page.
   final PlaybackSettingsSection? section;
 
@@ -324,7 +324,7 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
     }
   }
 
-  /// Windows: Mornye sets the Dolby loudness of at least one format, so the
+  /// Windows: morphie sets the Dolby loudness of at least one format, so the
   /// choice does something on this PC. Kept, so the next visit opens with it.
   static bool _dolbyLoudnessSupported = false;
 
@@ -461,7 +461,7 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
       spatialAudioPlatform == SpatialAudioPlatform.macos;
   ColorScheme get colorScheme => Theme.of(context).colorScheme;
   String get coverStyle =>
-      settings.playerCoverStyleFor(mornye: context.isMornye);
+      settings.playerCoverStyleFor(morphie: context.ismorphie);
   // The charging rule applies to Android's background sweep only.
   bool get chargingOption => settings.songAnalysis && Platform.isAndroid;
   bool get androidAudio => _androidAudio;
@@ -476,7 +476,7 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
       ref.read(settingsProvider.notifier).setOutputTuning(tuning);
 
   /// A row's description and its notes: a line each in Material, where the
-  /// description is the short one, and paragraphs in Mornye.
+  /// description is the short one, and paragraphs in morphie.
   String _notes(String phone, String other, [List<String> notes = const []]) =>
       [_phone ? phone : other, ...notes].join(_phone ? '\n' : '\n\n');
 
@@ -497,7 +497,7 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
     );
   }
 
-  /// Every part in one list, as in Mornye and on a TV.
+  /// Every part in one list, as in morphie and on a TV.
   List<Widget> _allSlivers() => [
     ...settingsSectionSlivers(
       title: context.l10n.sectionPlayer,
@@ -579,7 +579,7 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
           _motionArtworkRow(),
           // The desktop player sits in a side panel, where artwork
           // has no screen to fill.
-          if (context.isMornye && !isDesktopPlatform) ...[
+          if (context.ismorphie && !isDesktopPlatform) ...[
             _fullScreenMotionRow(),
             _motionHideStatusBarRow(),
           ],
@@ -1400,10 +1400,10 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
 
   Widget _coverFadeRow() => _CoverFadeChoice(
     fade: settings.playerCoverFade,
-    // Motion artwork is full screen in Mornye with either style.
+    // Motion artwork is full screen in morphie with either style.
     enabled:
         coverStyle == 'fullscreen' ||
-        (context.isMornye && settings.motionArtworkEnabled),
+        (context.ismorphie && settings.motionArtworkEnabled),
     onChanged: (fade) =>
         ref.read(settingsProvider.notifier).setPlayerCoverFade(fade),
   );
@@ -1435,10 +1435,10 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
     subtitle: _notes(
       context.l10n.landscapeLyricsArtworkHint,
       context.l10n.landscapeLyricsArtworkDescription,
-      [if (context.isMornye) context.l10n.playbackNotUsedByMornyeStyle],
+      [if (context.ismorphie) context.l10n.playbackNotUsedBymorphieStyle],
     ),
     value: settings.landscapeLyricsArtwork,
-    enabled: !context.isMornye,
+    enabled: !context.ismorphie,
     onChanged: (value) =>
         ref.read(settingsProvider.notifier).setLandscapeLyricsArtwork(value),
   );
@@ -1464,10 +1464,10 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
     subtitle: _notes(
       context.l10n.compactPlayerHint,
       context.l10n.compactPlayerDescription,
-      [if (context.isMornye) context.l10n.playbackNotUsedByMornyeStyle],
+      [if (context.ismorphie) context.l10n.playbackNotUsedBymorphieStyle],
     ),
     value: settings.compactPlayer,
-    enabled: !context.isMornye,
+    enabled: !context.ismorphie,
     onChanged: (value) =>
         ref.read(settingsProvider.notifier).setCompactPlayer(value),
     showDivider: false,
@@ -1504,7 +1504,7 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
     value: settings.motionArtworkEnabled,
     onChanged: (value) =>
         ref.read(settingsProvider.notifier).setMotionArtworkEnabled(value),
-    showDivider: context.isMornye && !isDesktopPlatform,
+    showDivider: context.ismorphie && !isDesktopPlatform,
   );
 
   Widget _fullScreenMotionRow() => SettingsSwitchItem(
@@ -1845,7 +1845,7 @@ class _LoudVolumeLevelChoice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title = context.l10n.confirmLoudVolumeLevel;
-    if (MornyeSettingsForm.of(context)) {
+    if (morphieSettingsForm.of(context)) {
       return SettingsFormChoiceRow(
         title: title,
         labels: [for (final level in loudVolumeLevels) '$level%'],
@@ -1863,8 +1863,8 @@ class _LoudVolumeLevelChoice extends StatelessWidget {
         children: [
           Text(title, style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: 12),
-          if (context.isMornye)
-            MornyeSegmentedControl(
+          if (context.ismorphie)
+            morphieSegmentedControl(
               labels: [for (final level in loudVolumeLevels) '$level%'],
               selectedIndex: loudVolumeLevels.indexOf(level),
               onChanged: (index) => onChanged(loudVolumeLevels[index]),

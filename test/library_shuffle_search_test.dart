@@ -2,26 +2,26 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/library_search_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/playback_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/queue_tab.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EButton;
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/library_view_toggle.dart' show LibraryPill;
-import 'package:mornye/widgets/tool_button_group.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:morphie/widgets/app_choice_chip.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_search_field.dart';
+import 'package:morphie/widgets/library_view_toggle.dart' show LibraryPill;
+import 'package:morphie/widgets/tool_button_group.dart';
+import 'package:morphie/widgets/track_card.dart';
 
 import 'support/library_playback_recorder.dart';
 import 'support/library_widget.dart';
@@ -81,7 +81,7 @@ void main() {
   Future<void> pumpLibrary(
     WidgetTester tester, {
     bool desktop = false,
-    bool mornye = false,
+    bool morphie = false,
     bool reduceMotion = false,
     String viewMode = 'list',
     int songCount = 3,
@@ -108,8 +108,8 @@ void main() {
           ...overrides,
         ],
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -119,10 +119,10 @@ void main() {
             ).copyWith(disableAnimations: reduceMotion),
             child: child!,
           ),
-          // Mornye opens Songs as a section page from its Library root.
+          // morphie opens Songs as a section page from its Library root.
           home: Scaffold(
             body: QueueTab(
-              librarySection: librarySection ?? (mornye ? 'all' : null),
+              librarySection: librarySection ?? (morphie ? 'all' : null),
             ),
           ),
         ),
@@ -139,27 +139,27 @@ void main() {
     (widget) => widget is M3EButton && widget.tooltip == tooltip,
   );
 
-  Finder shuffleButton(WidgetTester tester, {required bool mornye}) {
+  Finder shuffleButton(WidgetTester tester, {required bool morphie}) {
     final l10n = l10nOf(tester);
-    return (mornye
+    return (morphie
             ? find.text(l10n.actionShuffle)
             : toolButton(l10n.actionShuffle))
         .hitTestable();
   }
 
-  /// Mornye on a computer keeps Shuffle in the toolbar's More menu.
+  /// morphie on a computer keeps Shuffle in the toolbar's More menu.
   Future<Finder> revealShuffle(
     WidgetTester tester, {
     required bool desktop,
-    required bool mornye,
+    required bool morphie,
   }) async {
-    if (desktop && mornye) {
+    if (desktop && morphie) {
       await tester.tap(
         findByTooltip(const DefaultMaterialLocalizations().moreButtonTooltip),
       );
       await settle(tester, 10);
     }
-    return shuffleButton(tester, mornye: mornye);
+    return shuffleButton(tester, morphie: morphie);
   }
 
   /// Material's Library pages are pills on every size, tablets included.
@@ -223,24 +223,24 @@ void main() {
       expect(play, findsNothing, reason: 'a tap on the cover plays now');
     });
 
-    for (final mornye in [false, true]) {
-      final views = mornye ? ['list'] : ['list', 'grid'];
+    for (final morphie in [false, true]) {
+      final views = morphie ? ['list'] : ['list', 'grid'];
       for (final viewMode in views) {
         testWidgets('Songs offers Shuffle (desktop: $desktop, '
-            'Mornye: $mornye, view: $viewMode)', (tester) async {
+            'morphie: $morphie, view: $viewMode)', (tester) async {
           await pumpLibrary(
             tester,
             desktop: desktop,
-            mornye: mornye,
+            morphie: morphie,
             viewMode: viewMode,
           );
           final shuffle = await revealShuffle(
             tester,
             desktop: desktop,
-            mornye: mornye,
+            morphie: morphie,
           );
           expect(shuffle, findsOneWidget);
-          if (!mornye) {
+          if (!morphie) {
             // One of the page's tools before Filter, in their group and its
             // colours, with the group's 48dp target.
             final group = find.ancestor(
@@ -263,14 +263,14 @@ void main() {
       }
 
       testWidgets('Shuffle queues the listed songs with shuffle on '
-          '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+          '(desktop: $desktop, morphie: $morphie)', (tester) async {
         final lists = <LibrarySongListRequest>[];
         final playback = LibraryPlaybackRecorder();
         final player = _Player();
         await pumpLibrary(
           tester,
           desktop: desktop,
-          mornye: mornye,
+          morphie: morphie,
           overrides: [
             playbackProvider.overrideWith(() => playback),
             musicPlayerControllerProvider.overrideWithValue(player),
@@ -281,7 +281,7 @@ void main() {
           ],
         );
         await tester.tap(
-          await revealShuffle(tester, desktop: desktop, mornye: mornye),
+          await revealShuffle(tester, desktop: desktop, morphie: morphie),
         );
         await settle(tester, 10);
 
@@ -317,7 +317,7 @@ void main() {
       ],
     );
     await tester.tap(
-      await revealShuffle(tester, desktop: false, mornye: false),
+      await revealShuffle(tester, desktop: false, morphie: false),
     );
     await settle(tester, 10);
 
@@ -330,9 +330,9 @@ void main() {
     );
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('Shuffle reads the whole filtered list the page shows in '
-        'part (Mornye: $mornye)', (tester) async {
+        'part (morphie: $morphie)', (tester) async {
       UnifiedLibraryItem song(String id) =>
           UnifiedLibraryItem.fromDownloadHistory(
             DownloadHistoryItem(
@@ -350,7 +350,7 @@ void main() {
       final player = _Player();
       await pumpLibrary(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         totalCount: 10,
         overrides: [
           playbackProvider.overrideWith(() => playback),
@@ -366,7 +366,7 @@ void main() {
       );
       final l10n = l10nOf(tester);
       await tester.tap(
-        (mornye
+        (morphie
                 ? find.text(l10n.libraryFilterTitle)
                 : toolButton(l10n.libraryFilterTitle))
             .hitTestable(),
@@ -378,7 +378,7 @@ void main() {
       await tester.tap(find.text(l10n.libraryFilterApply));
       await settle(tester, 20);
 
-      await tester.tap(shuffleButton(tester, mornye: mornye));
+      await tester.tap(shuffleButton(tester, morphie: morphie));
       await settle(tester, 10);
 
       final container = ProviderScope.containerOf(
@@ -453,7 +453,7 @@ void main() {
   testWidgets('Material shows Shuffle on Songs only', (tester) async {
     await pumpLibrary(tester);
     final l10n = l10nOf(tester);
-    expect(shuffleButton(tester, mornye: false), findsOneWidget);
+    expect(shuffleButton(tester, morphie: false), findsOneWidget);
 
     for (final tab in [
       l10n.historyFilterAlbums,
@@ -462,22 +462,22 @@ void main() {
       l10n.libraryFolders,
     ]) {
       await openTab(tester, tab);
-      expect(shuffleButton(tester, mornye: false), findsNothing, reason: tab);
+      expect(shuffleButton(tester, morphie: false), findsNothing, reason: tab);
     }
     await openTab(tester, l10n.searchSongs);
-    expect(shuffleButton(tester, mornye: false), findsOneWidget);
+    expect(shuffleButton(tester, morphie: false), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('selecting songs hides Shuffle with the tools '
-        '(Mornye: $mornye)', (tester) async {
-      await pumpLibrary(tester, mornye: mornye);
-      expect(shuffleButton(tester, mornye: mornye), findsOneWidget);
+        '(morphie: $morphie)', (tester) async {
+      await pumpLibrary(tester, morphie: morphie);
+      expect(shuffleButton(tester, morphie: morphie), findsOneWidget);
 
       await tester.longPress(find.text('Song 1').hitTestable());
       await settle(tester, 10);
-      expect(shuffleButton(tester, mornye: mornye), findsNothing);
+      expect(shuffleButton(tester, morphie: morphie), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
@@ -496,40 +496,40 @@ void main() {
     expect(find.text(l10n.selectionSelected(1)), findsNothing);
     await openTab(tester, l10n.searchSongs);
     expect(find.text(l10n.selectionSelected(1)), findsNothing);
-    expect(shuffleButton(tester, mornye: false), findsOneWidget);
+    expect(shuffleButton(tester, morphie: false), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
   for (final section in ['albums', 'playlists']) {
-    testWidgets('Mornye shows no Shuffle on the $section section', (
+    testWidgets('morphie shows no Shuffle on the $section section', (
       tester,
     ) async {
-      await pumpLibrary(tester, mornye: true, librarySection: section);
-      expect(shuffleButton(tester, mornye: true), findsNothing);
+      await pumpLibrary(tester, morphie: true, librarySection: section);
+      expect(shuffleButton(tester, morphie: true), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
 
-  for (final mornye in [false, true]) {
-    testWidgets('an empty Library shows no Shuffle (Mornye: $mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('an empty Library shows no Shuffle (morphie: $morphie)', (
       tester,
     ) async {
-      await pumpLibrary(tester, mornye: mornye, songCount: 0);
-      expect(shuffleButton(tester, mornye: mornye), findsNothing);
+      await pumpLibrary(tester, morphie: morphie, songCount: 0);
+      expect(shuffleButton(tester, morphie: morphie), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
 
   for (final desktop in [false, true]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       for (final reduceMotion in [false, true]) {
         testWidgets('a hidden search field comes back from the header '
-            '(desktop: $desktop, Mornye: $mornye, '
+            '(desktop: $desktop, morphie: $morphie, '
             'reduced motion: $reduceMotion)', (tester) async {
           await pumpLibrary(
             tester,
             desktop: desktop,
-            mornye: mornye,
+            morphie: morphie,
             reduceMotion: reduceMotion,
           );
           final l10n = l10nOf(tester);
@@ -549,12 +549,12 @@ void main() {
               .focusNode;
 
           // On a Material phone or tablet it opens out of a tool.
-          final tool = !desktop && !mornye;
+          final tool = !desktop && !morphie;
           expect(
             // Reduced motion keeps the tools as separate buttons.
             (reduceMotion
-                    ? findByTooltip(l10n.mornyeSearch)
-                    : toolButton(l10n.mornyeSearch))
+                    ? findByTooltip(l10n.morphieSearch)
+                    : toolButton(l10n.morphieSearch))
                 .hitTestable(),
             tool ? findsOneWidget : findsNothing,
           );

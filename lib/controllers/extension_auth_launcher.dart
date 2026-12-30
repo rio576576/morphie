@@ -4,23 +4,23 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_verification_retry_guard.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/extension_session_callback.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/picture_sheet/picture_sheet.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/download_verification_retry_guard.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/services/app_navigation_service.dart';
+import 'package:morphie/services/platform_bridge.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/extension_session_callback.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/picture_sheet/picture_sheet.dart'
     show showPictureSheet;
-import 'package:mornye/widgets/settings_group.dart'
+import 'package:morphie/widgets/settings_group.dart'
     show materialRefreshedLayout;
-import 'package:mornye/widgets/verification_sheet.dart';
+import 'package:morphie/widgets/verification_sheet.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 final _log = AppLogger('ExtensionAuthLauncher');
@@ -708,7 +708,7 @@ Future<String?> _completeSessionGrantFromClipboard(
 
 /// Opens an extension auth/verification page using the browser preference.
 /// In-app HTTPS verification on iOS uses ASWebAuthenticationSession to capture
-/// the mornye:// callback even when the app's URL scheme is not registered
+/// the morphie:// callback even when the app's URL scheme is not registered
 /// with the OS (sideload containers like LiveContainer).
 Future<bool> launchExtensionAuthUrl(Uri uri, {required String browserMode}) {
   return _launchVerificationUrl(uri, browserMode);
@@ -730,7 +730,7 @@ Future<bool> _launchVerificationUrl(
     unawaited(cancellationSignal.then((_) => cancelled = true));
   }
   // Desktop has no in-app browser or web auth session: the system browser
-  // opens the page and returns through the registered mornye:// scheme
+  // opens the page and returns through the registered morphie:// scheme
   // (DesktopDeepLinks hands the callback to the backend).
   if (isDesktopPlatform) {
     if (cancelled) return false;

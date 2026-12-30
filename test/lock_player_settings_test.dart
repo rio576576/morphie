@@ -3,16 +3,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/lock_player_look.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/lock_player_settings_page.dart';
-import 'package:mornye/screens/settings/places/settings_place.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/lock_player_look.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/screens/settings/lock_player_settings_page.dart';
+import 'package:morphie/screens/settings/places/settings_place.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/settings_search_catalog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/settings_part_page.dart';
@@ -36,7 +36,7 @@ class _Phone {
 
 Future<ProviderContainer> _pump(
   WidgetTester tester, {
-  bool mornye = false,
+  bool morphie = false,
   bool computer = false,
   LockPlayerLook look = const LockPlayerLook(),
   _Phone? phone,
@@ -47,7 +47,7 @@ Future<ProviderContainer> _pump(
   tester.view.physicalSize = Size(computer ? 760 : 420, 1500);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  const channel = MethodChannel('com.zarz.mornye/lock_player');
+  const channel = MethodChannel('com.zarz.morphie/lock_player');
   final messenger = tester.binding.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(
     channel,
@@ -64,11 +64,11 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.light(),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: mornye
-            ? const MornyeSettingsTheme(child: LockPlayerSettingsPage())
+        home: morphie
+            ? const morphieSettingsTheme(child: LockPlayerSettingsPage())
             : const SettingsPartPage(SettingsPart.lock),
       ),
     ),
@@ -89,13 +89,13 @@ Future<void> _tap(WidgetTester tester, String text) async {
 final _android = TargetPlatformVariant.only(TargetPlatform.android);
 
 void main() {
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('every choice is kept ($style)', (tester) async {
       final container = await _pump(
         tester,
-        mornye: mornye,
+        morphie: morphie,
         phone: _Phone(allowed: true),
       );
       LockPlayerLook look() => container.read(settingsProvider).lockPlayer;
@@ -124,7 +124,7 @@ void main() {
     }, variant: _android);
 
     testWidgets('a computer sets its idle screen ($style)', (tester) async {
-      final container = await _pump(tester, mornye: mornye, computer: true);
+      final container = await _pump(tester, morphie: morphie, computer: true);
       LockPlayerLook look() => container.read(settingsProvider).lockPlayer;
 
       await _tap(tester, 'Show when the computer is idle');
@@ -143,7 +143,7 @@ void main() {
     LockPlayerLook look() => container.read(settingsProvider).lockPlayer;
 
     await _tap(tester, 'Show on the lock screen');
-    expect(find.text('Let Mornye show on the lock screen?'), findsOneWidget);
+    expect(find.text('Let morphie show on the lock screen?'), findsOneWidget);
     await _tap(tester, 'Cancel');
     expect(look().enabled, isFalse);
     expect(phone.asked, isEmpty);

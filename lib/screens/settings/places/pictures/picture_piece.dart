@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
 
 const double fullTurn = math.pi * 2;
 

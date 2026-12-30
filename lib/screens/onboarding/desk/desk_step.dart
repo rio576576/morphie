@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_stage.dart';
-import 'package:mornye/screens/onboarding/onboarding_step.dart';
-import 'package:mornye/screens/onboarding/onboarding_words.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_step.dart';
+import 'package:morphie/screens/onboarding/onboarding_words.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
 
 /// A step in a computer's window. The words and the controls stand at the
 /// left, always in the same place, and the picture at the right answers to

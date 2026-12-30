@@ -5,27 +5,27 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/link/link_devices_sheet.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_glass_press.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_track_swipe.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/player_motion_artwork_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/routes/now_playing_route.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/motion_artwork_store.dart';
+import 'package:morphie/services/remote_playback.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/expressive_playback_transport.dart';
+import 'package:morphie/widgets/link/link_devices_sheet.dart';
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/morphie_glass_press.dart';
+import 'package:morphie/widgets/player_artwork.dart';
+import 'package:morphie/widgets/player_track_swipe.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/link_fakes.dart';
@@ -80,10 +80,10 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   for (final configuration in [
-    (name: 'Material', mornye: false, compact: false, floating: false),
-    (name: 'Material floating', mornye: false, compact: false, floating: true),
-    (name: 'Mornye', mornye: true, compact: false, floating: false),
-    (name: 'Mornye compact', mornye: true, compact: true, floating: false),
+    (name: 'Material', morphie: false, compact: false, floating: false),
+    (name: 'Material floating', morphie: false, compact: false, floating: true),
+    (name: 'morphie', morphie: true, compact: false, floating: false),
+    (name: 'morphie compact', morphie: true, compact: true, floating: false),
   ]) {
     Future<_Controller> pumpPlayer(
       WidgetTester tester, {
@@ -123,13 +123,13 @@ void main() {
             playbackLoadingProvider.overrideWithValue(loading),
             activeRemotePlaybackProvider.overrideWithValue(remote),
             musicPlayerControllerProvider.overrideWithValue(controller),
-            mornyeLiquidGlassProvider.overrideWithValue(false),
+            morphieLiquidGlassProvider.overrideWithValue(false),
             backdropBlurEnabledProvider.overrideWithValue(false),
           ],
           child: MaterialApp(
             navigatorObservers: [?observer],
-            theme: configuration.mornye
-                ? MornyeTheme.build(Brightness.light)
+            theme: configuration.morphie
+                ? morphieTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -171,7 +171,7 @@ void main() {
       return controller;
     }
 
-    final fades = !configuration.mornye;
+    final fades = !configuration.morphie;
     testWidgets(
       '${configuration.name}: ${fades ? 'fades' : 'swaps'} between the '
       'artist and where the desktop plays',
@@ -485,7 +485,7 @@ void main() {
           await gesture.moveBy(const Offset(-10, 0));
           await tester.pump(const Duration(milliseconds: 16));
         }
-        // The Mornye glass leans toward a held finger, carrying the cover
+        // The morphie glass leans toward a held finger, carrying the cover
         // with it; only the lines move against the cover.
         final coverShift = tester.getCenter(cover).dx - coverRect.center.dx;
         final moved = tester.getTopLeft(title).dx - start.dx;
@@ -526,7 +526,7 @@ void main() {
         await tester.tapAt(tester.getCenter(find.text('Song')));
         final route = observer.pushed.whereType<NowPlayingRoute>().single;
         final geometry = route.miniPlayerGeometry!()!;
-        // The surface without the Mornye bar's bottom padding, or the
+        // The surface without the morphie bar's bottom padding, or the
         // floating card inside its side margins.
         final player = tester.getRect(find.byType(MiniPlayer));
         final mini = configuration.floating
@@ -570,7 +570,7 @@ void main() {
     });
 
     testWidgets('${configuration.name}: a player that lands past the bar '
-        '${configuration.mornye ? 'lowers it' : 'leaves it in place'}', (
+        '${configuration.morphie ? 'lowers it' : 'leaves it in place'}', (
       tester,
     ) async {
       addTearDown(() => NowPlayingRoute.landingDip.value = 0);
@@ -579,7 +579,7 @@ void main() {
       final rest = top();
       NowPlayingRoute.landingDip.value = 7;
       await tester.pump();
-      expect(top() - rest, configuration.mornye ? 7 : 0);
+      expect(top() - rest, configuration.morphie ? 7 : 0);
       NowPlayingRoute.landingDip.value = 0;
       await tester.pump();
       expect(top(), rest);
@@ -587,7 +587,7 @@ void main() {
 
     testWidgets(
       '${configuration.name}: a hold '
-      '${configuration.mornye ? 'shows the song over its menu' : 'opens no menu'}',
+      '${configuration.morphie ? 'shows the song over its menu' : 'opens no menu'}',
       (tester) async {
         final observer = _PushObserver();
         await pumpPlayer(tester, observer: observer);
@@ -595,21 +595,21 @@ void main() {
         await tester.longPressAt(tester.getCenter(find.text('Song')));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 600));
-        if (!configuration.mornye) {
-          expect(find.byType(MornyeMenuPreview), findsNothing);
+        if (!configuration.morphie) {
+          expect(find.byType(morphieMenuPreview), findsNothing);
           return;
         }
         expect(observer.pushed.length, pushedBefore + 1);
         expect(observer.pushed.last, isNot(isA<NowPlayingRoute>()));
         // The card on screen; an unseen copy only sizes the pair.
-        final preview = find.byType(MornyeMenuPreview).hitTestable();
+        final preview = find.byType(morphieMenuPreview).hitTestable();
         expect(preview, findsOneWidget);
         // The bar is up as that card, so it is not drawn under it.
         double barOpacity() => tester
             .widget<Opacity>(
               find
                   .ancestor(
-                    of: find.byType(MornyeGlassPress),
+                    of: find.byType(morphieGlassPress),
                     matching: find.byType(Opacity),
                   )
                   .first,
@@ -979,9 +979,9 @@ void main() {
       },
     );
 
-    if (configuration.mornye && !configuration.compact) {
+    if (configuration.morphie && !configuration.compact) {
       for (final liftsCover in [false, true]) {
-        testWidgets('Mornye follows the new song through a reversed drag '
+        testWidgets('morphie follows the new song through a reversed drag '
             '(rising cover: $liftsCover)', (tester) async {
           final songs = StreamController<MediaItem?>();
           addTearDown(songs.close);
@@ -1058,7 +1058,7 @@ void main() {
       }
     }
 
-    if (configuration.mornye) {
+    if (configuration.morphie) {
       testWidgets('${configuration.name}: the dragged page fades over the '
           'player once let go', (tester) async {
         NowPlayingRoute.debugRestingCover = null;
@@ -1137,7 +1137,7 @@ void main() {
       await tester.pump();
       final routes = observer.pushed.whereType<NowPlayingRoute>();
       expect(routes, hasLength(1));
-      if (!configuration.mornye) {
+      if (!configuration.morphie) {
         expect(routes.single.initialOpenProgress, greaterThan(0));
         // The preview covers the offstage measurement of the pushed page.
         expect(find.byKey(previewKey), findsOneWidget);
@@ -1208,7 +1208,7 @@ void main() {
       });
     }
 
-    if (configuration.mornye) {
+    if (configuration.morphie) {
       testWidgets('${configuration.name}: a drag up lifts the cover off toward '
           'where the player draws it', (tester) async {
         addTearDown(() => NowPlayingRoute.debugRestingCover = null);

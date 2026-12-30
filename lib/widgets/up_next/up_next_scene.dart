@@ -6,17 +6,17 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/screens/onboarding/stage_glyphs.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/widgets/material_player_backdrop.dart';
-import 'package:mornye/widgets/mornye_player_background.dart'
-    show mornyeEasedGradient;
-import 'package:mornye/widgets/up_next/song_face.dart';
-import 'package:mornye/widgets/up_next/up_next_covers.dart';
-import 'package:mornye/widgets/up_next/up_next_look.dart';
-import 'package:mornye/widgets/up_next/up_next_stage.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/screens/onboarding/stage_glyphs.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/widgets/material_player_backdrop.dart';
+import 'package:morphie/widgets/morphie_player_background.dart'
+    show morphieEasedGradient;
+import 'package:morphie/widgets/up_next/song_face.dart';
+import 'package:morphie/widgets/up_next/up_next_covers.dart';
+import 'package:morphie/widgets/up_next/up_next_look.dart';
+import 'package:morphie/widgets/up_next/up_next_stage.dart';
 
 /// What the queue does once its last song ends.
 enum UpNextEnd { stops, repeats, repeatsSong, autoplay }
@@ -2421,7 +2421,7 @@ class UpNextScene extends ChangeNotifier {
           face.cover,
           Paint()
             ..blendMode = BlendMode.dstIn
-            ..shader = mornyeEasedGradient(
+            ..shader = morphieEasedGradient(
               const Color(0xFFFFFFFF),
               Color.fromRGBO(255, 255, 255, (1 - face.fade).clamp(0.0, 1.0)),
               start: start.clamp(0.0, .99),

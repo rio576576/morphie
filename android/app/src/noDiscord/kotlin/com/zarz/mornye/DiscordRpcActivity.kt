@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

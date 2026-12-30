@@ -4,45 +4,45 @@ import 'dart:math' as math;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/screens/track_metadata_edit_sheet.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/batch_work.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/features/link_library_jobs_client.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/features/link_track_refs.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_permissions.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/utils/conversion_size.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/batch_convert_sheet.dart';
-import 'package:mornye/widgets/batch_progress_dialog.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/download_state_switcher.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/screens/track_metadata_edit_sheet.dart';
+import 'package:morphie/services/batch_metadata_re_enrich.dart';
+import 'package:morphie/services/batch_work.dart';
+import 'package:morphie/services/link/client/link_client_controller.dart';
+import 'package:morphie/services/link/features/link_library_jobs_client.dart';
+import 'package:morphie/services/link/features/link_phone_client.dart';
+import 'package:morphie/services/link/features/link_track_refs.dart';
+import 'package:morphie/services/link/link_library_jobs.dart';
+import 'package:morphie/services/link/link_client_api.dart';
+import 'package:morphie/services/link/link_permissions.dart';
+import 'package:morphie/services/link/link_protocol.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/audio_conversion_utils.dart';
+import 'package:morphie/utils/conversion_size.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/batch_convert_sheet.dart';
+import 'package:morphie/widgets/batch_progress_dialog.dart';
+import 'package:morphie/widgets/desktop/desktop_plain_row.dart';
+import 'package:morphie/widgets/download_state_switcher.dart';
+import 'package:morphie/widgets/desktop/network_desktop_list.dart'
     show NetworkDesktopGlyphButton;
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/link/link_permission_texts.dart';
-import 'package:mornye/widgets/link/link_rows_skeleton.dart';
-import 'package:mornye/widgets/motion/step_swap.dart';
-import 'package:mornye/widgets/re_enrich_field_dialog.dart';
-import 'package:mornye/widgets/re_enrich_review_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart' show SheetFlow;
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/link/link_permission_texts.dart';
+import 'package:morphie/widgets/link/link_rows_skeleton.dart';
+import 'package:morphie/widgets/motion/step_swap.dart';
+import 'package:morphie/widgets/re_enrich_field_dialog.dart';
+import 'package:morphie/widgets/re_enrich_review_sheet.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sheet_pages.dart' show SheetFlow;
 
 String linkLibraryActionLabel(BuildContext context, LinkLibraryAction action) =>
     switch (action) {
@@ -1026,7 +1026,7 @@ class _LinkLibraryJobRowState extends State<LinkLibraryJobRow> {
       progress,
       if (job.failed > 0) l10n.linkFileJobFailedCount(job.failed),
     ].join(' · ');
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       return _desktop(
         context,
         subtitle: subtitle,
@@ -1101,7 +1101,7 @@ class _LinkLibraryJobRowState extends State<LinkLibraryJobRow> {
     );
   }
 
-  /// Mornye on a computer: a plain row with 11 pt detail lines, a gray
+  /// morphie on a computer: a plain row with 11 pt detail lines, a gray
   /// status or a stop glyph at its end and a thin progress bar.
   Widget _desktop(
     BuildContext context, {
@@ -1115,7 +1115,7 @@ class _LinkLibraryJobRowState extends State<LinkLibraryJobRow> {
     TextStyle detail(Color color) =>
         TextStyle(fontSize: 11, height: 14 / 11, color: color);
     return DesktopPlainRow(
-      icon: mornyeIconFor(linkLibraryActionIcon(job.action)),
+      icon: morphieIconFor(linkLibraryActionIcon(job.action)),
       title: linkLibraryActionLabel(context, job.action),
       subtitle: subtitle,
       rule: showDivider,

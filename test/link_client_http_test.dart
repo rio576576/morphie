@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/client/link_client_http.dart';
+import 'package:morphie/services/link/client/link_client_http.dart';
 
 class _OpeningClient implements HttpClient {
   final opening = Completer<HttpClientRequest>();
@@ -87,7 +87,7 @@ void main() {
           '${directory.path}/song.flac',
         ).writeAsBytes([1]);
         final client = _OpeningClient();
-        final uri = Uri.parse('https://example.test/mornye/v1/files/song.flac');
+        final uri = Uri.parse('https://example.test/morphie/v1/files/song.flac');
         const timeout = Duration(milliseconds: 10);
         final sending = upload
             ? linkHttpUpload(client, uri, file, timeout: timeout)

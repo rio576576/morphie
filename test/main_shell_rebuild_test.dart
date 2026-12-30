@@ -9,72 +9,72 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mornye/app.dart' show appScrollBehavior, buildAppContent;
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/folder_playlists_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/listening_rewind_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/main_shell.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/screens/podcasts/podcast_show_screen.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/screens/settings/places/settings_place_page.dart';
-import 'package:mornye/screens/settings/places/settings_profile_card.dart';
-import 'package:mornye/screens/settings/profile/profile_page.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/share_intent_service.dart';
+import 'package:morphie/app.dart' show appScrollBehavior, buildAppContent;
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/download_queue_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/folder_playlists_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/listening_rewind_provider.dart';
+import 'package:morphie/providers/local_library_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/repo_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/system_volume_provider.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/screens/main_shell.dart';
+import 'package:morphie/widgets/profile_avatar.dart';
+import 'package:morphie/screens/podcasts/podcast_show_screen.dart';
+import 'package:morphie/screens/queue_tab.dart';
+import 'package:morphie/screens/settings/places/settings_place_page.dart';
+import 'package:morphie/screens/settings/places/settings_profile_card.dart';
+import 'package:morphie/screens/settings/profile/profile_page.dart';
+import 'package:morphie/screens/settings/settings_tab.dart';
+import 'package:morphie/screens/track_metadata_screen.dart';
+import 'package:morphie/services/share_intent_service.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/seasonal_decoration.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/lazy_tab_view.dart';
-import 'package:mornye/widgets/library_view_toggle.dart' show LibraryPill;
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mornye_bottom_bar.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_page_sheet.dart';
-import 'package:mornye/widgets/player_underlay.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/floating_chrome_row.dart';
-import 'package:mornye/widgets/tablet_navigation_bar.dart';
-import 'package:mornye/widgets/tool_button_group.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/material_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/page_transitions.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/seasonal_decoration.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart';
+import 'package:morphie/widgets/desktop/desktop_window.dart';
+import 'package:morphie/widgets/expressive_navigation_bar.dart';
+import 'package:morphie/widgets/lazy_tab_view.dart';
+import 'package:morphie/widgets/library_view_toggle.dart' show LibraryPill;
+import 'package:morphie/widgets/mini_player.dart';
+import 'package:morphie/widgets/morphie_bottom_bar.dart';
+import 'package:morphie/widgets/morphie_chrome.dart';
+import 'package:morphie/widgets/morphie_page_sheet.dart';
+import 'package:morphie/widgets/player_underlay.dart';
+import 'package:morphie/widgets/selection_action_button.dart';
+import 'package:morphie/widgets/selection_bottom_bar.dart';
+import 'package:morphie/widgets/floating_chrome_row.dart';
+import 'package:morphie/widgets/tablet_navigation_bar.dart';
+import 'package:morphie/widgets/tool_button_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:mornye/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
 import 'support/tooltip_finder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late SchedulingStrategy schedulingStrategy;
@@ -110,7 +110,7 @@ void main() {
   Future<void> pumpShell(
     WidgetTester tester, {
     required bool desktop,
-    required bool mornye,
+    required bool morphie,
     bool appContent = false,
     bool lowEnd = false,
     MaterialMotionTier? motionTier,
@@ -128,9 +128,9 @@ void main() {
     List<String>? reads,
     Future<void> Function()? onFirstFrame,
   }) async {
-    // Whether the Mornye style is on; a test may change it while it runs.
-    final mornyeStyle = style ?? ValueNotifier(mornye);
-    if (style == null) addTearDown(mornyeStyle.dispose);
+    // Whether the morphie style is on; a test may change it while it runs.
+    final morphieStyle = style ?? ValueNotifier(morphie);
+    if (style == null) addTearDown(morphieStyle.dispose);
     debugDesktopPlatformOverride = desktop;
     debugDesktopTitleBarInContentOverride = false;
     tester.view.physicalSize =
@@ -187,10 +187,10 @@ void main() {
           desktopSidebarProfileProvider.overrideWithValue(null),
         ],
         child: ValueListenableBuilder<bool>(
-          valueListenable: mornyeStyle,
-          builder: (context, mornye, _) => MaterialApp.router(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+          valueListenable: morphieStyle,
+          builder: (context, morphie, _) => MaterialApp.router(
+            theme: morphie
+                ? morphieTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             // The snow falls behind what the app's own lists scroll.
             scrollBehavior: today == null
@@ -238,7 +238,7 @@ void main() {
         '${root ? 'root' : 'tab'} navigator', (tester) async {
       final dispatcher = tester.platformDispatcher;
       addTearDown(dispatcher.clearAccessibilityFeaturesTestValue);
-      await pumpShell(tester, desktop: false, mornye: false, appContent: true);
+      await pumpShell(tester, desktop: false, morphie: false, appContent: true);
       final tab = ShellNavigationService.homeTabNavigatorKey.currentState!;
       final shell = tester.element(find.byType(MainShell));
       final navigator = root ? Navigator.of(shell, rootNavigator: true) : tab;
@@ -323,23 +323,23 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     for (final (tab, key) in [
       (StartupTab.search, ShellNavigationService.searchTabNavigatorKey),
       (StartupTab.library, ShellNavigationService.libraryTabNavigatorKey),
       (StartupTab.radio, ShellNavigationService.radioTabNavigatorKey),
     ]) {
       testWidgets(
-        'starts on ${tab.name} and stays there when the preference changes (Mornye: $mornye)',
+        'starts on ${tab.name} and stays there when the preference changes (morphie: $morphie)',
         (tester) async {
           await pumpShell(
             tester,
             desktop: tab == StartupTab.library,
-            mornye: mornye,
+            morphie: morphie,
             settings: AppSettings(
               startupTab: tab,
-              showExtensionStore: mornye,
-              showRadioTab: tab == StartupTab.radio || mornye,
+              showExtensionStore: morphie,
+              showRadioTab: tab == StartupTab.radio || morphie,
               searchProvider: 'example',
               hasSearchedBefore: true,
             ),
@@ -354,11 +354,11 @@ void main() {
             findsOneWidget,
           );
           expect(ShellNavigationService.canNavigateBack, isFalse);
-          // Mornye ends Search's title line with the profile too.
+          // morphie ends Search's title line with the profile too.
           if (tab == StartupTab.search) {
             expect(
               find.byType(HomeProfileButton).hitTestable(),
-              mornye ? findsOneWidget : findsNothing,
+              morphie ? findsOneWidget : findsNothing,
             );
           }
 
@@ -385,7 +385,7 @@ void main() {
         await pumpShell(
           tester,
           desktop: false,
-          mornye: false,
+          morphie: false,
           settings: AppSettings(
             startupTab: StartupTab.radio,
             showRadioTab: externalPlayer,
@@ -447,13 +447,13 @@ void main() {
   }
 
   for (final desktop in [true, false]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       final platform = desktop ? 'desktop' : 'phone';
-      final style = mornye ? 'Mornye' : 'Material';
+      final style = morphie ? 'morphie' : 'Material';
 
       testWidgets('resizing rebuilds no shell, route or page ($platform, '
           '$style)', (tester) async {
-        await pumpShell(tester, desktop: desktop, mornye: mornye);
+        await pumpShell(tester, desktop: desktop, morphie: morphie);
         final probeBuilds = await pushProbeInLibrary(tester);
         final builds = probeBuilds.single;
         final before = shellAndPages(tester);
@@ -472,7 +472,7 @@ void main() {
 
       testWidgets('switching tabs rebuilds no page of a tab ($platform, '
           '$style)', (tester) async {
-        await pumpShell(tester, desktop: desktop, mornye: mornye);
+        await pumpShell(tester, desktop: desktop, morphie: morphie);
         final probeBuilds = await pushProbeInLibrary(tester);
         final builds = probeBuilds.single;
         List<Widget> pages() => [
@@ -503,7 +503,7 @@ void main() {
       ]) {
         testWidgets('a $badge count change rebuilds only the badges '
             '($platform, $style)', (tester) async {
-          await pumpShell(tester, desktop: desktop, mornye: mornye);
+          await pumpShell(tester, desktop: desktop, morphie: morphie);
           final probeBuilds = await pushProbeInLibrary(tester);
           final builds = probeBuilds.single;
           final before = shellAndPages(tester);
@@ -515,7 +515,7 @@ void main() {
             saved?.call(element, builtOnce);
             final widget = element.widget;
             if (widget is DesktopShellLayout ||
-                widget is MornyeBottomBar ||
+                widget is morphieBottomBar ||
                 widget is FloatingNavigationBar ||
                 widget is ExpressiveNavigationRail) {
               barBuilds++;
@@ -541,11 +541,11 @@ void main() {
   }
 
   for (final desktop in [true, false]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('Library learns each switch to and from its tab '
           '(${desktop ? 'desktop' : 'phone'}, '
-          '${mornye ? 'Mornye' : 'Material'})', (tester) async {
-        await pumpShell(tester, desktop: desktop, mornye: mornye);
+          '${morphie ? 'morphie' : 'Material'})', (tester) async {
+        await pumpShell(tester, desktop: desktop, morphie: morphie);
         bool libraryActive() => tester
             .widget<QueueTab>(find.byType(QueueTab, skipOffstage: false))
             .tabActive!
@@ -578,7 +578,7 @@ void main() {
   testWidgets('Material stages the first Library visit behind Home', (
     tester,
   ) async {
-    await pumpShell(tester, desktop: false, mornye: false);
+    await pumpShell(tester, desktop: false, morphie: false);
     await tester.pump(const Duration(seconds: 2));
     await settle(tester);
     final library = find.byType(QueueTab, skipOffstage: false);
@@ -626,7 +626,7 @@ void main() {
       await pumpShell(
         tester,
         desktop: false,
-        mornye: false,
+        morphie: false,
         settings: withSongs,
         songs: 3,
         reads: reads,
@@ -664,7 +664,7 @@ void main() {
       await pumpShell(
         tester,
         desktop: false,
-        mornye: false,
+        morphie: false,
         settings: withSongs,
         songs: 3,
         reads: [],
@@ -678,15 +678,15 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    for (final (reason, mornye, lowEnd) in [
-      ('in the Mornye style', true, false),
+    for (final (reason, morphie, lowEnd) in [
+      ('in the morphie style', true, false),
       ('on a low-end phone', false, true),
     ]) {
       testWidgets('stays lazy $reason', (tester) async {
         await pumpShell(
           tester,
           desktop: false,
-          mornye: mornye,
+          morphie: morphie,
           lowEnd: lowEnd,
           settings: withSongs,
           songs: 3,
@@ -703,7 +703,7 @@ void main() {
     await pumpShell(
       tester,
       desktop: false,
-      mornye: false,
+      morphie: false,
       appContent: true,
       motionTier: MaterialMotionTier.flagship,
       today: DateTime(2026, 12, 24),
@@ -725,7 +725,7 @@ void main() {
     await pumpShell(
       tester,
       desktop: false,
-      mornye: false,
+      morphie: false,
       onFirstFrame: () async =>
           finger = await tester.startGesture(const Offset(200, 500)),
     );
@@ -740,7 +740,7 @@ void main() {
   testWidgets('a first Library tap immediately reversed leaves data lazy', (
     tester,
   ) async {
-    await pumpShell(tester, desktop: false, mornye: false);
+    await pumpShell(tester, desktop: false, morphie: false);
     ShellNavigationService.requestTab(ShellTab.library);
     await tester.pump();
     ShellNavigationService.requestTab(ShellTab.home);
@@ -755,7 +755,7 @@ void main() {
   testWidgets('a low-end phone keeps the first Library visit lazy', (
     tester,
   ) async {
-    await pumpShell(tester, desktop: false, mornye: false, lowEnd: true);
+    await pumpShell(tester, desktop: false, morphie: false, lowEnd: true);
     expect(ShellNavigationService.libraryTabNavigatorKey.currentState, isNull);
     ShellNavigationService.requestTab(ShellTab.library);
     await settle(tester);
@@ -768,7 +768,7 @@ void main() {
     await pumpShell(
       tester,
       desktop: false,
-      mornye: false,
+      morphie: false,
       motionTier: MaterialMotionTier.low,
     );
     expect(ShellNavigationService.libraryTabNavigatorKey.currentState, isNull);
@@ -793,7 +793,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    await pumpShell(tester, desktop: false, mornye: false);
+    await pumpShell(tester, desktop: false, morphie: false);
     expect(find.byType(QueueTab, skipOffstage: false), findsNothing);
     ShellNavigationService.requestTab(ShellTab.library);
     await tester.pump();
@@ -805,7 +805,7 @@ void main() {
   testWidgets('a parked Material tab keeps its visibility wrappers', (
     tester,
   ) async {
-    await pumpShell(tester, desktop: false, mornye: false);
+    await pumpShell(tester, desktop: false, morphie: false);
     ShellNavigationService.requestTab(ShellTab.library);
     await settle(tester);
     ShellNavigationService.requestTab(ShellTab.home);
@@ -837,7 +837,7 @@ void main() {
   testWidgets('only the visible Material tab offers covers to a root flight', (
     tester,
   ) async {
-    await pumpShell(tester, desktop: false, mornye: false);
+    await pumpShell(tester, desktop: false, morphie: false);
     final root = Navigator.of(
       tester.element(find.byType(MainShell)),
       rootNavigator: true,
@@ -889,7 +889,7 @@ void main() {
       if (call.method == 'getSafFileModTimes') return '{}';
       return null;
     });
-    await pumpShell(tester, desktop: false, mornye: false);
+    await pumpShell(tester, desktop: false, morphie: false);
     final home = tester.element(find.byType(HomeTab));
     final item = DownloadHistoryItem(
       id: 'recent',
@@ -943,7 +943,7 @@ void main() {
     tester,
   ) async {
     addTearDown(tester.view.display.resetRefreshRate);
-    await pumpShell(tester, desktop: false, mornye: false);
+    await pumpShell(tester, desktop: false, morphie: false);
     final fade = AppMotion.effects(
       tester.element(tabView()),
       const AppMotionSpec(Duration.zero, Curves.linear),
@@ -972,7 +972,7 @@ void main() {
   ) async {
     tester.view.display.refreshRate = 120;
     addTearDown(tester.view.display.resetRefreshRate);
-    await pumpShell(tester, desktop: false, mornye: false);
+    await pumpShell(tester, desktop: false, morphie: false);
     ShellNavigationService.requestTab(ShellTab.library);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 90));
@@ -997,7 +997,7 @@ void main() {
   ) async {
     addTearDown(tester.view.display.resetRefreshRate);
     addTearDown(() => MotionPace.speed = 1);
-    await pumpShell(tester, desktop: false, mornye: false);
+    await pumpShell(tester, desktop: false, morphie: false);
     tester.view.display.refreshRate = 480;
     MotionPace.speed = 0.5;
     ShellNavigationService.requestTab(ShellTab.library);
@@ -1007,13 +1007,13 @@ void main() {
     await settle(tester);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a shared podcast feed opens its show on the open tab '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
       await pumpShell(
         tester,
         desktop: false,
-        mornye: mornye,
+        morphie: morphie,
         settings: _radioOff,
       );
       // The service keeps the link for a shell that starts later.
@@ -1034,13 +1034,13 @@ void main() {
     });
   }
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('shared text without a link is searched for '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
       await pumpShell(
         tester,
         desktop: false,
-        mornye: mornye,
+        morphie: morphie,
         settings: _radioOff,
       );
       ShareIntentService().handleSharedMedia([
@@ -1063,7 +1063,7 @@ void main() {
         await pumpShell(
           tester,
           desktop: false,
-          mornye: false,
+          morphie: false,
           settings: _radioOff,
         );
         ShellNavigationService.requestTab(ShellTab.settings);
@@ -1094,7 +1094,7 @@ void main() {
   }
 
   testWidgets('a hidden Settings tab ignores number shortcuts', (tester) async {
-    await pumpShell(tester, desktop: true, mornye: false);
+    await pumpShell(tester, desktop: true, morphie: false);
     ShellNavigationService.requestTab(ShellTab.settings);
     await settle(tester);
     await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
@@ -1121,7 +1121,7 @@ void main() {
       'destination', (tester) async {
     final style = ValueNotifier(true);
     addTearDown(style.dispose);
-    await pumpShell(tester, desktop: true, mornye: true, style: style);
+    await pumpShell(tester, desktop: true, morphie: true, style: style);
     ShellNavigationService.requestTab(ShellTab.settings);
     await settle(tester);
     expect(find.byType(SettingsTab).hitTestable(), findsOneWidget);
@@ -1135,14 +1135,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('trying the Mornye style on a tablet and coming back returns '
+  testWidgets('trying the morphie style on a tablet and coming back returns '
       'to Settings', (tester) async {
     final style = ValueNotifier(false);
     addTearDown(style.dispose);
     await pumpShell(
       tester,
       desktop: false,
-      mornye: false,
+      morphie: false,
       style: style,
       size: _portraitTablet,
       // Material lists Settings only while Radio is off.
@@ -1152,7 +1152,7 @@ void main() {
     await settle(tester);
     expect(find.byType(SettingsTab).hitTestable(), findsOneWidget);
 
-    // Mornye has no Settings destination, so Home shows meanwhile.
+    // morphie has no Settings destination, so Home shows meanwhile.
     style.value = true;
     await settle(tester);
     style.value = false;
@@ -1176,7 +1176,7 @@ void main() {
     final platform = desktop ? 'desktop' : 'phone';
     testWidgets('Material destinations fade through instead of sliding '
         '($platform)', (tester) async {
-      await pumpShell(tester, desktop: desktop, mornye: false);
+      await pumpShell(tester, desktop: desktop, morphie: false);
       expect(tabOpacity(tester), 1);
 
       ShellNavigationService.requestTab(ShellTab.library);
@@ -1206,7 +1206,7 @@ void main() {
     testWidgets('returning mid-exit restores the visible tab ($platform)', (
       tester,
     ) async {
-      await pumpShell(tester, desktop: desktop, mornye: false);
+      await pumpShell(tester, desktop: desktop, morphie: false);
       ShellNavigationService.requestTab(ShellTab.library);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 40));
@@ -1227,7 +1227,7 @@ void main() {
 
     testWidgets('a late first frame still shows the start of the incoming '
         'Material destination ($platform)', (tester) async {
-      await pumpShell(tester, desktop: desktop, mornye: false);
+      await pumpShell(tester, desktop: desktop, morphie: false);
       ShellNavigationService.requestTab(ShellTab.library);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
@@ -1245,7 +1245,7 @@ void main() {
 
     testWidgets('no frame of a Material destination change is blank '
         '($platform)', (tester) async {
-      await pumpShell(tester, desktop: desktop, mornye: false);
+      await pumpShell(tester, desktop: desktop, morphie: false);
       ShellNavigationService.requestTab(ShellTab.library);
       await tester.pump();
       var arrived = false;
@@ -1261,7 +1261,7 @@ void main() {
 
     testWidgets('a destination change during the fade in fades out from '
         'where it is ($platform)', (tester) async {
-      await pumpShell(tester, desktop: desktop, mornye: false);
+      await pumpShell(tester, desktop: desktop, morphie: false);
       ShellNavigationService.requestTab(ShellTab.library);
       await tester.pump();
       // Past the fade out and partly into the fade in.
@@ -1291,7 +1291,7 @@ void main() {
       addTearDown(
         tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
       );
-      await pumpShell(tester, desktop: desktop, mornye: false);
+      await pumpShell(tester, desktop: desktop, morphie: false);
 
       ShellNavigationService.requestTab(ShellTab.library);
       await tester.pump();
@@ -1305,7 +1305,7 @@ void main() {
       addTearDown(
         tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
       );
-      await pumpShell(tester, desktop: desktop, mornye: false);
+      await pumpShell(tester, desktop: desktop, morphie: false);
       // First during the exit, then during the entrance.
       for (final (tab, page, delay) in [
         (ShellTab.library, 1.0, 32),
@@ -1328,7 +1328,7 @@ void main() {
 
     testWidgets('rapid Material destination changes settle on the last one '
         '($platform)', (tester) async {
-      await pumpShell(tester, desktop: desktop, mornye: false);
+      await pumpShell(tester, desktop: desktop, morphie: false);
       ShellNavigationService.requestTab(ShellTab.library);
       await settle(tester);
       final home = tester.state(find.byType(HomeTab, skipOffstage: false));
@@ -1363,24 +1363,24 @@ void main() {
     });
   }
 
-  for (final mornye in [true, false]) {
-    final opens = mornye
-        ? 'Mornye opens a page sheet once'
+  for (final morphie in [true, false]) {
+    final opens = morphie
+        ? 'morphie opens a page sheet once'
         : 'Material opens a page once';
     testWidgets('Settings on a phone: $opens', (tester) async {
-      await pumpShell(tester, desktop: false, mornye: mornye);
+      await pumpShell(tester, desktop: false, morphie: morphie);
       ShellNavigationService.requestTab(ShellTab.settings);
       await settle(tester);
       await settle(tester);
-      if (mornye) {
-        expect(find.byType(MornyePageSheetHeader), findsOneWidget);
+      if (morphie) {
+        expect(find.byType(morphiePageSheetHeader), findsOneWidget);
         // A second request while the sheet is open does nothing.
         ShellNavigationService.requestTab(ShellTab.settings);
         await settle(tester);
-        expect(find.byType(MornyePageSheetHeader), findsOneWidget);
+        expect(find.byType(morphiePageSheetHeader), findsOneWidget);
         expect(find.byType(SettingsTab), findsOneWidget);
       } else {
-        expect(find.byType(MornyePageSheetHeader), findsNothing);
+        expect(find.byType(morphiePageSheetHeader), findsNothing);
         expect(find.byType(SettingsTab), findsOneWidget);
         expect(find.byType(HomeTab), findsNothing);
         // A second request while the page is open does nothing.
@@ -1400,7 +1400,7 @@ void main() {
   testWidgets('a Material phone opens Settings from Home, not the bar', (
     tester,
   ) async {
-    await pumpShell(tester, desktop: false, mornye: false);
+    await pumpShell(tester, desktop: false, morphie: false);
     final bar = find.byType(FloatingNavigationBar);
     expect(bar, findsOneWidget);
     expect(find.byType(ExpressiveNavigationRail), findsNothing);
@@ -1429,7 +1429,7 @@ void main() {
     await pumpShell(
       tester,
       desktop: false,
-      mornye: false,
+      morphie: false,
       motionTier: MaterialMotionTier.low,
     );
     final profile = find.byType(HomeProfileButton);
@@ -1464,7 +1464,7 @@ void main() {
     await pumpShell(
       tester,
       desktop: false,
-      mornye: false,
+      morphie: false,
       settings: const AppSettings(
         searchProvider: 'example',
         hasSearchedBefore: true,
@@ -1510,7 +1510,7 @@ void main() {
     await pumpShell(
       tester,
       desktop: false,
-      mornye: false,
+      morphie: false,
       size: const Size(360, 760),
       settings: const AppSettings(
         searchProvider: 'example',
@@ -1531,7 +1531,7 @@ void main() {
     testWidgets(
       'Material player scaling follows the device policy (lowEnd $lowEnd)',
       (tester) async {
-        await pumpShell(tester, desktop: false, mornye: false, lowEnd: lowEnd);
+        await pumpShell(tester, desktop: false, morphie: false, lowEnd: lowEnd);
         final shell = tester.widget<PlayerUnderlay>(
           find.byType(PlayerUnderlay),
         );
@@ -1550,17 +1550,17 @@ void main() {
     );
   }
 
-  testWidgets('a Mornye phone keeps its own bar', (tester) async {
-    await pumpShell(tester, desktop: false, mornye: true);
+  testWidgets('a morphie phone keeps its own bar', (tester) async {
+    await pumpShell(tester, desktop: false, morphie: true);
     final shell = tester.widget<PlayerUnderlay>(find.byType(PlayerUnderlay));
     expect(shell.enabled, isTrue);
     expect(shell.motionFilterQuality, isNull);
-    expect(find.byType(MornyeBottomBar), findsOneWidget);
+    expect(find.byType(morphieBottomBar), findsOneWidget);
     expect(find.byType(FloatingNavigationBar), findsNothing);
     expect(find.byType(FloatingChrome), findsNothing);
     expect(
       find.descendant(
-        of: find.byType(MornyeBottomBar),
+        of: find.byType(morphieBottomBar),
         matching: find.text('Library'),
       ),
       findsOneWidget,
@@ -1569,14 +1569,14 @@ void main() {
   });
 
   testWidgets(
-    'rapid Mornye tab returns keep the player and badges live on a low-end phone',
+    'rapid morphie tab returns keep the player and badges live on a low-end phone',
     (tester) async {
       final items = StreamController<MediaItem?>.broadcast();
       addTearDown(items.close);
       await pumpShell(
         tester,
         desktop: false,
-        mornye: true,
+        morphie: true,
         lowEnd: true,
         items: items.stream,
       );
@@ -1630,8 +1630,8 @@ void main() {
   testWidgets('a low-end phone skips bar blur until it is requested', (
     tester,
   ) async {
-    await pumpShell(tester, desktop: false, mornye: true, lowEnd: true);
-    final bar = find.byType(MornyeBottomBar);
+    await pumpShell(tester, desktop: false, morphie: true, lowEnd: true);
+    final bar = find.byType(morphieBottomBar);
     final filters = find.descendant(
       of: bar,
       matching: find.byType(BackdropFilter),
@@ -1651,13 +1651,13 @@ void main() {
 
   final clippedShell = find.byWidgetPredicate(
     (widget) =>
-        widget is ClipRect && widget.clipper is MornyeSheetBackdropClipper,
+        widget is ClipRect && widget.clipper is morphieSheetBackdropClipper,
   );
 
   testWidgets('the Settings sheet clips only the shell it covers as it moves', (
     tester,
   ) async {
-    await pumpShell(tester, desktop: false, mornye: true);
+    await pumpShell(tester, desktop: false, morphie: true);
     tester.view.padding = const FakeViewPadding(top: 44);
     await tester.pump();
     final home = ShellNavigationService.activeTabNavigator();
@@ -1680,7 +1680,7 @@ void main() {
     final visible = visibleArea();
     final sheet = find
         .ancestor(
-          of: find.byType(MornyePageSheetHeader),
+          of: find.byType(morphiePageSheetHeader),
           matching: find.byType(ClipRSuperellipse),
         )
         .last;
@@ -1732,7 +1732,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    await pumpShell(tester, desktop: false, mornye: true);
+    await pumpShell(tester, desktop: false, morphie: true);
     ShellNavigationService.requestTab(ShellTab.settings);
     await tester.pump();
     expect(clippedShell, findsOneWidget);
@@ -1741,13 +1741,13 @@ void main() {
     expect(clippedShell, findsNothing);
   });
 
-  testWidgets('Mornye keeps Settings behind the profile button without Radio', (
+  testWidgets('morphie keeps Settings behind the profile button without Radio', (
     tester,
   ) async {
-    await pumpShell(tester, desktop: false, mornye: true, settings: _radioOff);
+    await pumpShell(tester, desktop: false, morphie: true, settings: _radioOff);
     expect(
       find.descendant(
-        of: find.byType(MornyeTabBar),
+        of: find.byType(morphieTabBar),
         matching: find.text('Settings'),
       ),
       findsNothing,
@@ -1763,7 +1763,7 @@ void main() {
         await pumpShell(
           tester,
           desktop: false,
-          mornye: false,
+          morphie: false,
           size: size,
           settings: _radioOff,
         );
@@ -1819,7 +1819,7 @@ void main() {
       await pumpShell(
         tester,
         desktop: false,
-        mornye: false,
+        morphie: false,
         size: size,
         settings: _radioOff,
       );
@@ -1854,7 +1854,7 @@ void main() {
     testWidgets(
       'a tab opened on purpose stays when Radio goes away ($device)',
       (tester) async {
-        await pumpShell(tester, desktop: false, mornye: false, size: size);
+        await pumpShell(tester, desktop: false, morphie: false, size: size);
         final settings = ProviderScope.containerOf(
           tester.element(find.byType(MainShell)),
         ).read(settingsProvider.notifier);
@@ -1891,11 +1891,11 @@ void main() {
   }
 
   for (final desktop in [true, false]) {
-    for (final mornye in [false, true]) {
+    for (final morphie in [false, true]) {
       testWidgets('a switch of tab builds neither Home nor Library again '
           '(${desktop ? 'desktop' : 'phone'}, '
-          '${mornye ? 'Mornye' : 'Material'})', (tester) async {
-        await pumpShell(tester, desktop: desktop, mornye: mornye);
+          '${morphie ? 'morphie' : 'Material'})', (tester) async {
+        await pumpShell(tester, desktop: desktop, morphie: morphie);
         ShellNavigationService.requestTab(ShellTab.library);
         await settle(tester);
         ShellNavigationService.requestTab(ShellTab.home);
@@ -1921,7 +1921,7 @@ void main() {
 
   testWidgets('desktop Material width changes rebuild neither Home nor a '
       'hidden Library', (tester) async {
-    await pumpShell(tester, desktop: true, mornye: false);
+    await pumpShell(tester, desktop: true, morphie: false);
     ShellNavigationService.requestTab(ShellTab.library);
     await settle(tester);
     ShellNavigationService.requestTab(ShellTab.home);
@@ -1965,7 +1965,7 @@ void main() {
   for (final shift in [false, true]) {
     testWidgets('a computer\'s ${shift ? 'Shift+Tab' : 'Tab'} passes over the '
         'Material tabs not shown', (tester) async {
-      await pumpShell(tester, desktop: true, mornye: false);
+      await pumpShell(tester, desktop: true, morphie: false);
       // Home stays built, kept alive, behind the Library.
       ShellNavigationService.requestTab(ShellTab.library);
       await settle(tester);
@@ -1993,7 +1993,7 @@ void main() {
   testWidgets('a Material rail playlist link fades in like a destination', (
     tester,
   ) async {
-    await pumpShell(tester, desktop: true, mornye: false);
+    await pumpShell(tester, desktop: true, morphie: false);
     ShellNavigationService.requestTab(ShellTab.library);
     await settle(tester);
     expect(tabOpacity(tester), 1);
@@ -2010,10 +2010,10 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('a phone turned into a tablet still swaps the bar for the '
-        'rail (${mornye ? 'Mornye' : 'Material'})', (tester) async {
-      await pumpShell(tester, desktop: false, mornye: mornye);
+        'rail (${morphie ? 'morphie' : 'Material'})', (tester) async {
+      await pumpShell(tester, desktop: false, morphie: morphie);
       unawaited(
         ShellNavigationService.homeTabNavigatorKey.currentState!.push(
           MaterialPageRoute<void>(builder: (_) => _ProbePage([0])),
@@ -2021,7 +2021,7 @@ void main() {
       );
       await settle(tester);
       final probe = tester.element(find.byType(_ProbePage));
-      final bar = find.byType(mornye ? MornyeBottomBar : FloatingNavigationBar);
+      final bar = find.byType(morphie ? morphieBottomBar : FloatingNavigationBar);
       expect(bar, findsOneWidget);
       expect(find.byType(ExpressiveNavigationRail), findsNothing);
 
@@ -2030,7 +2030,7 @@ void main() {
       await settle(tester);
 
       expect(
-        find.byType(mornye ? ExpressiveNavigationRail : TabletNavigationBar),
+        find.byType(morphie ? ExpressiveNavigationRail : TabletNavigationBar),
         findsOneWidget,
       );
       expect(bar, findsNothing);
@@ -2065,7 +2065,7 @@ void main() {
         await pumpShell(
           tester,
           desktop: false,
-          mornye: false,
+          morphie: false,
           size: size,
           items: items.stream,
           settings: AppSettings(
@@ -2193,20 +2193,20 @@ void main() {
     }
   }
 
-  // A landscape tablet keeps Mornye's compact tab bar at a larger Interface
+  // A landscape tablet keeps morphie's compact tab bar at a larger Interface
   // size; at 1.3 it is 820 dp, under the expanded breakpoint. A window that
   // narrow at the default size keeps the full bar.
   for (final userScale in [null, 1.3]) {
-    testWidgets('a Mornye tab bar keeps its width at Interface size '
+    testWidgets('a morphie tab bar keeps its width at Interface size '
         '${userScale ?? 1}', (tester) async {
       await pumpShell(
         tester,
         desktop: false,
-        mornye: true,
+        morphie: true,
         size: _scaledTablet,
         userScale: userScale,
       );
-      final bar = tester.getRect(find.byType(MornyeBottomBar));
+      final bar = tester.getRect(find.byType(morphieBottomBar));
       if (userScale == null) {
         expect(bar.width, greaterThan(600));
       } else {
@@ -2227,7 +2227,7 @@ void main() {
         await pumpShell(
           tester,
           desktop: false,
-          mornye: false,
+          morphie: false,
           size: Size(width, 700),
           locale: locale,
           settings: const AppSettings(
@@ -2286,7 +2286,7 @@ void main() {
       await pumpShell(
         tester,
         desktop: false,
-        mornye: false,
+        morphie: false,
         size: size,
         items: items.stream,
       );
@@ -2375,10 +2375,10 @@ void main() {
     });
   }
 
-  testWidgets('a Mornye sheet from a tab page stays in the tab', (
+  testWidgets('a morphie sheet from a tab page stays in the tab', (
     tester,
   ) async {
-    await pumpShell(tester, desktop: false, mornye: true);
+    await pumpShell(tester, desktop: false, morphie: true);
     final tab = ShellNavigationService.homeTabNavigatorKey.currentState!;
     unawaited(
       tab.push(MaterialPageRoute<void>(builder: (_) => _ProbePage([0]))),
@@ -2413,7 +2413,7 @@ void main() {
       await pumpShell(
         tester,
         desktop: desktop,
-        mornye: false,
+        morphie: false,
         size: size,
         items: items.stream,
       );

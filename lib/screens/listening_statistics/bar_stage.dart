@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
-import 'package:mornye/services/listening_chart.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/services/listening_chart.dart';
 
 /// Where a bar stands: its middle, its width, how far it is off the ground,
 /// its height, and how far it is faded in.

@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/glass_window_space.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/glass_window_space.dart';
 
 /// One bounded surface of the glass package at its premium quality. Callers
 /// decide whether the device and the user's settings allow it.
-class MornyeLiquidBackdrop extends StatelessWidget {
-  const MornyeLiquidBackdrop({
+class morphieLiquidBackdrop extends StatelessWidget {
+  const morphieLiquidBackdrop({
     super.key,
     required this.borderRadius,
     required this.child,
@@ -29,7 +29,7 @@ class MornyeLiquidBackdrop extends StatelessWidget {
   static LiquidGlassSettings material(Brightness brightness) =>
       brightness == Brightness.dark ? _dark : LiquidGlassSettings.ios27Light;
 
-  // iOS turns the labels on dark glass dark over a bright backdrop. Mornye's
+  // iOS turns the labels on dark glass dark over a bright backdrop. morphie's
   // stay white, so its dark glass pulls a bright backdrop down further.
   static final _dark = LiquidGlassSettings.ios27Dark.copyWith(bodyShade: 0.55);
 
@@ -42,7 +42,7 @@ class MornyeLiquidBackdrop extends StatelessWidget {
 
   final BorderRadius borderRadius;
 
-  /// Mornye's own color for the glass, laid over the backdrop exactly as
+  /// morphie's own color for the glass, laid over the backdrop exactly as
   /// given. Null keeps the material's color and body.
   final Color? tint;
 
@@ -81,7 +81,7 @@ class MornyeLiquidBackdrop extends StatelessWidget {
     final base = interaction
         ? LiquidGlassSettings.ios27Indicator
         : material(Theme.of(context).brightness);
-    final rim = MornyeTheme.glassOutlinesOf(context) ? highlightIntensity : 0.0;
+    final rim = morphieTheme.glassOutlinesOf(context) ? highlightIntensity : 0.0;
     final tint = this.tint;
     return GlassWindowSpace(
       builder: (context, scale) {
@@ -108,7 +108,7 @@ class MornyeLiquidBackdrop extends StatelessWidget {
         );
         // The caller has already weighed contrast against the user's settings.
         return GlassAccessibilityScope(
-          reduceMotion: MornyeTheme.glassReduceMotionOf(context),
+          reduceMotion: morphieTheme.glassReduceMotionOf(context),
           reduceTransparency: false,
           child: AdaptiveGlass(
             quality: quality,

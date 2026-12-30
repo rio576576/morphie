@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -75,7 +75,7 @@ class MainActivityRoutingTest {
     }
 
     private fun mainActivitySource(): String {
-        val relative = "src/main/kotlin/com/zarz/mornye/MainActivity.kt"
+        val relative = "src/main/kotlin/com/zarz/morphie/MainActivity.kt"
         val candidates = listOf(
             File(relative),
             File("app/$relative"),

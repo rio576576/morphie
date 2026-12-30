@@ -1,29 +1,29 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/features/link_metadata_update.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/link/link_play_together.dart'
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/services/link/features/link_metadata_update.dart';
+import 'package:morphie/services/link/features/link_phone_features.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/utils/nav_bar_inset.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_action_button.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/app_loading_indicator.dart';
+import 'package:morphie/widgets/app_progress_indicator.dart';
+import 'package:morphie/widgets/app_sliver_header.dart';
+import 'package:morphie/widgets/app_snack_bar.dart';
+import 'package:morphie/widgets/error_card.dart' show EmptyState;
+import 'package:morphie/widgets/link/link_play_together.dart'
     show LinkTogetherReveal;
-import 'package:mornye/widgets/link/link_rows_skeleton.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:morphie/widgets/link/link_rows_skeleton.dart';
+import 'package:morphie/widgets/loaded_sliver_fade_in.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/sliver_layout_info_builder.dart';
 
 final _log = AppLogger('LinkMetadata');
 
@@ -31,7 +31,7 @@ final _log = AppLogger('LinkMetadata');
 Future<void> showLinkMetadataUpdate(BuildContext context) =>
     Navigator.of(context).push(
       slidePageRoute<void>(
-        page: const MornyeSettingsTheme(child: LinkMetadataUpdatePage()),
+        page: const morphieSettingsTheme(child: LinkMetadataUpdatePage()),
       ),
     );
 
@@ -47,7 +47,7 @@ class LinkMetadataUpdateSettingsItem extends ConsumerWidget {
     return SettingsItem(
       key: const ValueKey('link-metadata-update-row'),
       icon: Icons.sync_outlined,
-      showIconInMornye: true,
+      showIconInmorphie: true,
       title: context.l10n.linkMetadataUpdateTitle,
       subtitle: context.l10n.linkMetadataUpdateSubtitle(name),
       onTap: () => showLinkMetadataUpdate(context),
@@ -231,7 +231,7 @@ class _LinkMetadataUpdatePageState
 
   void _openSong(LinkMetadataCandidate candidate) => Navigator.of(context).push(
     slidePageRoute<void>(
-      page: MornyeSettingsTheme(
+      page: morphieSettingsTheme(
         child: _LinkMetadataSongPage(
           candidate: candidate,
           selection: _selection,
@@ -462,7 +462,7 @@ class _LinkMetadataUpdatePageState
     void onPressed() =>
         all ? _selection.selectNone(candidates) : _selection.selectAll();
     const key = ValueKey('link-metadata-select');
-    if (context.isMornye) {
+    if (context.ismorphie) {
       return CupertinoButton(
         key: key,
         padding: const EdgeInsets.symmetric(horizontal: 12),

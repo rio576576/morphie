@@ -1,8 +1,8 @@
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/onboarding/onboarding_shapes.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/soft_cover_path.dart';
+import 'package:morphie/screens/onboarding/onboarding_shapes.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/soft_cover_path.dart';
 
 /// A square cover with rounded corners that turns into [outline] while
 /// [shaped], as the one that plays does.

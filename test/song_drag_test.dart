@@ -2,19 +2,19 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/song_drag.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/library_playlist_drag_source.dart';
-import 'package:mornye/widgets/playlist_pocket/library_pocket.dart';
-import 'package:mornye/widgets/playlist_pocket/playlist_pocket_sheet.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/desktop/desktop_navigation.dart';
+import 'package:morphie/widgets/desktop/desktop_selection.dart';
+import 'package:morphie/widgets/desktop/song_drag.dart';
+import 'package:morphie/widgets/desktop/track_table.dart';
+import 'package:morphie/widgets/library_playlist_drag_source.dart';
+import 'package:morphie/widgets/playlist_pocket/library_pocket.dart';
+import 'package:morphie/widgets/playlist_pocket/playlist_pocket_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _names = ['First song', 'Second song', 'Third song'];
@@ -84,14 +84,14 @@ void main() {
 
   Future<void> open(
     WidgetTester tester, {
-    required bool mornye,
+    required bool morphie,
     _Layout layout = _Layout.columns,
   }) async {
     tester.view.physicalSize = const Size(1280, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final songs = {for (final name in _names) name: _song(name)};
-    final Widget sidebar = mornye
+    final Widget sidebar = morphie
         ? DesktopSidebar(
             destinations: const [],
             selected: null,
@@ -112,8 +112,8 @@ void main() {
           desktopSidebarProfileProvider.overrideWithValue(null),
         ],
         child: MaterialApp(
-          theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+          theme: morphie
+              ? morphieTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -219,13 +219,13 @@ void main() {
     return (mark.decoration! as BoxDecoration).color!.a > 0;
   }
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
     for (final layout in _Layout.values) {
       testWidgets('$style ${layout.name}: a row drags its song to a playlist', (
         tester,
       ) async {
-        await open(tester, mornye: mornye, layout: layout);
+        await open(tester, morphie: morphie, layout: layout);
         final mouse = await press(tester, 'Second song');
         await mouse.moveBy(const Offset(-20, 0));
         await tester.pump();
@@ -263,7 +263,7 @@ void main() {
     ) async {
       selected = {'Third song', 'First song'};
       collections.existing.add('First song');
-      await open(tester, mornye: mornye);
+      await open(tester, morphie: morphie);
       final mouse = await press(tester, 'Third song');
       await mouse.moveBy(const Offset(-20, 0));
       await tester.pump();
@@ -288,7 +288,7 @@ void main() {
       tester,
     ) async {
       selected = {'First song'};
-      await open(tester, mornye: mornye);
+      await open(tester, morphie: morphie);
       final mouse = await press(tester, 'Second song');
       await mouse.moveBy(const Offset(-20, 0));
       await mouse.moveTo(tester.getCenter(find.text('Road trip')));
@@ -300,7 +300,7 @@ void main() {
     });
 
     testWidgets('$style: an unsteady click stays a click', (tester) async {
-      await open(tester, mornye: mornye);
+      await open(tester, morphie: morphie);
       final mouse = await press(tester, 'Second song');
       await mouse.moveBy(const Offset(6, 3));
       await tester.pump();
@@ -314,7 +314,7 @@ void main() {
     testWidgets('$style: a drop outside a playlist adds nothing', (
       tester,
     ) async {
-      await open(tester, mornye: mornye);
+      await open(tester, morphie: morphie);
       final mouse = await press(tester, 'Second song');
       await mouse.moveBy(const Offset(20, 200));
       await tester.pump();
@@ -330,7 +330,7 @@ void main() {
   testWidgets('Material: songs on their way can start a playlist', (
     tester,
   ) async {
-    await open(tester, mornye: false);
+    await open(tester, morphie: false);
     final start = find.byKey(const ValueKey('desktop-rail-new-playlist'));
     expect(start, findsNothing);
     final mouse = await press(tester, 'Second song');
@@ -363,7 +363,7 @@ void main() {
   });
 
   testWidgets('a finger does not drag', (tester) async {
-    await open(tester, mornye: true);
+    await open(tester, morphie: true);
     final finger = await tester.startGesture(
       tester.getCenter(find.text('Second song')),
     );

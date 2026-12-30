@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:mornye/utils/audio_format_utils.dart'
+import 'package:morphie/utils/audio_format_utils.dart'
     show fileExtension, replayGainMetadataWasRead;
 
 typedef _Gains = ({double? track, double? album});

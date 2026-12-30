@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/player_motion_artwork_provider.dart';
+import 'package:morphie/services/media_kind.dart';
+import 'package:morphie/services/motion_artwork_store.dart';
+import 'package:morphie/utils/logger.dart';
 
 /// The moving cover the system may show for one item; [path] is null when
 /// there is none.

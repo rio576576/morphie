@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/library_cleanup.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/services/library_cleanup.dart';
+import 'package:morphie/utils/file_access.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/sqlite_process_database.dart';
@@ -100,7 +100,7 @@ class _CleanupDatabase implements Database, Transaction {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));
@@ -176,7 +176,7 @@ void main() {
         (
           'windows',
           r'C:\Music\f.flac',
-          r'\\?\C:\Users\me\AppData\Roaming\mornye\library_covers\cover_f.jpg',
+          r'\\?\C:\Users\me\AppData\Roaming\morphie\library_covers\cover_f.jpg',
           4,
         ),
         ('network', 'network://nas/b.flac', '$stored/x.image', 4),

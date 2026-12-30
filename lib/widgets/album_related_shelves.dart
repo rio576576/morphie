@@ -1,46 +1,46 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/album_related_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/track_provider.dart' show ArtistAlbum;
-import 'package:mornye/routes/card_entrance.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/extension_collection_screens.dart'
+import 'package:morphie/controllers/clickable_metadata.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/providers/album_related_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
+import 'package:morphie/providers/track_provider.dart' show ArtistAlbum;
+import 'package:morphie/routes/card_entrance.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/screens/downloaded_album_screen.dart';
+import 'package:morphie/screens/extension_collection_screens.dart'
     show ExtensionAlbumScreen;
-import 'package:mornye/screens/library_artist_screen.dart';
-import 'package:mornye/screens/library_mix_screen.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart'
+import 'package:morphie/screens/library_artist_screen.dart';
+import 'package:morphie/screens/library_mix_screen.dart';
+import 'package:morphie/screens/library_tracks_folder_screen.dart';
+import 'package:morphie/screens/local_album_screen.dart';
+import 'package:morphie/screens/morphie_library_screen.dart'
     show LibraryBrowseArtwork;
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/provider_resource_ids.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart'
+import 'package:morphie/services/library_database.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_icons.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/adaptive_layout.dart';
+import 'package:morphie/utils/artist_utils.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/utils/provider_resource_ids.dart';
+import 'package:morphie/widgets/animation_utils.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_snack_bar.dart'
     show showCannotOpenFileSnackBar;
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_hero/collection_press.dart';
-import 'package:mornye/widgets/cover_caption.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/late_part.dart';
-import 'package:mornye/widgets/playlist_cover.dart';
-import 'package:mornye/widgets/track_card.dart' show connectedRunTitleInset;
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:morphie/widgets/cached_cover_image.dart';
+import 'package:morphie/widgets/collection_hero/collection_press.dart';
+import 'package:morphie/widgets/cover_caption.dart';
+import 'package:morphie/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:morphie/widgets/desktop/hover_play_button.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/late_part.dart';
+import 'package:morphie/widgets/playlist_cover.dart';
+import 'package:morphie/widgets/track_card.dart' show connectedRunTitleInset;
+import 'package:morphie/widgets/tv_navigation.dart';
 
 /// "More by" shelf under a catalog album's songs: the artist's other albums
 /// from the album's metadata provider, read only once the shelf is built
@@ -432,13 +432,13 @@ class _ShelvesSliver extends StatelessWidget {
 }
 
 /// Cover geometry of the shelves: the artist page's album rows in Material,
-/// Home's shelf covers in Mornye.
+/// Home's shelf covers in morphie.
 ({double cover, double gap, double radius}) _geometry(BuildContext context) {
   // A Material phone shelf card: 148 dp covers, radius 16, 12 dp apart.
-  if (!context.isMornye && !isDesktopPlatform) {
+  if (!context.ismorphie && !isDesktopPlatform) {
     return (cover: 148.0, gap: 12.0, radius: 16.0);
   }
-  if (!context.isMornye) {
+  if (!context.ismorphie) {
     return (
       cover: artistAlbumTileSize(context),
       gap: 12,
@@ -455,9 +455,9 @@ double _lineHeight(BuildContext context, TextStyle? style) =>
     MediaQuery.textScalerOf(context).scale(style?.fontSize ?? 14) *
     (style?.height ?? 1.35);
 
-/// A Mornye computer sets the caption's lines on their own 15pt pitch.
+/// A morphie computer sets the caption's lines on their own 15pt pitch.
 double _subtitleGap(BuildContext context) =>
-    context.isMornye && isDesktopPlatform ? 0 : 2;
+    context.ismorphie && isDesktopPlatform ? 0 : 2;
 
 class _AlbumShelf extends StatelessWidget {
   const _AlbumShelf({
@@ -478,12 +478,12 @@ class _AlbumShelf extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final inset = wideListInset(context);
-    final mornye = context.isMornye;
-    // Headings line up with the footer and the suggestions heading; Mornye
+    final morphie = context.ismorphie;
+    // Headings line up with the footer and the suggestions heading; morphie
     // covers with the heading, Material covers with the song cards' edge.
     final edge =
         inset +
-        (mornye ? connectedRunTitleInset : PageColumn.marginOf(context));
+        (morphie ? connectedRunTitleInset : PageColumn.marginOf(context));
     final geometry = _geometry(context);
     final styles = _CaptionStyles.of(context);
     final hasSubtitle = items.any((item) => item.subtitle != null);
@@ -503,8 +503,8 @@ class _AlbumShelf extends StatelessWidget {
           padding: EdgeInsetsDirectional.fromSTEB(
             edge,
             24,
-            mornye ? edge : edge - 8,
-            mornye ? 8 : 4,
+            morphie ? edge : edge - 8,
+            morphie ? 8 : 4,
           ),
           child: _ShelfHeading(
             title: title,
@@ -539,20 +539,20 @@ class _AlbumShelf extends StatelessWidget {
 class _CaptionStyles {
   const _CaptionStyles(this.title, this.subtitle);
 
-  /// The artist page's album captions in Material, Home's in Mornye.
+  /// The artist page's album captions in Material, Home's in morphie.
   factory _CaptionStyles.of(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     return _CaptionStyles(
       coverCaptionStyle(
         context,
-        (mornye ? theme.textTheme.labelLarge : theme.textTheme.bodyMedium)
+        (morphie ? theme.textTheme.labelLarge : theme.textTheme.bodyMedium)
             ?.copyWith(
               color: colors.onSurface,
-              // Small regular type under a cover in Mornye, as on Home.
-              fontSize: mornye ? 13 : null,
-              fontWeight: mornye
+              // Small regular type under a cover in morphie, as on Home.
+              fontSize: morphie ? 13 : null,
+              fontWeight: morphie
                   ? FontWeight.w400
                   : isDesktopPlatform
                   ? FontWeight.w500
@@ -572,7 +572,7 @@ class _CaptionStyles {
 
 /// The shelf's title in the page's section heading style. A link to the
 /// page it belongs to is the Show all button in Material and a chevron
-/// after the title in Mornye.
+/// after the title in morphie.
 class _ShelfHeading extends StatelessWidget {
   const _ShelfHeading({
     required this.title,
@@ -590,7 +590,7 @@ class _ShelfHeading extends StatelessWidget {
     final colors = theme.colorScheme;
     final l10n = context.l10n;
     // A computer sets the heading as Home's, as the reference app does.
-    final desktop = context.isMornye && isDesktopPlatform;
+    final desktop = context.ismorphie && isDesktopPlatform;
     final heading = Text(
       title,
       maxLines: 2,
@@ -607,12 +607,12 @@ class _ShelfHeading extends StatelessWidget {
             ),
     );
     final onShowAll = this.onShowAll;
-    // A Material phone links with a chevron after the title, as Mornye does.
-    final materialPhone = !context.isMornye && !isDesktopPlatform;
+    // A Material phone links with a chevron after the title, as morphie does.
+    final materialPhone = !context.ismorphie && !isDesktopPlatform;
     if (onShowAll == null) {
       return Semantics(header: true, child: heading);
     }
-    if (!context.isMornye && !materialPhone) {
+    if (!context.ismorphie && !materialPhone) {
       return Row(
         children: [
           Expanded(child: Semantics(header: true, child: heading)),
@@ -657,7 +657,7 @@ class _ShelfHeading extends StatelessWidget {
                   Icon(
                     materialPhone
                         ? Icons.chevron_right_rounded
-                        : mornyeArrowForward,
+                        : morphieArrowForward,
                     size: desktop
                         ? 16
                         : materialPhone
@@ -740,13 +740,13 @@ class _ShelfCard extends StatelessWidget {
         ],
       ),
     );
-    return MornyeZoomSource(
+    return morphieZoomSource(
       radius: radius.topLeft.x,
       child: Semantics(
         button: true,
         label: item.semanticLabel,
         excludeSemantics: true,
-        child: context.isMornye
+        child: context.ismorphie
             ? MouseRegion(
                 cursor: SystemMouseCursors.click,
                 child: TvTapTarget(

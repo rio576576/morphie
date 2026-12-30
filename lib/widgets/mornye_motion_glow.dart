@@ -2,24 +2,24 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/player_artwork_video_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
+import 'package:morphie/providers/player_artwork_video_provider.dart';
+import 'package:morphie/providers/runtime_profile_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/widgets/morphie_player_background.dart';
 import 'package:video_player/video_player.dart';
 
-/// What moving artwork in the Mornye player ends in: the video turns soft
+/// What moving artwork in the morphie player ends in: the video turns soft
 /// where it fades, then settles into one colour taken from its lower edge,
 /// and both follow the frames as they play. Two more copies of the video's
 /// texture draw it, so no frame is read back from the GPU.
 ///
-/// It goes over [MornyePlayerBackground] with the same artwork geometry and
-/// under [MornyeControlsDim]. Without a playing video, and where the device
-/// does not draw continuously filtered effects ([mornyeLiquidGlassProvider]),
+/// It goes over [morphiePlayerBackground] with the same artwork geometry and
+/// under [morphieControlsDim]. Without a playing video, and where the device
+/// does not draw continuously filtered effects ([morphieLiquidGlassProvider]),
 /// it draws nothing and the page keeps its cover-coloured fade. A still cover
-/// has the same look from `MornyeCoverGlow`.
-class MornyeMotionGlow extends ConsumerStatefulWidget {
-  const MornyeMotionGlow({
+/// has the same look from `morphieCoverGlow`.
+class morphieMotionGlow extends ConsumerStatefulWidget {
+  const morphieMotionGlow({
     super.key,
     required this.videoUrl,
     required this.visible,
@@ -44,7 +44,7 @@ class MornyeMotionGlow extends ConsumerStatefulWidget {
   final double? artworkAspectRatio;
   final double fadeStart;
 
-  /// See [mornyeArtworkHeight]. Over a cover that fills the screen the one
+  /// See [morphieArtworkHeight]. Over a cover that fills the screen the one
   /// colour leaves and the soft copy stays to the lower edge.
   final double immersion;
 
@@ -55,7 +55,7 @@ class MornyeMotionGlow extends ConsumerStatefulWidget {
   static const colourEdge = 0.3;
 
   /// How much the one colour is darkened for the white labels on it, on top
-  /// of [MornyeControlsDim].
+  /// of [morphieControlsDim].
   static const colourShade = 0.12;
 
   /// How far into the fade the one colour starts: under the part of the soft
@@ -65,12 +65,12 @@ class MornyeMotionGlow extends ConsumerStatefulWidget {
   /// Ease into the blur over the sharp art, then ease out over the sampled
   /// colour. The narrow opaque section hides the start of the colour layer.
   static LinearGradient _mask(double tailOpacity) {
-    final into = mornyeEasedGradient(
+    final into = morphieEasedGradient(
       Colors.black.withValues(alpha: 0),
       Colors.black,
       end: colourStart - 0.02,
     );
-    final out = mornyeEasedGradient(
+    final out = morphieEasedGradient(
       Colors.black,
       Colors.black.withValues(alpha: tailOpacity),
       start: colourStart + 0.02,
@@ -96,15 +96,15 @@ class MornyeMotionGlow extends ConsumerStatefulWidget {
   }
 
   @override
-  ConsumerState<MornyeMotionGlow> createState() => _MornyeMotionGlowState();
+  ConsumerState<morphieMotionGlow> createState() => _morphieMotionGlowState();
 }
 
-class _MornyeMotionGlowState extends ConsumerState<MornyeMotionGlow> {
+class _morphieMotionGlowState extends ConsumerState<morphieMotionGlow> {
   final _video = ShownArtworkVideo();
   bool _keepVideoMounted = true;
 
   @override
-  void didUpdateWidget(MornyeMotionGlow oldWidget) {
+  void didUpdateWidget(morphieMotionGlow oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.visible && !_keepVideoMounted) {
       _keepVideoMounted = true;
@@ -116,7 +116,7 @@ class _MornyeMotionGlowState extends ConsumerState<MornyeMotionGlow> {
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
     final allowed =
         !reducedMotion &&
-        ref.watch(mornyeLiquidGlassProvider) &&
+        ref.watch(morphieLiquidGlassProvider) &&
         ref.watch(settingsProvider.select((s) => s.motionArtworkEnabled));
     if (!allowed || (!widget.visible && !_keepVideoMounted)) {
       _video.clear();
@@ -126,7 +126,7 @@ class _MornyeMotionGlowState extends ConsumerState<MornyeMotionGlow> {
     final controller = _video.controller;
     final videoSize = controller?.value.size ?? Size.zero;
     final size = MediaQuery.sizeOf(context);
-    final artworkHeight = mornyeArtworkHeight(
+    final artworkHeight = morphieArtworkHeight(
       size,
       squareArtwork: widget.squareArtwork,
       aspectRatio: widget.artworkAspectRatio,
@@ -135,7 +135,7 @@ class _MornyeMotionGlowState extends ConsumerState<MornyeMotionGlow> {
     final fadeTop = artworkHeight * widget.fadeStart;
     final fade = artworkHeight - fadeTop;
     final shows = controller != null && !videoSize.isEmpty && fade > 0;
-    final motion = mornyePlayerPanelMotion(context);
+    final motion = morphiePlayerPanelMotion(context);
     return IgnorePointer(
       child: AnimatedOpacity(
         opacity: shows && widget.visible ? 1 : 0,
@@ -158,7 +158,7 @@ class _MornyeMotionGlowState extends ConsumerState<MornyeMotionGlow> {
                       Positioned(
                         left: 0,
                         right: 0,
-                        top: fadeTop + fade * MornyeMotionGlow.colourStart,
+                        top: fadeTop + fade * morphieMotionGlow.colourStart,
                         bottom: 0,
                         child: _OneColour(controller: controller),
                       ),
@@ -232,8 +232,8 @@ class _OneColour extends StatelessWidget {
                       alignment: Alignment.bottomCenter,
                       minWidth: small.width,
                       maxWidth: small.width,
-                      minHeight: small.height / MornyeMotionGlow.colourEdge,
-                      maxHeight: small.height / MornyeMotionGlow.colourEdge,
+                      minHeight: small.height / morphieMotionGlow.colourEdge,
+                      maxHeight: small.height / morphieMotionGlow.colourEdge,
                       child: VideoPlayer(controller),
                     ),
                   ),
@@ -242,7 +242,7 @@ class _OneColour extends StatelessWidget {
             ),
             const ColoredBox(
               color: Color.from(
-                alpha: MornyeMotionGlow.colourShade,
+                alpha: morphieMotionGlow.colourShade,
                 red: 0,
                 green: 0,
                 blue: 0,
@@ -271,15 +271,15 @@ class _SoftVideo extends StatelessWidget {
   final double immersion;
 
   static final _softBlur = ui.ImageFilter.blur(
-    sigmaX: MornyeMotionGlow.softSigma,
-    sigmaY: MornyeMotionGlow.softSigma,
+    sigmaX: morphieMotionGlow.softSigma,
+    sigmaY: morphieMotionGlow.softSigma,
     tileMode: TileMode.clamp,
   );
 
   @override
   Widget build(BuildContext context) => ShaderMask(
     blendMode: BlendMode.dstIn,
-    shaderCallback: MornyeMotionGlow.softMaskAt(immersion).createShader,
+    shaderCallback: morphieMotionGlow.softMaskAt(immersion).createShader,
     // The blur spreads past its box, where the mask would not reach it.
     child: ClipRect(
       child: ImageFiltered(

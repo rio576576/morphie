@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mornye/screens/onboarding/onboarding_motion.dart';
+import 'package:morphie/screens/onboarding/onboarding_motion.dart';
 
 const int _count = 360;
 const double _fullTurn = math.pi * 2;

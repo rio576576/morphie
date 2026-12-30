@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.ActivityManager
 import android.content.BroadcastReceiver
@@ -8,7 +8,7 @@ import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Build
 import android.os.PowerManager
-import com.mornye.backend.ExtensionEnvironment
+import com.morphie.backend.ExtensionEnvironment
 
 internal fun pauseOptionalWork(powerSave: Boolean, thermalStatus: Int?, batteryHealth: Int?): Boolean {
     if (powerSave || batteryHealth == BatteryManager.BATTERY_HEALTH_OVERHEAT) return true

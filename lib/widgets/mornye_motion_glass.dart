@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// One backdrop filter for blur and body color. Each surface retains its
 /// filter while its geometry changes.
-class MornyeMotionGlass extends StatefulWidget {
-  const MornyeMotionGlass({
+class morphieMotionGlass extends StatefulWidget {
+  const morphieMotionGlass({
     required this.sigma,
     required this.tint,
     required this.saturation,
@@ -21,7 +21,7 @@ class MornyeMotionGlass extends StatefulWidget {
 
   static Future<void> _load() async {
     _program.value = await ui.FragmentProgram.fromAsset(
-      'assets/shaders/mornye_motion_glass.frag',
+      'assets/shaders/morphie_motion_glass.frag',
     );
   }
 
@@ -32,16 +32,16 @@ class MornyeMotionGlass extends StatefulWidget {
   final Widget fallback;
 
   @override
-  State<MornyeMotionGlass> createState() => _MornyeMotionGlassState();
+  State<morphieMotionGlass> createState() => _morphieMotionGlassState();
 }
 
-class _MornyeMotionGlassState extends State<MornyeMotionGlass> {
+class _morphieMotionGlassState extends State<morphieMotionGlass> {
   (double, Color, double, double)? _parameters;
   ui.ImageFilter? _filter;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: MornyeMotionGlass._program,
+    valueListenable: morphieMotionGlass._program,
     builder: (context, program, _) => _buildBackdrop(context, program),
   );
 

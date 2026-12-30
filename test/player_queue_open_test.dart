@@ -4,16 +4,16 @@ import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/motion/arriving_row.dart';
-import 'package:mornye/widgets/player_queue_sheet.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/theme/player_artwork_theme.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/motion/arriving_row.dart';
+import 'package:morphie/widgets/player_queue_sheet.dart';
 
 class _Settings extends SettingsNotifier {
   @override
@@ -62,7 +62,7 @@ Future<(ScrollController, StreamController<MediaItem?>)> _pump(
   required int playing,
   bool sheet = false,
   bool phone = false,
-  bool mornye = false,
+  bool morphie = false,
   bool embedded = false,
   List<MediaItem>? queue,
   StreamController<List<MediaItem>>? queueUpdates,
@@ -96,7 +96,7 @@ Future<(ScrollController, StreamController<MediaItem?>)> _pump(
   addTearDown(container.dispose);
   queueUpdates?.add(songs);
   current.add(songs[playing]);
-  final theme = mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light();
+  final theme = morphie ? morphieTheme.build(Brightness.light) : AppTheme.light();
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
@@ -382,11 +382,11 @@ void main() {
     );
   }
 
-  testWidgets('Mornye keeps its queue rows as they were', (tester) async {
+  testWidgets('morphie keeps its queue rows as they were', (tester) async {
     await _pump(
       tester,
       playing: 2,
-      mornye: true,
+      morphie: true,
       queue: _defaultQueue.sublist(0, 8),
     );
     expect(find.byType(ExpressivePressable), findsNothing);

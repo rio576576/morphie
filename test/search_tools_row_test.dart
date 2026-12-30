@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/search_tools_row.dart';
+import 'package:morphie/widgets/search_tools_row.dart';
 
 void main() {
   Widget row({required bool searching, bool reduceMotion = false}) =>

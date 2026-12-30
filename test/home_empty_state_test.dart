@@ -4,38 +4,38 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_context_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/home_unfinished_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_first/home_first_view.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/home_feed/feed_preview.dart';
-import 'package:mornye/widgets/preview_button.dart';
+import 'package:morphie/l10n/app_localizations.dart';
+import 'package:morphie/models/home_layout.dart';
+import 'package:morphie/models/library_database_models.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/models/track.dart';
+import 'package:morphie/models/unified_library_item.dart';
+import 'package:morphie/providers/download_history_provider.dart';
+import 'package:morphie/providers/explore_provider.dart';
+import 'package:morphie/providers/extension_provider.dart';
+import 'package:morphie/providers/home_context_provider.dart';
+import 'package:morphie/providers/home_recommendations_provider.dart';
+import 'package:morphie/providers/home_top_picks_provider.dart';
+import 'package:morphie/providers/home_unfinished_provider.dart';
+import 'package:morphie/providers/library_browse_provider.dart';
+import 'package:morphie/providers/library_mixes_provider.dart';
+import 'package:morphie/providers/audiobook_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/podcast_provider.dart';
+import 'package:morphie/providers/radio_provider.dart';
+import 'package:morphie/providers/recent_access_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/weekly_releases_provider.dart';
+import 'package:morphie/screens/home_first/home_first_view.dart';
+import 'package:morphie/screens/home_tab.dart';
+import 'package:morphie/services/shell_navigation_service.dart';
+import 'package:morphie/services/weekly_releases.dart';
+import 'package:morphie/theme/app_theme.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/app_icon_button.dart';
+import 'package:morphie/widgets/error_card.dart';
+import 'package:morphie/widgets/home_feed/feed_preview.dart';
+import 'package:morphie/widgets/preview_button.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -68,7 +68,7 @@ const _album = LibraryBrowseEntry(
 /// its Recently added shelf and [recommended] as its recommendations. Each
 /// other shelf notes its name in [reads] when it loads.
 Widget _home({
-  required bool mornye,
+  required bool morphie,
   List<UnifiedLibraryItem> added = const [],
   List<Track> recommended = const [],
   AppSettings settings = const AppSettings(
@@ -137,7 +137,7 @@ Widget _home({
     playbackResumeProvider.overrideWith((ref) async => null),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+    theme: morphie ? morphieTheme.build(Brightness.dark) : AppTheme.dark(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: const HomeTab(mode: HomeTabMode.browse),
@@ -155,8 +155,8 @@ Future<void> _open(WidgetTester tester, Widget home) async {
 }
 
 void main() {
-  testWidgets('the Mornye Home with nothing to show says so', (tester) async {
-    await _open(tester, _home(mornye: true));
+  testWidgets('the morphie Home with nothing to show says so', (tester) async {
+    await _open(tester, _home(morphie: true));
     expect(tester.takeException(), isNull);
 
     expect(find.byType(EmptyState), findsOneWidget);
@@ -182,7 +182,7 @@ void main() {
     addTearDown(
       () => ShellNavigationService.unregisterTabSelectionHandler(owner),
     );
-    await _open(tester, _home(mornye: true, extensions: const [_searching]));
+    await _open(tester, _home(morphie: true, extensions: const [_searching]));
     expect(tester.takeException(), isNull);
 
     expect(find.text(_title), findsOneWidget);
@@ -192,11 +192,11 @@ void main() {
     expect(requested, [ShellTab.search]);
   });
 
-  testWidgets('a Mornye Home with a shelf has no empty state', (tester) async {
+  testWidgets('a morphie Home with a shelf has no empty state', (tester) async {
     await _open(
       tester,
       _home(
-        mornye: true,
+        morphie: true,
         added: [
           UnifiedLibraryItem.fromLocalLibrary(
             LocalLibraryItem(
@@ -217,11 +217,11 @@ void main() {
     expect(find.text(_title), findsNothing);
   });
 
-  testWidgets('the message of an empty Mornye Home fades as songs come', (
+  testWidgets('the message of an empty morphie Home fades as songs come', (
     tester,
   ) async {
     final added = <UnifiedLibraryItem>[];
-    await _open(tester, _home(mornye: true, added: added));
+    await _open(tester, _home(morphie: true, added: added));
     expect(find.text(_title), findsOneWidget);
 
     added.add(
@@ -252,7 +252,7 @@ void main() {
   });
 
   testWidgets('the Material Home shows its first page instead', (tester) async {
-    await _open(tester, _home(mornye: false));
+    await _open(tester, _home(morphie: false));
     expect(tester.takeException(), isNull);
 
     expect(find.byType(HomeFirstView), findsOneWidget);
@@ -266,7 +266,7 @@ void main() {
     await _open(
       tester,
       _home(
-        mornye: false,
+        morphie: false,
         added: [
           UnifiedLibraryItem.fromLocalLibrary(
             LocalLibraryItem(
@@ -287,13 +287,13 @@ void main() {
     expect(find.text(_title), findsNothing);
   });
 
-  for (final mornye in [false, true]) {
+  for (final morphie in [false, true]) {
     testWidgets('Home recommends songs outside the Library '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${morphie ? 'morphie' : 'Material'})', (tester) async {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           recommended: const [
             Track(
               id: 'one',
@@ -320,7 +320,7 @@ void main() {
       expect(find.text('Example song'), findsOneWidget);
       expect(find.text('Example artist'), findsOneWidget);
       // Only a song with a preview offers one.
-      if (mornye) {
+      if (morphie) {
         expect(find.byType(PreviewButton), findsNWidgets(2));
         expect(
           find.descendant(
@@ -349,8 +349,8 @@ void main() {
   ];
   const off = AppSettings.homeFeedProviderOff;
 
-  for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+  for (final morphie in [false, true]) {
+    final style = morphie ? 'morphie' : 'Material';
 
     testWidgets('sections off by default load nothing ($style)', (
       tester,
@@ -359,7 +359,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           added: added,
           reads: reads,
           settings: const AppSettings(
@@ -393,7 +393,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           added: added,
           reads: reads,
           settings: AppSettings(homeFeedProvider: off, homeLayout: layout),
@@ -411,7 +411,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           reads: reads,
           libraryAlbums: () async => const [_album],
           // Without Top Picks every album of the day goes to the hidden
@@ -434,7 +434,7 @@ void main() {
       // Material still has its Shortcuts, so Home is not empty there.
       expect(
         find.text('Home is empty'),
-        mornye ? findsOneWidget : findsNothing,
+        morphie ? findsOneWidget : findsNothing,
       );
     });
 
@@ -445,10 +445,10 @@ void main() {
       addTearDown(
         tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
       );
-      await _open(tester, _home(mornye: mornye, player: false));
+      await _open(tester, _home(morphie: morphie, player: false));
       expect(tester.takeException(), isNull);
 
-      expect(find.text(mornye ? _title : _firstTitle), findsOneWidget);
+      expect(find.text(morphie ? _title : _firstTitle), findsOneWidget);
       expect(
         find.text('Songs you add to your Library show up here.'),
         findsOneWidget,
@@ -465,7 +465,7 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           added: added,
           settings: AppSettings(homeFeedProvider: off, homeLayout: layout),
         ),
@@ -492,13 +492,13 @@ void main() {
       await _open(
         tester,
         _home(
-          mornye: mornye,
+          morphie: morphie,
           libraryAlbums: () => albums.future,
           settings: AppSettings(
             homeFeedProvider: off,
             listeningStatisticsEnabled: false,
             homeLayout: const HomeLayout().withVisible(
-              mornye ? HomeSection.topPicks : HomeSection.mixes,
+              morphie ? HomeSection.topPicks : HomeSection.mixes,
               false,
             ),
           ),
@@ -514,7 +514,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(tester.takeException(), isNull);
-      expect(find.text(mornye ? _title : _firstTitle), findsOneWidget);
+      expect(find.text(morphie ? _title : _firstTitle), findsOneWidget);
       expect(find.text('Edit Home'), findsNothing);
     });
   }

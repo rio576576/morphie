@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
+import 'package:morphie/providers/library_collections_provider.dart';
 
 /// Puts the songs a finger carries into a playlist and returns what is left
 /// to say, or null where the pocket shows it.

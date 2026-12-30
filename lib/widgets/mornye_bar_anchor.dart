@@ -1,21 +1,21 @@
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:morphie/routes/morphie_zoom_route.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
 
-/// Holds a Mornye phone page's glass toolbar button where it rests while the
+/// Holds a morphie phone page's glass toolbar button where it rests while the
 /// page slides in or out, as the platform's bar does: the page moves under
 /// it, and the buttons of the page leaving and of the page arriving
 /// cross-fade in place.
-class MornyeBarAnchor extends StatelessWidget {
-  const MornyeBarAnchor({super.key, required this.child});
+class morphieBarAnchor extends StatelessWidget {
+  const morphieBarAnchor({super.key, required this.child});
 
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final route = context.isMornye && !isDesktopPlatform
+    final route = context.ismorphie && !isDesktopPlatform
         ? ModalRoute.of(context)
         : null;
     return route is PageRoute ? _BarAnchor(route: route, child: child) : child;
@@ -120,7 +120,7 @@ class _RenderBarAnchor extends RenderProxyBox {
     final primary = route.animation?.value ?? 1;
     final secondary = route.secondaryAnimation?.value ?? 0;
     // A card's zoom brings its buttons with the page.
-    final arriving = route is MornyeZoomPageRoute
+    final arriving = route is morphieZoomPageRoute
         ? 1.0
         : _arrive.transform(primary.clamp(0.0, 1.0));
     return arriving * (1 - _leave.transform(secondary.clamp(0.0, 1.0)));

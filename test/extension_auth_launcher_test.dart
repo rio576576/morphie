@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/extension_auth_launcher.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/utils/download_error_type.dart';
+import 'package:morphie/controllers/extension_auth_launcher.dart';
+import 'package:morphie/models/download_item.dart';
+import 'package:morphie/utils/download_error_type.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
     'a silent session returned by preflight needs no browser or callback',
     () async {
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.zarz.morphie/backend');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {

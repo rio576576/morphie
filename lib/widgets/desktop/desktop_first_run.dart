@@ -1,4 +1,4 @@
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
+import 'package:morphie/widgets/desktop/desktop_commands.dart';
 
 /// What the first run takes for itself while it fills a computer's window.
 abstract final class DesktopFirstRun {

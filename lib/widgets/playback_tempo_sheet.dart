@@ -1,27 +1,27 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_pressable.dart';
-import 'package:mornye/widgets/playback_bpm_controls.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_timeline_pill.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/slider_hold.dart' show SliderHoldScope;
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/settings.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/services/playback_deck.dart';
+import 'package:morphie/theme/app_tokens.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/desktop_platform.dart';
+import 'package:morphie/widgets/app_bottom_sheet.dart';
+import 'package:morphie/widgets/desktop/desktop_page_controls.dart';
+import 'package:morphie/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:morphie/widgets/app_icon.dart';
+import 'package:morphie/widgets/app_slider.dart';
+import 'package:morphie/widgets/expressive_button.dart';
+import 'package:morphie/widgets/expressive_pressable.dart';
+import 'package:morphie/widgets/playback_bpm_controls.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/widgets/player_timeline_pill.dart';
+import 'package:morphie/widgets/settings_group.dart';
+import 'package:morphie/widgets/slider_hold.dart' show SliderHoldScope;
+import 'package:morphie/widgets/slider_value_header.dart';
 
 /// The quick speed choices under the speed slider.
 const playbackTempoQuickSpeeds = [0.75, 1.0, 1.25, 1.5];
@@ -162,10 +162,10 @@ Future<void> showPlaybackTempoSheet(BuildContext context) =>
           maxHeightFactor: 0.85,
           child: child!,
         ),
-        // Mornye's computer layout ends in its own button row.
+        // morphie's computer layout ends in its own button row.
         child: SingleChildScrollView(
           padding: EdgeInsets.only(
-            bottom: context.isMornye && isDesktopPlatform ? 0 : 16,
+            bottom: context.ismorphie && isDesktopPlatform ? 0 : 16,
           ),
           child: const PlaybackTempoControls(),
         ),
@@ -345,7 +345,7 @@ class _PlaybackTempoControlsState extends ConsumerState<PlaybackTempoControls> {
             onSpeed: saveSpeed,
           )
         : null;
-    if (context.isMornye && isDesktopPlatform) {
+    if (context.ismorphie && isDesktopPlatform) {
       // A small panel: thin sliders, a compact segmented control, a
       // checkbox and push buttons at the bottom end, with no cards.
       return Padding(
@@ -681,14 +681,14 @@ class PlaybackTempoBadge extends ConsumerWidget {
       ),
     ].join(', ');
     // Styled like the audio format label beside it.
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final radius = BorderRadius.circular(20);
     final pill = Container(
       padding: EdgeInsets.symmetric(
-        horizontal: mornye ? 8 : 10,
-        vertical: mornye ? 2 : 5,
+        horizontal: morphie ? 8 : 10,
+        vertical: morphie ? 2 : 5,
       ),
-      decoration: mornye
+      decoration: morphie
           ? null
           : BoxDecoration(
               color: colorScheme.surfaceContainerHigh,
@@ -699,28 +699,28 @@ class PlaybackTempoBadge extends ConsumerWidget {
         children: [
           AppIcon.adaptive(
             Icons.speed,
-            size: mornye ? 12 : 14,
+            size: morphie ? 12 : 14,
             color: colorScheme.onSurfaceVariant,
           ),
-          SizedBox(width: mornye ? 5 : 6),
+          SizedBox(width: morphie ? 5 : 6),
           Flexible(
             child: Text(
               text,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                fontSize: mornye ? 11 : 12,
+                fontSize: morphie ? 11 : 12,
                 color: colorScheme.onSurfaceVariant,
                 letterSpacing: 0.2,
               ),
             ),
           ),
           if (remembered) ...[
-            SizedBox(width: mornye ? 4 : 5),
+            SizedBox(width: morphie ? 4 : 5),
             AppIcon.adaptive(
               Icons.push_pin_outlined,
               key: const ValueKey('playback-tempo-remembered'),
-              size: mornye ? 11 : 13,
+              size: morphie ? 11 : 13,
               color: colorScheme.onSurfaceVariant,
             ),
           ],

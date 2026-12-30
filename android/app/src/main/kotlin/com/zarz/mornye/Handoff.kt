@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.app.Activity
 import android.app.HandoffActivityData
@@ -14,9 +14,9 @@ import androidx.annotation.RequiresApi
  * the song and its position; the other device plays its own copy.
  */
 internal object Handoff {
-    const val EXTRA_TITLE = "com.zarz.mornye.extra.HANDOFF_TITLE"
-    const val EXTRA_ARTIST = "com.zarz.mornye.extra.HANDOFF_ARTIST"
-    const val EXTRA_POSITION = "com.zarz.mornye.extra.HANDOFF_POSITION"
+    const val EXTRA_TITLE = "com.zarz.morphie.extra.HANDOFF_TITLE"
+    const val EXTRA_ARTIST = "com.zarz.morphie.extra.HANDOFF_ARTIST"
+    const val EXTRA_POSITION = "com.zarz.morphie.extra.HANDOFF_POSITION"
 
     fun enable(activity: Activity) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.CINNAMON_BUN) return
@@ -29,7 +29,7 @@ internal object Handoff {
 
     @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
     fun data(activity: Activity): HandoffActivityData {
-        val builder = HandoffActivityData.Builder(ComponentName(activity, MornyeActivity::class.java))
+        val builder = HandoffActivityData.Builder(ComponentName(activity, morphieActivity::class.java))
         val state = PlayerWidgetBridge.latestState(activity)
         val title = state.optString("songTitle")
         if (title.isNotEmpty()) {

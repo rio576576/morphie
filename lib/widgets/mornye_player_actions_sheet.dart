@@ -2,40 +2,40 @@ import 'package:audio_service/audio_service.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/playback_gain_sheet.dart';
-import 'package:mornye/widgets/player_collection_actions.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/services/network_offline_saver.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/widgets/morphie_context_menu.dart';
+import 'package:morphie/widgets/playback_gain_sheet.dart';
+import 'package:morphie/widgets/player_collection_actions.dart';
+import 'package:morphie/widgets/player_kinds/player_kind_state.dart';
+import 'package:morphie/services/network_offline_saver.dart';
 
 /// Navigation for the title/artist, separate from playback and file actions.
-class MornyePlayerNavigationMenu extends StatelessWidget {
-  const MornyePlayerNavigationMenu({super.key, required this.mediaItem});
+class morphiePlayerNavigationMenu extends StatelessWidget {
+  const morphiePlayerNavigationMenu({super.key, required this.mediaItem});
 
   final MediaItem mediaItem;
 
   @override
   Widget build(BuildContext context) {
-    return _MornyePlayerMenuSurface(
-      child: MornyeContextMenu(
+    return _morphiePlayerMenuSurface(
+      child: morphieContextMenu(
         inheritSurface: true,
         clearGlass: true,
         dense: true,
         groups: [
           [
             if ((mediaItem.artist ?? '').trim().isNotEmpty)
-              MornyeMenuAction(
+              morphieMenuAction(
                 icon: CupertinoIcons.mic,
-                label: context.l10n.mornyeGoToArtist,
+                label: context.l10n.morphieGoToArtist,
                 subtitle: mediaItem.artist,
                 onPressed: () => Navigator.of(context).pop('artist'),
               ),
             if ((mediaItem.album ?? '').trim().isNotEmpty)
-              MornyeMenuAction(
+              morphieMenuAction(
                 icon: CupertinoIcons.square_stack,
                 label: context.l10n.homeGoToAlbum,
                 subtitle: mediaItem.album,
@@ -50,20 +50,20 @@ class MornyePlayerNavigationMenu extends StatelessWidget {
 
 /// The own actions of a station, an episode or an audiobook file. Each pops
 /// its name for the caller to carry out.
-List<MornyeMenuAction> mornyePlayerKindActions(
+List<morphieMenuAction> morphiePlayerKindActions(
   BuildContext context,
   WidgetRef ref,
   MediaItem mediaItem,
   MediaKind kind,
 ) {
   final l10n = context.l10n;
-  MornyeMenuAction action(
+  morphieMenuAction action(
     String value,
     String label,
     IconData icon, {
     String? subtitle,
     bool selected = false,
-  }) => MornyeMenuAction(
+  }) => morphieMenuAction(
     icon: icon,
     label: label,
     subtitle: subtitle,
@@ -105,8 +105,8 @@ List<MornyeMenuAction> mornyePlayerKindActions(
 }
 
 /// A floating menu that inherits the player's dark appearance.
-class MornyePlayerActionsSheet extends ConsumerWidget {
-  const MornyePlayerActionsSheet({
+class morphiePlayerActionsSheet extends ConsumerWidget {
+  const morphiePlayerActionsSheet({
     super.key,
     required this.mediaItem,
     this.sleepTimerSubtitle,
@@ -135,7 +135,7 @@ class MornyePlayerActionsSheet extends ConsumerWidget {
   /// Whether the song is the paired desktop's, which can be saved here.
   final bool saveToPhone;
 
-  MornyeMenuAction _gainAction(BuildContext context, WidgetRef ref) => _action(
+  morphieMenuAction _gainAction(BuildContext context, WidgetRef ref) => _action(
     context,
     'gain',
     context.l10n.playbackGainTitle,
@@ -182,13 +182,13 @@ class MornyePlayerActionsSheet extends ConsumerWidget {
           subtitle: sleepTimerSubtitle,
         ),
     ];
-    return _MornyePlayerMenuSurface(
-      child: MornyeContextMenu(
+    return _morphiePlayerMenuSurface(
+      child: morphieContextMenu(
         inheritSurface: true,
         clearGlass: true,
         dense: true,
         groups: [
-          mornyePlayerKindActions(context, ref, mediaItem, kind),
+          morphiePlayerKindActions(context, ref, mediaItem, kind),
           playback,
         ],
       ),
@@ -200,8 +200,8 @@ class MornyePlayerActionsSheet extends ConsumerWidget {
     final kind = mediaKindOf(mediaItem);
     if (!kind.isSong) return _kindMenu(context, ref, kind);
     final loved = watchPlayerItemLoved(ref, mediaItem);
-    return _MornyePlayerMenuSurface(
-      child: MornyeContextMenu(
+    return _morphiePlayerMenuSurface(
+      child: morphieContextMenu(
         inheritSurface: true,
         clearGlass: true,
         dense: true,
@@ -209,7 +209,7 @@ class MornyePlayerActionsSheet extends ConsumerWidget {
           _action(
             context,
             'favorite',
-            loved ? context.l10n.mornyeFavorited : context.l10n.mornyeFavorite,
+            loved ? context.l10n.morphieFavorited : context.l10n.morphieFavorite,
             CupertinoIcons.star_fill,
             selected: loved,
           ),
@@ -242,7 +242,7 @@ class MornyePlayerActionsSheet extends ConsumerWidget {
               _action(
                 context,
                 'artist',
-                context.l10n.mornyeGoToArtist,
+                context.l10n.morphieGoToArtist,
                 CupertinoIcons.mic,
                 subtitle: mediaItem.artist,
               ),
@@ -337,14 +337,14 @@ class MornyePlayerActionsSheet extends ConsumerWidget {
     );
   }
 
-  MornyeMenuAction _action(
+  morphieMenuAction _action(
     BuildContext context,
     String value,
     String label,
     IconData icon, {
     String? subtitle,
     bool selected = false,
-  }) => MornyeMenuAction(
+  }) => morphieMenuAction(
     icon: icon,
     label: label,
     subtitle: subtitle,
@@ -356,14 +356,14 @@ class MornyePlayerActionsSheet extends ConsumerWidget {
 /// The player is dark in both themes, and so are its menus. Their glass is
 /// clear (`clearGlass`): the page behind colours it, as it colours the rest
 /// of the player, instead of a tint taken from the cover's average.
-class _MornyePlayerMenuSurface extends StatelessWidget {
-  const _MornyePlayerMenuSurface({required this.child});
+class _morphiePlayerMenuSurface extends StatelessWidget {
+  const _morphiePlayerMenuSurface({required this.child});
 
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Theme(
-    data: MornyeTheme.fromContext(context, brightness: Brightness.dark),
+    data: morphieTheme.fromContext(context, brightness: Brightness.dark),
     child: child,
   );
 }

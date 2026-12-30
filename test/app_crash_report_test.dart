@@ -2,15 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/app_crash_report.dart';
-import 'package:mornye/providers/app_crash_provider.dart';
-import 'package:mornye/services/app_crash_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_crash_banner.dart';
-import 'package:mornye/widgets/error_card.dart' show StateBadge;
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/models/app_crash_report.dart';
+import 'package:morphie/providers/app_crash_provider.dart';
+import 'package:morphie/services/app_crash_service.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/logger.dart';
+import 'package:morphie/widgets/app_content_card.dart';
+import 'package:morphie/widgets/app_crash_banner.dart';
+import 'package:morphie/widgets/error_card.dart' show StateBadge;
 
 import 'support/tooltip_finder.dart';
 
@@ -45,7 +45,7 @@ void main() {
   });
 
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.zarz.morphie/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   Map<String, dynamic>? stored;
@@ -305,14 +305,14 @@ void main() {
     },
   );
 
-  for (final mornye in [false, true]) {
-    testWidgets('Home crash card copies full report and dismisses ($mornye)', (
+  for (final morphie in [false, true]) {
+    testWidgets('Home crash card copies full report and dismisses ($morphie)', (
       tester,
     ) async {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: morphie ? morphieTheme.build(Brightness.dark) : ThemeData(),
             locale: const Locale('id'),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,

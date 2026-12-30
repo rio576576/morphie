@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/widgets/app_alert_dialog.dart';
 
 /// Asks to turn the volume down before songs first go to a USB DAC. True
 /// once the person says it is down.

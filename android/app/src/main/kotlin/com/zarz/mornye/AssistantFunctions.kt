@@ -1,4 +1,4 @@
-package com.zarz.mornye
+package com.zarz.morphie
 
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -12,7 +12,7 @@ import androidx.appfunctions.AppFunctionStringValueConstraint
 import kotlinx.coroutines.TimeoutCancellationException
 
 /**
- * What an assistant such as Gemini can ask of Mornye without opening it. It
+ * What an assistant such as Gemini can ask of morphie without opening it. It
  * chooses by the KDoc of the functions, which is packed into the app.
  */
 @RequiresApi(Build.VERSION_CODES.BAKLAVA)
@@ -22,7 +22,7 @@ import kotlinx.coroutines.TimeoutCancellationException
 )
 abstract class AssistantFunctions : AppFunctionService() {
     /**
-     * Plays a song, album, artist or playlist from the user's music library in Mornye.
+     * Plays a song, album, artist or playlist from the user's music library in morphie.
      * If `searchQuery` is null, continues the last queue, or shuffles the library if there is none.
      *
      * @param searchQuery Words from the title and the artist, without filler words, for example

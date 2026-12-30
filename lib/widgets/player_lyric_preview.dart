@@ -6,22 +6,22 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/lyrics_output_offset_provider.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/lyrics_timeline.dart';
-import 'package:mornye/utils/synced_lyrics_scroll.dart';
-import 'package:mornye/utils/text_direction.dart';
-import 'package:mornye/widgets/expressive_pressable.dart' show PhonePressable;
-import 'package:mornye/widgets/lyric_line_scroller.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:morphie/controllers/player_metadata_controller.dart';
+import 'package:morphie/l10n/l10n.dart';
+import 'package:morphie/providers/lyrics_output_offset_provider.dart';
+import 'package:morphie/providers/lyrics_translation_provider.dart';
+import 'package:morphie/providers/music_player_provider.dart';
+import 'package:morphie/providers/settings_provider.dart';
+import 'package:morphie/providers/song_lyrics_offset_provider.dart';
+import 'package:morphie/theme/app_motion.dart';
+import 'package:morphie/theme/morphie_theme.dart';
+import 'package:morphie/utils/lyrics_parser.dart';
+import 'package:morphie/utils/lyrics_timeline.dart';
+import 'package:morphie/utils/synced_lyrics_scroll.dart';
+import 'package:morphie/utils/text_direction.dart';
+import 'package:morphie/widgets/expressive_pressable.dart' show PhonePressable;
+import 'package:morphie/widgets/lyric_line_scroller.dart';
+import 'package:morphie/widgets/player_lyrics.dart';
 
 /// Both lyric previews time the next line themselves. Only transport
 /// changes, seeks and clock jumps need a fresh line before then.
@@ -366,9 +366,9 @@ class _LyricPreviewLineState extends ConsumerState<_LyricPreviewLine> {
     );
     final enter = AppMotion.effects(context, eased(180, Curves.easeOutQuad));
     final exit = AppMotion.effectsFast(context, eased(120, Curves.easeInQuad));
-    final mornye = context.isMornye;
+    final morphie = context.ismorphie;
     final colorScheme = widget.colorScheme;
-    final textColor = mornye
+    final textColor = morphie
         ? colorScheme.onSurface.withValues(alpha: 0.88)
         : colorScheme.onSurfaceVariant;
     final style = Theme.of(context).textTheme.bodyLarge!.copyWith(
@@ -540,9 +540,9 @@ class _LyricPreviewLineState extends ConsumerState<_LyricPreviewLine> {
                       duration: blank ? exit.duration : enter.duration,
                       curve: blank ? exit.curve : enter.curve,
                       child: Icon(
-                        mornye ? CupertinoIcons.forward : Icons.chevron_right,
-                        size: mornye ? 14 : 16,
-                        color: mornye
+                        morphie ? CupertinoIcons.forward : Icons.chevron_right,
+                        size: morphie ? 14 : 16,
+                        color: morphie
                             ? colorScheme.onSurface.withValues(alpha: 0.55)
                             : colorScheme.onSurfaceVariant.withValues(
                                 alpha: 0.7,

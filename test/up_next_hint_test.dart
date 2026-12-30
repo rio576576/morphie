@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
-import 'package:mornye/widgets/up_next/up_next_hint.dart';
-import 'package:mornye/widgets/up_next/up_next_page.dart';
-import 'package:mornye/widgets/up_next/up_next_stage.dart';
+import 'package:morphie/screens/now_playing_screen.dart';
+import 'package:morphie/widgets/up_next/up_next_hint.dart';
+import 'package:morphie/widgets/up_next/up_next_page.dart';
+import 'package:morphie/widgets/up_next/up_next_stage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/queue_player.dart';
